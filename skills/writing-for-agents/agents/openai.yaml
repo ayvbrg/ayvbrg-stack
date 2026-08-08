@@ -1,7 +1,3 @@
 interface:
   display_name: "Writing for Agents"
   short_description: "Write documents agents consume"
-  default_prompt: "Use $writing-for-agents to write or revise this agent-facing instruction document."
-
-policy:
-  allow_implicit_invocation: true

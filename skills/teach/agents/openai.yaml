@@ -1,6 +1,5 @@
 interface:
   display_name: "Teach"
   short_description: "Learn a concept in a guided workspace"
-  default_prompt: "Use $teach to teach me this concept through a guided workspace exercise."
 policy:
   allow_implicit_invocation: false
