@@ -1,0 +1,7 @@
+interface:
+  display_name: "aria2c"
+  short_description: "Download and resume files with aria2c"
+  default_prompt: "Use $aria2c to download these files efficiently and resume any interrupted transfers."
+
+policy:
+  allow_implicit_invocation: true

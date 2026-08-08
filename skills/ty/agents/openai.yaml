@@ -1,0 +1,7 @@
+interface:
+  display_name: "ty"
+  short_description: "Type-check Python projects with ty"
+  default_prompt: "Use $ty to type-check this Python project and address its diagnostics."
+
+policy:
+  allow_implicit_invocation: true

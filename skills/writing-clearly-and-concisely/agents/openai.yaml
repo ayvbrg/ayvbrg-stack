@@ -1,0 +1,7 @@
+interface:
+  display_name: "Writing Clearly and Concisely"
+  short_description: "Edit human-facing prose for clarity and concision"
+  default_prompt: "Use $writing-clearly-and-concisely to edit this human-facing prose for clarity and concision."
+
+policy:
+  allow_implicit_invocation: false

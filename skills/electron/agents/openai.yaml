@@ -1,0 +1,7 @@
+interface:
+  display_name: "Electron"
+  short_description: "Automate Electron desktop applications"
+  default_prompt: "Use $electron to automate this Electron desktop application."
+
+policy:
+  allow_implicit_invocation: true

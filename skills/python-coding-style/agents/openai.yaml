@@ -1,0 +1,7 @@
+interface:
+  display_name: "Python Coding Style"
+  short_description: "Apply consistent Python coding standards"
+  default_prompt: "Use $python-coding-style to write or revise this Python code consistently."
+
+policy:
+  allow_implicit_invocation: true

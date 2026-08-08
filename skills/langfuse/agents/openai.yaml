@@ -1,0 +1,7 @@
+interface:
+  display_name: "Langfuse"
+  short_description: "Query Langfuse data and documentation"
+  default_prompt: "Use $langfuse to query Langfuse data or find the relevant Langfuse documentation."
+
+policy:
+  allow_implicit_invocation: true

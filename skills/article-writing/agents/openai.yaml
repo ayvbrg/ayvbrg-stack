@@ -1,0 +1,7 @@
+interface:
+  display_name: "Article Writing"
+  short_description: "Write polished long-form content in a distinct voice"
+  default_prompt: "Use $article-writing to draft a polished long-form piece in the supplied voice."
+
+policy:
+  allow_implicit_invocation: true
