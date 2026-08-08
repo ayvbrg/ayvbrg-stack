@@ -1,0 +1,7 @@
+interface:
+  display_name: "Databricks MCP Analysis"
+  short_description: "Analyze production data through Databricks"
+  default_prompt: "Use $databricks-mcp-analysis to analyze data in the Databricks Unity Catalog."
+
+policy:
+  allow_implicit_invocation: false

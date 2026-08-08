@@ -1,0 +1,7 @@
+interface:
+  display_name: "Exa Web Search"
+  short_description: "Search and fetch the web through Exa"
+  default_prompt: "Use $exa-web-search to research this topic with current web sources."
+
+policy:
+  allow_implicit_invocation: true

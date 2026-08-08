@@ -1,0 +1,7 @@
+interface:
+  display_name: "SigNoz MCP Analysis"
+  short_description: "Analyze production telemetry through SigNoz"
+  default_prompt: "Use $signoz-mcp-analysis to investigate recent SigNoz logs and traces."
+
+policy:
+  allow_implicit_invocation: false

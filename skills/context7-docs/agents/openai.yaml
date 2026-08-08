@@ -1,0 +1,7 @@
+interface:
+  display_name: "Context7 Docs"
+  short_description: "Query current library docs via Context7"
+  default_prompt: "Use $context7-docs to find current documentation and examples for this library."
+
+policy:
+  allow_implicit_invocation: true
