@@ -1,6 +1,7 @@
 ---
 name: databricks-mcp-analysis
 description: Analyze production data in Databricks Unity Catalog through mcporter.
+disable-model-invocation: true
 ---
 
 # Databricks MCP Analysis

@@ -1,6 +1,7 @@
 ---
 name: production-data-safety
 description: Review the safety boundary for production database and telemetry access.
+disable-model-invocation: true
 ---
 
 # Production Data Safety

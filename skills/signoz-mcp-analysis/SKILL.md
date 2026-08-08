@@ -1,6 +1,7 @@
 ---
 name: signoz-mcp-analysis
 description: Analyze production SigNoz telemetry through mcporter.
+disable-model-invocation: true
 ---
 
 # SigNoz MCP Analysis

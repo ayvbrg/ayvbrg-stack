@@ -1,6 +1,7 @@
 ---
 name: metabase-mcp-analysis
 description: Inspect production Metabase analytics through mcporter.
+disable-model-invocation: true
 ---
 
 # Metabase MCP Analysis
