@@ -1,0 +1,7 @@
+interface:
+  display_name: "genmedia"
+  short_description: "Run fal.ai models with the genmedia CLI"
+  default_prompt: "Use $genmedia to search, inspect, and run fal.ai model endpoints."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Gemini API Dev"
+  short_description: "Build with the Gemini API and its SDKs"
+  default_prompt: "Use $gemini-api-dev to build this feature against the Gemini API."
+
+policy:
+  allow_implicit_invocation: true

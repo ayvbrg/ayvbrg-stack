@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex CLI"
+  short_description: "Delegate coding tasks to OpenAI Codex CLI"
+  default_prompt: "Use $codex-cli to delegate this coding task to the Codex CLI."
+
+policy:
+  allow_implicit_invocation: false

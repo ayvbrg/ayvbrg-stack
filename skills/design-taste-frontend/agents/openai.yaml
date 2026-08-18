@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Taste Frontend"
+  short_description: "Build distinctive, anti-generic marketing UI"
+  default_prompt: "Use $design-taste-frontend to design and implement a distinctive landing page from this brief."

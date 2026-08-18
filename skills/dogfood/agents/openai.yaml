@@ -1,7 +1,0 @@
-interface:
-  display_name: "Dogfood"
-  short_description: "Explore web apps and report reproducible issues"
-  default_prompt: "Use $dogfood to explore this web app and report reproducible product issues."
-
-policy:
-  allow_implicit_invocation: true

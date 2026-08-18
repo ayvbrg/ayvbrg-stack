@@ -1,7 +1,0 @@
-interface:
-  display_name: "Zoom Out"
-  short_description: "Map unfamiliar code at a higher abstraction"
-  default_prompt: "Use $zoom-out to map this unfamiliar code at a higher level of abstraction."
-
-policy:
-  allow_implicit_invocation: false
