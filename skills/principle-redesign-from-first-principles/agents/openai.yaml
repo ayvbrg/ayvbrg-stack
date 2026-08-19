@@ -1,0 +1,5 @@
+interface:
+  display_name: "Redesign From First Principles"
+  short_description: "Integrate requirements as foundational design inputs"
+policy:
+  allow_implicit_invocation: false

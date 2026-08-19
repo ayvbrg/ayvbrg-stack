@@ -1,0 +1,5 @@
+interface:
+  display_name: "Zoom Out"
+  short_description: "Understand what code does and why it exists"
+policy:
+  allow_implicit_invocation: false

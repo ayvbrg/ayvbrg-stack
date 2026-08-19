@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $gemini-api-dev to build this feature against the Gemini API."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

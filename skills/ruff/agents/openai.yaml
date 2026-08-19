@@ -1,7 +1,0 @@
-interface:
-  display_name: "Ruff"
-  short_description: "Lint and format Python code with Ruff"
-  default_prompt: "Use $ruff to lint, format, or repair this Python project."
-
-policy:
-  allow_implicit_invocation: true

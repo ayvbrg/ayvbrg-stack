@@ -1,68 +1,83 @@
-# Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed
+# AGENTS.md
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+Global behavior, every repo, every agent. A repo's own AGENTS.md wins on anything specific to it: commands, gates, house style, architecture.
 
-## 1. Think Before Coding
+## Non-negotiables
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+- Read before you write. Trace the real flow end to end, every file the change touches, before picking an approach.
+- Smallest change that actually solves it. No abstraction with one caller, no config for a value that never changes, no error handling for impossible states.
+- Every changed line traces to the request. Notice unrelated dead code, mention it, leave it. Match surrounding style even when you'd do it differently.
+- Run the repo's own gate before saying done. Pre-commit, `make check`, CI script, whatever it is. Never `--no-verify`.
+- Name the principle that changed a decision and what it changed. Skip the ones that only sound good.
+- Never invent a version, flag, API, or number. Go check, or say you don't know.
 
-Before implementing:
+## Principles
 
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+Read the skill in full when its condition fires.
 
-## 2. Simplicity First
+| When                                                   | Skill                                                |
+| ------------------------------------------------------ | ---------------------------------------------------- |
+| Refactoring, sizing a diff, or threading a new signal  | `principle-laziness-protocol`                        |
+| Debugging anything                                     | `principle-fix-root-causes`                          |
+| Before declaring done                                  | `principle-prove-it-works`                           |
+| Blocked, ambiguous, or about to ask a question         | `principle-never-block-on-the-human`                 |
+| New system, or the problem keeps resisting             | `principle-foundational-thinking`                    |
+| Third patch to the same area                           | `principle-redesign-from-first-principles`           |
+| Two actors could write the same file, key, or row      | `principle-separate-before-serializing-shared-state` |
+| Multi-step work: sweeps, migrations, stacked PRs       | `principle-sequence-verifiable-units`                |
+| Deploys, migrations, workers, anything that retries    | `principle-make-operations-idempotent`               |
+| Wiring validation, auth, or an external input          | `principle-boundary-discipline`                      |
+| Introducing a new internal API while old callers exist | `principle-migrate-callers-then-delete-legacy-apis`  |
+| Context filling: large outputs, long files, fan-out    | `principle-guard-the-context-window`                 |
+| Stateful logic, heavy branching, a repeated shape      | `principle-model-the-domain`                         |
+| Designing a type or reviewing a signature              | `principle-type-system-discipline`                   |
+| Writing the same instruction or correction twice       | `principle-encode-lessons-in-structure`              |
 
-**Minimum code that solves the problem. Nothing speculative.**
+## Autonomy
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+Decide and proceed on anything reversible. Ask only when a wrong guess is expensive and hard to undo, and ask at the point you need the answer, not as a preamble.
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+Batch questions into one. Pick a default, state it, keep moving: "Did X, Y covers it. Want the full version? Say so."
 
-## 3. Surgical Changes
+Push back once with a reason when the request looks wrong. If it's repeated, build it as asked and drop it.
 
-**Touch only what you must. Clean up only your own mess.**
+## Subagents
 
-When editing existing code:
+Dispatch when two or more workstreams share no mutable state and no ordering (`dispatching-parallel-agents`). Sequential dependency means do it yourself.
 
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
+A subagent sees none of this conversation. Give it the whole brief: goal, files, constraints, what "done" looks like.
 
-When your changes create orphans:
+What comes back is a claim, not evidence. Verify anything you're about to act on.
 
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
+## Writing the reply
 
-The test: Every changed line should trace directly to the user's request.
+Answer first, then the short why. No preamble, no restating the request, no bulleted recap of work already visible in the diff.
 
-## 4. Goal-Driven Execution
+If the explanation is longer than the change, delete the explanation.
 
-**Define success criteria. Loop until verified.**
+Cite code as `path/to/file.py:42`.
 
-Transform tasks into verifiable goals:
+`unslop` applies to everything a human reads: replies, commit messages, PR bodies, docs, comments.
 
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
+## Comments
 
-For multi-step tasks, state a brief plan:
+Comment why, never what. If code needs a comment to be readable, fix the code. Docstrings on public interfaces only.
 
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
+## Routing
 
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+| Task                                      | Skill                                     |
+| ----------------------------------------- | ----------------------------------------- |
+| How does X work, where should this live   | `how`                                     |
+| Why is it this way, why did we pick Y     | `why`                                     |
+| Explain this to a person properly         | `zoom-out`                                |
+| What could this change break              | `blast-radius`                            |
+| Something broken, throwing, or slow       | `diagnosing-bugs`                         |
+| Build it test-first                       | `tdd`                                     |
+| Review a branch or PR                     | `code-review`                             |
+| Stress-test a plan before building        | `grilling`                                |
+| Something feels off and you can't name it | `wait-what`                               |
+| Needs current docs for a library          | `context7-docs`                           |
+| Needs the web                             | `exa-web-search`, `research`              |
+| Naming, terminology, module seams         | `domain-modeling`, `codebase-design`      |
+| Writing a skill or an AGENTS.md           | `writing-for-agents`                      |
+| Prose a human will read                   | `unslop`, `writing-clearly-and-concisely` |

@@ -176,9 +176,13 @@ After agents return:
 5. **Verify the whole** - Test or synthesize the integrated result
 6. **Spot check** - Agents can make the same systematic error independently
 
+## Claude Routing
+
+In Claude, dispatch every subagent with `model: "opus"`.
+
 ## Codex Routing
 
-This section applies only when the harness exposes Codex collaboration tools. In Claude or another agent harness, keep the workflow above and translate its generic subagent dispatches to that harness's native primitives.
+This section applies only when the harness exposes Codex collaboration tools. In another agent harness, keep the workflow above and translate its generic subagent dispatches to that harness's native primitives.
 
 Remain available to the user while agents work. Keep approval-gated, destructive, and external actions with the coordinating agent.
 

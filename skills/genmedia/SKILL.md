@@ -1,13 +1,7 @@
 ---
 name: genmedia
-description: >
- Use the genmedia CLI to search, inspect, run, and manage 1200+ fal.ai model
- endpoints. Trigger when the user mentions "genmedia", "fal CLI", or asks to
- "search models", "run a model", "fetch schema", "check pricing", "upload to
- fal", "queue async job", "track request", or any direct interaction with the
- fal.ai endpoint catalog. This is the foundational skill. Every other
- fal.ai-related skill in this repo executes its work through genmedia
- commands. Use `--json` whenever the output will be parsed by an agent.
+description: Search, inspect, run, and manage fal.ai endpoints with the genmedia CLI.
+disable-model-invocation: true
 ---
 
 # genmedia CLI: fal.ai endpoint runner

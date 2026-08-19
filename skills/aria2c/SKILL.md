@@ -37,22 +37,22 @@ If missing, install:
 
 ## Quick Reference
 
-| Goal | Command |
-|------|---------|
-| Download a file | `aria2c <url>` |
-| Save to directory | `aria2c -d <dir> <url>` |
-| Rename output | `aria2c -o <name> <url>` |
-| Save to dir + rename | `aria2c -d <dir> -o <name> <url>` |
-| Fast multi-connection | `aria2c -x 16 -s 16 <url>` |
-| Batch from URL list | `aria2c -i urls.txt` |
-| Resume (same command) | Re-run the original `aria2c` command |
-| Quiet mode | `aria2c -q <url>` |
-| Cap speed | `aria2c --max-download-limit=1M <url>` |
-| Custom User-Agent | `aria2c -U "Mozilla/5.0 ..." <url>` |
-| Follow redirects (default on) | `aria2c --max-tries=5 <url>` |
-| Torrent | `aria2c <file.torrent>` |
-| Magnet link | `aria2c 'magnet:?xt=...'` |
-| Metalink | `aria2c <file.metalink>` |
+| Goal                          | Command                                |
+| ----------------------------- | -------------------------------------- |
+| Download a file               | `aria2c <url>`                         |
+| Save to directory             | `aria2c -d <dir> <url>`                |
+| Rename output                 | `aria2c -o <name> <url>`               |
+| Save to dir + rename          | `aria2c -d <dir> -o <name> <url>`      |
+| Fast multi-connection         | `aria2c -x 16 -s 16 <url>`             |
+| Batch from URL list           | `aria2c -i urls.txt`                   |
+| Resume (same command)         | Re-run the original `aria2c` command   |
+| Quiet mode                    | `aria2c -q <url>`                      |
+| Cap speed                     | `aria2c --max-download-limit=1M <url>` |
+| Custom User-Agent             | `aria2c -U "Mozilla/5.0 ..." <url>`    |
+| Follow redirects (default on) | `aria2c --max-tries=5 <url>`           |
+| Torrent                       | `aria2c <file.torrent>`                |
+| Magnet link                   | `aria2c 'magnet:?xt=...'`              |
+| Metalink                      | `aria2c <file.metalink>`               |
 
 Full option reference: `aria2c --help` or `aria2c --help=#<tag>` (e.g. `#http`, `#basic`, `#ftp`, `#bt`).
 
@@ -131,40 +131,45 @@ aria2c -d ./torrents --seed-time=0 'magnet:?xt=urn:btih:...'
 
 Non-zero = failure. Common codes:
 
-| Code | Meaning |
-|------|---------|
-| 0 | All downloads finished |
-| 1 | Unknown error |
-| 3 | Resource not found (404) |
-| 6 | Network problem |
-| 7 | Canceled |
-| 8 | Server did not support resume |
-| 22 | HTTP response header error |
-| 24 | HTTP authorization failed |
-| 29 | HTTP service unavailable |
+| Code | Meaning                       |
+| ---- | ----------------------------- |
+| 0    | All downloads finished        |
+| 1    | Unknown error                 |
+| 3    | Resource not found (404)      |
+| 6    | Network problem               |
+| 7    | Canceled                      |
+| 8    | Server did not support resume |
+| 22   | HTTP response header error    |
+| 24   | HTTP authorization failed     |
+| 29   | HTTP service unavailable      |
 
 Check with `echo $?` after the command.
 
 ## Troubleshooting
 
 ### Download is slow
+
 - Add `-x 16 -s 16`. Many servers cap per-connection bandwidth.
 - If still slow, the server likely rate-limits per IP — connections won't help.
 
 ### `--check-certificate` errors
+
 - Prefer fixing the cert chain or using a correct URL.
 - As a last resort: `--check-certificate=false`. Never default to this.
 
 ### Server returns 403 / blocks aria2
+
 - Some servers filter by User-Agent. Set a common one:
   `aria2c -U "Mozilla/5.0 (compatible; ...)" <url>`
 
 ### File already exists
+
 - Default behavior renames (`file.1.ext`).
 - To overwrite: `--allow-overwrite=true --auto-file-renaming=false`.
 - To skip if present: check before invoking, or use `--conditional-get=true` for HTTP.
 
 ### Output is too noisy for scripts
+
 - Use `-q` (quiet) or `--summary-interval=0 --console-log-level=warn`.
 
 ## Rules

@@ -1,7 +1,0 @@
-interface:
-  display_name: "HERDR"
-  short_description: "Control herdr from inside it"
-  default_prompt: "Use $herdr to manage the current herdr workspace, panes, and agent sessions."
-
-policy:
-  allow_implicit_invocation: false

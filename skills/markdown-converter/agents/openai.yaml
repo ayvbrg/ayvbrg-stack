@@ -1,7 +1,0 @@
-interface:
-  display_name: "Markdown Converter"
-  short_description: "Convert files and media to Markdown"
-  default_prompt: "Use $markdown-converter to convert this file to Markdown."
-
-policy:
-  allow_implicit_invocation: false
