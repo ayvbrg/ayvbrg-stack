@@ -1,3 +1,8 @@
+---
+description: Global agent behavior for every repository
+alwaysApply: true
+---
+
 # AGENTS.md
 
 Global behavior, every repo, every agent. A repo's own AGENTS.md wins on anything specific to it: commands, gates, house style, architecture.
