@@ -1,0 +1,7 @@
+interface:
+  display_name: "ayvbrg Mode"
+  short_description: "Route rigorous engineering work to a playbook"
+  default_prompt: "Use $ayvbrg-mode to route this task to a playbook and work it rigorously."
+
+policy:
+  allow_implicit_invocation: false

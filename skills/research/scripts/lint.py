@@ -176,6 +176,10 @@ def check_links(docs: list[okf.Doc], root: Path, report: Report) -> dict[str, in
     for doc in docs:
         if doc.type in ("Source Capture", "Reference"):
             continue
+        # A draft is explicitly not integrated yet. Reporting it as an orphan every
+        # run trains the reader to ignore the check that catches real ones.
+        if str(doc.meta.get("status", "")).lower() == "draft":
+            continue
         if inbound[str(doc.path.resolve())] == 0:
             report.add(
                 WARN, "orphan", doc.rel, "no inbound links; unreachable from the graph"

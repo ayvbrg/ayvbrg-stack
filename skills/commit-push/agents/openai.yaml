@@ -1,0 +1,6 @@
+interface:
+  display_name: "Commit and Push"
+  short_description: "Commit changes or publish a GitHub pull request."
+  default_prompt: "Use $commit-push to commit my intended changes or publish them as a pull request."
+policy:
+  allow_implicit_invocation: true

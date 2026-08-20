@@ -10,6 +10,8 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Comment on an issue**: `gh issue comment <number> --body "..."`
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
+- **Close from a merge**: a pull request body carrying `Closes #<n>` closes that issue on merge.
+- **Reference another repo's issue**: `<owner>/<repo>#<n>`. Closing keywords do not work across repos — close those by hand.
 
 Infer the repo from `git remote -v` — `gh` does this automatically when run inside a clone.
 
