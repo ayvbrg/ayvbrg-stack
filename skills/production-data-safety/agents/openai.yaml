@@ -1,4 +1,0 @@
-interface:
-  display_name: "Production Data Safety"
-  short_description: "Guardrails for production data access"
-  default_prompt: "Use $production-data-safety to review the safety boundary for this production data operation."

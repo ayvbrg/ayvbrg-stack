@@ -1,0 +1,7 @@
+interface:
+  display_name: "Access Production Data"
+  short_description: "Safely access production data and telemetry"
+  default_prompt: "Use $access-production-data to perform this production data operation safely."
+
+policy:
+  allow_implicit_invocation: true
