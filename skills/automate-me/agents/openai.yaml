@@ -1,0 +1,6 @@
+interface:
+  display_name: "Automate Me"
+  short_description: "Draft or revise the personal -mode skill from mined history"
+
+policy:
+  allow_implicit_invocation: false

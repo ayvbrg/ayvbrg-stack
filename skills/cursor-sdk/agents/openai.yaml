@@ -1,0 +1,7 @@
+interface:
+  display_name: "Cursor SDK"
+  short_description: "Delegate coding tasks to Cursor SDK"
+  default_prompt: "Use $cursor-sdk to delegate this coding task to the Cursor SDK."
+
+policy:
+  allow_implicit_invocation: false
