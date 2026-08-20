@@ -121,6 +121,15 @@ def check_captures(docs: list[okf.Doc], report: Report) -> None:
             )
 
 
+def is_scope_descriptor(resource: str) -> bool:
+    """OKF §5.1 lets a `sources[].resource` be a population or scope descriptor the
+    consumer cannot follow, such as "all queries in project X". Those are not paths
+    and must not be reported as broken links."""
+    if resource.startswith(("./", "../", "/")):
+        return False
+    return " " in resource or not resource.endswith(".md")
+
+
 def source_edges(doc: okf.Doc) -> list[tuple[str, str]]:
     """`sources[].resource` values that name another vault page.
 
@@ -133,8 +142,11 @@ def source_edges(doc: okf.Doc) -> list[tuple[str, str]]:
         if not isinstance(entry, dict):
             continue
         resource = str(entry.get("resource", ""))
-        if resource and not resource.startswith(("http://", "https://")):
-            out.append((str(entry.get("id") or entry.get("title") or resource), resource))
+        if not resource or resource.startswith(("http://", "https://")):
+            continue
+        if is_scope_descriptor(resource):
+            continue
+        out.append((str(entry.get("id") or entry.get("title") or resource), resource))
     return out
 
 

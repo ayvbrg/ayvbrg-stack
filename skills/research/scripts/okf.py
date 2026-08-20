@@ -166,7 +166,9 @@ def parse_schema(root: Path) -> tuple[set[str], set[str]]:
         if in_types and line.startswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|")]
             if cells and cells[0].startswith("`") and cells[0].endswith("`"):
-                types.add(cells[0].strip("`"))
+                name = cells[0].strip("`")
+                if name != "type":  # the header cell, not a type
+                    types.add(name)
 
     tags: set[str] = set()
     in_tags = False
