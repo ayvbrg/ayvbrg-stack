@@ -1,7 +1,0 @@
-interface:
-  display_name: "Metabase MCP Analysis"
-  short_description: "Inspect production analytics in Metabase"
-  default_prompt: "Use $metabase-mcp-analysis to inspect this Metabase dashboard or query."
-
-policy:
-  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Workflow From Chats"
+  short_description: "Extract reusable workflows from chats"
+  default_prompt: "Use $workflow-from-chats to extract durable working preferences from my recent chats."
+policy:
+  allow_implicit_invocation: false

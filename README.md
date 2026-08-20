@@ -19,7 +19,7 @@ This is a personal agent setup. Read [`AGENTS.md`](AGENTS.md), the bootstrap scr
 | [`skills/GITHUB.md`](skills/GITHUB.md) | `~/.agents/GITHUB.md` | GitHub writing and review rules |
 | [`skills/DELEGATION.md`](skills/DELEGATION.md) | `~/.agents/DELEGATION.md` | Delegation rules |
 
-Each runtime also gets its own `ayvbrg-agent` definition. Those formats differ, so they live under [`agents/`](agents/) instead of sharing one file.
+Each runtime also gets its own `ayvbrg-agent` and `ci-watcher` definitions. Those formats differ, so they live under [`agents/`](agents/) instead of sharing one file.
 
 ## Install on a new Mac
 
@@ -172,6 +172,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 
 | Skill | Use it when |
 | --- | --- |
+| [`/access-production-data`](skills/access-production-data/SKILL.md) | A production database, analytics store, telemetry system, flag, or migration is in reach. |
 | [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) | A task in front of you that needs rigor. |
 | [`/architect`](skills/architect/SKILL.md) | Code is about to cross a function boundary and the shape is still unset. |
 | [`/arena`](skills/arena/SKILL.md) | One attempt would lock in the wrong shape. N candidates, one base, graft the rest in. |
@@ -186,7 +187,6 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/commit-push`](skills/commit-push/SKILL.md) | Commit locally, or publish a branch and open or update its pull request. |
 | [`/context7-docs`](skills/context7-docs/SKILL.md) | Implementation depends on current library, framework, or SDK docs. |
 | [`/cursor-sdk`](skills/cursor-sdk/SKILL.md) | One bounded task delegated to a local Cursor SDK agent. |
-| [`/databricks-mcp-analysis`](skills/databricks-mcp-analysis/SKILL.md) | Production data in Databricks Unity Catalog, through mcporter. |
 | [`/design-taste-frontend`](skills/design-taste-frontend/SKILL.md) | A frontend that must not read as templated UI. |
 | [`/deslop`](skills/deslop/SKILL.md) | Strip machine-written residue from a diff before commit or review. |
 | [`/diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | A hard bug or a performance regression, from reproduction to root cause. |
@@ -194,6 +194,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/domain-modeling`](skills/domain-modeling/SKILL.md) | Terminology, domain models, CONTEXT.md files, or ADRs. |
 | [`/exa-web-search`](skills/exa-web-search/SKILL.md) | Current information from the web, or full content from known URLs. |
 | [`/figure-it-out`](skills/figure-it-out/SKILL.md) | No bundled playbook fits. Designs a rigorous playbook for the task. |
+| [`/fix-ci`](skills/fix-ci/SKILL.md) | Find failing pull request checks and apply focused fixes. User-invoked. |
 | [`/frontend-design`](skills/frontend-design/SKILL.md) | New or reshaped UI that needs an intentional visual direction. |
 | [`/gemini-api-dev`](skills/gemini-api-dev/SKILL.md) | Building against Gemini API hosted models and current SDKs. |
 | [`/genmedia`](skills/genmedia/SKILL.md) | Search, inspect, run, or manage fal.ai endpoints with the genmedia CLI. |
@@ -204,18 +205,17 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/how`](skills/how/SKILL.md) | A walkthrough of how a subsystem works, and where new code should live. |
 | [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scan for deepening opportunities, then grill through the one you pick. |
 | [`/interrogate`](skills/interrogate/SKILL.md) | A diff you want several models to try to break before it ships. |
-| [`/metabase-mcp-analysis`](skills/metabase-mcp-analysis/SKILL.md) | Production Metabase analytics, through mcporter. |
+| [`/loop-on-ci`](skills/loop-on-ci/SKILL.md) | Monitor pull request checks and fix failures until green. User-invoked. |
+| [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) | Clean up a pull request for reviewers without changing behavior. User-invoked. |
 | [`/minimalist-ui`](skills/minimalist-ui/SKILL.md) | Clean editorial-style interfaces. Warm monochrome, typographic contrast, flat bento grids. |
 | [`/obsidian`](skills/obsidian/SKILL.md) | Search, read, or write the Obsidian vault, including backlinks, Bases, and Canvas. |
 | [`/playwright-cli`](skills/playwright-cli/SKILL.md) | Browser automation, page tests, or Playwright tests. |
-| [`/production-data-safety`](skills/production-data-safety/SKILL.md) | A database, telemetry store, or live environment is in reach. Read this before the first query. |
 | [`/prototype`](skills/prototype/SKILL.md) | A throwaway sketch to see whether a state model or a UI feels right. |
 | [`/reflect`](skills/reflect/SKILL.md) | A session taught you something durable. Routes each learning to a skill edit. |
 | [`/research`](skills/research/SKILL.md) | A fact from outside this repo, filed in the vault at `~/.research`. |
 | [`/resolving-merge-conflicts`](skills/resolving-merge-conflicts/SKILL.md) | An in-progress Git merge or rebase conflict. |
 | [`/setup-matt-pocock-skills`](skills/setup-matt-pocock-skills/SKILL.md) | First-time setup of the issue tracker, triage labels, and domain docs for this repo. |
 | [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) | Long, autonomous, or step-away work that needs a reviewable decision trail. |
-| [`/signoz-mcp-analysis`](skills/signoz-mcp-analysis/SKILL.md) | Production SigNoz telemetry, through mcporter. |
 | [`/swarm`](skills/swarm/SKILL.md) | Fan-out past two workers across slices or races, then one report. |
 | [`/tdd`](skills/tdd/SKILL.md) | Build or fix behavior test-first. Failing test, then the change. |
 | [`/teach`](skills/teach/SKILL.md) | You want to learn a skill or a concept in this workspace. |
@@ -228,6 +228,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/why`](skills/why/SKILL.md) | Why it was built this way. Queries source control, trackers, docs, chat, and telemetry. |
 | [`/wizard`](skills/wizard/SKILL.md) | Steps only a human can perform. Credentials, dashboards, one-off migrations. |
 | [`/work-until-done`](skills/work-until-done/SKILL.md) | Drain the tracker queue to one ready pull request per affected repo. User-invoked. |
+| [`/workflow-from-chats`](skills/workflow-from-chats/SKILL.md) | Extract durable working preferences from recent chats. User-invoked. |
 | [`/writing-clearly-and-concisely`](skills/writing-clearly-and-concisely/SKILL.md) | Prose a human will read. Strunk on docs, commits, errors, and UI copy. |
 | [`/writing-for-agents`](skills/writing-for-agents/SKILL.md) | A skill, an AGENTS.md, or any document an agent consumes. |
 | [`/zoom-out`](skills/zoom-out/SKILL.md) | Explain a change or subsystem so a person actually understands it. |
@@ -274,7 +275,7 @@ automate-me:       /automate-me
 
 </details>
 
-## The `ayvbrg-agent` subagent
+## Subagents
 
 Spawn `ayvbrg-agent` from a parent agent. It reads [`ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) in full, including the inline principles index, before doing any work. A general-purpose agent skips that read and drifts.
 
@@ -288,6 +289,15 @@ Spawn `ayvbrg-agent` from a parent agent. It reads [`ayvbrg-mode`](skills/ayvbrg
 | OpenCode | [`../opencode/agent/ayvbrg-agent.md`](../opencode/agent/ayvbrg-agent.md) | under `~/.config/opencode`, which is a whole-directory link |
 
 A workflow skill that names its own agent for diverse-model review keeps that agent. The rest of ayvbrg-mode work spawns `ayvbrg-agent`.
+
+Spawn `ci-watcher` to monitor pull request checks without filling the parent context with watch output. Its prompt follows the Cursor Team Kit definition. Each runtime uses its supported lower-cost model setting and runs it in the background when the runtime supports a persistent background field.
+
+| Runtime | Definition | Linked at |
+| --- | --- | --- |
+| Cursor | [`agents/cursor/ci-watcher.md`](agents/cursor/ci-watcher.md) | `~/.cursor/agents/ci-watcher.md` |
+| Claude Code | [`agents/claude/ci-watcher.md`](agents/claude/ci-watcher.md) | `~/.claude/agents/ci-watcher.md` |
+| Codex | [`agents/codex/ci-watcher.toml`](agents/codex/ci-watcher.toml) | `~/.codex/agents/ci-watcher.toml` |
+| OpenCode | [`../opencode/agent/ci-watcher.md`](../opencode/agent/ci-watcher.md) | under `~/.config/opencode`, which is a whole-directory link |
 
 ## Principles
 
@@ -344,10 +354,10 @@ To remove this setup from a Home Manager installation, delete its entries from [
 config/agents/
   AGENTS.md                 always-loaded global instructions
   README.md                 this map
-  agents/                   ayvbrg-agent per runtime
-    claude/ayvbrg-agent.md
-    cursor/ayvbrg-agent.md
-    codex/ayvbrg-agent.toml
+  agents/                   subagents per runtime
+    claude/{ayvbrg-agent,ci-watcher}.md
+    cursor/{ayvbrg-agent,ci-watcher}.md
+    codex/{ayvbrg-agent,ci-watcher}.toml
   skills/                   live at ~/.agents/skills and ~/.claude/skills
     GITHUB.md               titles, PR bodies, alerts, review threads
     DELEGATION.md           contract for handing work to another coding agent
