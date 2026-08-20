@@ -44,6 +44,7 @@ These four hold in every playbook.
 - Two or more workstreams with no shared mutable state and no ordering → the **dispatching-parallel-agents** skill.
 - Handing a bounded task to a coding agent outside this session → the **Delegate** playbook and `~/.agents/DELEGATION.md`.
 - Docs, pull request bodies, and commit messages → the **writing-clearly-and-concisely** skill on top of **unslop**. Prose an agent consumes → the **writing-for-agents** skill.
+- Before commit, and before handing a diff to review → the **deslop** skill. It owns the code the way **unslop** owns the prose, and a delegate's diff earns it most.
 - A database, telemetry store, or live environment in reach → the **production-data-safety** skill before the first query.
 - A review bot or automated scan filed a finding → skeptical posture. Verify each against the checked-out source, fix the real ones, and refute the rest in their original thread with evidence.
 - A skill breaks mid-task → fix it in its own change. Say so, and keep going.

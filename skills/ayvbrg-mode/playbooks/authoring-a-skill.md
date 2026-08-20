@@ -14,7 +14,7 @@
 7. Add `agents/openai.yaml` beside `SKILL.md` with `interface.display_name` and `interface.short_description`. Set `policy.allow_implicit_invocation: false` to match a `disable-model-invocation: true` frontmatter, so the two do not disagree.
 8. Run the **unslop** skill over the whole file, then read it once as the agent will. Contradictions between two sections are the defect this catches, and they are invisible while you are writing.
 9. Verify the reach rather than assuming it. Confirm the file resolves through the symlink, and confirm every skill and path the document names actually exists. A pointer to a skill you do not have installed fails silently.
-10. Editing `config/agents/AGENTS.md` puts the change in front of every runtime on every turn. Weigh each added line against that, and check it still reads correctly from Claude, Codex, pi, opencode, and Cursor, which each read it through a different link.
+10. Editing `config/agents/AGENTS.md` puts the change in front of every runtime on every turn. Weigh each added line against that, and check it still reads correctly from Claude, Codex, OpenCode, and Cursor, which each read it through a different link.
 11. Run **Opening a PR** when the change lives in a repository.
 
 **Reply:** what the document now makes the agent do differently, the invocation choice and why, what you deleted, and which runtimes you confirmed pick it up.

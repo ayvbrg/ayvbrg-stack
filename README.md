@@ -1,0 +1,365 @@
+# Agents
+
+One source tree supplies global instructions, skills, shared contracts, and the `ayvbrg-agent` subagent to Claude Code, Codex, Cursor, and OpenCode. Home Manager links each runtime back to this directory. Repository instructions still take precedence for local commands, checks, and conventions.
+
+This is a personal agent setup. Read [`AGENTS.md`](AGENTS.md), the bootstrap script, and every skill you plan to keep before installing it. Remove rules that do not fit your repositories. Blindly adopting another person's agent policy is a good way to grant the wrong tool too much authority.
+
+## What gets installed
+
+[`home/dotfiles.nix`](../../home/dotfiles.nix) owns the links. The source stays at `$HOME/dotfiles`, so edits remain ordinary Git changes instead of copies hidden in a Nix store.
+
+| Source | Installed path | Read by |
+| --- | --- | --- |
+| [`AGENTS.md`](AGENTS.md) | `~/.agents/AGENTS.md` | Canonical path for people and shared skills |
+| [`AGENTS.md`](AGENTS.md) | `~/.claude/CLAUDE.md` | Claude Code |
+| [`AGENTS.md`](AGENTS.md) | `~/.codex/AGENTS.md` | Codex |
+| [`AGENTS.md`](AGENTS.md) | `~/.cursor/rules/agents.mdc` | Cursor workspaces under `$HOME` |
+| [`AGENTS.md`](AGENTS.md) | `~/.config/opencode/AGENTS.md` | OpenCode |
+| [`skills/`](skills/) | `~/.agents/skills` and `~/.claude/skills` | Shared skill discovery |
+| [`skills/GITHUB.md`](skills/GITHUB.md) | `~/.agents/GITHUB.md` | GitHub writing and review rules |
+| [`skills/DELEGATION.md`](skills/DELEGATION.md) | `~/.agents/DELEGATION.md` | Delegation rules |
+
+Each runtime also gets its own `ayvbrg-agent` definition. Those formats differ, so they live under [`agents/`](agents/) instead of sharing one file.
+
+## Install on a new Mac
+
+The supported installer configures the whole Apple Silicon Mac. To reuse only this agent setup, follow [Reuse only the agent setup](#reuse-only-the-agent-setup).
+
+Run the root installer. It checks Xcode Command Line Tools, clones the repository,
+preserves conflicting managed files, and applies the Mac configuration.
+
+```bash
+curl --proto '=https' --tlsv1.2 -fsSL \
+  https://raw.githubusercontent.com/ayvbrg/dotfiles/main/bootstrap.sh | bash
+```
+
+If macOS opens the Command Line Tools installer, finish it and run the same
+command again. The bootstrap pauses when the age identity is missing. Restore it
+with [`secrets/README.md`](../../secrets/README.md), sign in to the Mac App Store,
+and rerun `./bootstrap.sh` from `$HOME/dotfiles`.
+
+Installation is complete when `./bootstrap.sh --check` exits successfully. The
+bootstrap also prints the macOS permissions, application sign-ins, and
+first-launch work that remain.
+
+### Reuse only the agent setup
+
+Use the table above as the contract when another dotfiles manager owns your machine. Copy `config/agents/`, reproduce the links for the runtimes you use, and remove the rest. Keep one physical `AGENTS.md`; several independent copies will drift.
+
+Do not run this repository's full bootstrap merely to install the agent files. The bootstrap also owns packages, macOS defaults, Homebrew applications, services, secrets, editors, and shell configuration.
+
+## Verify the live links
+
+Run this after installation or after changing the link declarations:
+
+```bash
+for target in \
+  "$HOME/.agents/AGENTS.md" \
+  "$HOME/.agents/skills" \
+  "$HOME/.claude/CLAUDE.md" \
+  "$HOME/.claude/skills" \
+  "$HOME/.codex/AGENTS.md" \
+  "$HOME/.cursor/rules/agents.mdc" \
+  "$HOME/.config/opencode/AGENTS.md"; do
+  printf '%s -> %s\n' "$target" "$(realpath "$target")"
+done
+```
+
+Every resolved path should start with `$HOME/dotfiles/config/agents`. A missing path or a path into an old checkout means Home Manager has not applied the current link declaration.
+
+The runtimes refresh at different times:
+
+| Runtime | Global entry point | Refresh after an edit |
+| --- | --- | --- |
+| Claude Code | `~/.claude/CLAUDE.md` | Start a new session |
+| Codex | `~/.codex/AGENTS.md` | Start a new run or terminal UI session |
+| OpenCode | `~/.config/opencode/AGENTS.md` | It reads instructions while assembling requests |
+| Cursor | `~/.cursor/rules/agents.mdc` | Start a new session in a workspace under `$HOME` |
+
+Starting a new session is the safe cross-runtime habit. Project-level instruction files continue to layer on top of the global file.
+
+## Use the workflows
+
+Invoke [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) at the start of a task that needs a rigorous plan and proof. It reads the request, copies one playbook's steps into the task list, and activates supporting skills when their triggers fire.
+
+Name a user-invoked skill explicitly. In a client with slash commands, type `/ayvbrg-mode`. In the Codex app, select the skill or type `$ayvbrg-mode`. Model-invoked skills have discoverable trigger descriptions and may activate when the request matches them. [`/work-until-done`](skills/work-until-done/SKILL.md) is user-invoked, so another workflow will not start it on your behalf.
+
+```
+/ayvbrg-mode this PR has a subtle bug where the scroll drifts every 750ms even when idle. Repro
+first, then fix and verify.
+```
+
+```
+/ayvbrg-mode build a small feature behind a feature flag. Verify it really works.
+```
+
+When invoked it:
+
+1. Opens a todo list. The first item is reading the inline principles index in the skill.
+2. Matches the task to a [playbook](skills/ayvbrg-mode/playbooks/) and copies the steps in verbatim.
+3. Routes to the other skills as the steps fire.
+4. Writes unslopped replies framed for the consumer and the maintainer.
+
+The full rules live in [`skills/ayvbrg-mode/SKILL.md`](skills/ayvbrg-mode/SKILL.md).
+
+<details>
+<summary>The twenty-one playbooks</summary>
+
+| Playbook | For |
+| --- | --- |
+| [Investigation](skills/ayvbrg-mode/playbooks/investigation.md) | A read-only question about the code in front of you. |
+| [Research run](skills/ayvbrg-mode/playbooks/research-run.md) | A fact from outside this repo, captured as a vault page. |
+| [Learn](skills/ayvbrg-mode/playbooks/learn.md) | You want to understand something yourself. |
+| [Bug fix](skills/ayvbrg-mode/playbooks/bug-fix.md) | Reproduce a defect, root-cause it, and fix with runtime evidence. |
+| [Feature](skills/ayvbrg-mode/playbooks/feature.md) | New or changed behavior, built from a named data shape. |
+| [Refactor](skills/ayvbrg-mode/playbooks/refactor.md) | A behavior-preserving change to structure inside one area. |
+| [Sweep](skills/ayvbrg-mode/playbooks/sweep.md) | The same mechanical edit at many sites. |
+| [Prototype](skills/ayvbrg-mode/playbooks/prototype.md) | A throwaway sketch that answers a design question by observation. |
+| [UI change](skills/ayvbrg-mode/playbooks/ui-change.md) | Anything a person looks at. The gate is the rendered result. |
+| [Authoring a skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md) | Writing or editing a SKILL.md, an AGENTS.md, or anything else an agent consumes. |
+| [Dotfiles change](skills/ayvbrg-mode/playbooks/dotfiles-change.md) | Nix, Homebrew, symlinks, secrets, shell, or editor config. |
+| [Chart a big effort](skills/ayvbrg-mode/playbooks/chart-a-big-effort.md) | Work larger than one session, planned as decision tickets. |
+| [Spec and tickets](skills/ayvbrg-mode/playbooks/spec-and-tickets.md) | A settled discussion turned into a spec and tracer-bullet tickets. |
+| [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) | A queue of issues driven to reviewed pull requests without stopping. |
+| [Delegate](skills/ayvbrg-mode/playbooks/delegate.md) | One bounded task handed to a coding agent outside this session. |
+| [Babysit](skills/ayvbrg-mode/playbooks/babysit.md) | One pull request driven to merge-ready. |
+| [Opening a PR](skills/ayvbrg-mode/playbooks/opening-a-pr.md) | Invoked at the end of every building playbook. |
+| [Hand off](skills/ayvbrg-mode/playbooks/hand-off.md) | You are stopping and someone else continues. |
+| [Pick up](skills/ayvbrg-mode/playbooks/pick-up.md) | You are continuing someone else's in-flight work. |
+| [Production data](skills/ayvbrg-mode/playbooks/production-data.md) | A question or change against a live database, telemetry store, or flag. |
+| [Workspace cleanup](skills/ayvbrg-mode/playbooks/workspace-cleanup.md) | Reclaiming worktrees, session branches, and `.workspaces`. |
+
+</details>
+
+A large effort with no matching playbook routes to [`/figure-it-out`](skills/figure-it-out/SKILL.md). A standing multi-session program routes to [Chart a big effort](skills/ayvbrg-mode/playbooks/chart-a-big-effort.md).
+
+## Work until done
+
+[`/work-until-done`](skills/work-until-done/SKILL.md) takes issues off the tracker queue and works each one to a verified, non-draft pull request per affected repo. Publication ends the session. The pull request goes to you.
+
+This is the skill for going to bed, leaving a queue, or saying "trust it when I'm back". The [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) playbook is the handoff into it from `/ayvbrg-mode`. Type the skill yourself.
+
+```
+/work-until-done
+```
+
+```
+/work-until-done fast
+```
+
+`reviewed` is the default. Two independent reviewers, then a fixer, until a round confirms no Critical. `fast` is the gate alone. Record the mode at step 0. A resume reads it and cannot silently change what a candidate passed through.
+
+Done is one ready pull request per affected repo, issues linked back. Watching checks, merging, and babysitting stay with you.
+
+Resume by typing it again in a workspace that already has `.workspaces/<slug>/STATE.md`. Completed mutations stay complete.
+
+Config, phases, and the delegation contract live in the skill. [`config.md`](skills/work-until-done/config.md) resolves the tracker, labels, and gate commands into `STATE.md`. The [playbook table](skills/work-until-done/SKILL.md) names each phase and what "complete" means.
+
+## Skills
+
+[`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) runs most of these when a step needs them. The table is for when you want one directly.
+
+```
+/how do we cancel runs? Do we have an n+1 when we look up every run to cancel?
+```
+
+```
+/interrogate review this PR.
+```
+
+<details>
+<summary>All skills</summary>
+
+| Skill | Use it when |
+| --- | --- |
+| [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) | A task in front of you that needs rigor. |
+| [`/architect`](skills/architect/SKILL.md) | Code is about to cross a function boundary and the shape is still unset. |
+| [`/arena`](skills/arena/SKILL.md) | One attempt would lock in the wrong shape. N candidates, one base, graft the rest in. |
+| [`/article-writing`](skills/article-writing/SKILL.md) | Long-form prose that has to sound like a given voice. |
+| [`/automate-me`](skills/automate-me/SKILL.md) | You want your own `-mode` skill, drafted from how you have actually worked. |
+| [`/babysit`](skills/babysit/SKILL.md) | Watch one GitHub pull request until it is merge-ready. Stop short of merging. |
+| [`/blast-radius`](skills/blast-radius/SKILL.md) | A small-looking change, and you want the one fact it is safe because of proven by running code. |
+| [`/claude-code-cli`](skills/claude-code-cli/SKILL.md) | One bounded task delegated to Claude Code with a progress stream and cost record. |
+| [`/code-review`](skills/code-review/SKILL.md) | A PR, branch, or diff against repository standards and its spec. |
+| [`/codebase-design`](skills/codebase-design/SKILL.md) | Module interfaces, ownership, seams, or testability. |
+| [`/codex-cli`](skills/codex-cli/SKILL.md) | One bounded task delegated to Codex CLI with a progress stream and token record. |
+| [`/commit-push`](skills/commit-push/SKILL.md) | Commit locally, or publish a branch and open or update its pull request. |
+| [`/context7-docs`](skills/context7-docs/SKILL.md) | Implementation depends on current library, framework, or SDK docs. |
+| [`/cursor-sdk`](skills/cursor-sdk/SKILL.md) | One bounded task delegated to a local Cursor SDK agent. |
+| [`/databricks-mcp-analysis`](skills/databricks-mcp-analysis/SKILL.md) | Production data in Databricks Unity Catalog, through mcporter. |
+| [`/design-taste-frontend`](skills/design-taste-frontend/SKILL.md) | A frontend that must not read as templated UI. |
+| [`/deslop`](skills/deslop/SKILL.md) | Strip machine-written residue from a diff before commit or review. |
+| [`/diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | A hard bug or a performance regression, from reproduction to root cause. |
+| [`/dispatching-parallel-agents`](skills/dispatching-parallel-agents/SKILL.md) | Two or more workstreams with no shared mutable state and no ordering. |
+| [`/domain-modeling`](skills/domain-modeling/SKILL.md) | Terminology, domain models, CONTEXT.md files, or ADRs. |
+| [`/exa-web-search`](skills/exa-web-search/SKILL.md) | Current information from the web, or full content from known URLs. |
+| [`/figure-it-out`](skills/figure-it-out/SKILL.md) | No bundled playbook fits. Designs a rigorous playbook for the task. |
+| [`/frontend-design`](skills/frontend-design/SKILL.md) | New or reshaped UI that needs an intentional visual direction. |
+| [`/gemini-api-dev`](skills/gemini-api-dev/SKILL.md) | Building against Gemini API hosted models and current SDKs. |
+| [`/genmedia`](skills/genmedia/SKILL.md) | Search, inspect, run, or manage fal.ai endpoints with the genmedia CLI. |
+| [`/grill-me`](skills/grill-me/SKILL.md) | A relentless interview to sharpen a plan or design. |
+| [`/grill-with-docs`](skills/grill-with-docs/SKILL.md) | The same interview, and it writes ADRs and a glossary as you go. |
+| [`/grilling`](skills/grilling/SKILL.md) | Stress-test a plan, decision, or idea. |
+| [`/handoff`](skills/handoff/SKILL.md) | Compact this conversation into a document another agent can pick up. |
+| [`/how`](skills/how/SKILL.md) | A walkthrough of how a subsystem works, and where new code should live. |
+| [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scan for deepening opportunities, then grill through the one you pick. |
+| [`/interrogate`](skills/interrogate/SKILL.md) | A diff you want several models to try to break before it ships. |
+| [`/metabase-mcp-analysis`](skills/metabase-mcp-analysis/SKILL.md) | Production Metabase analytics, through mcporter. |
+| [`/minimalist-ui`](skills/minimalist-ui/SKILL.md) | Clean editorial-style interfaces. Warm monochrome, typographic contrast, flat bento grids. |
+| [`/obsidian`](skills/obsidian/SKILL.md) | Search, read, or write the Obsidian vault, including backlinks, Bases, and Canvas. |
+| [`/playwright-cli`](skills/playwright-cli/SKILL.md) | Browser automation, page tests, or Playwright tests. |
+| [`/production-data-safety`](skills/production-data-safety/SKILL.md) | A database, telemetry store, or live environment is in reach. Read this before the first query. |
+| [`/prototype`](skills/prototype/SKILL.md) | A throwaway sketch to see whether a state model or a UI feels right. |
+| [`/reflect`](skills/reflect/SKILL.md) | A session taught you something durable. Routes each learning to a skill edit. |
+| [`/research`](skills/research/SKILL.md) | A fact from outside this repo, filed in the vault at `~/.research`. |
+| [`/resolving-merge-conflicts`](skills/resolving-merge-conflicts/SKILL.md) | An in-progress Git merge or rebase conflict. |
+| [`/setup-matt-pocock-skills`](skills/setup-matt-pocock-skills/SKILL.md) | First-time setup of the issue tracker, triage labels, and domain docs for this repo. |
+| [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) | Long, autonomous, or step-away work that needs a reviewable decision trail. |
+| [`/signoz-mcp-analysis`](skills/signoz-mcp-analysis/SKILL.md) | Production SigNoz telemetry, through mcporter. |
+| [`/swarm`](skills/swarm/SKILL.md) | Fan-out past two workers across slices or races, then one report. |
+| [`/tdd`](skills/tdd/SKILL.md) | Build or fix behavior test-first. Failing test, then the change. |
+| [`/teach`](skills/teach/SKILL.md) | You want to learn a skill or a concept in this workspace. |
+| [`/to-spec`](skills/to-spec/SKILL.md) | Turn the current conversation into a published spec. |
+| [`/to-tickets`](skills/to-tickets/SKILL.md) | Break a plan or spec into tracer-bullet tickets with blocking edges. |
+| [`/triage`](skills/triage/SKILL.md) | Move issues and external PRs through categorise, verify, grill, and brief. |
+| [`/unslop`](skills/unslop/SKILL.md) | Cut AI tells from writing a human will read. |
+| [`/wait-what`](skills/wait-what/SKILL.md) | The last message did not land. Re-pitch it. |
+| [`/wayfinder`](skills/wayfinder/SKILL.md) | Work larger than one session, mapped as decision tickets on the issue tracker. |
+| [`/why`](skills/why/SKILL.md) | Why it was built this way. Queries source control, trackers, docs, chat, and telemetry. |
+| [`/wizard`](skills/wizard/SKILL.md) | Steps only a human can perform. Credentials, dashboards, one-off migrations. |
+| [`/work-until-done`](skills/work-until-done/SKILL.md) | Drain the tracker queue to one ready pull request per affected repo. User-invoked. |
+| [`/writing-clearly-and-concisely`](skills/writing-clearly-and-concisely/SKILL.md) | Prose a human will read. Strunk on docs, commits, errors, and UI copy. |
+| [`/writing-for-agents`](skills/writing-for-agents/SKILL.md) | A skill, an AGENTS.md, or any document an agent consumes. |
+| [`/zoom-out`](skills/zoom-out/SKILL.md) | Explain a change or subsystem so a person actually understands it. |
+
+</details>
+
+### Examples
+
+Type [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) for a task. Type [`/work-until-done`](skills/work-until-done/SKILL.md) for the queue. A few other skills you reach for directly.
+
+<details>
+<summary>All the examples</summary>
+
+```
+bug fix:           /ayvbrg-mode this PR has a subtle bug where the scroll drifts every 750ms even
+                   when idle. Repro first, then fix and verify.
+feature:           /ayvbrg-mode build a small feature behind a feature flag. Verify it really works.
+prototype:         /ayvbrg-mode build two prototypes of the markdown renderer so we can compare.
+                   Spawn an agent for each.
+dotfiles:          /ayvbrg-mode add ripgrep to the Nix CLI packages and prove the rebuilt machine
+                   has it.
+overnight run:     /work-until-done
+fast queue:        /work-until-done fast
+babysit:           /ayvbrg-mode check on PR 123. Anything outstanding?
+figure it out:     /ayvbrg-mode I'm stepping away. Migrate every caller from the synchronous store
+                   to the new async one, keeping behavior identical.
+how:               /how do we cancel runs? Do we have an n+1 when we look up every run to cancel?
+why:               /why is this feature flag not on yet?
+architect:         Design this instrumentation to be high signal with no false positives. /architect
+                   this first.
+arena:             /arena take my prompt to the arena verbatim. I want to compare their proposals
+                   with yours.
+swarm:             /swarm check every package under packages/ against its check.sh. One worker per
+                   package. One report.
+interrogate:       /interrogate review this PR.
+tdd:               /tdd implement
+deslop:            /deslop the branch against main before I open the PR.
+unslop:            Can we unslop and tighten the new changes?
+reflect:           /reflect that took too long. Capture what we learned so the next run doesn't
+                   repeat it.
+show-me-your-work: /show-me-your-work keep a decision trail I can review when I'm back.
+automate-me:       /automate-me
+```
+
+</details>
+
+## The `ayvbrg-agent` subagent
+
+Spawn `ayvbrg-agent` from a parent agent. It reads [`ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) in full, including the inline principles index, before doing any work. A general-purpose agent skips that read and drifts.
+
+[`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) and `ayvbrg-agent` route through the same wrapper. Each runtime has its own catalog format, so the definition files differ.
+
+| Runtime | Definition | Linked at |
+| --- | --- | --- |
+| Cursor | [`agents/cursor/ayvbrg-agent.md`](agents/cursor/ayvbrg-agent.md) | `~/.cursor/agents/ayvbrg-agent.md` |
+| Claude Code | [`agents/claude/ayvbrg-agent.md`](agents/claude/ayvbrg-agent.md) | `~/.claude/agents/ayvbrg-agent.md` |
+| Codex | [`agents/codex/ayvbrg-agent.toml`](agents/codex/ayvbrg-agent.toml) | `~/.codex/agents/ayvbrg-agent.toml` |
+| OpenCode | [`../opencode/agent/ayvbrg-agent.md`](../opencode/agent/ayvbrg-agent.md) | under `~/.config/opencode`, which is a whole-directory link |
+
+A workflow skill that names its own agent for diverse-model review keeps that agent. The rest of ayvbrg-mode work spawns `ayvbrg-agent`.
+
+## Principles
+
+Seventeen short skills, one principle each. `ayvbrg-mode` indexes them inline and reads that index at task start. The standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.
+
+<details>
+<summary>All seventeen principles</summary>
+
+| Principle | Group | Rule |
+| --- | --- | --- |
+| [laziness-protocol](skills/principle-laziness-protocol/SKILL.md) | core | Bias toward deletion and the smallest change that solves the problem. |
+| [foundational-thinking](skills/principle-foundational-thinking/SKILL.md) | core | Choose core types and data structures before writing logic. |
+| [redesign-from-first-principles](skills/principle-redesign-from-first-principles/SKILL.md) | core | Redesign as if the requirement had been foundational from day one. |
+| [subtract-before-you-add](skills/principle-subtract-before-you-add/SKILL.md) | core | Remove dead weight first, then build on the simpler base. |
+| [build-the-lever](skills/principle-build-the-lever/SKILL.md) | core | Build the script, codemod, or generator that does or proves the work. |
+| [model-the-domain](skills/principle-model-the-domain/SKILL.md) | architecture | Encode the domain in a structure instead of scattered conditionals. |
+| [boundary-discipline](skills/principle-boundary-discipline/SKILL.md) | architecture | Concentrate guards at system boundaries. Trust internal types. |
+| [type-system-discipline](skills/principle-type-system-discipline/SKILL.md) | architecture | Make illegal states unrepresentable. Parse external data at the boundary. |
+| [make-operations-idempotent](skills/principle-make-operations-idempotent/SKILL.md) | architecture | Converge to the same end state however many times the command runs. |
+| [migrate-callers-then-delete-legacy-apis](skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | architecture | Migrate every caller and delete the old API in one wave. |
+| [separate-before-serializing-shared-state](skills/principle-separate-before-serializing-shared-state/SKILL.md) | architecture | Eliminate sharing first. Serialize only for a real invariant. |
+| [prove-it-works](skills/principle-prove-it-works/SKILL.md) | verification | Verify against the real artifact. "It compiles" is a proxy. |
+| [fix-root-causes](skills/principle-fix-root-causes/SKILL.md) | verification | Reproduce first. Trace each symptom to its cause and fix it there. |
+| [sequence-verifiable-units](skills/principle-sequence-verifiable-units/SKILL.md) | verification | Break work into units that each end in a check. Verify each before the next. |
+| [guard-the-context-window](skills/principle-guard-the-context-window/SKILL.md) | delegation | Route bulk to subagents. Keep summaries in the main thread. |
+| [never-block-on-the-human](skills/principle-never-block-on-the-human/SKILL.md) | delegation | Proceed on reversible work. Present the result. Let the human course-correct. |
+| [encode-lessons-in-structure](skills/principle-encode-lessons-in-structure/SKILL.md) | meta | Encode a repeated correction as a lint, a check, a script, or a flag. |
+
+</details>
+
+## Maintain this tree
+
+Content edits are live because Home Manager creates out-of-store links. Edit the source under `$HOME/dotfiles/config/agents`, then start a new runtime session. A rebuild is required only when [`home/dotfiles.nix`](../../home/dotfiles.nix) changes the link layout.
+
+Use this sequence for instructions, skills, playbooks, and subagent definitions:
+
+1. Start with the [Authoring a skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md) playbook. It defines invocation, context load, completion criteria, and runtime checks.
+2. Edit the repository source. Keep the installed paths as outputs that you inspect, not files that you hand-edit.
+3. Update every catalog row or pointer affected by the change. The catalog is complete when every `skills/*/SKILL.md` has one matching README link.
+4. Run the repository checks. The change is ready for review when the command exits successfully.
+
+   ```bash
+   cd "$HOME/dotfiles"
+   ./bootstrap.sh --check
+   ```
+
+5. Start a new session in every affected runtime and drive the changed behavior. File existence proves installation. A real invocation proves the runtime can use it.
+
+To remove this setup from a Home Manager installation, delete its entries from [`home/dotfiles.nix`](../../home/dotfiles.nix), rebuild, and confirm the managed links are gone. Preserve `config/agents/` in Git until the replacement works.
+
+## Layout
+
+```text
+config/agents/
+  AGENTS.md                 always-loaded global instructions
+  README.md                 this map
+  agents/                   ayvbrg-agent per runtime
+    claude/ayvbrg-agent.md
+    cursor/ayvbrg-agent.md
+    codex/ayvbrg-agent.toml
+  skills/                   live at ~/.agents/skills and ~/.claude/skills
+    GITHUB.md               titles, PR bodies, alerts, review threads
+    DELEGATION.md           contract for handing work to another coding agent
+    ayvbrg-mode/            playbooks and the principles index
+    principle-*/            one leaf skill per principle
+    <name>/SKILL.md         everything else
+```
+
+[`GITHUB.md`](skills/GITHUB.md) and [`DELEGATION.md`](skills/DELEGATION.md) also resolve at `~/.agents/GITHUB.md` and `~/.agents/DELEGATION.md`. Skills point at those paths so the install root does not affect reference resolution.
+
+## Related configuration
+
+- Runtime entry points and refresh behavior are documented in [What gets installed](#what-gets-installed) and [Verify the live links](#verify-the-live-links).
+- The research vault lives at `~/.research`. The [`research`](skills/research/SKILL.md) skill owns it.
+- MCP backends that skills call live in [`config/mcporter/mcporter.json`](../mcporter/mcporter.json).

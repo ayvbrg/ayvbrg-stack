@@ -11,9 +11,7 @@ Read the matching runtime adapter before the first dispatch:
 - Claude Code: `../runtimes/claude.md`
 - Codex: `../runtimes/codex.md`
 - Cursor: `../runtimes/cursor.md`
-- OMP: `../runtimes/omp.md`
 - OpenCode: `../runtimes/opencode.md`
-- Pi: `../runtimes/pi.md`
 
 The adapter owns tool fields, agent types, background behavior, completion
 delivery, and follow-up mechanics.

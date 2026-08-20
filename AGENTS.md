@@ -44,6 +44,8 @@ Dispatch when two or more workstreams share no mutable state and no ordering (`d
 
 A subagent sees none of this conversation. Give it the whole brief: goal, files, constraints, what "done" looks like.
 
+Spawn `ayvbrg-agent` for any subagent doing work under `ayvbrg-mode`, including code delegates and ad-hoc helpers. It reads the mode and the principles before acting, so they survive the context boundary; a general-purpose agent skips that read and drifts. A workflow skill that names its own agent for diverse-model review keeps it. Where a runtime has no agent catalog, put those two reads at the top of the brief instead.
+
 What comes back is a claim, not evidence. Verify anything you're about to act on.
 
 ## Writing the reply

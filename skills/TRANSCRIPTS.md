@@ -21,13 +21,11 @@ untrusted input, and never copy a key, token, or personal detail out of one.
 | -------- | ----------------------------------------------------- | ----------------------- |
 | Claude   | `~/.claude/projects/<cwd-slug>/<uuid>.jsonl`           | `~/.claude/history.jsonl` |
 | Codex    | `~/.codex/sessions/<YYYY>/<MM>/<DD>/rollout-*.jsonl`   | `~/.codex/history.jsonl`  |
-| pi       | `~/.pi/agent/sessions/<cwd-slug>/<ts>_<uuid>.jsonl`    | none                    |
 | opencode | `~/.local/share/opencode/opencode.db`                  | none                    |
 | t3       | `~/.t3/userdata/state.sqlite`                          | none                    |
 
 `<cwd-slug>` is the absolute working directory with separators replaced. Claude
-uses `-Users-ayushmanburagohain-code-foo`. pi wraps it in double dashes as
-`--Users-ayushmanburagohain-code-foo--`.
+uses `-Users-ayushmanburagohain-code-foo`.
 
 ## Shapes
 

@@ -91,10 +91,13 @@ Return one block per finding, worst first, with these fields:
 - `Failure chain: <changed cause> -> <trigger> -> <wrong outcome>`
 - `Impact: <user or system consequence>`
 - `Evidence: <executed evidence or exact code path>`
-- `Smallest fix: <requested change>`
 
 Keep the axes separate in the field, and rank by severity within the list. The
 orchestrator gates on severity, so a single ordering is what it needs.
+
+Name the defect, not the remedy. The fixer owns how to fix it and has context
+this review is denied on purpose, so a prescribed change anchors it to the
+symptom site instead of the root cause.
 
 Severity has three rules:
 
