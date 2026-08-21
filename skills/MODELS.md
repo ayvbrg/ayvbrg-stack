@@ -57,7 +57,7 @@ Catalogs churn. Three of the four runtimes will list theirs:
 ```bash
 codex debug models
 cursor-agent --list-models
-opencode models
+opencode2 models
 ```
 
 Claude Code has no list command. `claude --model <name>` takes either an alias or a full

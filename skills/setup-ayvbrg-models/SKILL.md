@@ -20,7 +20,7 @@ model that has been retired.
    ```bash
    codex debug models
    cursor-agent --list-models
-   opencode models
+   opencode2 models
    ```
 
    Claude Code has no list command. Its agent tool accepts `opus`, `sonnet`, `haiku`,
