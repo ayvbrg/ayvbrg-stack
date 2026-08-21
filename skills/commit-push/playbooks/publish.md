@@ -22,7 +22,7 @@ Read `~/.agents/skills/GITHUB.md` before the first GitHub write.
    only after an intentional rewrite and explicit authorization to force-push.
    Stop on authentication, permission, protected-branch, or remote rejection.
 6. Build the title and body from the user's intent, governing issues, current
-   diff, dependencies, review history, and verification. Use the repository
+   diff, dependencies, risks, and verification. Use the repository
    template and the GitHub communication contract. Remove placeholders and
    stale claims.
 7. Create or update the pull request through a body file created by `mktemp`.

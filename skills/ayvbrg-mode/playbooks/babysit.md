@@ -11,7 +11,7 @@ The **babysit** skill owns the checkout, the polling loop, and the completion ba
 5. Add a regression check at a real behavior seam for each confirmed bug, per **principle-fix-root-causes**. A deleted test, a new skip, a weakened assertion, or an unrelated edit blocks publication.
 6. Run the repository gate for the affected area and inspect the diff yourself before pushing.
 7. Reply in each original thread with the fix SHA and the verification command. Post one consolidated update rather than a comment per commit, and stay quiet when polling found no change.
-8. Update the pull request description when the scope, verification, risks, or review history changed. `GITHUB.md` owns the Review history format.
+8. Update the pull request description when the scope, verification, or risks changed.
 9. Treat an infrastructure failure as a flake only with evidence.
 10. Stop and ask when authentication fails, a human request changes product intent, the same finding survives two complete fixes, or progress needs an irreversible action nobody authorized.
 

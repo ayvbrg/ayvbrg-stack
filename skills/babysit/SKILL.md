@@ -55,9 +55,8 @@ Do all inspection, editing, verification, commits, and pushes from this clone.
    request. Push normally. A history rewrite requires explicit force-push
    authorization. Record the new head SHA.
 7. Reply in each original thread with the fix SHA and verification command.
-   Update the pull request description when the scope, verification, risks, or
-   review history changed. Post one consolidated update, not a comment per
-   commit.
+   Update the pull request description when the scope, verification, or risks
+   changed. Post one consolidated update, not a comment per commit.
 8. Start the loop again against the new head. Re-read the complete review
    history so an old resolved finding is not reported as new.
 

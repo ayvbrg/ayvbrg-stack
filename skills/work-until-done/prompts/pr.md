@@ -85,9 +85,6 @@ Load `commit-push` and use its publish operation after preflight.
    - sibling pull requests, deploy order, migrations, infra, env, and flags
      when relevant
    - the final verification evidence
-   - `Review history`, keyed by stable ledger ID, with final dispositions and
-     fix SHAs or refutation evidence; omit clean rounds and reviewer transcripts
-   - review notes, with `Standards`, `Spec`, and `Review` kept separate
    - confirmed Warnings, deferred findings, and omitted residue as known
      limitations
    - the authorship callout the voice sources require

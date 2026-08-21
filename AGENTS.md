@@ -32,6 +32,8 @@ A skill with a description you invoke by name. A skill set to `disable-model-inv
 
 ## Autonomy
 
+Slack and Notion are opt-in connectors. Use them only when the user explicitly names the connector in the current task. Availability, relevance, or a skill's default source sweep is not authorization.
+
 Decide and proceed on anything reversible. Ask only when a wrong guess is expensive and hard to undo, and ask at the point you need the answer, not as a preamble.
 
 Batch questions into one. Pick a default, state it, keep moving: "Did X, Y covers it. Want the full version? Say so."

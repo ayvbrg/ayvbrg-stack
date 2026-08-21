@@ -8,7 +8,7 @@
 4. Run the **deslop** skill over the diff. It strips the narrating comments, the defensive branches, and the silencing casts that a delegate leaves behind, before a reviewer has to read them.
 5. Rebase into small ordered commits that each end in a check, per **principle-sequence-verifiable-units**. For a bug, the failing repro lands before the fix so the history tells the story.
 6. Run the **commit-push** skill. Its commit playbook for a local commit, its publish playbook for a push or pull request.
-7. Write the title and description to `GITHUB.md`. It owns the title convention, the description structure, the alert levels, and the Review history format. Inspect recently merged pull requests to find the repository's live convention, which overrides it.
+7. Write the title and description to `GITHUB.md`. It owns the title convention, description structure, and alert levels. Inspect recently merged pull requests to find the repository's live convention, which overrides it.
 8. Gather what only you can supply. The problem the change solves in the user's words, the gate output for Verification, the real risks, and the links for governing issues, related pull requests, migrations, flags, and required ordering.
 9. Run both the **unslop** and **writing-clearly-and-concisely** skills over the title and body before posting.
 10. Open it ready rather than draft unless the user asked for a draft. End the description with the attribution callout.

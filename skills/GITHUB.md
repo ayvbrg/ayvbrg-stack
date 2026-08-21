@@ -86,9 +86,9 @@ Use the repository template when it exists. Otherwise use `Summary`,
 needs. Link governing issues, related pull requests, deployment dependencies,
 migrations, environment changes, flags, and required ordering.
 
-Add `Review history` when review rounds changed the branch. List each finding,
-its final disposition, and the fix SHA or refutation evidence. Omit clean
-passes and reviewer transcripts. Put a real risk near the top in the matching
+Keep the pull request description focused on the current problem, result,
+verification, real risks, and required deployment context. Review threads and
+commits hold finding-level history. Put a real risk near the top in the matching
 alert. Open a ready pull request unless the user explicitly requests a draft.
 
 ## Reviews and replies

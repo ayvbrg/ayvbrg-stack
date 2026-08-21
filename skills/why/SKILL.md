@@ -101,6 +101,8 @@ Capture this as seed context (file paths, symbols, commits, PR numbers, linked t
 
 Before dispatching investigators, list the available MCPs from the current environment. Use the available-tools map when present. Otherwise use the environment's MCP discovery mechanism.
 
+Apply the connector authorization rules in `~/.agents/AGENTS.md` before classifying sources. Treat connectors without current-task authorization as unavailable.
+
 Map each available MCP to one evidence category:
 
 1. Source control history
@@ -148,9 +150,10 @@ Each entry lists what the category physically contains and the kind of "why" it 
 
 ### When to skip an investigator
 
-Only skip with an **explicit, written justification** that goes in the final "Sources Consulted" section. Two valid reasons:
+Only skip with an **explicit, written justification** that goes in the final "Sources Consulted" section. Three valid reasons:
 
 - **No MCP is available for that category** in this environment. Flag this as a gap, not a choice. Example: "Real-time team chat skipped. No matching MCP available, so the conversational record was not searchable."
+- **The source requires authorization that the user did not give.** Apply `~/.agents/AGENTS.md` and record the source as unavailable, not searched.
 - **The source is provably irrelevant**, not just "probably irrelevant." A high bar. Example: "Error / exception tracking skipped. Target is a build-time script with no runtime code path." Not "probably not in error tracking, it's a feature not an error."
 
 "It's pure feature code, error tracking won't have anything" is **not** sufficient, and neither is "I doubt long-form docs would have this." Run the search; let the null result speak. An empty search costs one workstream. Missing a design document can produce the wrong answer.
