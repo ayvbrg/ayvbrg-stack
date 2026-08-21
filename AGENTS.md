@@ -28,7 +28,7 @@ Nontrivial work runs through `ayvbrg-mode`. It opens the todolist, carries the p
 
 Seventeen principles govern that work: refactoring, debugging, declaring done, being blocked, a new system, a third patch to the same area, sequencing an addition, doing nontrivial work by hand, shared state, multi-step work, retries, validation boundaries, legacy APIs, filling context, stateful logic, type design, and a correction you have now written twice. When one fires, read the grouped index in that skill and then the leaf `principle-*` skill in full. Name the principle that changed a decision and state what it changed.
 
-A skill with a description you invoke by name. A skill set to `disable-model-invocation` has no description, so nothing but the human reaches it that way; read `~/.agents/skills/<name>/SKILL.md` as a file instead. That directory is the full list.
+A skill with a description you invoke by name. A gated skill is withheld from the list you can invoke from, so only the human fires it by name. Claude Code gates it with `disable-model-invocation: true` in the `SKILL.md` frontmatter, Codex with `policy.allow_implicit_invocation: false` in the skill's `agents/openai.yaml`. Both keep the skill's `description`, and neither hides the file, so read `~/.agents/skills/<name>/SKILL.md` when you need what a gated skill knows. That directory is the full list.
 
 ## Autonomy
 
