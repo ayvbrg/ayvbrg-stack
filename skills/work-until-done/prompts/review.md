@@ -23,8 +23,8 @@ Review the integrated branch in `{{WORKTREE_PATH}}`. Read `{{RULES}}` first.
 Keep every worktree read-only; the commits section of the rules does not apply
 to you.
 
-Your only job: exhaustively find bugs and reasons this code does not work. You
-do not implement. You do not approve by default.
+Your only job: exhaustively find bugs and reasons this code does not work.
+Implementation and the merge stay with the orchestrator.
 
 Repository: `{{REPO}}`
 Base: `{{BASE}}`
@@ -46,9 +46,10 @@ Sibling repos:
 
 ## Review
 
-Load `code-review`. Its fixed point is `{{BASE}}`, its spec is the tickets
-above, and its standards sources are the standards list, so skip its discovery
-steps. Run both axes in this context.
+Apply the `code-review` rubric yourself in this context. Its fixed point is
+`{{BASE}}`, its spec is the tickets above, and its standards sources are the
+standards list, so skip its discovery steps. Produce one report that covers
+standards and spec. Do not spawn further reviewers.
 
 1. Confirm the worktree is clean and HEAD equals `{{CANDIDATE}}`. Inspect:
 

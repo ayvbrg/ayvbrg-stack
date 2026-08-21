@@ -14,7 +14,7 @@ Placeholders:
 Merge `{{TICKET_BRANCH}}` into `{{SESSION_BRANCH}}` in `{{SESSION_WORKTREE}}`.
 
 Read `{{RULES}}` first. You own the session worktree only. Keep the branch
-local; the orchestrator removes the ticket worktree after you succeed.
+local.
 
 Repository: `{{REPO}}`
 Session branch: `{{SESSION_BRANCH}}`
@@ -39,7 +39,7 @@ Ticket: `{{TICKET_REF}}`
    {{VERIFY_COMMANDS}}
 
    Fix failures caused by this merge. Report unrelated pre-existing failures
-   without editing them.
+   and leave them.
 
 Return the merge commit SHA and subject, and each verification result. End with
 exactly one line:

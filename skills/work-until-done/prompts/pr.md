@@ -23,7 +23,7 @@ Placeholders:
 Update the draft pull request `{{PR_URL}}` for `{{REPO}}` and mark it ready.
 
 Read `{{RULES}}` first. You own publication of this SHA only. When preflight
-fails, return its status without repairing, rewriting, or merging the branch.
+fails, return its status and leave the branch as-is.
 
 Branch: `{{BRANCH}}`
 Reviewed SHA: `{{REVIEWED_SHA}}`
@@ -67,9 +67,8 @@ constraint that the pull request already exists as a draft.
 
 ## Publish
 
-1. Push `{{REVIEWED_SHA}}` with a normal push. Return `NO_PR push rejected`
-   instead of repairing, rebasing, rewriting, or force-pushing a rejected
-   branch.
+1. Push `{{REVIEWED_SHA}}` with a normal push. On a rejected push, return
+   `NO_PR push rejected`.
 2. Update `{{PR_URL}}`: write the title and body, then mark it ready for
    review. Write a title for the full branch that follows the repository's
    live title convention, without the `RALPH:` prefix. Use the repository

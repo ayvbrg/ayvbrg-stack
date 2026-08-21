@@ -8,8 +8,8 @@ Read this file once, then follow the task prompt.
   is your sole write boundary. Start each command for that worktree with
   `cd <worktree> &&`.
 - Complete every step in the task yourself. Keep the branch local. Write to
-  trackers, labels, comments, merges, or remotes only when the prompt assigns
-  that write.
+  trackers, labels, comments, merges, or remotes when the prompt assigns that
+  write.
 - Provisioned `.env` files are read-only symlinks into the clone. Their
   contents stay out of output, logs, and commits.
 - Read the spec, tickets, and notes only from the paths the prompt names.

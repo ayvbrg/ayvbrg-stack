@@ -49,7 +49,7 @@ Standards:
    {{VERIFY_COMMANDS}}
 
    Fix failures caused by this change. Report unrelated pre-existing failures
-   without editing them.
+   and leave them.
 
 Return the change summary, commit SHA and subject, verification result for each
 command, and any blocker or deviation. End with exactly one line:
