@@ -285,7 +285,7 @@ Spawn `ayvbrg-agent` from a parent agent. It reads [`ayvbrg-mode`](skills/ayvbrg
 | --- | --- | --- |
 | Cursor | [`agents/cursor/ayvbrg-agent.md`](agents/cursor/ayvbrg-agent.md) | `~/.cursor/agents/ayvbrg-agent.md` |
 | Claude Code | [`agents/claude/ayvbrg-agent.md`](agents/claude/ayvbrg-agent.md) | `~/.claude/agents/ayvbrg-agent.md` |
-| Codex | [`agents/codex/ayvbrg-agent.toml`](agents/codex/ayvbrg-agent.toml) | `~/.codex/agents/ayvbrg-agent.toml` |
+| Codex | [`agents/codex/ayvbrg-agent.toml`](agents/codex/ayvbrg-agent.toml) | Copied to `~/.codex/agents/ayvbrg-agent.toml` at activation — Codex refuses symlinked role files |
 | OpenCode | [`../opencode/agent/ayvbrg-agent.md`](../opencode/agent/ayvbrg-agent.md) | under `~/.config/opencode`, which is a whole-directory link |
 
 A workflow skill that names its own agent for diverse-model review keeps that agent. The rest of ayvbrg-mode work spawns `ayvbrg-agent`.
@@ -296,7 +296,7 @@ Spawn `ci-watcher` to monitor pull request checks without filling the parent con
 | --- | --- | --- |
 | Cursor | [`agents/cursor/ci-watcher.md`](agents/cursor/ci-watcher.md) | `~/.cursor/agents/ci-watcher.md` |
 | Claude Code | [`agents/claude/ci-watcher.md`](agents/claude/ci-watcher.md) | `~/.claude/agents/ci-watcher.md` |
-| Codex | [`agents/codex/ci-watcher.toml`](agents/codex/ci-watcher.toml) | `~/.codex/agents/ci-watcher.toml` |
+| Codex | [`agents/codex/ci-watcher.toml`](agents/codex/ci-watcher.toml) | Copied to `~/.codex/agents/ci-watcher.toml` at activation — Codex refuses symlinked role files |
 | OpenCode | [`../opencode/agent/ci-watcher.md`](../opencode/agent/ci-watcher.md) | under `~/.config/opencode`, which is a whole-directory link |
 
 ## Principles
