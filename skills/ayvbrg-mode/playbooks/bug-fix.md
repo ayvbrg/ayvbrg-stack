@@ -13,4 +13,4 @@ For a measured slowness the shape is identical. The repro is a benchmark, the ev
 7. Stage the commits so the failing repro lands before the fix. The diff tells the story, per **principle-sequence-verifiable-units**.
 8. Run **Opening a PR**.
 
-**Reply:** what was broken, the root cause, the fix, and how you verified. Paste the failing-then-passing output verbatim.
+**Reply.** What was broken, the root cause, the fix, and how you verified. Paste the failing-then-passing output verbatim.

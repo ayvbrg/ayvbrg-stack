@@ -9,4 +9,4 @@
 5. Checkpoint every iteration through the **show-me-your-work** skill, one row for what changed and whether the predicate moved. A run with no trail can be neither audited nor resumed.
 6. Stop when the predicate is met. A plateau is not a stop, so pivot the approach and push past it. Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory.
 
-**Reply:** the exit condition, the iterations run, what landed, what you discarded, and the final state of the predicate.
+**Reply.** The exit condition, the iterations run, what landed, what you discarded, and the final state of the predicate.

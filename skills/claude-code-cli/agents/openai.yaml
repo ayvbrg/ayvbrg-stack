@@ -1,6 +1,6 @@
 interface:
   display_name: "Claude Code CLI"
-  short_description: "Delegate coding tasks to the Claude Code CLI"
+  short_description: "Delegate one bounded coding task to Claude Code."
   default_prompt: "Use $claude-code-cli to delegate this coding task to the Claude Code CLI."
 
 policy:

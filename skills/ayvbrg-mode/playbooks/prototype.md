@@ -10,4 +10,4 @@
 6. Fold the validated decision into the real code. Commit the prototype itself to a throwaway branch out of main, and leave a pointer to that branch on the implementation issue. Main keeps the decision and none of the sketch.
 7. When the decision is genuinely a product or preference call that no experiment settles, that is the one to take to the user. Take it with the prototype in hand.
 
-**Reply:** the question, the verdict, the evidence that settled it, and where the sketch lives.
+**Reply.** The question, the verdict, the evidence that settled it, and where the sketch lives.

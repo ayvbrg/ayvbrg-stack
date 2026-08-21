@@ -1,7 +1,7 @@
 ### Start or resume the session
 
-**You own the session boundary. Recover durable state, claim the exact issue
-set, and provision clean integration worktrees.**
+**You own the session boundary. Recover durable state, plan the exact scope
+set, claim it, and provision clean integration worktrees.**
 
 Run from the root recorded in the Config block. Confirm the tracker's CLI is
 authenticated and every clone in `repos` exists.
@@ -18,73 +18,56 @@ conversation history. Reuse only worktrees that belong to the same session.
 Resume at the first row whose evidence is incomplete. Completed mutations stay
 complete.
 
-| State evidence                                                                  | Continue at               |
-| ------------------------------------------------------------------------------- | ------------------------- |
-| No `## Config` block in state                                                   | Step 0, resolve config    |
-| No session state, or planned issues lack live claims                            | Step 1, select and plan   |
-| All issues are claimed, but an integration worktree is missing or unprovisioned | Step 2, provision         |
-| A planned issue-repo scope has no candidate SHA                                 | Step 3, implement         |
-| A returned candidate lacks current gate evidence                                | Step 4, gate              |
-| `mode: reviewed`, and a gated candidate is not approved, split, or blocked      | Step 5, review            |
-| `mode: fast`, and a gated candidate is not gate-clean or blocked                | Step 5, carry the gate    |
-| Every scope in the dependency batch is cleared or split, but not integrated     | Step 6, merge batch       |
-| The integration head is not cleared against the current `origin/main`           | Step 7, clear integration |
-| A cleared integration SHA has no current pull request                           | Step 8, publish           |
-| Every affected repo has a recorded pull request                                 | Step 9, finish            |
+| State evidence                                                                     | Continue at          |
+| ---------------------------------------------------------------------------------- | -------------------- |
+| No `## Config` block in state                                                      | Step 0, config       |
+| No scope table, or a planned tracker issue lacks a live claim                      | Step 1, plan         |
+| An affected repo has no provisioned integration worktree                           | Step 2, provision    |
+| A scope whose dependencies are merged has no candidate SHA                         | Step 3, implement    |
+| A returned candidate lacks current gate evidence                                   | Step 4, gate         |
+| A gated scope is not merged                                                        | Step 5, merge        |
+| A repo with every scope merged or blocked has no review verdict on its current HEAD | Step 6, review       |
+| `publish: pr`, and a reviewed repo has no current pull request                     | Step 7, publish      |
+| Every affected repo has a pull request, or `publish: branch`                       | Step 8, finish       |
 
 #### State
 
-Create `.workspaces/<slug>/STATE.md` before implementation. Update it after
-every claim, dispatch, return, review, fix, merge, and pull request. It lives
+Update `.workspaces/<slug>/STATE.md` after every claim, dispatch, return, gate,
+merge, review, and pull request. It lives
 outside every repo and is never committed.
 
 Record:
 
-- the mode, the issue set, parent spec URLs, dependency batches, delegation
-  preset, resolved role map, model policy, and concurrency cap
-- each repo's integration branch, worktree, base SHA, cleared candidate SHA,
-  install command, and verification commands
-- each issue-repo scope's worktree, branch, base SHA, candidate SHA, review
-  rounds, fixer passes used, and status
-- each scope's convergence rows with Critical count, Warning count, and
-  `git diff --shortstat` over base
-- each distinct gate or reviewer finding with a scope-qualified stable ID,
-  first-seen round and source, candidate SHA, original finding block, reporters,
-  and disposition: open, fixed with SHA, deferred to a follow-up, or refuted
-  with evidence
-- blockers, verification failures, agent IDs, model deviations, delegation
-  run-record paths with native usage, and pull request URLs
+- the inputs, the scope table with dependencies, and the concurrency cap
+- each repo's integration branch, worktree, base SHA, install command,
+  verification commands, reviewed SHA, and status
+- each scope's source, worktree, branch, base SHA, candidate SHA, fixer passes
+  used, and status
+- each confirmed finding with severity, location, and disposition: fixed with
+  SHA, refuted with evidence, or deferred with reason
+- blockers, verification failures, agent IDs, delegation run-record paths, and
+  pull request URLs
 
-Use these scope statuses: `planned`, `claimed`, `implementing`, `reviewing`,
-`fixing`, `approved`, `gate-clean`, `split`, `merged`, `blocked`, and
-`pr-raised`. A scope reaches `approved` only through the reviewed lane and
-`gate-clean` only through the fast lane, so the status names which bar it
-met.
+Scope statuses: `planned`, `claimed`, `implementing`, `merged`, `blocked`.
+Repo statuses: `building`, `reviewed`, `pr-raised`, `blocked`.
 
-When the same defect family is confirmed in two issue candidates, add one
-imperative rule to `.workspaces/<slug>/SESSION_NOTES.md`. Pass the full file to
-later implementers and fixers. Report those rules as proposed additions to
-whichever standards source owns review feedback, and leave that source
-unchanged during the session.
+#### 1. Plan the scopes
 
-#### 1. Select and plan issues
+Take the inputs the invocation supplied. With issue refs or URLs, read each
+issue, its comments, parent spec, and relevant decision records. With a spec,
+read it and the decision records it names. With nothing, query the queue across
+every repo in `repos` for open issues that carry `queue_label` and lack
+`claim_label`, then ask the user to confirm the set. The tracker doc owns the
+query's exact form.
 
-Use supplied issue refs or URLs. Otherwise query the queue across every repo in
-`repos` for open issues that carry `queue_label` and lack `claim_label`, then
-ask the user to confirm the set. The tracker doc owns the query's exact form,
-including whatever filter syntax its CLI requires.
+Run `../prompts/plan.md` with the full issue bodies or the spec text. Use its
+final slug. When it differs from the Config block's slug, rename
+`.workspaces/<old>/` to `.workspaces/<new>/` and update the row. If that slug belongs to an unrelated session, append the shortest
+unique suffix and record the choice. Scope ids (`<scope-id>`) are `issue-<n>` for an issue
+scope and `scope-<n>` for a spec scope; an issue touching two repos yields
+`issue-<n>-<repo>`.
 
-Read each issue and its comments, parent spec, affected repo instructions, and
-relevant decision records. Keep issue and spec URLs for subagents. Step 2
-materialises each issue and spec once under `inputs/`; implementation and
-review agents read those files, not the tracker and not pasted bodies.
-
-Run `../prompts/plan.md` through the selected delegation preset with all issue
-bodies.
-Use its final slug. If that slug belongs to an unrelated session, append the
-shortest unique suffix and record the choice.
-
-Before claiming an issue:
+Before claiming a tracker issue:
 
 1. Read its current labels through the tracker.
 2. Skip issues with sub-issues. Plan their implementation issues instead.
@@ -92,16 +75,13 @@ Before claiming an issue:
    duplicating work covered by a pull request.
 4. Pause before taking an issue that already carries `claim_label`.
 
-Claim every planned issue before provisioning by adding `claim_label` through
-the tracker's label operation. Create that label first when the tracker has not
-defined it yet.
-
-Add `claim_label` beside `queue_label` rather than swapping it. The label is
-the claim, so it stands alone without a claim comment. Leave dropped issues
+Claim every planned tracker issue before provisioning by adding `claim_label`
+beside `queue_label`. Create the label first when the tracker lacks it. The
+label is the claim, so no claim comment is needed. Leave dropped issues
 unclaimed.
 
-Complete step 1 when every issue has a URL, parent spec URL or `none`, affected
-repos, dependency batch, and live claim in state.
+Complete step 1 when every scope has a source, repo, acceptance criteria,
+dependency list, and, for a tracker issue, a live claim in state.
 
 #### 2. Provision integration worktrees
 
@@ -115,7 +95,7 @@ git -C <repo> worktree add <root>/.workspaces/<slug>/<repo> \
 
 An existing branch or worktree is a resume signal. Confirm it belongs to this
 session before reuse. Only the orchestrator and a fixer dispatched for the
-integrated scope edit an integration worktree.
+integrated repo edit an integration worktree.
 
 Symlink every gitignored `.env` and `.env.*` file from the clone into the
 same relative path in each worktree. Link any ignored local-environment file
@@ -143,15 +123,16 @@ the paths:
 - `issue-<n>.md`: ref, title, URL, labels, body, and every comment, from the
   tracker. Refresh a file only when the orchestrator learns the issue changed,
   and note the refresh in `STATE.md`.
-- `spec-<n>.md`: each distinct parent spec, same shape.
+- `scope-<n>.md`: for a spec scope, the planner's acceptance criteria and the
+  spec sections they came from.
+- `spec-<n>.md`: each distinct spec, same shape as an issue file.
 - `standards.md`: the Config block's `standards` row as absolute paths, with
   every signpost already followed and its targets listed. This list is closed.
-  A delegate reads these files and nothing further from docs.
-- `diff-<repo>-<from7>..<to7>.patch`: written per review round by step 5.
+- `diff-<repo>-<from7>..<to7>.patch`: written once per repo by step 6.
 
 Complete step 2 when every integration worktree has its recorded branch and
 SHA, valid env links, dependencies, and runnable verification commands, and
-`inputs/` holds every issue, spec, and the standards list.
+`inputs/` holds every issue, scope, spec, and the standards list.
 
-**Complete when:** claimed issues, delegation preset, model policy, integration
-worktrees, and pinned verification commands are recorded in `STATE.md`.
+**Complete when:** the scope table, claims, integration worktrees, and pinned
+verification commands are recorded in `STATE.md`.

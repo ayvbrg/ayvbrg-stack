@@ -36,6 +36,12 @@ chat model.
 | bulk      | `opus`      | `gpt-5.6-sol-high` | `cursor-grok-4.6-high-fast`    | `openai/gpt-5.6-sol`  |
 | prose     | `fable`     | `gpt-5.6-sol-high` | `claude-fable-5-thinking-high` | `openai/gpt-5.6-sol`  |
 
+Treat a model name from the user as intent, not as a trusted runtime id. Before
+launching, resolve it against that runtime's catalog or supported aliases. Use an
+exact available id when one exists; otherwise choose the valid id or alias for the
+same model family. Never invent an id. Report the resolved value when it differs
+from what the user supplied.
+
 Every id above was read from the runtime's own catalog on 2026-08-21. Claude Code's
 column uses the aliases its agent tool accepts rather than full ids.
 
@@ -55,12 +61,14 @@ opencode models
 ```
 
 Claude Code has no list command. `claude --model <name>` takes either an alias or a full
-id, and the agent tool accepts `opus`, `sonnet`, `haiku`, and `fable`.
+id, and the agent tool accepts `opus`, `sonnet`, `haiku`, and `fable`. Resolve a
+family name to one of those aliases. If a full id is rejected before the task starts,
+retry once with the matching alias and report the correction.
 
 Run `/setup-ayvbrg-models` to rewrite the table from what those commands report.
 
 ## Related
 
-- [DELEGATION.md](DELEGATION.md) owns what goes in a delegate's brief. This file owns
-  only which model receives it.
+- The Subagents section of `~/.agents/AGENTS.md` owns what goes in a delegate's
+  brief. This file owns only which model receives it.
 - `ayvbrg-mode`'s Subagents section owns worktree isolation and who reviews the diff.

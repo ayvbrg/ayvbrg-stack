@@ -1,7 +1,7 @@
 ### 0. Resolve the config
 
-**You own the session's ground truth. Resolve every row against this repo, then
-write it down so no later step guesses.**
+**You own the session's ground truth. Resolve every row against this repo and
+record the result so every later step uses the same values.**
 
 Run from the directory where the skill was invoked. This is the **root**.
 
@@ -18,21 +18,20 @@ value into the block only when no document states it.
 
 | Row             | Resolution                                                                                                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mode`          | `fast` when the invocation passed it; otherwise `reviewed`                                                                                                                                       |
-| `fixer_cap`     | Ordinary fixer passes per scope in the reviewed lane. An integer the user stated before the session, otherwise `2`. Never a word                                                                  |
+| `slug`          | Kebab-case slug proposed from the inputs. Step 1 may revise it; rename `.workspaces/<slug>/` and update this row when it does                                                                    |
 | `root`          | Absolute path of the invocation directory                                                                                                                                                        |
 | `root_kind`     | `single-repo` when `root` is a Git repo; `multi-repo` when it is not and holds sibling clones                                                                                                    |
 | `repos`         | The repos `tracker` names → `single-repo`: the one repo; `multi-repo`: every sibling clone under `root`. Absolute paths. Step 1 narrows this to the affected set                                 |
 | `tracker`       | `docs/agents/issue-tracker.md` → the host in `git remote -v` (GitHub `gh`, GitLab `glab`) → local markdown under `.scratch/`                                                                     |
+| `publish`       | `pr` when `tracker` resolved to a remote host; `branch` otherwise. A `branch` session ends at the integration branch and the completion report                                                    |
 | `labels`        | `docs/agents/triage-labels.md` → `docs/agents/issue-tracker.md` → the defaults below                                                                                                             |
 | `queue_label`   | The label meaning _queued for an implementation session_, from `labels`; default `ready-to-implement`                                                                                            |
 | `claim_label`   | The label meaning _an agent session holds this issue_, from `labels`; default `agent-working`                                                                                                    |
 | `standards`     | Per repo, ordered: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, the repo's own `AGENTS.md` and `CLAUDE.md`, the root's if `multi-repo`. Absolute paths, present files only. Empty is a valid answer |
-| `github_voice`  | `docs/agents/github.md` → `~/.agents/skills/GITHUB.md`. A repo doc that names the global contract resolves to both                                                                               |
+| `github_voice`  | `docs/agents/github.md` → `~/.agents/GITHUB.md`. A repo doc that names the global contract resolves to both                                                                                      |
 | `ref_form`      | The closing keyword and cross-repo reference form from `tracker`; default `Closes #<n>` and `<owner>/<repo>#<n>` built from the remote                                                           |
 | `install`       | Per repo, the command that makes a fresh worktree runnable                                                                                                                                       |
 | `verify`        | Per repo, the commands a candidate must pass                                                                                                                                                     |
-| `commit_prefix` | `RALPH:`                                                                                                                                                                                         |
 
 A tracker doc that names the repos carrying issues wins over sibling discovery,
 which would otherwise pull in clones that host no queue.

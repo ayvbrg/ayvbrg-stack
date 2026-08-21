@@ -13,4 +13,4 @@ The handoff is a claim about the world, not the world. Half the time the tree ha
 7. A session state file describing a workflow you did not start belongs to whoever started it. Report the branch, the claims, and the recorded state, and leave the resume to them rather than reconstructing the workflow from its files.
 8. When the previous agent's decisions look wrong, say so with the evidence and pick a direction. Inheriting a bad decision silently is how it survives to production.
 
-**Reply:** what you inherited, what the document got wrong about the current state, the gate result before your changes, and where you are taking it.
+**Reply.** What you inherited, what the document got wrong about the current state, the gate result before your changes, and where you are taking it.

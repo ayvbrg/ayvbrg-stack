@@ -11,4 +11,4 @@
 7. Behind a flag, verify both sides of the flag. The off path is the one that ships to everyone.
 8. Run **Opening a PR**. Attach the before and after captures.
 
-**Reply:** what changed on screen, the states you drove, the captures, and what you could not reach.
+**Reply.** What changed on screen, the states you drove, the captures, and what you could not reach.

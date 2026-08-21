@@ -14,4 +14,4 @@ Working through an existing map is the other half. Load the map rather than ever
 
 Once the map's frontier is sharp enough to build from, the tickets go to **Spec and tickets**, and each ticket ready to build goes to **Feature**.
 
-**Reply:** the destination, the map link, what is on the frontier now, what is still fog, and what the research tickets came back with.
+**Reply.** The destination, the map link, what is on the frontier now, what is still fog, and what the research tickets came back with.

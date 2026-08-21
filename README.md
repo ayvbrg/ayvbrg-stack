@@ -17,7 +17,6 @@ This is a personal agent setup. Read [`AGENTS.md`](AGENTS.md), the bootstrap scr
 | [`AGENTS.md`](AGENTS.md) | `~/.config/opencode/AGENTS.md` | OpenCode |
 | [`skills/`](skills/) | `~/.agents/skills` and `~/.claude/skills` | Shared skill discovery |
 | [`skills/GITHUB.md`](skills/GITHUB.md) | `~/.agents/GITHUB.md` | GitHub writing and review rules |
-| [`skills/DELEGATION.md`](skills/DELEGATION.md) | `~/.agents/DELEGATION.md` | Delegation rules |
 | [`skills/MODELS.md`](skills/MODELS.md) | `~/.agents/skills/MODELS.md` | Which model a delegate gets, by role |
 
 Each runtime also gets its own `ayvbrg-agent` and `ci-watcher` definitions. Those formats differ, so they live under [`agents/`](agents/) instead of sharing one file.
@@ -136,25 +135,24 @@ A large effort with no matching playbook routes to [`/figure-it-out`](skills/fig
 
 ## Work until done
 
-[`/work-until-done`](skills/work-until-done/SKILL.md) takes issues off the tracker queue and works each one to a verified, non-draft pull request per affected repo. Publication ends the session. The pull request goes to you.
+[`/work-until-done`](skills/work-until-done/SKILL.md) takes a spec, a set of issues, or the tracker queue and works it to a verified, non-draft pull request per affected repo. Publication ends the session. The pull request goes to you.
 
 This is the skill for going to bed, leaving a queue, or saying "trust it when I'm back". The [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) playbook is the handoff into it from `/ayvbrg-mode`. Type the skill yourself.
 
 ```
 /work-until-done
+/work-until-done #123 #124
+/work-until-done docs/specs/billing.md
+/work-until-done #123, implement with codex
 ```
 
-```
-/work-until-done fast
-```
-
-`reviewed` is the default. Two independent reviewers, then a fixer, until a round confirms no Critical. `fast` is the gate alone. Record the mode at step 0. A resume reads it and cannot silently change what a candidate passed through.
+Each scope gets its own worktree and implementer; independent scopes run in parallel. Every candidate passes the gate (pinned checks, acceptance criteria, no weakened tests) before it merges. Each finished repo gets one review by two independent reviewers, one fixer pass, and the gate again. A root with no remote stops at the integration branch.
 
 Done is one ready pull request per affected repo, issues linked back. Watching checks, merging, and babysitting stay with you.
 
 Resume by typing it again in a workspace that already has `.workspaces/<slug>/STATE.md`. Completed mutations stay complete.
 
-Config, phases, and the delegation contract live in the skill. [`config.md`](skills/work-until-done/config.md) resolves the tracker, labels, and gate commands into `STATE.md`. The [playbook table](skills/work-until-done/SKILL.md) names each phase and what "complete" means.
+Config and phases live in the skill. [`config.md`](skills/work-until-done/config.md) resolves the tracker, labels, and gate commands into `STATE.md`. The [playbook table](skills/work-until-done/SKILL.md) names each phase and what "complete" means.
 
 ## Skills
 
@@ -181,10 +179,10 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/automate-me`](skills/automate-me/SKILL.md) | You want your own `-mode` skill, drafted from how you have actually worked. |
 | [`/babysit`](skills/babysit/SKILL.md) | Watch one GitHub pull request until it is merge-ready. Stop short of merging. |
 | [`/blast-radius`](skills/blast-radius/SKILL.md) | A small-looking change, and you want the one fact it is safe because of proven by running code. |
-| [`/claude-code-cli`](skills/claude-code-cli/SKILL.md) | One bounded task delegated to Claude Code with a progress stream and cost record. |
+| [`/claude-code-cli`](skills/claude-code-cli/SKILL.md) | One bounded task delegated to Claude Code. |
 | [`/code-review`](skills/code-review/SKILL.md) | A PR, branch, or diff against repository standards and its spec. |
 | [`/codebase-design`](skills/codebase-design/SKILL.md) | Module interfaces, ownership, seams, or testability. |
-| [`/codex-cli`](skills/codex-cli/SKILL.md) | One bounded task delegated to Codex CLI with a progress stream and token record. |
+| [`/codex-cli`](skills/codex-cli/SKILL.md) | One bounded task delegated to Codex CLI. |
 | [`/commit-push`](skills/commit-push/SKILL.md) | Commit locally, or publish a branch and open or update its pull request. |
 | [`/context7-docs`](skills/context7-docs/SKILL.md) | Implementation depends on current library, framework, or SDK docs. |
 | [`/cursor-sdk`](skills/cursor-sdk/SKILL.md) | One bounded task delegated to a local Cursor SDK agent. |
@@ -211,6 +209,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) | Clean up a pull request for reviewers without changing behavior. User-invoked. |
 | [`/minimalist-ui`](skills/minimalist-ui/SKILL.md) | Clean editorial-style interfaces. Warm monochrome, typographic contrast, flat bento grids. |
 | [`/obsidian`](skills/obsidian/SKILL.md) | Search, read, or write the Obsidian vault, including backlinks, Bases, and Canvas. |
+| [`/opencode-cli`](skills/opencode-cli/SKILL.md) | One bounded task delegated to OpenCode CLI. |
 | [`/playwright-cli`](skills/playwright-cli/SKILL.md) | Browser automation, page tests, or Playwright tests. |
 | [`/prototype`](skills/prototype/SKILL.md) | A throwaway sketch to see whether a state model or a UI feels right. |
 | [`/reflect`](skills/reflect/SKILL.md) | A session taught you something durable. Routes each learning to a skill edit. |
@@ -230,7 +229,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/wayfinder`](skills/wayfinder/SKILL.md) | Work larger than one session, mapped as decision tickets on the issue tracker. |
 | [`/why`](skills/why/SKILL.md) | Why it was built this way. Queries source control, trackers, docs, chat, and telemetry. |
 | [`/wizard`](skills/wizard/SKILL.md) | Steps only a human can perform. Credentials, dashboards, one-off migrations. |
-| [`/work-until-done`](skills/work-until-done/SKILL.md) | Drain the tracker queue to one ready pull request per affected repo. User-invoked. |
+| [`/work-until-done`](skills/work-until-done/SKILL.md) | Implement a spec or issues to one ready pull request per affected repo. User-invoked. |
 | [`/workflow-from-chats`](skills/workflow-from-chats/SKILL.md) | Extract durable working preferences from recent chats. User-invoked. |
 | [`/writing-clearly-and-concisely`](skills/writing-clearly-and-concisely/SKILL.md) | Prose a human will read. Strunk on docs, commits, errors, and UI copy. |
 | [`/writing-for-agents`](skills/writing-for-agents/SKILL.md) | A skill, an AGENTS.md, or any document an agent consumes. |
@@ -240,7 +239,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 
 ### Examples
 
-Type [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) for a task. Type [`/work-until-done`](skills/work-until-done/SKILL.md) for the queue. A few other skills you reach for directly.
+Type [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) for a task. Type [`/work-until-done`](skills/work-until-done/SKILL.md) for a spec, issues, or the queue. A few other skills you reach for directly.
 
 <details>
 <summary>All the examples</summary>
@@ -254,7 +253,7 @@ prototype:         /ayvbrg-mode build two prototypes of the markdown renderer so
 dotfiles:          /ayvbrg-mode add ripgrep to the Nix CLI packages and prove the rebuilt machine
                    has it.
 overnight run:     /work-until-done
-fast queue:        /work-until-done fast
+spec:              /work-until-done docs/specs/billing.md
 babysit:           /ayvbrg-mode check on PR 123. Anything outstanding?
 figure it out:     /ayvbrg-mode I'm stepping away. Migrate every caller from the synchronous store
                    to the new async one, keeping behavior identical.
@@ -363,14 +362,13 @@ config/agents/
     codex/{ayvbrg-agent,ci-watcher}.toml
   skills/                   live at ~/.agents/skills and ~/.claude/skills
     GITHUB.md               titles, PR bodies, alerts, review threads
-    DELEGATION.md           contract for handing work to another coding agent
     MODELS.md               which model a delegate gets, by role
     ayvbrg-mode/            playbooks and the principles index
     principle-*/            one leaf skill per principle
     <name>/SKILL.md         everything else
 ```
 
-[`GITHUB.md`](skills/GITHUB.md) and [`DELEGATION.md`](skills/DELEGATION.md) also resolve at `~/.agents/GITHUB.md` and `~/.agents/DELEGATION.md`. Skills point at those paths so the install root does not affect reference resolution.
+[`GITHUB.md`](skills/GITHUB.md) also resolves at `~/.agents/GITHUB.md`. Skills point at that path so the install root does not affect reference resolution.
 
 ## Related configuration
 

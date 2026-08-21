@@ -1,5 +1,5 @@
 interface:
   display_name: "Work Until Done"
-  short_description: "Turn queued issues into one reviewed pull request per affected repo, or resume a session already in progress."
+  short_description: "Run or resume a multi-repo implementation session."
 policy:
   allow_implicit_invocation: false

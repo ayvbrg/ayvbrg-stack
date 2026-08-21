@@ -13,4 +13,4 @@ The failure mode is a sweep that reports done at 90%. The stragglers are the one
 7. Commit in units that each end in a check, per **principle-sequence-verifiable-units**. One commit per repo, per layer, or per script run, so a bad hunk reverts alone.
 8. When the sweep spans repos, each repo gets its own branch and its own pull request, cross-linked. Run **Opening a PR** for each.
 
-**Reply:** the site count, the search angles you used, the lever if you built one, the re-run search output proving it is clean, and any site you deliberately left alone.
+**Reply.** The site count, the search angles you used, the lever if you built one, the re-run search output proving it is clean, and any site you deliberately left alone.

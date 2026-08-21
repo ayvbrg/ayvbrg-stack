@@ -12,4 +12,4 @@
 
 From here each ticket goes to **Feature**.
 
-**Reply:** the spec link, the ticket list with their blocking edges, the seams you chose, and what you deliberately left out of scope.
+**Reply.** The spec link, the ticket list with their blocking edges, the seams you chose, and what you deliberately left out of scope.

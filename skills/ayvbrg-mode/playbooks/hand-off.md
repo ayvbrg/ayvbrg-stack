@@ -11,4 +11,4 @@
 7. Redact secrets, keys, and personal data.
 8. State what is verified and what is merely believed. The next agent will act on this document, so an untested claim carried forward as fact is the expensive failure here.
 
-**Reply:** the document path, the branch and worktree to attach to, the next concrete action, and what is verified versus assumed.
+**Reply.** The document path, the branch and worktree to attach to, the next concrete action, and what is verified versus assumed.

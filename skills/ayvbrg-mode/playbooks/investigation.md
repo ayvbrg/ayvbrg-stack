@@ -8,4 +8,4 @@
 4. Grade your confidence and say where each fact stopped. You said so. You pointed at the line. You showed the bad case cannot happen. You ran it. You reproduced it in the running system. Anything you could not get to "you ran it" is marked unproven rather than rounded up.
 5. When the question is a fork between two designs and the evidence does not settle it, run the **Prototype** playbook rather than asking. When the fork is contested and expensive, run the **grilling** skill against the user.
 
-**Reply:** the answer, the evidence behind it with real citations, the confidence level of each load-bearing fact, and what you checked and cleared.
+**Reply.** The answer, the evidence behind it with real citations, the confidence level of each load-bearing fact, and what you checked and cleared.

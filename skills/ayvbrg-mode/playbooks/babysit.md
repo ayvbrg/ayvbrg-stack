@@ -17,4 +17,4 @@ The **babysit** skill owns the checkout, the polling loop, and the completion ba
 
 Complete when required checks are green on the latest head, the branch is mergeable, and no finding is unresolved. Never merge, close, change draft state, or enable auto-merge.
 
-**Reply:** the pull request URL, the latest head SHA, check status, what you fixed and what you refuted with the evidence for each, your verification, and any remaining blocker.
+**Reply.** The pull request URL, the latest head SHA, check status, what you fixed and what you refuted with the evidence for each, your verification, and any remaining blocker.

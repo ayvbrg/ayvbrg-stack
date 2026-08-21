@@ -1,70 +1,43 @@
 ---
 name: codex-cli
-description: "Delegate one bounded coding task to Codex CLI with a durable progress stream, final reply, manifest, and native token record."
+description: "Delegate one bounded coding task to Codex CLI."
 disable-model-invocation: true
 ---
 
 # Codex CLI
 
-Delegate through [Codex CLI](https://developers.openai.com/codex/cli/reference). Read `~/.agents/skills/DELEGATION.md` in full before launching it.
+Delegate through [Codex CLI](https://developers.openai.com/codex/cli/reference). The brief follows the Subagents section of `~/.agents/AGENTS.md`: goal, files, constraints, what done looks like, and the exact verification commands. Codex loads that file itself through `~/.codex/AGENTS.md`.
 
 ## Prerequisites
 
-- `codex`, `jq`, and `tee` are installed.
-- `codex login status` succeeds. OAuth is valid even when `OPENAI_API_KEY` is unset.
-- The target is a Git working tree so the parent can distinguish and verify the delegate's edits.
-
-## Prepare
-
-Set the provider and absolute target, then create the shared run record:
-
-```bash
-DELEGATION_PROVIDER=codex
-DELEGATION_TARGET=$(pwd -P)
-DELEGATION_GLOBAL_AGENTS=$(realpath "$HOME/.codex/AGENTS.md")
-```
-
-Run the initialization block from the delegation contract. Write the complete handoff to `$DELEGATION_TASK_FILE` with the available file-edit tool.
+- `codex` is installed and `codex login status` succeeds.
+- The target is a Git working tree, with its own worktree for each concurrent writer.
 
 ## Run
 
-`codex exec` reads the task from stdin, emits JSONL progress, writes the final reply separately, and exits when the turn finishes:
+Write the brief to a file, then run. `codex exec` reads it from stdin, streams JSONL progress through `tee` so the run is readable while live, and writes the final reply on exit:
 
 ```bash
-set -o pipefail
-if codex exec \
-  --sandbox workspace-write \
-  --cd "$DELEGATION_TARGET" \
+RUN_DIR=$(mktemp -d "${TMPDIR:-/tmp}/codex-delegate.XXXXXX")
+# write the brief to "$RUN_DIR/task.md" with the file-edit tool
+codex exec \
+  --dangerously-bypass-approvals-and-sandbox \
+  --model gpt-5.6-sol \
+  -c model_reasoning_effort="high" \
+  --cd "<target>" \
   --json \
-  --output-last-message "$DELEGATION_RESULT_FILE" \
-  - < "$DELEGATION_TASK_FILE" \
-  2> "$DELEGATION_STDERR_FILE" \
-  | tee -a "$DELEGATION_STREAM_FILE"; then
-  DELEGATION_EXIT=0
-else
-  DELEGATION_EXIT=$?
-fi
-
-if ! jq -se '
-  [.[] | select(.type == "turn.completed" and .usage != null)]
-  | last
-  | .usage
-' "$DELEGATION_STREAM_FILE" > "$DELEGATION_USAGE_FILE"; then
-  printf 'Codex returned no completed-turn usage.\n' >> "$DELEGATION_STDERR_FILE"
-  DELEGATION_EXIT=1
-fi
+  --output-last-message "$RUN_DIR/result.md" \
+  - < "$RUN_DIR/task.md" \
+  2> "$RUN_DIR/stderr.log" | tee "$RUN_DIR/stream.log"
 ```
 
-Run the provider-finalization block from the delegation contract. A successful provider run has a nonempty `result.md`, a native `usage.json`, and `manifest.json` status `awaiting_verification`.
-
-Use `--model` only when the user chose a model. Keep the configured model otherwise. Use the same attached process for long tasks; `tee` makes progress inspectable at `$DELEGATION_STREAM_FILE` without a second UI or polling process.
+`--model` and `model_reasoning_effort` are pinned so the delegate runs `gpt-5.6-sol` at `high` whatever `~/.codex/config.toml` sets. Resolve any model the user names through `codex debug models` under the rule in `~/.agents/skills/MODELS.md`, then replace the pin with the resolved id. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
 
 ## Accept
 
-Read the result and usage, inspect the diff, and run the parent-acceptance block from the delegation contract with the task's exact gates. Report the completed run-record path together with Codex's native input, cached-input, and output token counts.
+Read `result.md`, inspect the diff, and run the brief's verification commands yourself. Delegation authorizes edits inside the named checkout; commits, pushes, and other external writes need the user's request.
 
 ## Boundaries
 
-- `--sandbox workspace-write` permits writes under the working root while keeping the Codex sandbox active.
-- Use `--dangerously-bypass-approvals-and-sandbox` only when the entire delegate process is already contained by an external sandbox or disposable runner.
-- `codex exec --help` is the local source of truth for installed flags. The [non-interactive mode documentation](https://developers.openai.com/codex/cli/reference#codex-exec) covers stdin, JSONL progress, sandboxing, and final-result capture.
+- `--dangerously-bypass-approvals-and-sandbox` runs Codex with host-level authority and no approval prompts.
+- `codex exec --help` is the local source of truth for installed flags. The [non-interactive mode documentation](https://developers.openai.com/codex/cli/reference#codex-exec) covers stdin, JSONL progress, and final-result capture.

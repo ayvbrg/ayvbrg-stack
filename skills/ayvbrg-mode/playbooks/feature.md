@@ -17,4 +17,4 @@
 
 Code-coupled work goes to a single owner with the checkpoint inline, and that owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts.
 
-**Reply:** what you built, what you chose and why, and the decisions still open. Tables for design alternatives.
+**Reply.** What you built, what you chose and why, and the decisions still open. Tables for design alternatives.

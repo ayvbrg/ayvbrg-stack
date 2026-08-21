@@ -6,4 +6,4 @@
 2. When the root skill continues, read only the selected backend recipe. For another store, inspect its live tooling while retaining the root skill's safety rules.
 3. Complete when every root skill completion criterion is satisfied.
 
-**Reply:** use the `access-production-data` reply contract.
+**Reply.** Use the `access-production-data` reply contract.

@@ -11,4 +11,4 @@
 7. Run the **code-review** skill against the fixed point before you publish. Its Standards axis catches the smells a refactor is supposed to remove.
 8. Run **Opening a PR**.
 
-**Reply:** what moved, what you deleted, the behavior proof, and anything you noticed and deliberately left alone.
+**Reply.** What moved, what you deleted, the behavior proof, and anything you noticed and deliberately left alone.

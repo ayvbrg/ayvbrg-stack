@@ -7,11 +7,10 @@
 3. Run the repository gate for the affected area. The gate output is what you cite in Verification, so run it rather than recalling it.
 4. Run the **deslop** skill over the diff. It strips the narrating comments, the defensive branches, and the silencing casts that a delegate leaves behind, before a reviewer has to read them.
 5. Rebase into small ordered commits that each end in a check, per **principle-sequence-verifiable-units**. For a bug, the failing repro lands before the fix so the history tells the story.
-6. Run the **commit-push** skill. Its commit playbook for a local commit, its publish playbook for a push or pull request.
-7. Write the title and description to `GITHUB.md`. It owns the title convention, description structure, and alert levels. Inspect recently merged pull requests to find the repository's live convention, which overrides it.
-8. Gather what only you can supply. The problem the change solves in the user's words, the gate output for Verification, the real risks, and the links for governing issues, related pull requests, migrations, flags, and required ordering.
-9. Run both the **unslop** and **writing-clearly-and-concisely** skills over the title and body before posting.
-10. Open it ready rather than draft unless the user asked for a draft. End the description with the attribution callout.
-11. Merging needs a separate explicit request. Start **Babysit** only when the user also asked you to monitor it.
+6. Gather what only you can supply. The problem the change solves in the user's words, the gate output for Verification, the real risks, and the links for governing issues, related pull requests, migrations, flags, and required ordering.
+7. Draft the title and body per `GITHUB.md`, then inspect recently merged pull requests. The repository's live convention overrides the global one.
+8. Run both the **unslop** and **writing-clearly-and-concisely** skills over the title and body.
+9. Run the **commit-push** skill with the drafted title and body. Use its commit playbook for a local commit and its publish playbook for a push or pull request. Open a non-draft pull request unless the user asked for a draft, and end its body with the attribution callout.
+10. Merging needs a separate explicit request. Start **Babysit** only when the user also asked you to monitor it.
 
-**Reply:** the pull request URL as `https://github.com/<owner>/<repo>/pull/<number>`, the head SHA, and the gate output you cited.
+**Reply.** The pull request URL as `https://github.com/<owner>/<repo>/pull/<number>`, the head SHA, and the gate output you cited.
