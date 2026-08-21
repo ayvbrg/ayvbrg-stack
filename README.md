@@ -18,6 +18,7 @@ This is a personal agent setup. Read [`AGENTS.md`](AGENTS.md), the bootstrap scr
 | [`skills/`](skills/) | `~/.agents/skills` and `~/.claude/skills` | Shared skill discovery |
 | [`skills/GITHUB.md`](skills/GITHUB.md) | `~/.agents/GITHUB.md` | GitHub writing and review rules |
 | [`skills/DELEGATION.md`](skills/DELEGATION.md) | `~/.agents/DELEGATION.md` | Delegation rules |
+| [`skills/MODELS.md`](skills/MODELS.md) | `~/.agents/skills/MODELS.md` | Which model a delegate gets, by role |
 
 Each runtime also gets its own `ayvbrg-agent` and `ci-watcher` definitions. Those formats differ, so they live under [`agents/`](agents/) instead of sharing one file.
 
@@ -205,6 +206,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/how`](skills/how/SKILL.md) | A walkthrough of how a subsystem works, and where new code should live. |
 | [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scan for deepening opportunities, then grill through the one you pick. |
 | [`/interrogate`](skills/interrogate/SKILL.md) | A diff you want several models to try to break before it ships. |
+| [`/local-search`](skills/local-search/SKILL.md) | Search any tree for text, find files, match code by shape, or size an unfamiliar directory. |
 | [`/loop-on-ci`](skills/loop-on-ci/SKILL.md) | Monitor pull request checks and fix failures until green. User-invoked. |
 | [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) | Clean up a pull request for reviewers without changing behavior. User-invoked. |
 | [`/minimalist-ui`](skills/minimalist-ui/SKILL.md) | Clean editorial-style interfaces. Warm monochrome, typographic contrast, flat bento grids. |
@@ -214,6 +216,7 @@ Config, phases, and the delegation contract live in the skill. [`config.md`](ski
 | [`/reflect`](skills/reflect/SKILL.md) | A session taught you something durable. Routes each learning to a skill edit. |
 | [`/research`](skills/research/SKILL.md) | A fact from outside this repo, filed in the vault at `~/.research`. |
 | [`/resolving-merge-conflicts`](skills/resolving-merge-conflicts/SKILL.md) | An in-progress Git merge or rebase conflict. |
+| [`/setup-ayvbrg-models`](skills/setup-ayvbrg-models/SKILL.md) | Refresh the delegate model table from each runtime's live catalog. User-invoked. |
 | [`/setup-matt-pocock-skills`](skills/setup-matt-pocock-skills/SKILL.md) | First-time setup of the issue tracker, triage labels, and domain docs for this repo. |
 | [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) | Long, autonomous, or step-away work that needs a reviewable decision trail. |
 | [`/swarm`](skills/swarm/SKILL.md) | Fan-out past two workers across slices or races, then one report. |
@@ -361,6 +364,7 @@ config/agents/
   skills/                   live at ~/.agents/skills and ~/.claude/skills
     GITHUB.md               titles, PR bodies, alerts, review threads
     DELEGATION.md           contract for handing work to another coding agent
+    MODELS.md               which model a delegate gets, by role
     ayvbrg-mode/            playbooks and the principles index
     principle-*/            one leaf skill per principle
     <name>/SKILL.md         everything else
