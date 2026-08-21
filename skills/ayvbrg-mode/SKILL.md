@@ -154,7 +154,7 @@ A large or cross-cutting effort with no matching playbook routes to the **figure
 
 **Run**
 
-- **Autonomous run.** A queue of issues driven to reviewed pull requests without stopping. [playbooks/autonomous-run.md](playbooks/autonomous-run.md)
+- **Autonomous run.** One long task driven to a checkable predicate without stopping. "Run until done", "going to bed", "loop until X". [playbooks/autonomous-run.md](playbooks/autonomous-run.md)
 - **Delegate.** Hand one bounded task to a coding agent outside this session and verify what comes back. [playbooks/delegate.md](playbooks/delegate.md)
 - **Babysit.** Drive one pull request to merge-ready through checks, review threads, and conflicts. [playbooks/babysit.md](playbooks/babysit.md)
 - **Opening a PR.** Invoked at the end of every building playbook. [playbooks/opening-a-pr.md](playbooks/opening-a-pr.md)

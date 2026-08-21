@@ -10,6 +10,6 @@
 6. Sequence them so each lands verifiable on its own, per **principle-sequence-verifiable-units**. A ticket that only makes sense alongside three others is one ticket wearing four numbers.
 7. Triage the queue through the **triage** skill when tickets need categorising or verifying before an agent picks them up.
 
-From here the queue goes to **Autonomous run**, or a single ticket goes to **Feature**.
+From here each ticket goes to **Feature**.
 
 **Reply:** the spec link, the ticket list with their blocking edges, the seams you chose, and what you deliberately left out of scope.
