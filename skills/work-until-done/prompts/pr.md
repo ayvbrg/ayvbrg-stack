@@ -4,32 +4,34 @@ Placeholders:
   {{SCRATCH}}           Absolute path of an empty directory the orchestrator
                         created with mktemp -d outside every worktree
   {{REPO}}              Repository name
-  {{WORKTREE_PATH}}     Absolute path to the integration worktree
+  {{WORKTREE_PATH}}     Absolute path to the session worktree
   {{BRANCH}}            sess/<slug>
-  {{REVIEWED_SHA}}      Full integration SHA the review and gate passed on
-  {{ISSUES}}            Issues resolved in this repo, with refs, titles, URLs,
+  {{PR_URL}}            URL of the existing draft pull request
+  {{REVIEWED_SHA}}      Full session SHA the review and checks passed on
+  {{TICKETS}}           Tickets resolved in this repo, with refs, titles, URLs,
                         or "none" for a spec-only session
   {{SPECS}}             Distinct parent specs used by this PR, or "none"
-  {{GITHUB_VOICE}}      Absolute paths from the Config block's github_voice row
+  {{GITHUB_VOICE}}      Absolute paths of the GitHub voice docs
+                        (docs/agents/github.md and/or ~/.agents/GITHUB.md)
   {{REF_FORM}}          Closing keyword and cross-repo reference form
   {{VERIFICATION}}      Final verification commands and results
   {{REVIEW_NOTES}}      Confirmed findings with their dispositions: fixed with
                         SHA, refuted with evidence, or deferred with reason,
-                        plus every confirmed Warning
+                        plus every confirmed Warning and every accepted cut
 -->
 
-Publish the reviewed branch in `{{WORKTREE_PATH}}` as a ready pull request for
-`{{REPO}}`.
+Update the draft pull request `{{PR_URL}}` for `{{REPO}}` and mark it ready.
 
 Read `{{RULES}}` first. You own publication of this SHA only. When preflight
 fails, return its status without repairing, rewriting, or merging the branch.
 
 Branch: `{{BRANCH}}`
 Reviewed SHA: `{{REVIEWED_SHA}}`
+Draft PR: `{{PR_URL}}`
 
-Issues:
+Tickets:
 
-{{ISSUES}}
+{{TICKETS}}
 
 Parent specs:
 
@@ -49,17 +51,15 @@ rules:
 {{GITHUB_VOICE}}
 
 Load `unslop` and `writing-clearly-and-concisely` before drafting the body.
-Load `commit-push` and use its publish operation after preflight.
+Load `commit-push` and use its publish operation after preflight, with the
+constraint that the pull request already exists as a draft.
 
 ## Preflight
 
 1. Confirm the current branch is `{{BRANCH}}`, the worktree is clean, and HEAD
    equals `{{REVIEWED_SHA}}`. Return `NO_PR candidate changed` when any check
    fails.
-2. Fetch `origin/main`. Confirm it is an ancestor of `{{REVIEWED_SHA}}`.
-   Return `STALE <full-origin-main-sha>` when it is not. Leave the branch
-   unchanged.
-3. Inspect the branch:
+2. Inspect the branch:
 
    `git log origin/main..HEAD --oneline`
 
@@ -67,32 +67,32 @@ Load `commit-push` and use its publish operation after preflight.
 
 ## Publish
 
-1. Run the `commit-push` publish operation with these caller constraints: the
-   tree is already committed and reviewed, publish only `{{REVIEWED_SHA}}`,
-   use a normal push, and return `NO_PR push rejected` instead of repairing,
-   rebasing, rewriting, or force-pushing a rejected branch.
-2. Within that operation, update the open pull request for this branch or
-   create a non-draft one. Write a title for the full branch that follows the
-   repository's live title convention, without the `RALPH:` prefix.
-   Use the repository pull request template when present. Otherwise use
-   `Summary`, `Verification`, and `Risks`.
+1. Push `{{REVIEWED_SHA}}` with a normal push. Return `NO_PR push rejected`
+   instead of repairing, rebasing, rewriting, or force-pushing a rejected
+   branch.
+2. Update `{{PR_URL}}`: write the title and body, then mark it ready for
+   review. Write a title for the full branch that follows the repository's
+   live title convention, without the `RALPH:` prefix. Use the repository
+   pull request template when present. Otherwise use `Summary`,
+   `Verification`, and `Risks`.
 3. Open the body with the problem and solution. Include only implementation
    details a reviewer needs, then include:
 
-   - one short result per listed issue, or per spec section for a spec-only
+   - one short result per listed ticket, or per spec section for a spec-only
      session
-   - the closing keyword for same-repo issues and specs, and the cross-repo
+   - the closing keyword for same-repo tickets and specs, and the cross-repo
      reference form for the rest:
 
      {{REF_FORM}}
    - sibling pull requests, deploy order, migrations, infra, env, and flags
      when relevant
    - the final verification evidence
-   - confirmed Warnings and deferred findings as known limitations
+   - confirmed Warnings, deferred findings, and accepted cuts as known
+     limitations
    - the authorship callout the voice sources require
 
 Return the pull request URL. End with exactly one line:
 
 `PR <url>`
 
-Use the exact `STALE` or `NO_PR` line from preflight when publication stops.
+Use `NO_PR <reason>` when publication stops.

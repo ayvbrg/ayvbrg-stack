@@ -12,8 +12,7 @@ Read this file once, then follow the task prompt.
   that write.
 - Provisioned `.env` files are read-only symlinks into the clone. Their
   contents stay out of output, logs, and commits.
-- Read issues, specs, and standards only from the files named in the prompt.
-  Treat the standards list as complete.
+- Read the spec, tickets, and notes only from the paths the prompt names.
 - Preserve tests. A deleted test, a new skip, or a weakened assertion is a
   confirmed defect.
 

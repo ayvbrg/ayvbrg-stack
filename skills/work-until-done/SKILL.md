@@ -6,121 +6,80 @@ disable-model-invocation: true
 
 # Work until done
 
-Give this skill a spec, a set of issues, or the tracker queue. It plans scopes,
-implements each scope in its own worktree, merges gated work, reviews each
-finished repo once, and publishes.
+You have been given a spec and its tickets. The tickets are a **task graph** with
+blocking relationships, so there is always a **frontier** of tickets ready to
+grab. The goal is a ready pull request per affected repo that implements the
+whole graph.
 
-Done is a verified, non-draft pull request for every affected repo, with each
-issue linked to its pull request. A root without a remote host stops at the
-integration branch and completion report. The human owns the merge.
+Communicate with subagents through **context pointers**: the spec, tickets,
+research notes, and previous commits. Do not paste bodies they can read.
 
-Read [config.md](config.md) before step 1. It records the tracker, labels,
-standards, and verification commands in the `STATE.md` Config block. Later
-steps use that block as their source of truth.
+When the same defect class keeps showing up across tickets, edit the generating
+prompt (`implement.md` or `RULES.md`) before dispatching more implementers.
+Fix the process, not each instance by hand.
 
-## Inputs
+## Roles
 
-- Issue refs or URLs. Each becomes one scope per repo it touches.
-- A spec file path or URL. The planner splits it into scopes with their own
-  acceptance criteria. No tracker claims are made.
-- Nothing. Query the queue from the Config block. Confirm the selected issues
-  with the user before claiming them.
+Read each prompt immediately before use and replace every placeholder. Pick
+models per `~/.agents/skills/MODELS.md`: implementers and the fixer use
+precision, the two adversarial reviewers use judgment and prose, the
+over-engineering reviewer uses judgment, and PR writing uses prose. A user
+prompt that names a provider for a role ("implement with codex") sends that
+role through the provider's CLI skill with the substituted prompt as its brief.
 
-## Non-negotiables
+| Role | Prompt | Writes | Accepted result |
+| --- | --- | --- | --- |
+| Implement one ticket | [implement.md](prompts/implement.md) | its ticket worktree | `CANDIDATE <sha>` or `NO_CANDIDATE` |
+| Merge one ticket | [merge.md](prompts/merge.md) | the session worktree | `MERGED <sha>` or `NO_MERGE <reason>` |
+| Adversarial review | [review.md](prompts/review.md) | nothing | `APPROVED <sha>` or `REQUEST_CHANGES <sha>` |
+| Over-engineering review | [simplify.md](prompts/simplify.md) | nothing | cut list ending in `net:` or `Lean already. Ship.` |
+| Fix confirmed findings | [fix.md](prompts/fix.md) | the session worktree | `CANDIDATE <sha>` or `NO_CANDIDATE` |
+| Mark PR ready | [pr.md](prompts/pr.md) | the draft PR | `PR <url>` or `NO_PR <reason>` |
 
-- One session uses one kebab-case slug and `.workspaces/<slug>/STATE.md`.
-- Each affected repo gets `sess/<slug>`. Each scope gets
-  `sess/<slug>-<scope-id>`. Scope branches stay local.
-- Every edit lands in a session worktree under `.workspaces/<slug>/`. The
-  checkout those worktrees anchor to stays untouched. Provisioned env links are
-  read-only.
-- One writer owns each worktree. Independent worktrees run in parallel;
-  dependencies and shared writes serialize.
-- The orchestrator owns claims, state, provisioning, gates, triage, merges,
-  publication, and the final report.
-- Every session commit subject is `RALPH: <type>(<scope>): <summary>` within
-  72 characters. Pull request titles omit the prefix.
-- Preserve commits that predate the session. Use `--force-with-lease` only for
-  a deliberate rewrite of session commits.
-- Keep secrets out of output, logs, state, the tracker, commits, and reports.
-- Use the tracker commands, label strings, closing keyword, and cross-repo
-  reference form recorded in the Config block.
-- Hold the claim label on a tracker issue until its pull request merges. A
-  session abandoned before publication releases it and leaves one attributed
-  explanation.
-- Delegates read the materialised issue, spec, standards, and diff files under
-  `.workspaces/<slug>/inputs/`. Only the planner receives pasted bodies.
-- Finish at pull requests ready for human review. Watching checks, merging,
-  and babysitting belong to a human.
+Create a scratch directory for every dispatch and render it into `{{SCRATCH}}`.
+A returned summary is a claim: verify the SHA, clean tree, and checks before
+advancing. Accept a return only when that exact scratch directory no longer
+exists.
 
-## Autonomy
+## Steps
 
-Proceed without asking on reversible, in-scope work. Claim the confirmed issue
-set, create worktrees and branches, run checks, merge gated scopes, push
-integration branches, open ready pull requests, and write the comments this
-workflow requires.
+1. Read the spec and tickets. Read enough to understand the task graph and
+   which repos each ticket touches. A root with sibling clones is multi-repo;
+   each ticket names its repo.
 
-Pause only for:
+2. (optional) Dispatch an exploration subagent for codebase or docs legwork the
+   tickets need. It saves markdown notes to a directory outside every repo
+   (`mktemp -d`), readable by every later subagent. Implementers focus on
+   implementation.
 
-- confirmation of an issue set selected from the queue
-- an existing pull request or claim label on a planned issue
-- a product or preference decision that code, docs, or a safe probe cannot
-  settle
-- an irreversible action or authority outside the request
+3. Pick a kebab-case session slug. Per affected repo, create `sess/<slug>` with
+   a session worktree under `.workspaces/<slug>/`, symlink gitignored `.env`
+   files from the clone into it, and open a draft PR marked as closing the
+   spec issue and that repo's tickets.
 
-One fixer rule covers the whole session. A failing gate gets one fixer pass.
-A second failing gate on the same scope or repo marks it `blocked` with its
-evidence, and the session continues with the rest. Retry a transient runtime
-failure. Record a persistent failure as a blocker with its evidence. "Do not
-stop" extends persistence toward the same done predicate. Deployments, pull
-request merges, deletions, and babysitting still require separate authority.
+4. Dispatch one implementer per frontier ticket, each in its own worktree under
+   `.workspaces/<slug>/` on its own branch, in the background for maximum
+   concurrency. Symlink the same `.env` files into each ticket worktree.
 
-## Subagents
+5. When an implementer finishes, dispatch a merger to merge its branch into
+   that repo's PR branch and run the repo's checks there. Then remove the
+   ticket worktree and branch.
 
-Every role runs as a fresh subagent of the current harness. A user prompt that
-names a provider or model for a role ("implement with codex", "review with
-opus") sends that role through the provider's CLI skill (`codex-cli`,
-`claude-code-cli`, `opencode-cli`, or `cursor-sdk`) with the substituted role
-prompt as its brief. A named implementer provider then owns every product edit in the
-session, including fixes and conflict resolution.
+6. A merge that unblocks tickets moves the frontier. Dispatch new implementers
+   immediately.
 
-Pick each role's model per `~/.agents/skills/MODELS.md`: planning and review use
-judgment, implementation and fixes use precision, and pull-request writing uses
-prose.
+7. When every ticket is merged, run one review pass per repo on the session
+   worktree: two adversarial reviewers in parallel (`review.md`, judgment and
+   prose models) plus one over-engineering reviewer (`simplify.md`). Triage
+   all three reports yourself. Dispatch one fixer with every confirmed finding
+   and every accepted cut, then re-run the repo's checks. No second review
+   pass.
 
-Read the role prompt immediately before use and replace every placeholder.
-Each prompt points at `prompts/RULES.md`, which carries the write boundary,
-commit shape, context rules, and scratch-artifact lifecycle for each task. Run
-independent scopes in parallel, up to 4 at once unless the user sets another
-cap.
+8. Dispatch `pr.md` to write each PR body and mark it ready. The human owns the
+   merge.
 
-| Route                    | Prompt                                   | Writes                           | Accepted result                                 |
-| ------------------------ | ---------------------------------------- | -------------------------------- | ----------------------------------------------- |
-| Plan the session         | [plan.md](prompts/plan.md)               | nothing                          | scope table and final slug                      |
-| Implement one scope      | [implement.md](prompts/implement.md)     | its scope worktree               | `CANDIDATE <sha>` or `NO_CANDIDATE`             |
-| Review one finished repo | [review.md](prompts/review.md)           | nothing                          | `APPROVED <sha>` or `REQUEST_CHANGES <sha>`     |
-| Fix confirmed findings   | [fix.md](prompts/fix.md)                 | the named worktree               | `CANDIDATE <sha>` or `NO_CANDIDATE`             |
-| Publish one repo         | [pr.md](prompts/pr.md)                   | integration branch and its PR    | `PR <url>`, `STALE <sha>`, or `NO_PR <reason>` |
+9. Session worktrees and PR branches stay for local test runs. Ticket
+   worktrees and branches are already gone.
 
-A returned summary is a claim. Verify the SHA, clean tree, checks, and
-published artifact before advancing. Create a scratch directory for every
-dispatch and render it into `{{SCRATCH}}`. Accept a return only when that exact
-directory no longer exists and `git status --porcelain` shows nothing beyond
-the candidate commits. Record every dispatch and return in `STATE.md` before
-the next transition consumes it.
-
-## Playbooks
-
-At each phase, read its playbook in full before acting. Load only the current
-playbook. Follow its steps and completion criteria as written.
-
-| Steps                       | Playbook                                       | Complete when                                               |
-| --------------------------- | ---------------------------------------------- | ----------------------------------------------------------- |
-| 0: resolve config           | [config.md](config.md)                         | The Config block is in `STATE.md`                           |
-| 1-2: plan, provision        | [start-session.md](playbooks/start-session.md) | Scopes are planned, claims are live, worktrees are ready    |
-| 3-5: implement, gate, merge | [build.md](playbooks/build.md)                 | Every scope is merged or blocked                            |
-| 6: review each repo         | [review.md](playbooks/review.md)               | Every repo is reviewed or blocked                           |
-| 7-8: publish, finish        | [open-prs.md](playbooks/open-prs.md)           | Every affected repo has a ready PR or a recorded reason     |
-
-On resume, read `STATE.md`, then use the router in `start-session.md` to open
-the playbook for the first incomplete step. Completed mutations stay complete.
+**Reply.** Pull request URLs, findings fixed and deferred, and any blocked
+ticket with its evidence.

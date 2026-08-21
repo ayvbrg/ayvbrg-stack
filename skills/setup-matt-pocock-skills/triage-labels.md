@@ -14,6 +14,6 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
-The last two are the **queue** and the **lock**, used by `/work-until-done`. `ready-for-agent` judges an issue — it is specified well enough that an agent *could* work it. `ready-to-implement` decides the work: start it now. Only the second one pools, so a well-written issue is never implemented merely for being well written. `agent-working` is added beside the queue label when a session claims an issue and removed if the session ends without a pull request; queue queries exclude it, so two sessions never claim the same issue.
+The last two are the **queue** and the **lock** for human-driven issue pools. `ready-for-agent` judges an issue — it is specified well enough that an agent *could* work it. `ready-to-implement` decides the work: start it now. Only the second one pools, so a well-written issue is never implemented merely for being well written. `agent-working` marks that a session holds the issue; queue queries exclude it so two sessions never claim the same one. `/work-until-done` takes a named spec and its tickets rather than claiming from this queue.
 
 Edit the right-hand column to match whatever vocabulary you actually use.

@@ -135,9 +135,9 @@ A large effort with no matching playbook routes to [`/figure-it-out`](skills/fig
 
 ## Work until done
 
-[`/work-until-done`](skills/work-until-done/SKILL.md) takes a spec, a set of issues, or the tracker queue and works it to a verified, non-draft pull request per affected repo. Publication ends the session. The pull request goes to you.
+[`/work-until-done`](skills/work-until-done/SKILL.md) takes a spec and its tickets and works the task graph to a ready pull request per affected repo. Publication ends the session. The pull request goes to you.
 
-This is the skill for going to bed, leaving a queue, or saying "trust it when I'm back". The [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) playbook is the handoff into it from `/ayvbrg-mode`. Type the skill yourself.
+This is the skill for going to bed or saying "trust it when I'm back". The [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) playbook is the handoff into it from `/ayvbrg-mode`. Type the skill yourself.
 
 ```
 /work-until-done
@@ -146,13 +146,11 @@ This is the skill for going to bed, leaving a queue, or saying "trust it when I'
 /work-until-done #123, implement with codex
 ```
 
-Each scope gets its own worktree and implementer; independent scopes run in parallel. Every candidate passes the gate (pinned checks, acceptance criteria, no weakened tests) before it merges. Each finished repo gets one review by two independent reviewers, one fixer pass, and the gate again. A root with no remote stops at the integration branch.
+Tickets are a task graph. Each frontier ticket gets its own worktree and implementer; a merger folds it into the draft PR branch and runs the repo's checks. When every ticket is merged, one review pass runs two adversarial reviewers plus an over-engineering reviewer, then one fixer. Session worktrees stay for local tests.
 
-Done is one ready pull request per affected repo, issues linked back. Watching checks, merging, and babysitting stay with you.
+Done is one ready pull request per affected repo, tickets linked back. Watching checks, merging, and babysitting stay with you.
 
-Resume by typing it again in a workspace that already has `.workspaces/<slug>/STATE.md`. Completed mutations stay complete.
-
-Config and phases live in the skill. [`config.md`](skills/work-until-done/config.md) resolves the tracker, labels, and gate commands into `STATE.md`. The [playbook table](skills/work-until-done/SKILL.md) names each phase and what "complete" means.
+The steps and role prompts live in the skill.
 
 ## Skills
 
@@ -229,7 +227,7 @@ Config and phases live in the skill. [`config.md`](skills/work-until-done/config
 | [`/wayfinder`](skills/wayfinder/SKILL.md) | Work larger than one session, mapped as decision tickets on the issue tracker. |
 | [`/why`](skills/why/SKILL.md) | Why it was built this way. Queries source control, trackers, docs, chat, and telemetry. |
 | [`/wizard`](skills/wizard/SKILL.md) | Steps only a human can perform. Credentials, dashboards, one-off migrations. |
-| [`/work-until-done`](skills/work-until-done/SKILL.md) | Implement a spec or issues to one ready pull request per affected repo. User-invoked. |
+| [`/work-until-done`](skills/work-until-done/SKILL.md) | Implement a spec and its tickets to one ready pull request per affected repo. User-invoked. |
 | [`/workflow-from-chats`](skills/workflow-from-chats/SKILL.md) | Extract durable working preferences from recent chats. User-invoked. |
 | [`/writing-clearly-and-concisely`](skills/writing-clearly-and-concisely/SKILL.md) | Prose a human will read. Strunk on docs, commits, errors, and UI copy. |
 | [`/writing-for-agents`](skills/writing-for-agents/SKILL.md) | A skill, an AGENTS.md, or any document an agent consumes. |
@@ -239,7 +237,7 @@ Config and phases live in the skill. [`config.md`](skills/work-until-done/config
 
 ### Examples
 
-Type [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) for a task. Type [`/work-until-done`](skills/work-until-done/SKILL.md) for a spec, issues, or the queue. A few other skills you reach for directly.
+Type [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) for a task. Type [`/work-until-done`](skills/work-until-done/SKILL.md) for a spec and its tickets. A few other skills you reach for directly.
 
 <details>
 <summary>All the examples</summary>

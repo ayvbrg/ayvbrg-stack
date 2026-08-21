@@ -4,33 +4,39 @@ Placeholders:
   {{SCRATCH}}        Absolute path of an empty directory the orchestrator
                      created with mktemp -d outside every worktree
   {{REPO}}           Repository name
-  {{WORKTREE_PATH}}  Absolute path to the read-only integration worktree
-  {{SCOPES}}         Every scope merged into this repo: ref, title, and the
-                     absolute path of its inputs file and parent spec
+  {{WORKTREE_PATH}}  Absolute path to the read-only session worktree
+  {{TICKETS}}        Every ticket merged into this repo: ref, title, and path
+                     or URL of the ticket and parent spec
   {{BASE}}           Full origin/main SHA the branch was reviewed against
-  {{CANDIDATE}}      Full integration HEAD SHA
-  {{DIFF_PATH}}      Absolute path of the patch for {{BASE}}..{{CANDIDATE}}
-  {{STANDARDS}}      Absolute path of inputs/standards.md, or "none"
-  {{SIBLING_REPOS}}  Other repos in this session with their integration
-                     worktree paths and HEAD SHAs, or "none"
+  {{CANDIDATE}}      Full session HEAD SHA
+  {{DIFF_PATH}}      Absolute path of the patch for {{BASE}}..{{CANDIDATE}}, or
+                     "none" (compute the three-dot diff yourself)
+  {{STANDARDS}}      Absolute paths of this repo's coding standards docs, or
+                     "none"
+  {{NOTES}}          Absolute path of the shared exploration notes directory,
+                     or "none"
+  {{SIBLING_REPOS}}  Other repos in this session with their session worktree
+                     paths and HEAD SHAs, or "none"
 -->
 
 Review the integrated branch in `{{WORKTREE_PATH}}`. Read `{{RULES}}` first.
 Keep every worktree read-only; the commits section of the rules does not apply
 to you.
 
-Produce a verdict on this branch.
+Your only job: exhaustively find bugs and reasons this code does not work. You
+do not implement. You do not approve by default.
 
 Repository: `{{REPO}}`
 Base: `{{BASE}}`
 Candidate: `{{CANDIDATE}}`
 Diff under review: `{{DIFF_PATH}}`
+Exploration notes: `{{NOTES}}`
 
-Scopes in this branch:
+Tickets in this branch:
 
-{{SCOPES}}
+{{TICKETS}}
 
-Standards list:
+Standards:
 
 {{STANDARDS}}
 
@@ -40,9 +46,9 @@ Sibling repos:
 
 ## Review
 
-Load `code-review`. Its fixed point is `{{BASE}}`, its spec is the scopes above,
-and its standards sources are the standards list, so skip its discovery steps.
-Run both axes in this context.
+Load `code-review`. Its fixed point is `{{BASE}}`, its spec is the tickets
+above, and its standards sources are the standards list, so skip its discovery
+steps. Run both axes in this context.
 
 1. Confirm the worktree is clean and HEAD equals `{{CANDIDATE}}`. Inspect:
 
@@ -50,12 +56,13 @@ Run both axes in this context.
 
    `git -C {{WORKTREE_PATH}} diff --stat {{BASE}}..{{CANDIDATE}}`
 
-   Then read `{{DIFF_PATH}}` by file or range.
+   Then read `{{DIFF_PATH}}` by file or range, or compute the three-dot diff
+   when the path is `none`.
 
-2. Read every file in the standards list. Each one is authoritative for this
+2. Read every standards file listed above. Each one is authoritative for this
    repo and overrides the smell baseline wherever they disagree. Read the
-   scopes and parent specs from their inputs files. Scopes set what must be
-   true; specs supply context unless a scope assigns a requirement to them.
+   tickets and parent specs from the paths above. Tickets set what must be
+   true; specs supply context unless a ticket assigns a requirement to them.
 3. Trace each changed cause through its callers, persisted forms, external
    boundaries, and tests. Inspect a sibling repo when this branch changes one
    side of a contract it holds the other side of. Use the base revision to
@@ -65,8 +72,10 @@ Run both axes in this context.
    defect already present at `{{BASE}}` without a changed cause belongs to its
    own ticket. Merge another example of the same failure chain into its
    existing finding.
-5. Map every acceptance criterion in the scopes to changed code. An unmet
+5. Map every acceptance criterion in the tickets to changed code. An unmet
    criterion is a Spec-axis finding.
+6. A paragraph-long comment justifying a workaround means the code is wrong.
+   Report it as a finding; the fixer edits the code, not the comment.
 
 ## Output
 
