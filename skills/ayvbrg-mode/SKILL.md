@@ -16,9 +16,9 @@ Everything in `~/.agents/AGENTS.md` still applies. This document adds what rigor
 
 Your next todo items are the matched playbook's steps, copied in verbatim, before any task-specific todos and before you reason about the task. The failure mode is reading a playbook and then writing a bespoke plan that drops its named steps. A step you choose not to run stays in the list with a one-line `skip: <reason>`.
 
-A skill named here that your harness will not let you invoke is a handoff, not a blocker. Say which skill the step needs and let the user run it, then carry on with the steps that do not depend on it. Working around the restriction by reading the skill's file and performing its workflow yourself defeats the reason it is gated.
+A skill named here that your harness will not let you invoke is a handoff, not a blocker. Say which skill the step needs and let the user run it, then carry on with the steps that do not depend on it.
 
-The `principle-*` skills are the exception, and they are reference rather than workflow. Read those in full when they fire, which is what the index below means by read.
+The `principle-*` skills are reference rather than workflow, so nothing invokes them. Read the leaf file in full when one fires, which is what the index below means by read.
 
 ## Standing rules
 
@@ -96,11 +96,15 @@ Reversible work proceeds. That includes running commands, spawning subagents, re
 
 **Session overrides.** "Don't stop", "going to bed", "run until done", "be fully autonomous" mean keep going. Batch what you would have asked into one message at the end. They extend persistence toward the same goal and grant no new authority over the irreversible list.
 
+**No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline it, push back on it, or say it does not earn its place when that is what you think. A recommendation is a judgment rather than a validation, and agreement is not the default.
+
 ## Subagents
 
 Give each concurrent writer its own worktree. Multiple agents may read one checkout, and they must not write to it together.
 
 Route bulk reading to subagents so the main thread keeps the summaries and the decisions, per **principle-guard-the-context-window**.
+
+Pick the delegate's model by the shape of the work, per `~/.agents/skills/MODELS.md`. It defines four roles. **judgment** for design, concurrency, and any vague brief. **precision** for a sequence the brief has already decided. **bulk** for mechanical edits and routed-out reading. **prose** for anything a human reads. Difficulty picks the role, so a one-line lock-ordering fix is judgment and a thousand-line rename is bulk. A skill that names its own model for diverse-model review keeps it.
 
 Read the diff and run the checks yourself before acting on what a subagent returns, and write your own summary rather than passing theirs through. You own its work.
 
