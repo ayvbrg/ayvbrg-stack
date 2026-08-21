@@ -2,11 +2,14 @@
 Placeholders:
   {{REPO}}               Repository name
   {{WORKTREE_PATH}}      Absolute path to the read-only candidate worktree
-  {{ISSUES}}             Governing issue refs, titles, URLs, and parent specs
+  {{ISSUES}}             Governing issue refs, titles, URLs, and the absolute
+                         path of each inputs/issue-<n>.md and spec-<n>.md
   {{BASE}}               Full base SHA
   {{CANDIDATE}}          Full candidate SHA
-  {{STANDARDS}}          Absolute paths from the Config block's standards row,
-                         or "none"
+  {{PREVIOUS_CANDIDATE}} Full SHA the last completed round reviewed, or
+                         "none" for a full round
+  {{DIFF_PATH}}          Absolute path of the patch this round reviews
+  {{STANDARDS}}          Absolute path of inputs/standards.md, or "none"
   {{RELATED_CANDIDATES}} Related repo, worktree, base, and candidate SHAs from
                          the same issue or dependency, or "none"
   {{REVIEW_HISTORY}}     Completed review ledger for this scope, including
@@ -22,12 +25,14 @@ state, and publication to the orchestrator.
 Repository: `{{REPO}}`
 Base: `{{BASE}}`
 Candidate: `{{CANDIDATE}}`
+Previous candidate: `{{PREVIOUS_CANDIDATE}}`
+Diff under review: `{{DIFF_PATH}}`
 
 Governing issues and parent specs:
 
 {{ISSUES}}
 
-Standards sources:
+Standards list:
 
 {{STANDARDS}}
 
@@ -50,13 +55,22 @@ Perform both axes in this one run and keep all fan-out with the orchestrator.
 
    `git -C {{WORKTREE_PATH}} log --oneline {{BASE}}..{{CANDIDATE}}`
 
-   `git -C {{WORKTREE_PATH}} diff --no-ext-diff {{BASE}}..{{CANDIDATE}}`
+   `git -C {{WORKTREE_PATH}} diff --stat {{BASE}}..{{CANDIDATE}}`
 
-2. Read every standards source listed above. Each one is authoritative for this
-   repo and overrides the smell baseline wherever they disagree. A signpost is
-   read through to what it points at. Read the governing issues and parent
-   specs. Issues set scope; specs supply context unless the issue delegates a
-   requirement to them.
+   Then read `{{DIFF_PATH}}`, by file or range, not in one dump. When the
+   previous candidate is `none`, that patch is the whole candidate. Otherwise
+   it is only what changed since the last round: review that delta in full,
+   check every open or historical Critical in the ledger against the
+   candidate, and read unchanged candidate code only where the delta calls
+   into it. Do not re-review the rest of the candidate; an earlier round
+   already did.
+
+2. Read every file named in the standards list. Each one is authoritative for
+   this repo and overrides the smell baseline wherever they disagree. The list
+   is closed: the orchestrator already followed its signposts, so read nothing
+   further from docs. Read the governing issues and parent specs from their
+   inputs files, not from the tracker. Issues set scope; specs supply context
+   unless the issue delegates a requirement to them.
 3. Trace each changed cause through its callers, persisted forms, external
    boundaries, and tests. Inspect related candidates when they change another
    side of the same contract. Use the base revision to distinguish a candidate
@@ -78,6 +92,17 @@ review; leave `STATE.md` and sibling-agent output unread.
 
 Use read-only commands and probes. A command that may edit tracked files or
 shared generated state belongs to the orchestrator.
+
+## Context rules
+
+Every byte a command prints stays in your context for the rest of the run.
+
+- Read by range: `sed -n 'a,bp' <file>` or `rg -n -C3 <pattern> <path>`. Never
+  `cat`, `nl -ba`, or otherwise print a whole file.
+- `git diff --stat` first, then `git diff -- <file>` for the files you need.
+- Run a test or probe synchronously with its output redirected to a file, then
+  `tail` or `rg` that file. Never poll a background process.
+- Read each input once and keep notes. Do not re-read a file to remember it.
 
 ## Output
 

@@ -75,8 +75,9 @@ ask the user to confirm the set. The tracker doc owns the query's exact form,
 including whatever filter syntax its CLI requires.
 
 Read each issue and its comments, parent spec, affected repo instructions, and
-relevant decision records. Keep issue and spec URLs for subagents. Give
-implementation and review agents links, not pasted issue bodies.
+relevant decision records. Keep issue and spec URLs for subagents. Step 2
+materialises each issue and spec once under `inputs/`; implementation and
+review agents read those files, not the tracker and not pasted bodies.
 
 Run `../prompts/plan.md` through the selected delegation preset with all issue
 bodies.
@@ -133,8 +134,24 @@ Run each repo's pinned `install` and `verify` commands from the Config block
 with the worktree as cwd, and record that they pass there. Where a task runner
 only works from the root, the block already holds the raw command it wraps.
 
+##### Session inputs
+
+Delegates re-fetched the same five issues 205 times in one session. Write
+every shared input once to `.workspaces/<slug>/inputs/` and hand delegates
+the paths:
+
+- `issue-<n>.md`: ref, title, URL, labels, body, and every comment, from the
+  tracker. Refresh a file only when the orchestrator learns the issue changed,
+  and note the refresh in `STATE.md`.
+- `spec-<n>.md`: each distinct parent spec, same shape.
+- `standards.md`: the Config block's `standards` row as absolute paths, with
+  every signpost already followed and its targets listed. This list is closed.
+  A delegate reads these files and nothing further from docs.
+- `diff-<repo>-<from7>..<to7>.patch`: written per review round by step 5.
+
 Complete step 2 when every integration worktree has its recorded branch and
-SHA, valid env links, dependencies, and runnable verification commands.
+SHA, valid env links, dependencies, and runnable verification commands, and
+`inputs/` holds every issue, spec, and the standards list.
 
 **Complete when:** claimed issues, delegation preset, model policy, integration
 worktrees, and pinned verification commands are recorded in `STATE.md`.

@@ -12,6 +12,6 @@
 
 Working through an existing map is the other half. Load the map rather than every ticket body, claim the ticket before touching it, resolve it with the skills its notes name, post the answer as a resolution comment, close it, and append the pointer to Decisions-so-far. Graduate the fog the answer made specifiable, and rule out of scope anything that turns out to sit past the destination.
 
-Once the map's frontier is sharp enough to build from, the tickets go to **Spec and tickets** or straight to **Autonomous run**.
+Once the map's frontier is sharp enough to build from, the tickets go to **Spec and tickets**, and each ticket ready to build goes to **Feature**.
 
 **Reply:** the destination, the map link, what is on the frontier now, what is still fog, and what the research tickets came back with.

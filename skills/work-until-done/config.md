@@ -19,6 +19,7 @@ value into the block only when no document states it.
 | Row             | Resolution                                                                                                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `mode`          | `fast` when the invocation passed it; otherwise `reviewed`                                                                                                                                       |
+| `fixer_cap`     | Ordinary fixer passes per scope in the reviewed lane. An integer the user stated before the session, otherwise `2`. Never a word                                                                  |
 | `root`          | Absolute path of the invocation directory                                                                                                                                                        |
 | `root_kind`     | `single-repo` when `root` is a Git repo; `multi-repo` when it is not and holds sibling clones                                                                                                    |
 | `repos`         | The repos `tracker` names → `single-repo`: the one repo; `multi-repo`: every sibling clone under `root`. Absolute paths. Step 1 narrows this to the affected set                                 |
@@ -37,8 +38,10 @@ A tracker doc that names the repos carrying issues wins over sibling discovery,
 which would otherwise pull in clones that host no queue.
 
 `standards` uses the discovery in `code-review` step 3, so the reviewers and the
-config never diverge on what this repo documents. A signpost counts as
-resolved: reading it reaches whatever it points at.
+config never diverge on what this repo documents. Follow every signpost here,
+once, and record the files it reaches as well. Step 2 writes the result to
+`inputs/standards.md` as a closed list, so no delegate crawls the docs tree
+again.
 
 #### Verification commands
 

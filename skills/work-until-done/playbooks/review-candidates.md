@@ -18,18 +18,30 @@ sources, and those sources own severity, evidence, and disposition. This skill
 adds one gate: only a confirmed Critical blocks a candidate. Record confirmed
 Warnings in state and carry them into the pull request body.
 
+Rounds come in two kinds. A **full** round reviews `<base>..<candidate>`. A
+**delta** round reviews `<previous-candidate>..<candidate>`, where the previous
+candidate is the SHA the last completed round reviewed, and uses the ledger
+for everything older. Round 1 is full. Every later round is delta. A delta
+round that confirms no Critical does not approve: it triggers one full round
+against the same SHA, and that full round's verdict stands. Fixers change a
+few hundred lines of a multi-thousand-line candidate, so re-reading the whole
+candidate every round is where reviewer tokens went.
+
 Each round runs against the current candidate SHA:
 
 1. Confirm the worktree HEAD is the candidate SHA and the tree is clean. Record
    the full base and candidate SHAs and
-   `git diff --shortstat <base>..<candidate>`.
+   `git diff --shortstat <base>..<candidate>`. Write the diff the round
+   reviews to `.workspaces/<slug>/inputs/diff-<repo>-<from7>..<to7>.patch`
+   with `git diff --no-ext-diff <from>..<to>`, where `<from>` is the base for a
+   full round and the previous candidate for a delta round.
 2. Dispatch two fresh reviewers with `../prompts/review.md`. Give each the
-   read-only worktree path, the Config block's standards sources, governing
-   issues and parent specs, related candidate paths and SHAs from the same
-   issue or dependency, and the review ledger through the last completed
-   round. Withhold the implementer's report, plan,
-   current-round sibling report, and verification evidence. Accept a verdict
-   only when it names the candidate SHA.
+   read-only worktree path, the inputs paths for standards, governing issues,
+   and parent specs, the patch path from step 1, the previous candidate SHA or
+   `none`, related candidate paths and SHAs from the same issue or dependency,
+   and the review ledger through the last completed round. Withhold the
+   implementer's report, plan, current-round sibling report, and verification
+   evidence. Accept a verdict only when it names the candidate SHA.
 3. Triage both reports yourself. Settle provenance first with
    `git diff <base>..<candidate> -- <file>`. A finding starts at a changed cause
    and ends at a wrong outcome. Unchanged code may prove its trigger or impact;
@@ -44,8 +56,8 @@ Each round runs against the current candidate SHA:
 5. Add the round to the convergence table with Critical count, Warning count,
    and shortstat.
 
-A round with no confirmed Critical approves the scope. Every round gets two
-fresh reviewers against the new diff.
+A full round with no confirmed Critical approves the scope. Every round gets
+two fresh reviewers against its diff.
 
 #### Convergence
 
@@ -58,9 +70,15 @@ when either condition holds across two successive fix-review transitions:
 
 Stop fixing and split the residue.
 
-A scope gets four ordinary fixer passes across gates and reviews. After the
-fourth fix, run its gate and, if the gate passes, one last review. A blocking
-result sends the scope to residue splitting. Only the user may raise the cap.
+A scope gets `fixer_cap` ordinary fixer passes across gates and reviews; the
+Config block records it, default two. After the last pass, run its gate and,
+if the gate passes, one last review. A blocking result sends the scope to
+residue splitting. Only the user may raise the cap, only to a stated integer,
+and only before step 3. "Unlimited", "until clean", and "only Critical gates"
+are not values: the session that ran on them spent 29 review rounds on five
+issues, with three scopes holding a flat Critical count for three or more
+rounds. Ask for the number, record it, and stop at it. The convergence rule
+above is not overridable.
 
 #### Split the residue
 

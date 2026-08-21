@@ -16,6 +16,6 @@ Deletion is the one thing here you cannot undo. The rule is inventory first, cla
 6. Say what the deletion cost. A session's work removed is a real loss even when the user asked for it, so name the branches that carried commits and where those commits landed.
 7. Verify the reclaim. Re-run the inventory and report what remains and why.
 
-Cleanup after a `work-until-done` session releases the claim labels too, and a session abandoned before publication leaves one attributed explanation on each issue.
+A session that claimed tracker issues releases those claim labels as part of cleanup, and one abandoned before publication leaves one attributed explanation on each issue.
 
 **Reply:** what you removed, what you kept and why, the space reclaimed, and anything you could not classify.

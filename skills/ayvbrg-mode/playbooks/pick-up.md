@@ -10,7 +10,7 @@ The handoff is a claim about the world, not the world. Half the time the tree ha
 4. Re-run the gate before you add anything. You need to know whether you inherited a green tree or a broken one, because otherwise the first failure you see will look like yours.
 5. Preserve uncommitted work and inspect it as a possible unfinished fix before you check out anything over it.
 6. Route the remaining work to its own playbook. Picking up is the entry, not the plan.
-7. When the work is a `work-until-done` session, resume through that skill rather than around it. `STATE.md` carries the recorded mode and the claims, and a resume that ignores it can silently downgrade what a candidate passed through.
+7. A session state file describing a workflow you did not start belongs to whoever started it. Report the branch, the claims, and the recorded state, and leave the resume to them rather than reconstructing the workflow from its files.
 8. When the previous agent's decisions look wrong, say so with the evidence and pick a direction. Inheriting a bad decision silently is how it survives to production.
 
 **Reply:** what you inherited, what the document got wrong about the current state, the gate result before your changes, and where you are taking it.

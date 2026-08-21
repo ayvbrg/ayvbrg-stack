@@ -4,14 +4,15 @@ Placeholders:
                       "babysit fix pass"
   {{REVIEW_SCOPE}}    "issue candidate", "integrated repo session", or
                       "open pull request"
-  {{ISSUES}}          Governing issue refs, titles, URLs, and parent spec URLs
+  {{ISSUES}}          Governing issue refs, titles, URLs, and the absolute
+                      path of each inputs/issue-<n>.md and spec-<n>.md
   {{REPO}}            Repository name
   {{WORKTREE_PATH}}   Absolute path to the writable worktree
   {{BRANCH}}          Branch to commit on
   {{CANDIDATE}}       Full candidate SHA that received the findings
   {{FINDINGS}}        Confirmed findings with evidence and reproducers
   {{VERIFY_COMMANDS}} Commands to run with cwd={{WORKTREE_PATH}}
-  {{STANDARDS}}       Absolute paths from the Config block's standards row
+  {{STANDARDS}}       Absolute path of inputs/standards.md
   {{SESSION_NOTES}}   Rules learned from earlier candidates, or "none"
   {{COMMIT_PREFIX}}   Commit subject prefix from the Config block
 -->
@@ -30,7 +31,7 @@ Governing issues:
 
 {{ISSUES}}
 
-Standards sources:
+Standards list:
 
 {{STANDARDS}}
 
@@ -44,11 +45,13 @@ Rules learned from earlier candidates:
 
 ## Fix
 
-1. Read the listed issues and the code each finding names. A reviewer report is
-   a claim. Confirm it against the real code path before editing. Mark a claim
-   that dissolves as refuted and give the evidence.
-2. Read every standards source listed above. A signpost is read through to
-   what it points at.
+1. Read the listed issues from their inputs files, not the tracker, and the
+   code each finding names. A reviewer report is a claim. Confirm it against
+   the real code path before editing. Mark a claim that dissolves as refuted
+   and give the evidence.
+2. Read every file named in the standards list. The list is closed: the
+   orchestrator already followed its signposts, so read nothing further from
+   docs.
 3. For a `scope reduction`, remove the listed residue and restore base
    behavior, then continue at step 7. Add no replacement design. Report any
    residue that cannot be removed without breaking the verified core.
@@ -67,6 +70,8 @@ Rules learned from earlier candidates:
 7. Load `commit-push` and run its commit operation with one session override. Start the subject with `{{COMMIT_PREFIX}}`, follow it with
    `<type>(<scope>): <summary>`, and keep the full subject within 72 characters.
    Commit on `{{BRANCH}}` and preserve commits that predate this pass.
+   The body uses the `commit-push` bullet sections `Summary:`, `Rationale:`,
+   and `Tests:` only. No prose paragraphs and no `Co-authored-by` trailer.
 8. Run the pinned verification commands with cwd `{{WORKTREE_PATH}}`:
 
    {{VERIFY_COMMANDS}}
@@ -82,6 +87,19 @@ Rules learned from earlier candidates:
   orchestrator.
 - Preserve tests. A deleted test, new skip, or weakened assertion is a new
   confirmed defect.
+
+## Context rules
+
+Every byte a command prints stays in your context for the rest of the run.
+
+- Read by range: `sed -n 'a,bp' <file>` or `rg -n -C3 <pattern> <path>`. Never
+  `cat`, `nl -ba`, or otherwise print a whole file.
+- `git diff --stat` first, then `git diff -- <file>` for the files you need.
+- Run tests and linters synchronously with output redirected to a file, then
+  `tail` or `rg` that file. Never poll a background process.
+- Run pre-commit on changed files only (`pre-commit run --files ...`); run
+  `--all-files` once, before the final commit.
+- Read each input once and keep notes. Do not re-read a file to remember it.
 
 Return the new candidate SHA, commit SHA and subject, each finding marked
 fixed, deferred, refuted, or still open, regression checks added, and each
