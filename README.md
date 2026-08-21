@@ -1,6 +1,6 @@
 # Agents
 
-One source tree supplies global instructions, skills, shared contracts, and the `ayvbrg-agent` subagent to Claude Code, Codex, Cursor, and OpenCode. Home Manager links each runtime back to this directory. Repository instructions still take precedence for local commands, checks, and conventions.
+One source tree supplies global instructions, skills, shared contracts, and the shared subagents to Claude Code, Codex, Cursor, and OpenCode. Home Manager links each runtime back to this directory. Repository instructions still take precedence for local commands, checks, and conventions.
 
 This is a personal agent setup. Read [`AGENTS.md`](AGENTS.md), the bootstrap script, and every skill you plan to keep before installing it. Remove rules that do not fit your repositories. Blindly adopting another person's agent policy is a good way to grant the wrong tool too much authority.
 
@@ -19,7 +19,7 @@ This is a personal agent setup. Read [`AGENTS.md`](AGENTS.md), the bootstrap scr
 | [`skills/GITHUB.md`](skills/GITHUB.md) | `~/.agents/GITHUB.md` | GitHub writing and review rules |
 | [`skills/MODELS.md`](skills/MODELS.md) | `~/.agents/skills/MODELS.md` | Which model a delegate gets, by role |
 
-Each runtime also gets its own `ayvbrg-agent` and `ci-watcher` definitions. Those formats differ, so they live under [`agents/`](agents/) instead of sharing one file.
+Each runtime also gets its own `ayvbrg-agent`, `ci-watcher`, and `comment-sicko` definitions. Those formats differ, so they live under [`agents/`](agents/) instead of sharing one file.
 
 ## Install on a new Mac
 
@@ -206,6 +206,7 @@ The steps and role prompts live in the skill.
 | [`/loop-on-ci`](skills/loop-on-ci/SKILL.md) | Monitor pull request checks and fix failures until green. User-invoked. |
 | [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) | Clean up a pull request for reviewers without changing behavior. User-invoked. |
 | [`/minimalist-ui`](skills/minimalist-ui/SKILL.md) | Clean editorial-style interfaces. Warm monochrome, typographic contrast, flat bento grids. |
+| [`/no-comments`](skills/no-comments/SKILL.md) | Send a diff to `comment-sicko` and act on what it kills. User-invoked. |
 | [`/obsidian`](skills/obsidian/SKILL.md) | Search, read, or write the Obsidian vault, including backlinks, Bases, and Canvas. |
 | [`/opencode-cli`](skills/opencode-cli/SKILL.md) | One bounded task delegated to OpenCode CLI. |
 | [`/playwright-cli`](skills/playwright-cli/SKILL.md) | Browser automation, page tests, or Playwright tests. |
@@ -266,6 +267,7 @@ swarm:             /swarm check every package under packages/ against its check.
 interrogate:       /interrogate review this PR.
 tdd:               /tdd implement
 deslop:            /deslop the branch against main before I open the PR.
+no-comments:       /no-comments before I open the PR.
 unslop:            Can we unslop and tighten the new changes?
 reflect:           /reflect that took too long. Capture what we learned so the next run doesn't
                    repeat it.
@@ -298,6 +300,17 @@ Spawn `ci-watcher` to monitor pull request checks without filling the parent con
 | Claude Code | [`agents/claude/ci-watcher.md`](agents/claude/ci-watcher.md) | `~/.claude/agents/ci-watcher.md` |
 | Codex | [`agents/codex/ci-watcher.toml`](agents/codex/ci-watcher.toml) | Copied to `~/.codex/agents/ci-watcher.toml` at activation — Codex refuses symlinked role files |
 | OpenCode | [`../opencode/agents/ci-watcher.md`](../opencode/agents/ci-watcher.md) | under `~/.config/opencode`, which is a whole-directory link |
+
+`comment-sicko` deletes narrating comments, banners, commented-out code, and workaround sermons from a diff, and flags the lint suppressions and workaround code behind them as `MUST KILL` reshape targets. It touches comments only and never writes application code, so the parent that wrote the diff evaluates the findings instead of defending its own prose. The definition is [pstack's](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md), verbatim. Each runtime gives it the **judgment** model from [`MODELS.md`](skills/MODELS.md).
+
+| Runtime | Definition | Linked at |
+| --- | --- | --- |
+| Cursor | [`agents/cursor/comment-sicko.md`](agents/cursor/comment-sicko.md) | `~/.cursor/agents/comment-sicko.md` |
+| Claude Code | [`agents/claude/comment-sicko.md`](agents/claude/comment-sicko.md) | `~/.claude/agents/comment-sicko.md` |
+| Codex | [`agents/codex/comment-sicko.toml`](agents/codex/comment-sicko.toml) | Copied to `~/.codex/agents/comment-sicko.toml` at activation — Codex refuses symlinked role files |
+| OpenCode | [`../opencode/agents/comment-sicko.md`](../opencode/agents/comment-sicko.md) | under `~/.config/opencode`, which is a whole-directory link |
+
+Fire it by hand at the end of a change through [`/no-comments`](skills/no-comments/SKILL.md), which owns everything after the report: the audit, the fixes, and the offer to encode a constraint comment as a check. Nothing spawns it automatically. [`/deslop`](skills/deslop/SKILL.md) covers the same comments among other slop and edits the code itself; `comment-sicko` is the independent pass that only proposes deletions.
 
 ## Principles
 
@@ -355,9 +368,9 @@ config/agents/
   AGENTS.md                 always-loaded global instructions
   README.md                 this map
   agents/                   subagents per runtime
-    claude/{ayvbrg-agent,ci-watcher}.md
-    cursor/{ayvbrg-agent,ci-watcher}.md
-    codex/{ayvbrg-agent,ci-watcher}.toml
+    claude/{ayvbrg-agent,ci-watcher,comment-sicko}.md
+    cursor/{ayvbrg-agent,ci-watcher,comment-sicko}.md
+    codex/{ayvbrg-agent,ci-watcher,comment-sicko}.toml
   skills/                   live at ~/.agents/skills and ~/.claude/skills
     GITHUB.md               titles, PR bodies, alerts, review threads
     MODELS.md               which model a delegate gets, by role
