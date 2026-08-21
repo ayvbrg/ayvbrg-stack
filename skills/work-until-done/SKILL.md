@@ -52,8 +52,9 @@ status they carry names which bar they met.
 - Hold the claim label until the pull request merges and closes the issue. A
   session abandoned before publication releases it and leaves one attributed
   explanation.
-- Give delegated agents issue and spec links. Only the planner receives pasted
-  issue bodies.
+- Give delegated agents the materialised issue, spec, standards, and diff files
+  under `.workspaces/<slug>/inputs/`. Only the planner receives pasted issue
+  bodies. No delegate fetches an issue or crawls docs itself.
 - Finish at pull requests ready for human review. This skill publishes.
   Watching checks, merging a pull request, and babysitting belong to a human.
 

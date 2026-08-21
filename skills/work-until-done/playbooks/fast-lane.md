@@ -20,9 +20,9 @@ pull request on the strength of step 4 alone:
 A gate finding gets one fixer, dispatched with `../prompts/fix.md` and this
 scope's confirmed findings. Gate the returned candidate again.
 
-A scope gets **two** fixer passes here. The reviewed lane spends four because
-reviewers keep finding new ground; this lane has one source of findings, so a
-third pass means the gate is repeating itself rather than converging.
+A scope gets **two** fixer passes here, and `fixer_cap` does not raise it.
+This lane has one source of findings, so a third pass means the gate is
+repeating itself rather than converging.
 
 Mark the scope `gate-clean` when the gate passes. That status travels. It tells
 step 6 the candidate may merge, and step 8 that no adversarial review stands
