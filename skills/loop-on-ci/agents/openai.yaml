@@ -1,6 +1,0 @@
-interface:
-  display_name: "Loop on CI"
-  short_description: "Monitor and repair pull request CI"
-  default_prompt: "Use $loop-on-ci to monitor this pull request and fix CI failures until all checks are green."
-policy:
-  allow_implicit_invocation: false
