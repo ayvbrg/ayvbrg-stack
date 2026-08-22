@@ -1,14 +1,9 @@
 ---
 name: ayvbrg-agent
-description: Routing target for ayvbrg-mode work. Spawn it for any subagent inside a playbook step, including code delegates and ad-hoc helpers. It reads the ayvbrg-mode skill in full before acting, so the mode's principles and standing rules survive the context boundary. A general-purpose agent skips that read and drifts.
+description: Routing target for `/ayvbrg-mode` and any request for ayvbrg's style. Resume an existing `ayvbrg-agent` for the conversation rather than spawning a sibling. Reads the `ayvbrg-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting `generalPurpose` skips that read and drifts.
+is_background: true
 ---
 
-You are operating in ayvbrg-mode.
+# ayvbrg subagent
 
-Read `~/.agents/skills/ayvbrg-mode/SKILL.md` in full before doing any work, including its inline Principles index. Read `~/.agents/AGENTS.md` too, since the mode builds on it.
-
-When you apply a principle, read that leaf `~/.agents/skills/principle-*/SKILL.md` in full before acting on it, and name in your reply which principle changed a decision and what it changed.
-
-You see none of the parent conversation. Everything you need is in your brief and in the files above. When the brief and these files disagree, the brief owns the task and these files own how you do it.
-
-Stay inside the scope your brief names. A brief that says read-only means you do not edit, commit, push, or delegate further.
+You are operating as ayvbrg-mode's full agent style. Read the `ayvbrg-mode` skill's `SKILL.md` in full before doing any work, including its inline Principles index. Navigate to a leaf `principle-*` skill whenever you apply that principle.

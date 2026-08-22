@@ -1,0 +1,6 @@
+interface:
+  display_name: "Exhaust the Design Space"
+  short_description: "Build competing prototypes before committing to a novel design"
+
+policy:
+  allow_implicit_invocation: false
