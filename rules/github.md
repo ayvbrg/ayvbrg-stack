@@ -1,3 +1,9 @@
+---
+description: GitHub alerts, attribution callouts, pull request titles and descriptions, and review threads. Fires before the first GitHub write of a session.
+globs:
+alwaysApply: false
+---
+
 # GitHub communication
 
 Rules for agent-authored pull requests, reviews, comments, and replies. A

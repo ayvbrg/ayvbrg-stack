@@ -2,7 +2,7 @@
 
 Publish the intended branch and leave an accurate open pull request.
 
-Read `~/.agents/skills/GITHUB.md` before the first GitHub write.
+Read `~/.agents/rules/github.md` before the first GitHub write.
 
 1. Confirm `gh auth status`, the remote repository, target base, and a
    non-default current branch. Inspect the full branch diff and commit list
