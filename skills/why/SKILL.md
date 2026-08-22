@@ -5,6 +5,8 @@ description: "Use for 'why does X work this way', 'why we picked Y', design rati
 
 # Why
 
+Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `why investigators` and `why synthesizer`. A missing route inherits the parent model.
+
 Investigate the motivation and intent behind code. Why was it built this way? What edge cases were considered? What product, business, or operational constraints shaped the design? What alternatives were rejected, and why?
 
 Companion to the `how` skill. `how` answers what the code does and how it works. `why` answers what forces led to its shape.
@@ -12,6 +14,8 @@ Companion to the `how` skill. `how` answers what the code does and how it works.
 ## How this skill works
 
 Historical context spreads across seven evidence categories: source control history, issue or ticket tracking, long-form documents, real-time team chat, infrastructure observability, error or exception tracking, and product analytics warehouses. You cannot predict from the question alone which one holds the answer, so the skill enumerates available MCPs at run time, maps each to a category, queries every available category in parallel, and records unavailable categories as gaps. It then synthesizes the evidence with explicit confidence calibration. Null results from searched categories are first-class evidence about how the decision was made; report them alongside positive findings. The default is coverage, not minimalism.
+
+**Opt-in connectors are the exception to coverage.** Slack and Notion are queried only when the user named that connector in the current task, per `~/.agents/AGENTS.md`. Availability is not authorization, and this skill's default sweep is not either. Unnamed, they are recorded as not-searched with the reason, and you say what naming them would add.
 
 **Parallel work:** When two or more evidence categories are available as independent workstreams, read and follow [`dispatching-parallel-agents`](../dispatching-parallel-agents/SKILL.md). It owns agent selection, task construction, routing, capacity, concurrency, and result integration. This skill defines the evidence categories, source-specific prompts, access constraints, and final output.
 
@@ -126,7 +130,7 @@ Fill [`references/investigator-prompt.md`](references/investigator-prompt.md) fo
 3. The code anchor from Step 2, including file paths, symbols, commit hashes, PR numbers, and ticket IDs
 4. The user's original question
 
-Each assignment needs read access to its source. It must not modify code or external state. Dispatch every capacity-eligible assignment before waiting, then review each result and its citations using `dispatching-parallel-agents`.
+Each assignment needs read access to its source. It must not modify code or external state. Dispatch every capacity-eligible assignment on the `why investigators` route before waiting, then review each result and its citations using `dispatching-parallel-agents`.
 
 ### Investigator roster. One per available evidence category
 
@@ -153,7 +157,7 @@ Each entry lists what the category physically contains and the kind of "why" it 
 Only skip with an **explicit, written justification** that goes in the final "Sources Consulted" section. Three valid reasons:
 
 - **No MCP is available for that category** in this environment. Flag this as a gap, not a choice. Example: "Real-time team chat skipped. No matching MCP available, so the conversational record was not searchable."
-- **The source requires authorization that the user did not give.** Apply `~/.agents/AGENTS.md` and record the source as unavailable, not searched.
+- **The source requires authorization the user did not give.** Slack and Notion are the standing case: `~/.agents/AGENTS.md` makes them opt-in, so record them as not searched with that reason. This is a valid skip on its own; no further justification is owed.
 - **The source is provably irrelevant**, not just "probably irrelevant." A high bar. Example: "Error / exception tracking skipped. Target is a build-time script with no runtime code path." Not "probably not in error tracking, it's a feature not an error."
 
 "It's pure feature code, error tracking won't have anything" is **not** sufficient, and neither is "I doubt long-form docs would have this." Run the search; let the null result speak. An empty search costs one workstream. Missing a design document can produce the wrong answer.
@@ -162,13 +166,13 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 
 ## Step 4. Synthesize
 
-Synthesize the findings yourself using [`references/synthesizer-prompt.md`](references/synthesizer-prompt.md) and [`references/epistemics.md`](references/epistemics.md). Use:
+Dispatch one `ayvbrg-agent` on the `why synthesizer` route using [`references/synthesizer-prompt.md`](references/synthesizer-prompt.md) and [`references/epistemics.md`](references/epistemics.md). It gets:
 
 1. The investigator findings, including any null results and any categories skipped with justification
 2. The code anchor from Step 2 (file paths, symbols, commit hashes, PR numbers, ticket IDs)
 3. The user's original question
 
-Produce a confidence-weighted, evidence-cited answer with separate direct-evidence and inference sections. Include gaps and null-result sources. Spot-check uncertain citations with read-only source access before presenting them.
+Require a confidence-weighted, evidence-cited answer with separate direct-evidence and inference sections. Include gaps and null-result sources. Spot-check uncertain citations with read-only source access before presenting the synthesis.
 
 ## Step 5. Present
 

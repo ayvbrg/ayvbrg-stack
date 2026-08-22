@@ -1,12 +1,13 @@
 ---
 name: interrogate
 description: "Adversarial multi-model review of a change. Use for /interrogate, 'challenge this', 'stress test this', 'tear this apart', or a contested design before it ships."
-disable-model-invocation: true
 ---
 
 # Interrogate
 
 Spawn one reviewer per model family to adversarially review a change. Every reviewer gets the same prompt and the same rubric. The signal comes from model diversity rather than assigned personas, because models differ in blind spots, priors, and reasoning patterns. Agreement across families is high-confidence. A lone finding is worth reading at lower confidence.
+
+Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses the `interrogate reviewers` panel. A missing route inherits the parent model as one reviewer.
 
 The deliverable is a synthesized verdict. Nothing is auto-applied.
 
@@ -32,7 +33,7 @@ Reviewers challenge whether the work achieves the intent well, not whether the i
 
 Launch every reviewer in one batch, read-only, per the **dispatching-parallel-agents** skill. A reviewer does not edit, commit, or delegate further.
 
-Pick one reviewer per model family available to you, three or four is typical. Diversity of family is the whole mechanism, so two runs of the same model is one reviewer wearing two labels. Route external families through the **Delegate** playbook when your harness cannot reach them directly.
+Launch one reviewer per `interrogate reviewers` entry. The configured list owns the fan-out, including repeated or inheritance entries. Model-family diversity is the reason for the default list; route entries outside the current harness through the **Delegate** playbook.
 
 Fill [`references/reviewer-prompt.md`](references/reviewer-prompt.md) with the stated intent, the diff or file contents, the rubric from [`references/rubric.md`](references/rubric.md), and the code-quality lens from [`references/code-quality-review.md`](references/code-quality-review.md). The same filled template goes to every reviewer.
 

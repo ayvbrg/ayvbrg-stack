@@ -1,17 +1,12 @@
 ### Chart a big effort
 
-**Work larger than one session can hold.** The deliverable of this playbook is a map, not a change. Charting resolves nothing by itself, and that is the point.
+**A big feature, or work spanning decisions you cannot yet phrase as tickets.** The deliverable is a map, not a change and not an answer. Charting resolves nothing by itself, and that is the point.
 
-1. Confirm the size before you chart. Work one session could finish is a Feature, and a map over it is overhead. The signal for a map is fog. You cannot yet phrase the questions sharply enough to be tickets.
-2. Run the **wayfinder** skill and follow its charting sequence. It owns the map format, the ticket types, and the fog-of-war rule.
-3. Name the destination first, through the **grilling** and **domain-modeling** skills. The destination fixes the scope, so everything else is downstream of it.
-4. Map the frontier breadth-first rather than deep on one thread. Surface the open decisions and the steps takeable now. When this surfaces no fog, stop and say so. A clear route needs no map.
-5. Create the map and the tickets you can specify now, following that skill's create-then-wire sequence. What you cannot phrase sharply stays in the fog rather than being pre-sliced into ticket-shaped guesses.
-6. Fire the research tickets in parallel through the **dispatching-parallel-agents** skill, each running the **Research run** playbook, so the facts a decision waits on arrive while you are still charting.
-7. Stop. Charting is one session's work.
+**This playbook stops at the map.** You chart; the user resolves. Each frontier ticket is theirs to open in its own session, so never run wayfinder's "Work through the map" mode from here, however takeable a ticket looks.
 
-Working through an existing map is the other half. Load the map rather than every ticket body, claim the ticket before touching it, resolve it with the skills its notes name, post the answer as a resolution comment, close it, and append the pointer to Decisions-so-far. Graduate the fog the answer made specifiable, and rule out of scope anything that turns out to sit past the destination.
+1. Confirm the size before you chart. Work one session could finish is a **Feature**, and a map over it is overhead. The signal for a map is fog: you can tell the decisions are coming but cannot yet phrase them sharply enough to be tickets. Surface that fog through the **grilling** skill, breadth-first across the whole space rather than deep on one thread. No fog means no map, so say so and stop.
+2. Hand charting to the user. **wayfinder** is gated, so the Skill tool cannot reach it: tell them to run `/wayfinder`, and give them the destination and the fog you already surfaced so the charting session starts warm. It owns the map format, the ticket types, the blocking edges, and the fog-of-war rule.
+3. Stop when the map exists and the frontier is wired. Charting is one session's work and it hand-resolves nothing.
+4. Read the frontier back by name. List the takeable tickets so the user can pick one and open it in a fresh session, and say which ones are blocked and on what.
 
-Once the map's frontier is sharp enough to build from, the tickets go to **Spec and tickets**, and each ticket ready to build goes to **Feature**.
-
-**Reply.** The destination, the map link, what is on the frontier now, what is still fog, and what the research tickets came back with.
+**Reply.** The destination, the map link, the frontier tickets by name in the order you would take them, what is still fog, and anything you ruled out of scope while charting.

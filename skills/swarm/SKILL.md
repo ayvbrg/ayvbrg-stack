@@ -1,12 +1,13 @@
 ---
 name: swarm
 description: "Fan out N parallel workers over slices or races, drain them, and return one report. Use for /swarm, 'swarm this', parallel coverage, races, gauntlets, and exploration sweeps."
-disable-model-invocation: true
 ---
 
 # Swarm
 
 Fan out N parallel workers. They cover separate slices, race the same brief, or mix both. You wait, aggregate, and return one report.
+
+Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `swarm workers`. A missing route inherits the parent model.
 
 The **dispatching-parallel-agents** skill decides *whether* to fan out and owns the brief shape. This skill is what you run once that gate passes and N is more than two.
 
@@ -24,7 +25,7 @@ Open a todolist with one entry per phase before launching anything.
 1. State the done predicate and the artifact or report the swarm returns.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or a mixed shape, declare the selection rule before spawning. First pass, rank all, or best of N.
 3. Set N from the user or derive it from the shape. N is total workers, not how many run at once.
-4. Choose the workers. In-harness subagents for reading and reporting. An external coding agent through the **Delegate** playbook when the work needs a different model or its own long-running context. For a model race, name each arm before spawning.
+4. Choose the workers. In-harness subagents for reading and reporting use the `swarm workers` route and spawn as `ayvbrg-agent` so the mode and its principles survive the context boundary. An external coding agent goes through the **Delegate** playbook when the work needs a different model or its own long-running context. For a model race, name each arm and its route entry before spawning.
 5. Give each worker that writes its own writable output. A worktree, a branch, or `/tmp/swarm-<slug>/worker-<n>/`. N workers sharing one path fails **principle-separate-before-serializing-shared-state**.
 6. Before spawning, check whether a script would do it in one pass. A deterministic lever beats fan-out, per **principle-build-the-lever**. Fan out for judgment and coverage, not for work a loop can do.
 

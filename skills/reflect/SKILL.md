@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Mine the current session for durable learnings, then route them into skill edits.
 
+Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `reflect tooling` and `reflect judgment, divergent, synthesizer`. A missing route inherits the parent model.
+
 ## When to invoke
 
 - The user said "reflect".
@@ -22,7 +24,7 @@ Skip a trivial or off-topic session, and skip one already covered by a skill you
 
 ### 1. Locate the session
 
-Read `~/.agents/skills/TRANSCRIPTS.md` for where this runtime keeps its history and how the records are shaped. Scope the search to the current project.
+Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`, and split the range into slices mined in parallel, per `dispatching-parallel-agents`. A pattern in one slice is noise; a pattern in two or more, across two or more runtimes, is a finding. Scope the search to the current project.
 
 When no transcript resolves, write a tight digest of the session yourself and pass that to the reviewers instead. The reviewers need the record, not the file.
 
@@ -36,13 +38,13 @@ One batch, three reviewers, per the **dispatching-parallel-agents** skill. Each 
 | Tooling | [`references/tooling-reviewer.md`](references/tooling-reviewer.md) |
 | Divergent | [`references/divergent-reviewer.md`](references/divergent-reviewer.md) |
 
-Pass each template verbatim, substituting the transcript path or digest where marked. Put the judgment and divergent lenses on your strongest reasoning model and the tooling lens on your strongest instruction-following one.
+Pass each template verbatim, substituting the transcript path or digest where marked. Run the tooling lens on `reflect tooling`. Run the judgment and divergent lenses on `reflect judgment, divergent, synthesizer`.
 
 Reviewers need whatever context lookups the session referenced, so a read-only mode that strips tool access defeats the point. Forbid file writes in the prompt instead.
 
 ### 3. Synthesize
 
-One synthesizer using [`references/synthesizer.md`](references/synthesizer.md) verbatim, with each reviewer's full output inlined where marked. It returns a structured Accepted, Rejected, and Backlog list.
+Spawn one synthesizer on `reflect judgment, divergent, synthesizer` using [`references/synthesizer.md`](references/synthesizer.md) verbatim, with each reviewer's full output inlined where marked. It returns a structured Accepted, Rejected, and Backlog list.
 
 ### 4. Structural enforcement check
 

@@ -12,7 +12,7 @@ Placeholders:
                         or "none" for a spec-only session
   {{SPECS}}             Distinct parent specs used by this PR, or "none"
   {{GITHUB_VOICE}}      Absolute paths of the GitHub voice docs
-                        (docs/agents/github.md and/or ~/.agents/GITHUB.md)
+                        (docs/agents/github.md and/or ~/.agents/rules/github.md)
   {{REF_FORM}}          Closing keyword and cross-repo reference form
   {{VERIFICATION}}      Final verification commands and results
   {{REVIEW_NOTES}}      Confirmed findings with their dispositions: fixed with

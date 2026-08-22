@@ -14,6 +14,8 @@ Two modes:
 
 **Parallel work:** Whenever exploration or critique can be split into two or more independent workstreams, read and follow [`dispatching-parallel-agents`](../dispatching-parallel-agents/SKILL.md). It owns agent selection, task construction, routing, capacity, concurrency, and result integration. This skill defines only the domain decomposition, prompts, and human-facing output.
 
+Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `how explorer`, `how explainer`, and `how critics`. A missing route inherits the parent model.
+
 ## Explain Mode
 
 ### Step 1. Understand the Question and Assess Complexity
@@ -44,19 +46,19 @@ Decompose the question into 2-4 parallel exploration angles, each a distinct sli
 
 The right decomposition depends on the question. Narrow questions may need two angles; broad subsystems may need up to four.
 
-For each angle, fill [`references/explorer-prompt.md`](references/explorer-prompt.md) with the original question and that angle. Use `dispatching-parallel-agents` to construct and dispatch the read-only assignments, then review their evidence. Every angle must be accounted for, and gaps or contradictions must be resolved against the code.
+For each angle, fill [`references/explorer-prompt.md`](references/explorer-prompt.md) with the original question and that angle. Use `dispatching-parallel-agents` to construct and dispatch the read-only assignments on the `how explorer` route, then review their evidence. Every angle must be accounted for, and gaps or contradictions must be resolved against the code.
 
 Then proceed to Step 3.
 
 ### Step 2b. Direct Explain
 
-Explore the relevant code until you can trace the full path from input to output without hand-waving. Write the explanation using [`references/explainer-prompt.md`](references/explainer-prompt.md), omitting the explorer-findings input because no parallel exploration occurred.
+Dispatch one read-only `ayvbrg-agent` on the `how explainer` route. Give it the question and [`references/explainer-prompt.md`](references/explainer-prompt.md), omitting the explorer-findings input. Review its file-and-line evidence before presenting it.
 
 Proceed to Step 4.
 
 ### Step 3. Synthesize (parallel path only)
 
-Once all explorers return, synthesize their findings using [`references/explainer-prompt.md`](references/explainer-prompt.md). Reconcile overlap and contradictions, check uncertain claims against the code, and weave the slices into one coherent explanation.
+Once all explorers return, dispatch one read-only `ayvbrg-agent` on the `how explainer` route with their findings and [`references/explainer-prompt.md`](references/explainer-prompt.md). Reconcile overlap and contradictions, check uncertain claims against the code, and use the resulting explanation only after its evidence survives that review.
 
 ### Step 4. Present
 
@@ -86,14 +88,14 @@ Run the full explain flow above (Steps 1-4). You must understand the architectur
 
 ### Step 2. Dispatch Critics
 
-Choose two to four independent critique angles from [`references/critique-rubric.md`](references/critique-rubric.md), grouping related lenses when useful. For each angle, fill [`references/critic-prompt.md`](references/critic-prompt.md) with:
+Read the `how critics` panel from `docs/agents/models.md` and choose one independent critique angle per entry from [`references/critique-rubric.md`](references/critique-rubric.md), grouping related lenses when the panel has fewer entries than useful angles. For each angle, fill [`references/critic-prompt.md`](references/critic-prompt.md) with:
 
 1. The explanation from Step 1 (so they don't re-explore)
 2. The relevant file paths (so they can read the actual code)
 3. The architectural critique rubric from `references/critique-rubric.md`
 4. One assigned critique angle
 
-Use `dispatching-parallel-agents` to construct and dispatch the read-only assignments, then review their evidence before proceeding.
+Use `dispatching-parallel-agents` to construct and dispatch the read-only assignments, one per configured `how critics` entry, then review their evidence before proceeding.
 
 ### Step 3. Lead Judgment
 

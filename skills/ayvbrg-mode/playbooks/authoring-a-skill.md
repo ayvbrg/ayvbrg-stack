@@ -1,7 +1,5 @@
 ### Authoring a skill
 
-**Everything under `dotfiles/config/agents` is live for every runtime the moment you save it.** `config/agents/skills` is an out-of-store symlink at `~/.agents/skills` and `~/.claude/skills`, so there is no rebuild between your edit and the next session reading it. A wrong line ships everywhere at once.
-
 1. Read the **writing-for-agents** skill in full, and `writing-for-agents/SKILL-MECHANICS.md` when the document is a skill rather than an AGENTS.md.
 2. Decide invocation first; gate the skill unless an agent or another skill must reach it on its own. The skills context budget is finite. When descriptions start truncating, move rarely fired skills to user-invoked instead of shortening every description.
 3. Place each piece on the ladder. A playbook that fires for one task shape goes behind a pointer.

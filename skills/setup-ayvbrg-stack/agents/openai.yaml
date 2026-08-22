@@ -1,0 +1,6 @@
+interface:
+  display_name: "Set up the ayvbrg stack"
+  short_description: "Write repo maps, agreements, and per-workstream model routes"
+
+policy:
+  allow_implicit_invocation: false

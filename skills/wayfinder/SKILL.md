@@ -22,7 +22,7 @@ The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place — its ticket — so the map never restates it, only gists it and links.
 
-**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.
+**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/setup-ayvbrg-stack`. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker. When the repo keeps its notes in an Obsidian vault, the **obsidian** skill owns reading and writing that surface, and the map lives there as a note rather than as an issue.
 
 ### The map body
 
@@ -114,6 +114,8 @@ User invokes with a loose idea.
 4. **Create the tickets you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
 5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent that calls the Skill tool with "research" to resolve it in parallel. Findings land in the research vault at `~/.research`, not in this repo — resolve the ticket with the vault page path, and link that path from the ticket.
 6. Stop — charting is one session's work; it hand-resolves nothing.
+
+Once the frontier is sharp enough to build from, the map hands off: the tickets go to the **Spec and tickets** playbook, and each ticket ready to build goes to the **Feature** playbook.
 
 ### Work through the map
 

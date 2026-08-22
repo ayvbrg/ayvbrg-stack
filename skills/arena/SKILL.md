@@ -1,12 +1,13 @@
 ---
 name: arena
 description: "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', or when one attempt at a nontrivial artifact would lock in the wrong shape."
-disable-model-invocation: true
 ---
 
 # Arena
 
 Fan out N parallel attempts at the same task. Read every candidate end to end. Pick the strongest as the base. Graft the best ideas from the others into it. Verify the result.
+
+Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `arena runners` and `arena cross-judge pool` unless its caller supplies a more specific panel route. A missing route inherits the parent model.
 
 The **architect** skill runs this for design exploration. Reach for it directly when one attempt at a nontrivial artifact would lock in the wrong shape.
 
@@ -27,7 +28,7 @@ Every candidate gets the same prompt, so the prompt is the contract. Get it righ
 
 1. State the artifact each candidate produces.
 2. Derive the rubric. Say what success looks like for this task, then turn it into three to six gradeable criteria. Concrete reads "adds a dry-run flag that skips writes". Vague reads "the code is correct". The rubric is the picker's tool in Phase D, and the candidates never see it.
-3. Pick the runners. Diversity of model family beats count, because two runs of one model agree with each other for reasons that have nothing to do with the task. Use the same model N times only when the work is generation-bound rather than judgment-sensitive. Route external runners through the **Delegate** playbook.
+3. Pick the runners from `arena runners`, or from the caller's panel route when it supplied one. Launch one candidate per configured entry. Diversity of model family beats count, because two runs of one model agree with each other for reasons that have nothing to do with the task. Route entries outside the current harness through the **Delegate** playbook.
 4. Assign output paths. Each candidate writes to its own worktree, or to `/tmp/arena-<slug>/candidate-<n>/`. N candidates writing to one path is shared mutable state and fails **principle-separate-before-serializing-shared-state**.
 
 ## Phase B: Fan out
@@ -40,7 +41,7 @@ When a candidate produces no output, proceed with N-1 and record the dropout.
 
 ## Phase C: Cross-judge
 
-After every candidate has finished, spawn one read-only judge on a different model family from your own. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with its reasoning.
+After every candidate has finished, choose one entry from `arena cross-judge pool` whose model family differs from your own when possible, then spawn that read-only judge. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with its reasoning.
 
 Wait for the candidates to finish first. A judge spawned while they are still writing reads partial output and reports it as failure.
 

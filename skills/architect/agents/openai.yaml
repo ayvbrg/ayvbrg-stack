@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $architect to design the types and module structure before implementation."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Cursor SDK
 
-Delegate through the [Cursor Python SDK](https://cursor.com/docs/sdk/python). The brief follows the Subagents section of `~/.agents/AGENTS.md`: goal, files, constraints, what done looks like, and the exact verification commands. Cursor loads that file itself through `~/.cursor/rules/agents.mdc`.
+Delegate through the [Cursor Python SDK](https://cursor.com/docs/sdk/python). The brief follows the Subagents section of `~/.agents/skills/ayvbrg-mode/SKILL.md`: goal, files, constraints, what done looks like, and the exact verification commands. Cursor loads that file itself through `~/.cursor/rules/agents.mdc`.
 
 ## Prerequisites
 
@@ -174,7 +174,7 @@ finally:
 raise SystemExit(exit_code)
 ```
 
-The script discovers the account's live model catalog before starting the paid run. When the user names a model, resolve it with `cursor-agent --list-models` under the rule in `~/.agents/skills/MODELS.md`, then write that exact id into `REQUESTED_MODEL`. The SDK catalog verifies it again before launch. Without a request, the script selects the newest versioned Grok entry. It stops if the selected entry cannot satisfy the requested parameters, or if the completed run has no final reply. `SandboxOptions(enabled=False)` runs the agent with host-level authority, matching the other delegate skills.
+The script discovers the account's live model catalog before starting the paid run. When the user names a model, resolve it with `cursor-agent --list-models` under the rule in `docs/agents/models.md` (written by `/setup-ayvbrg-stack`), then write that exact id into `REQUESTED_MODEL`. The SDK catalog verifies it again before launch. Without a request, the script selects the newest versioned Grok entry. It stops if the selected entry cannot satisfy the requested parameters, or if the completed run has no final reply. `SandboxOptions(enabled=False)` runs the agent with host-level authority, matching the other delegate skills.
 
 ## Run
 

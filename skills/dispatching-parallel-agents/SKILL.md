@@ -7,7 +7,7 @@ description: Dispatch parallel agents for independent research, codebase explora
 
 ## Overview
 
-You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.
+You delegate tasks to specialized agents with isolated context. Construct exactly what each one needs rather than passing the session's history. This keeps the agent focused and preserves the coordinator's context.
 
 When a task contains multiple independent questions or workstreams, handling them sequentially wastes time. Research, exploration, review, debugging, and implementation can all happen in parallel when their inputs and outputs do not depend on one another.
 
@@ -119,21 +119,21 @@ Good agent prompts are:
 
 ## Common Mistakes
 
-**❌ Too broad:** "Research everything about this migration"
+**Too broad.** "Research everything about this migration"
 
-**✅ Specific:** "Find the documented breaking changes between versions 2 and 3, citing primary sources"
+**Specific.** "Find the documented breaking changes between versions 2 and 3, citing primary sources"
 
-**❌ No context:** "Explore the architecture"
+**No context.** "Explore the architecture"
 
-**✅ Context:** "Trace request authentication from the HTTP entrypoint to authorization and cite files and lines"
+**Context.** "Trace request authentication from the HTTP entrypoint to authorization and cite files and lines"
 
-**❌ Overlapping ownership:** Two workers may edit the same module
+**Overlapping ownership.** Two workers may edit the same module.
 
-**✅ Distinct ownership:** Give each worker separate files or keep the coupled change with one agent
+**Distinct ownership.** Give each worker separate files or keep the coupled change with one agent.
 
-**❌ Vague output:** "Look into it"
+**Vague output.** "Look into it"
 
-**✅ Specific:** "Return findings, supporting evidence, verification performed, and remaining uncertainty"
+**Specific.** "Return findings, supporting evidence, verification performed, and remaining uncertainty"
 
 ## When NOT to Use
 
@@ -176,24 +176,12 @@ After agents return:
 5. **Verify the whole** - Test or synthesize the integrated result
 6. **Spot check** - Agents can make the same systematic error independently
 
-## Claude Routing
+## Routing
 
-In Claude, dispatch every subagent with `model: "opus"`.
+Spawn `ayvbrg-agent` for every subagent, so the mode and its principles survive the context boundary. Where a runtime has no agent catalog, put the reads of `~/.agents/skills/ayvbrg-mode/SKILL.md` and its principles at the top of the brief instead.
 
-## Codex Routing
+Pick each agent's model from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. Use the caller's named route when it supplies one. Otherwise use `feature, refactoring` for bounded code, `judgment and prose` for research or human-facing synthesis, and `hardest tasks` for cross-cutting design, subtle algorithms, or concurrency. A sustained measured optimization uses `hillclimb`. The file owns model resolution and inheritance; this skill names no model id.
 
-This section applies only when the harness exposes Codex collaboration tools. In another agent harness, keep the workflow above and translate its generic subagent dispatches to that harness's native primitives.
+In a harness that exposes collaboration tools rather than a subagent type, translate the generic dispatches above to that harness's native primitives and keep the workflow unchanged. Check capacity before dispatch and run waves when the independent domains exceed the available slots. Remain available to the user while agents work, and keep approval-gated, destructive, and external actions with the coordinating agent.
 
-Remain available to the user while agents work. Keep approval-gated, destructive, and external actions with the coordinating agent.
-
-Before dispatch, use `list_agents` to check capacity. If independent domains exceed the available slots, dispatch them in waves. Then map the generic pattern to Codex as follows:
-
-- Use `spawn_agent` once per independent domain without waiting between calls.
-- Use `agent_type: "explorer"`, `fork_turns: "none"`, and `reasoning_effort: "low"` for narrow, read-only codebase questions.
-- Use `agent_type: "default"` and `fork_turns: "none"` for research or review work that does not fit the codebase explorer role.
-- Use `agent_type: "worker"`, `fork_turns: "none"`, and `reasoning_effort: "medium"` for routine implementation or `"high"` for difficult implementation.
-- Give workers distinct file or responsibility ownership. Tell them they share the workspace, must preserve others' edits, and must not delegate further.
-- Omit model overrides unless the user explicitly requests one.
-- Use `send_message` to add context to running agents, `followup_task` to refine an idle agent's result, `interrupt_agent` to stop unsafe or overlapping work, and `wait_agent` for mailbox updates.
-
-Agent changes are immediately visible in the shared workspace. Inspect the actual diff and evidence rather than trusting summaries, verify each result inside its assigned boundary, and run integrated checks after all results coexist.
+Give workers distinct file or responsibility ownership. Tell them they share the workspace, must preserve others' edits, and must not delegate further. Agent changes are immediately visible in that shared workspace, so inspect the actual diff and evidence rather than trusting summaries, verify each result inside its assigned boundary, and run integrated checks after all results coexist.
