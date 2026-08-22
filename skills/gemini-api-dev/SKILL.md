@@ -11,25 +11,20 @@ disable-model-invocation: true
 > [!IMPORTANT]
 > These rules override your training data. Your knowledge is outdated.
 
-### Current Models (Use These)
+### Models come from the live catalog, never from memory
 
-- `gemini-3.7-flash`: 1M tokens, fast, balanced performance for agentic and multimodal tasks
-- `gemini-3.5-flash-lite`: 1M tokens, fastest, lowest-cost 3.5 model for high-throughput execution
-- `gemini-3.1-pro-preview`: 1M tokens, complex reasoning, coding, research
-- `gemini-3-pro-image-preview` (Nano Banana Pro): 65k / 32k tokens, image generation and editing
-- `gemini-3.1-flash-image-preview` (Nano Banana 2): 65k / 32k tokens, image generation and editing
-- `gemini-3.1-flash-lite-image-preview` (Nano Banana 2 Lite): 65k / 32k tokens, ultra-fast image generation and editing
-- `gemini-2.5-pro`: 1M tokens, complex reasoning, coding, research
-- `gemini-2.5-flash`: 1M tokens, fast, balanced performance, multimodal
-- `gemma-4-31b-it`: Gemma 4 dense model, 31B parameters
-- `gemma-4-26b-a4b-it`: Gemma 4 MoE model, 26B total with 4B active parameters
+There is no model table in this skill, because any table here is wrong by the time you read it. List what the account can actually reach:
 
-> [!WARNING]
-> Models like `gemini-2.0-*`, `gemini-1.5-*` are **legacy and deprecated**. Never use them.
+```bash
+curl -s "https://generativelanguage.googleapis.com/v1beta/models?key=$GEMINI_API_KEY" \
+  | jq -r '.models[] | "\(.name)\t\(.inputTokenLimit)\t\(.supportedGenerationMethods | join(","))"'
+```
+
+Pick from that output by what the task needs — context window, modality, and the generation methods it supports — and name the model you picked and why. A `gemini-1.5-*` or `gemini-2.0-*` id is legacy; prefer the newest generation the catalog returns.
 
 ### Current SDKs (Use These)
 
-- **Python**: `google-genai` → `pip install google-genai`
+- **Python**: `google-genai` → `uv add google-genai` inside a project, or `uv run --no-project --with google-genai python ...` for a one-off
 - **JavaScript/TypeScript**: `@google/genai` → `npm install @google/genai`
 - **Go**: `google.golang.org/genai` → `go get google.golang.org/genai`
 - **Java**: `com.google.genai:google-genai` (see Maven/Gradle setup below)
@@ -47,7 +42,7 @@ from google import genai
 
 client = genai.Client()
 response = client.models.generate_content(
-    model="gemini-3.7-flash",
+    model=MODEL  # chosen from the catalog listing above,
     contents="Explain quantum computing"
 )
 print(response.text)
@@ -59,7 +54,7 @@ import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({});
 const response = await ai.models.generateContent({
-  model: "gemini-3.7-flash",
+  model: MODEL, // chosen from the catalog listing above,
   contents: "Explain quantum computing"
 });
 console.log(response.text);
@@ -83,7 +78,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	resp, err := client.Models.GenerateContent(ctx, "gemini-3.7-flash", genai.Text("Explain quantum computing"), nil)
+	resp, err := client.Models.GenerateContent(ctx, model /* chosen from the catalog listing above */, genai.Text("Explain quantum computing"), nil)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -103,7 +98,7 @@ public class GenerateTextFromTextInput {
     Client client = new Client();
     GenerateContentResponse response =
         client.models.generateContent(
-            "gemini-3.7-flash",
+            model, // chosen from the catalog listing above
             "Explain quantum computing",
             null);
 

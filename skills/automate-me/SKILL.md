@@ -23,7 +23,7 @@ Update mode changes the rest of the flow. Step 1 mines only history since the sk
 
 ### 1. Mine the history
 
-Read `~/.agents/skills/TRANSCRIPTS.md` for where each runtime keeps its records and how to read them.
+Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`, and split the range into slices mined in parallel, per `dispatching-parallel-agents`. A pattern in one slice is noise; a pattern in two or more, across two or more runtimes, is a finding.
 
 Split the range into slices and mine them in parallel, per **dispatching-parallel-agents**. Each miner reads its slice, hunts the signals below, and returns a short structured list with evidence pointers. Keep the bulk out of the main thread, per **principle-guard-the-context-window**.
 
@@ -64,7 +64,7 @@ An existing `-mode` skill shows the shape and the granularity. Read it for that,
 
 Author it through the **writing-for-agents** skill, and read its `SKILL-MECHANICS.md` for the invocation choice.
 
-- **Path.** `dotfiles/config/agents/skills/<handle>-mode/SKILL.md`, which is live in every runtime through the symlinks with no rebuild.
+- **Path.** `dotfiles/config/agents/skills/<handle>-mode/SKILL.md`, which the next `./bootstrap.sh --apply` activates in every runtime.
 - **Handle.** The user's chosen identifier.
 - **Frontmatter.** `disable-model-invocation: true` by default. A mode skill is heavy and opinionated, so it applies when the user invokes it rather than auto-triggering on a description match. That also makes the description human-facing, so it is a one-line summary with the trigger list stripped.
 - **Companion.** `agents/openai.yaml` with `policy.allow_implicit_invocation: false` to match.

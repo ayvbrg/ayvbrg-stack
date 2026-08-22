@@ -6,7 +6,7 @@ description: Babysit one GitHub pull request from its URL by cloning it into a n
 # Babysit a pull request
 
 Input is one complete GitHub pull request URL. When it is missing, ask only for
-the URL and stop. Read `~/.agents/skills/GITHUB.md` before the first GitHub write.
+the URL and stop. Read `~/.agents/rules/github.md` before the first GitHub write.
 
 ## Checkout
 
