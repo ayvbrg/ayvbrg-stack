@@ -3,4 +3,4 @@ interface:
   short_description: "Keep a reviewable decision trail for long or unattended runs"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

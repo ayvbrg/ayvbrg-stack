@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $genmedia to search, inspect, and run fal.ai model endpoints."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -1,7 +1,6 @@
 ---
 name: genmedia
-description: Search, inspect, run, and manage fal.ai endpoints with the genmedia CLI.
-disable-model-invocation: true
+description: Search, inspect, run, and manage fal.ai endpoints with the genmedia CLI. Use when a surface needs a generated image, video, audio clip, icon, or favicon instead of a placeholder.
 ---
 
 # genmedia CLI: fal.ai endpoint runner

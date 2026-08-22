@@ -1,7 +1,6 @@
 ---
 name: teach
-description: Teach the user a new skill or concept, within this workspace.
-disable-model-invocation: true
+description: Teach the user a new skill or concept, within this workspace. Use for "teach me X", "walk me through this", or when the deliverable is the user's understanding rather than a change.
 argument-hint: "What would you like to learn about?"
 ---
 

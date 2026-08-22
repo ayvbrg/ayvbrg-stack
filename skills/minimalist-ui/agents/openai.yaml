@@ -3,4 +3,4 @@ interface:
   short_description: "Build warm, editorial minimalist interfaces"
   default_prompt: "Use $minimalist-ui to design this interface with a warm, editorial minimalist system."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

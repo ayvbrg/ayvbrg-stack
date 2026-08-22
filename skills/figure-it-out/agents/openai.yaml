@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $figure-it-out to design an auditable playbook for this complex task."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

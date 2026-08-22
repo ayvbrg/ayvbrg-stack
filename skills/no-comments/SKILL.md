@@ -1,7 +1,6 @@
 ---
 name: no-comments
-description: Spawn comment-sicko over a diff, audit its report, fix what it flags, and encode the constraints behind the comments that survive.
-disable-model-invocation: true
+description: Spawn comment-sicko over a diff, audit its report, fix what it flags, and encode the constraints behind the comments that survive. Use before review, or for "kill the comments", "this diff is over-commented".
 ---
 
 # No comments
@@ -50,9 +49,9 @@ Done when the repository gate passes and no named workaround survives in scope.
 
 A constraint comment says `do not remove`, `do not change wording`, or `talk to X first`. It is asking for an enforcement the code does not have, which is **principle-encode-lessons-in-structure** pointed at a comment.
 
-Offer the cheapest in-scope type, runtime check, test, or lint that makes the comment redundant, and wait for approval. An unattended run needs that approval standing in its brief.
+Build the cheapest in-scope type, runtime check, test, or lint that makes the comment redundant, then delete the comment. It is a reversible edit inside the diff you are already reviewing, so it does not wait on the human.
 
-Approved: encode it, then delete the comment. Otherwise delete the comment, report the constraint open, and sketch the work.
+When the encoding would reach outside the diff's scope, delete the comment anyway, report the constraint as open, and sketch the work it needs.
 
 Done when every constraint comment is either encoded or reported open.
 
