@@ -43,10 +43,10 @@ broken map.
 
 ## Research
 
-Durable findings from outside this repo live in the shared vault at
-`~/.research`. Use the global `research` skill to investigate a question, query
-what is already known, or re-check a finding against a moved upstream. Link a
-vault page rather than adding a `docs/research/` directory here.
+Durable findings from outside this repo live in the shared research vault. Use
+the global `research` skill to investigate a question, query what is already
+known, or re-check a finding against a moved upstream. Link a vault page rather
+than adding a `docs/research/` directory here.
 
 ## Secrets
 

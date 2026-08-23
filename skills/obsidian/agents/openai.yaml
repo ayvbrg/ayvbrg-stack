@@ -1,7 +1,0 @@
-interface:
-  display_name: "Obsidian"
-  short_description: "Search, read, and write Obsidian notes"
-  default_prompt: "Use $obsidian to search, read, or update notes in this vault."
-
-policy:
-  allow_implicit_invocation: true

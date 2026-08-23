@@ -6,12 +6,9 @@ alwaysApply: false
 
 # Research
 
-Durable findings from outside the working repo live in the research vault at
-`$RESEARCH_VAULT` (`~/.research`). A repo points at the vault rather than keeping
-its own copy, so it never grows a `docs/research/` directory.
+Use the `research` skill for durable findings from outside the working repo. It
+resolves the shared vault and loads its local agent guides, research schema,
+security rules, and Obsidian skills.
 
-The `research` skill owns reading, writing, and refreshing the vault.
-
-Reading a repository produces a vault page pinned to the commit you read. Citing
-a web page means capturing it first and citing the capture. A claim that cannot
-name its commit or capture is an inference, so label it one.
+Do not keep a second research copy in the working repository. Never store
+sensitive or private material in the vault.

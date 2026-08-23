@@ -210,7 +210,7 @@ The steps and role prompts live in the skill.
 | [`/playwright-cli`](skills/playwright-cli/SKILL.md) | Browser automation, page tests, or Playwright tests. |
 | [`/prototype`](skills/prototype/SKILL.md) | A throwaway sketch to see whether a state model or a UI feels right. |
 | [`/reflect`](skills/reflect/SKILL.md) | A session taught you something durable. Routes each learning to a skill edit. |
-| [`/research`](skills/research/SKILL.md) | A fact from outside this repo, filed in the vault at `~/.research`. |
+| [`/research`](skills/research/SKILL.md) | A fact from outside this repo, filed in the shared research vault. |
 | [`/resolving-merge-conflicts`](skills/resolving-merge-conflicts/SKILL.md) | An in-progress Git merge or rebase conflict. |
 | [`/setup-ayvbrg-stack`](skills/setup-ayvbrg-stack/SKILL.md) | First-time repo setup plus model-route refresh from each runtime's live catalog. User-invoked. |
 | [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) | Long, autonomous, or step-away work that needs a reviewable decision trail. |
@@ -383,5 +383,5 @@ The [`communication`](rules/communication.md) skill owns every message that leav
 ## Related configuration
 
 - Runtime entry points and refresh behavior are documented in [What gets installed](#what-gets-installed) and [Verify the live links](#verify-the-live-links).
-- The research vault lives at `~/.research`. The [`research`](skills/research/SKILL.md) skill owns it.
+- The [`research`](skills/research/SKILL.md) skill owns the shared vault location and routes work through its local rules.
 - MCP backends that skills call live in [`config/mcporter/mcporter.json`](../mcporter/mcporter.json).

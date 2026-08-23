@@ -132,7 +132,9 @@ Write comments clean as you go, including in a delegate's diff and in any verify
 
 Your next todo items are the matched playbook's steps, copied in verbatim, before any task-specific todos and before you reason about the task. The failure mode is reading a playbook and then writing a bespoke plan that drops its named steps. A step you choose not to run stays in the list with a one-line `skip: <reason>`. Match the task below, open its file, and copy its steps in verbatim.
 
-**A gated skill is the user's to fire, and the Skill tool will refuse it.** `disable-model-invocation: true` in a `SKILL.md`, matched by `policy.allow_implicit_invocation: false` in the skill's `agents/openai.yaml`, is enforced at the call: Claude Code answers `Skill wayfinder cannot be used with Skill tool due to disable-model-invocation` and tells you not to replicate the workflow by other means. So when a step names a gated skill, say that `/<name>` is the next move, hand the user what they need to run it, and carry on with the independent steps. Do not reimplement it by hand.
+**A gated skill is the user's to fire, and the Skill tool will refuse it.** `disable-model-invocation: true` in a `SKILL.md`, matched by `policy.allow_implicit_invocation: false` in the skill's `agents/openai.yaml`, is enforced at the call: Claude Code answers `Skill <name> cannot be used with Skill tool due to disable-model-invocation` and tells you not to replicate the workflow by other means. So when a step names a gated skill, say that `/<name>` is the next move, hand the user what they need to run it, and carry on with the independent steps. Do not reimplement it by hand.
+
+Naming a gated skill is never the whole reply. Do the reversible work you already have authority for first, the reads and the checks and the independent steps, and name the gated skill alongside that result rather than in place of it.
 
 The `principle-*` skills are the exception, because they are reference rather than workflow. Nothing invokes them. Read the leaf file in full when one fires.
 

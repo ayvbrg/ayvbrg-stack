@@ -184,4 +184,6 @@ Pick each agent's model from `docs/agents/models.md`, written by `/setup-ayvbrg-
 
 In a harness that exposes collaboration tools rather than a subagent type, translate the generic dispatches above to that harness's native primitives and keep the workflow unchanged. Check capacity before dispatch and run waves when the independent domains exceed the available slots. Remain available to the user while agents work, and keep approval-gated, destructive, and external actions with the coordinating agent.
 
+In Codex, a read-only scout runs at `reasoning_effort: "low"` with `fork_turns: "none"`. Routine implementation runs at `"medium"` and difficult work at `"high"`. Effort is separate from the model route; `docs/agents/models.md` still owns the model id.
+
 Give workers distinct file or responsibility ownership. Tell them they share the workspace, must preserve others' edits, and must not delegate further. Agent changes are immediately visible in that shared workspace, so inspect the actual diff and evidence rather than trusting summaries, verify each result inside its assigned boundary, and run integrated checks after all results coexist.
