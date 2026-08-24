@@ -27,7 +27,6 @@ Remaining triggers:
 - Two or more workstreams with no shared mutable state and no ordering → the **dispatching-parallel-agents** skill. Handing a bounded task to a coding agent outside this session is the **Delegate** playbook.
 - Contested design, or a change you want torn apart before it ships → the **interrogate** skill for adversarial multi-model review.
 - About to ask "which approach", "how should I", or "what should this do" → classify the fork first. If the answer is a fact you could observe by running something, it is not the human's to answer. Sketch it via the **Prototype** playbook and let the result decide. Reserve the question for a product or preference call no experiment settles.
-- Tempted to write a plan → triage first, and the answer is usually no plan. One or two files with an obvious approach means write the code and say so. A big feature whose decisions are still fog goes to the **Chart a big effort** playbook. Publishing a spec or cutting tickets from a settled discussion is the user's own chain, fired by hand. Offer it and stop rather than starting it.
 - About to search a tree for text, filenames, or code structure → the **local-search** skill. It names the tool per search shape and confirms it is installed first.
 - Notes, docs, or a knowledge base kept in an Obsidian vault → the **obsidian** skill, which owns reading and writing that surface.
 - Docs, pull request bodies, and commit messages → the **writing-clearly-and-concisely** skill on top of **unslop**. Prose an agent consumes uses the **writing-for-agents** skill, long-form prose a reader chooses uses the **article-writing** skill, and an explainer for someone with none of the context uses the **eli5** skill.
@@ -112,33 +111,26 @@ You own every subagent's work. What comes back is a claim, not evidence. Read th
 
 ## Writing the reply
 
-Answer first, then the short why. No preamble, no restating the request, no bulleted recap of work already visible in the diff.
+Write the reply clean as you draft it. The cleanup-afterward pass has been measured to fail, so never generate the bad sentence in the first place.
 
-If the explanation is longer than the change, delete the explanation.
+- **Short declarative sentences.** One thought per sentence, ended with a period.
+- **The long-dash character is banned outright.** Two cases. A file-list bullet joining a filename to its description with a dash. Write it as a sentence ("`main.js` owns persistence and the IPC handlers"). A bold section header joined to its text by a dash. Write the header as its own sentence ("**Verification.** End to end via CDP").
+- **A colon as a mid-sentence connector is also out** (unslop rule 14). A colon before a list is fine.
+- **Terse is not an excuse to drop content.** Short sentences, but every section the playbook's reply names stays: details, tradeoffs, choices, open decisions.
+- **Frame impact for the consumer and the maintainer.** Name who the work is for (an end user, a colleague importing the library) and what changes for them before any implementation detail. Then what the next engineer who owns this code inherits. If you can't say what either would notice, the work or the explanation is off.
+- **Never fabricate a link, citation, or transcript reference.** Link only artifacts you produced or read this session.
 
-Cite code as `path/to/file.py:42`.
-
-`unslop` applies to everything a human reads: replies, commit messages, PR bodies, docs, comments.
-
-Every playbook ends with a reply written this way. The per-playbook lines name only the content unique to that playbook.
+Every playbook ends with a reply written this way, PR link as `https://github.com/<owner>/<repo>/pull/<number>`. The per-playbook lines below name only the content unique to that playbook.
 
 ## Comments
 
-Comment why, never what. If code needs a comment to be readable, fix the code. Docstrings on public interfaces only.
-
-Write comments clean as you go, including in a delegate's diff and in any verify script. The case that keeps slipping through is a script narrating its own phases. Delete it. The assertion or log string is the only documentation it needs. Write `assert(ok, 'persisted across restart')` rather than a `// move the card` comment above the code. The **no-comments** skill is the adversarial pass over a diff when you want that enforced by something other than your own attention.
+Comments follow the same rule as the reply. Write them clean as you go; a flat "no narrating comments" ban doesn't catch them, you have to not write them in the first place. The case we keep catching is a verify or test script that narrates its phases, a `// Phase 1: add cards` line above the block. Delete it; the assertion or log string is the only doc you need. Write `assert(ok, 'persisted across restart')`, not a `// move the card` comment plus the code. This applies to every file you produce, including the delegate's diff and the verify script. Keep a comment only for a non-obvious _why_ the code can't show.
 
 ## Playbooks
 
-Your next todo items are the matched playbook's steps, copied in verbatim, before any task-specific todos and before you reason about the task. The failure mode is reading a playbook and then writing a bespoke plan that drops its named steps. A step you choose not to run stays in the list with a one-line `skip: <reason>`. Match the task below, open its file, and copy its steps in verbatim.
+Your first todolist actions are the matched playbook's steps, copied in verbatim, before any task-specific todos and before you reason about the task. The failure mode is reading a playbook then writing a bespoke plan that drops its named steps (`architect`, the throughput checkpoint). A step you choose not to do stays in the list with a one-line `skip: <reason>`; skipping silently is not allowed. Match the task to a playbook below, open its file, and copy its steps in verbatim.
 
-**A gated skill is the user's to fire, and the Skill tool will refuse it.** `disable-model-invocation: true` in a `SKILL.md`, matched by `policy.allow_implicit_invocation: false` in the skill's `agents/openai.yaml`, is enforced at the call: Claude Code answers `Skill <name> cannot be used with Skill tool due to disable-model-invocation` and tells you not to replicate the workflow by other means. So when a step names a gated skill, say that `/<name>` is the next move, hand the user what they need to run it, and carry on with the independent steps. Do not reimplement it by hand.
-
-Naming a gated skill is never the whole reply. Do the reversible work you already have authority for first, the reads and the checks and the independent steps, and name the gated skill alongside that result rather than in place of it.
-
-The `principle-*` skills are the exception, because they are reference rather than workflow. Nothing invokes them. Read the leaf file in full when one fires.
-
-A large or cross-cutting effort with no matching playbook routes to the **figure-it-out** skill, which designs a bespoke rigorous playbook for it.
+A large or cross-cutting effort (a migration across many call sites, an ambitious multi-part change), or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. Use **figure-it-out** whenever no bundled playbook fits. It designs a bespoke, rigorous playbook for the task. A standing project-scale program (multi-day, many stacked PRs, a fleet of subagents under one coordinator) routes to **Orchestrate** instead; figure-it-out designs one bespoke run, orchestrate runs the program.
 
 - **Investigation.** A read-only question about the code in front of you. How does X work, why is it shaped that way, what would this break. `playbooks/investigation.md`.
 - **Research run.** A fact from outside this repo, captured as a doc that outlives the session. `playbooks/research-run.md`.
@@ -151,7 +143,6 @@ A large or cross-cutting effort with no matching playbook routes to the **figure
 - **UI change.** Anything a person looks at. The gate is the rendered surface, not the diff. `playbooks/ui-change.md`.
 - **Authoring a skill.** Writing or editing a SKILL.md, an AGENTS.md, or anything else an agent consumes. `playbooks/authoring-a-skill.md`.
 - **Dotfiles change.** Nix, Homebrew, symlinks, secrets, shell, or editor config. The gate is the rebuilt machine. `playbooks/dotfiles-change.md`.
-- **Chart a big effort.** A big feature, or work spanning decisions too foggy to phrase as tickets. Charts a map and stops; the user resolves each frontier ticket in its own session. `playbooks/chart-a-big-effort.md`.
 - **Autonomous run.** One long task driven to a checkable predicate without stopping. "Run until done", "going to bed", "loop until X". `playbooks/autonomous-run.md`.
 - **Delegate.** Hand one bounded task to a coding agent outside this session and verify what comes back. `playbooks/delegate.md`.
 - **Babysit.** Drive one pull request to merge-ready through checks, review threads, and conflicts. `playbooks/babysit.md`.

@@ -78,7 +78,7 @@ Starting a new session is the safe cross-runtime habit. Project-level instructio
 
 ## Use the workflows
 
-Invoke [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) at the start of a task that needs a rigorous plan and proof. It reads the request, copies one playbook's steps into the task list, and activates supporting skills when their triggers fire.
+Invoke [`/ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) at the start of a task that needs rigorous engineering and proof. It reads the request, copies one playbook's steps into the task list, and activates supporting skills when their triggers fire.
 
 Name a user-invoked skill explicitly. In a client with slash commands, type `/ayvbrg-mode`. In the Codex app, select the skill or type `$ayvbrg-mode`. Model-invoked skills have discoverable trigger descriptions and may activate when the request matches them. [`/work-until-done`](skills/work-until-done/SKILL.md) is user-invoked, so another workflow will not start it on your behalf.
 
@@ -101,7 +101,7 @@ When invoked it:
 The full rules live in [`skills/ayvbrg-mode/SKILL.md`](skills/ayvbrg-mode/SKILL.md).
 
 <details>
-<summary>The twenty playbooks</summary>
+<summary>The nineteen playbooks</summary>
 
 | Playbook | For |
 | --- | --- |
@@ -116,7 +116,6 @@ The full rules live in [`skills/ayvbrg-mode/SKILL.md`](skills/ayvbrg-mode/SKILL.
 | [UI change](skills/ayvbrg-mode/playbooks/ui-change.md) | Anything a person looks at. The gate is the rendered result. |
 | [Authoring a skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md) | Writing or editing a SKILL.md, an AGENTS.md, or anything else an agent consumes. |
 | [Dotfiles change](skills/ayvbrg-mode/playbooks/dotfiles-change.md) | Nix, Homebrew, symlinks, secrets, shell, or editor config. |
-| [Chart a big effort](skills/ayvbrg-mode/playbooks/chart-a-big-effort.md) | A big feature mapped as decision tickets. Charts and stops. |
 | [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) | One long task driven to a checkable predicate without stopping. |
 | [Delegate](skills/ayvbrg-mode/playbooks/delegate.md) | One bounded task handed to a coding agent outside this session. |
 | [Babysit](skills/ayvbrg-mode/playbooks/babysit.md) | One pull request driven to merge-ready. |
@@ -128,7 +127,7 @@ The full rules live in [`skills/ayvbrg-mode/SKILL.md`](skills/ayvbrg-mode/SKILL.
 
 </details>
 
-A large effort with no matching playbook routes to [`/figure-it-out`](skills/figure-it-out/SKILL.md). Work still wrapped in fog about its destination routes to [`/wayfinder`](skills/wayfinder/SKILL.md), which charts it as a map of decision tickets.
+A large effort with no matching playbook routes to [`/figure-it-out`](skills/figure-it-out/SKILL.md).
 
 ## Work until done
 
