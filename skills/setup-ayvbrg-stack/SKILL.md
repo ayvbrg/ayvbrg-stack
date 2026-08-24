@@ -40,12 +40,12 @@ This step is complete when every existing setup artifact has been read and each 
 
 Find out which delegate runtimes this machine actually has. Each has a binary and an auth check; run both before listing a catalog, because an installed CLI that isn't signed in can't take a delegate.
 
-| Runtime | Binary | Authenticated | Catalog |
-| --- | --- | --- | --- |
-| Claude Code | `claude` | `claude auth status` | no list command; the agent tool takes `opus`, `sonnet`, `haiku`, `fable` |
-| Codex | `codex` | `codex login status` | `codex debug models` |
-| Cursor | `cursor-agent` | not required | `cursor-agent --list-models` |
-| OpenCode | `opencode2` | `opencode2 auth list` | `opencode2 models` |
+| Runtime     | Binary         | Authenticated         | Catalog                                                                  |
+| ----------- | -------------- | --------------------- | ------------------------------------------------------------------------ |
+| Claude Code | `claude`       | `claude auth status`  | no list command; the agent tool takes `opus`, `sonnet`, `haiku`, `fable` |
+| Codex       | `codex`        | `codex login status`  | `codex debug models`                                                     |
+| Cursor      | `cursor-agent` | not required          | `cursor-agent --list-models`                                             |
+| OpenCode    | `opencode2`    | `opencode2 auth list` | `opencode2 models`                                                       |
 
 A missing binary means that runtime isn't installed on this machine, so it gets no column. Leave it out rather than writing ids nobody can reach.
 
