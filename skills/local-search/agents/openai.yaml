@@ -1,7 +1,0 @@
-interface:
-  display_name: "Local Search"
-  short_description: "Route a search of any local tree across rg, fd, ast-grep, and tokei"
-  default_prompt: "Use $local-search to pick the right tool for this search and keep the output small."
-
-policy:
-  allow_implicit_invocation: true

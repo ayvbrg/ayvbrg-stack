@@ -27,7 +27,6 @@ Remaining triggers:
 - Two or more workstreams with no shared mutable state and no ordering → call the Skill tool with `dispatching-parallel-agents`. Handing a bounded task to a coding agent outside this session is the **Delegate** playbook.
 - Contested design, or a change you want torn apart before it ships → call the Skill tool with `interrogate` for adversarial multi-model review.
 - About to ask "which approach", "how should I", or "what should this do" → classify the fork first. If the answer is a fact you could observe by running something, it is not the human's to answer. Sketch it via the **Prototype** playbook and let the result decide. Reserve the question for a product or preference call no experiment settles.
-- About to search a tree for text, filenames, or code structure → call the Skill tool with `local-search`. It names the tool per search shape and confirms it is installed first.
 - Notes, docs, or a knowledge base kept in an Obsidian vault → call the Skill tool with `research`, which owns reading and writing the vault.
 - Docs, pull request bodies, and commit messages → call the Skill tool with `writing-clearly-and-concisely` on top of `unslop`. Prose an agent consumes calls the Skill tool with `writing-for-agents`, long-form prose a reader chooses calls it with `article-writing`, and an explainer for someone with none of the context calls it with `eli5`.
 - Before commit, and before handing a diff to review → call the Skill tool with `deslop`. It owns the code the way `unslop` owns the prose, and a delegate's diff earns it most.

@@ -122,6 +122,39 @@ After a refutation, reply:
 Refuted on <sha>. <evidence that breaks the failure chain>.
 ```
 
+### Closing review threads
+
+A request to address or fix pull request feedback, or to babysit a pull
+request, authorizes the full thread-closing loop for that pull request. Do not
+ask for separate confirmation before posting replies or resolving handled
+threads.
+
+This task-scoped authorization overrides the normal GitHub write pause in
+`communication.md` for these replies and resolutions only. It does not
+authorize merging, dismissing a human review, or making unrelated pull request
+writes.
+
+Before declaring the feedback handled:
+
+1. Confirm the pull request head still equals the reviewed SHA.
+2. Re-read every unresolved thread and its replies on the latest head.
+3. Fix and verify each valid finding, or refute it with evidence. Reply in the
+   original thread, then resolve it. Leave uncertain or still-actionable
+   findings open and report what blocks them.
+4. For automated findings, use the repository's documented dismissal or
+   suppression mechanism when native thread resolution does not clear the
+   bot's ledger. Keep the evidence-backed reply in the thread and verify that
+   the bot records the dismissal.
+5. Re-read the pull request to prove no handled thread remains unresolved.
+   Rerun failed review or lifecycle checks and monitor them on the latest head.
+
+If a check still fails after its bot acknowledges the suppression, report the
+workflow defect with log evidence. Do not change correct application code only
+to silence a stale finding. Feedback is complete when every latest-head thread
+has a disposition, every handled thread is resolved, and relevant checks pass
+or have an evidenced external failure. Call out any human re-review still
+required to clear the pull request's review state.
+
 When monitoring a pull request, verify automated findings against the source,
 separate real CI failures from evidenced infrastructure flakes, and stay quiet
 when nothing changed.

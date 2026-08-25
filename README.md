@@ -199,7 +199,6 @@ The steps and role prompts live in the skill.
 | [`/how`](skills/how/SKILL.md) | A walkthrough of how a subsystem works, and where new code should live. |
 | [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scan for deepening opportunities, then grill through the one you pick. |
 | [`/interrogate`](skills/interrogate/SKILL.md) | A diff you want several models to try to break before it ships. |
-| [`/local-search`](skills/local-search/SKILL.md) | Search any tree for text, find files, match code by shape, or size an unfamiliar directory. |
 | [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) | Clean up a pull request for reviewers without changing behavior. User-invoked. |
 | [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | Audit a project's verification skill and feature map against the live app. User-invoked. |
 | [`/minimalist-ui`](skills/minimalist-ui/SKILL.md) | Clean editorial-style interfaces. Warm monochrome, typographic contrast, flat bento grids. |
