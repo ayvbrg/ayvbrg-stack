@@ -1,6 +1,6 @@
 ---
 name: setup-ayvbrg-stack
-description: Configure this repo for the ayvbrg skills: write its AGENTS.md map, its working agreements under docs/agents/, and its per-workstream delegate model routing from live CLI catalogs. Run once before first use of the other skills.
+description: "Configure this repo for the ayvbrg skills: write its AGENTS.md map, its working agreements under docs/agents/, and its per-workstream delegate model routing from live CLI catalogs. Run once before first use of the other skills."
 disable-model-invocation: true
 ---
 
@@ -46,10 +46,11 @@ Find out which delegate runtimes this machine actually has. Each has a binary an
 | Codex       | `codex`        | `codex login status`  | `codex debug models`                                                     |
 | Cursor      | `cursor-agent` | not required          | `cursor-agent --list-models`                                             |
 | OpenCode    | `opencode2`    | `opencode2 auth list` | `opencode2 models`                                                       |
+| Pi          | `pi`           | `pi auth check --model <model> --json` | `pi --list-models`                                          |
 
 A missing binary means that runtime isn't installed on this machine, so it gets no column. Leave it out rather than writing ids nobody can reach.
 
-Read the slug shape off the catalog you just printed, because runtimes disagree about it. Codex returns bare slugs with reasoning effort as a separate axis, so its cell uses `model@effort`. Cursor bakes parameters into the slug, such as `cursor-grok-4.6-xhigh-fast`. OpenCode joins a variant after `#`. A slug carried from one column into another is the commonest way this table goes wrong.
+Read the slug shape off the catalog you just printed, because runtimes disagree about it. Codex returns bare slugs with reasoning effort as a separate axis, so its cell uses `model@effort`. Cursor bakes parameters into the slug, such as `cursor-grok-4.6-xhigh-fast`. OpenCode joins a variant after `#`. Pi accepts `provider/model`, fuzzy aliases, and `auto`; validate real model values with `pi --list-models`, then check credentials with `pi auth check --model`. A slug carried from one column into another is the commonest way this table goes wrong.
 
 This step is complete when every retained runtime is authenticated and has a captured catalog or supported alias set from this session.
 

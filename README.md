@@ -205,6 +205,7 @@ The steps and role prompts live in the skill.
 | [`/no-comments`](skills/no-comments/SKILL.md) | Send a diff to `comment-sicko` and act on what it kills. User-invoked. |
 | [`/obsidian`](skills/obsidian/SKILL.md) | Search, read, or write the Obsidian vault, including backlinks, Bases, and Canvas. |
 | [`/opencode-cli`](skills/opencode-cli/SKILL.md) | One bounded task delegated to OpenCode CLI. |
+| [`/pi-coding-agent`](skills/pi-coding-agent/SKILL.md) | One bounded task delegated to Pi Coding Agent. |
 | [`/playwright-cli`](skills/playwright-cli/SKILL.md) | Browser automation, page tests, or Playwright tests. |
 | [`/prototype`](skills/prototype/SKILL.md) | A throwaway sketch to see whether a state model or a UI feels right. |
 | [`/reflect`](skills/reflect/SKILL.md) | A session taught you something durable. Routes each learning to a skill edit. |
