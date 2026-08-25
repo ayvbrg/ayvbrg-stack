@@ -13,7 +13,7 @@ Use `${RESEARCH_VAULT:-$HOME/codes/notes}`. If that directory is absent, stop an
 research vault is not available at the configured path. Do not fall back to another vault.
 
 Before acting, read the vault's `AGENTS.md`, `README.md`, `.docs/research.md`, `.docs/security.md`,
-and `research/SCHEMA.md`. Read any applicable repository-local Obsidian skills under
+and `research/SCHEMA.md`. Call the Skill tool for any applicable repository-local Obsidian skill under
 `.agents/skills/` before editing Markdown, Bases, or Obsidian configuration.
 
 Those files own filing, OKF metadata, source capture, repository pins, security, and maintenance

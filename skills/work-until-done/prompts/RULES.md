@@ -29,7 +29,7 @@ Read this file once, then follow the task prompt.
 
 ## Commits
 
-Load `commit-push` and run its commit operation with one override. The subject
+Call the Skill tool with `commit-push` and run its commit operation with one override. The subject
 is `RALPH: <type>(<scope>): <summary>` within 72 characters. The body uses the
 `Summary:`, `Rationale:`, and `Tests:` sections only, with no prose paragraphs
 and no `Co-authored-by` trailer.

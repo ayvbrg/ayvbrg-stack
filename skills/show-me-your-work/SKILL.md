@@ -32,7 +32,7 @@ ts	phase	decision	why	evidence	result
 
 ## Logging a row
 
-Write each entry the way you would tell a teammate what you did. Plain words, concrete actions. The **unslop** skill applies to log text too. A reviewer should understand each row without decoding it.
+Write each entry the way you would tell a teammate what you did. Plain words, concrete actions. Call the Skill tool with `unslop`; it applies to log text too. A reviewer should understand each row without decoding it.
 
 Use the helper so rows stay well-formed:
 

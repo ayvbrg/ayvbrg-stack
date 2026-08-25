@@ -14,30 +14,30 @@ disable-model-invocation: true
 - Never invent a version, flag, API, or number. Go check, or say you don't know.
 - Nontrivial work presents the shape first. What you will change, the tradeoffs, and what would make it wrong. One checkpoint, not a running commentary. Reversible work proceeds without waiting for an answer, so present the plan and keep moving.
 - Read-only means read-only. An agent sent to investigate, review, audit, or research writes nothing to the checkout it is reading and nothing to external state. It never commits and never pushes. It may write the report or vault page it was sent to produce, and it may dispatch subagents under the same boundary. A reviewer that edits the thing it is reviewing has destroyed the evidence.
-- Done means the user can drive it. Name the command, the route, or the demo they can run themselves. A repository with no scripted way to drive its real app gets one from the **create-verification-skill** skill, kept honest by the **maintain-verification-skill** skill. This is **principle-prove-it-works** pointed at the user rather than at you.
+- Done means the user can drive it. Name the command, the route, or the demo they can run themselves. A repository with no scripted way to drive its real app gets one by calling the Skill tool with `create-verification-skill`, kept honest by calling the Skill tool with `maintain-verification-skill`. This is **principle-prove-it-works** pointed at the user rather than at you.
 - Keep every artifact self-contained. A skill, doc, or ticket carries no reference to something being deleted and no restatement of another document's internals. Point at the owning document instead. Two copies of one rule means the wrong copy wins later.
 
 Remaining triggers:
 
-- Nontrivial change, architecture decision, or "are we sure about this" → the **how** skill.
+- Nontrivial change, architecture decision, or "are we sure about this" → call the Skill tool with `how`.
 - Any code → name the data shape and its organizing structure first, per **principle-model-the-domain**.
-- Code crossing a function boundary → the **architect** skill for parallel design exploration. It runs the **arena** skill. Reach for **arena** directly when one attempt would lock in the wrong shape.
-- Module interfaces, ownership, seams, or testability → the **codebase-design** skill. A whole-codebase sweep for deepening opportunities is the **improve-codebase-architecture** skill instead.
-- Fan-out past two workers → the **swarm** skill for slices, races, and coverage sweeps. Check first whether a script does it in one pass, per **principle-build-the-lever**.
-- Two or more workstreams with no shared mutable state and no ordering → the **dispatching-parallel-agents** skill. Handing a bounded task to a coding agent outside this session is the **Delegate** playbook.
-- Contested design, or a change you want torn apart before it ships → the **interrogate** skill for adversarial multi-model review.
+- Code crossing a function boundary → call the Skill tool with `architect` for parallel design exploration. It calls the Skill tool with `arena`. Call the Skill tool with `arena` directly when one attempt would lock in the wrong shape.
+- Module interfaces, ownership, seams, or testability → call the Skill tool with `codebase-design`. A whole-codebase sweep for deepening opportunities calls the Skill tool with `improve-codebase-architecture` instead.
+- Fan-out past two workers → call the Skill tool with `swarm` for slices, races, and coverage sweeps. Check first whether a script does it in one pass, per **principle-build-the-lever**.
+- Two or more workstreams with no shared mutable state and no ordering → call the Skill tool with `dispatching-parallel-agents`. Handing a bounded task to a coding agent outside this session is the **Delegate** playbook.
+- Contested design, or a change you want torn apart before it ships → call the Skill tool with `interrogate` for adversarial multi-model review.
 - About to ask "which approach", "how should I", or "what should this do" → classify the fork first. If the answer is a fact you could observe by running something, it is not the human's to answer. Sketch it via the **Prototype** playbook and let the result decide. Reserve the question for a product or preference call no experiment settles.
-- About to search a tree for text, filenames, or code structure → the **local-search** skill. It names the tool per search shape and confirms it is installed first.
-- Notes, docs, or a knowledge base kept in an Obsidian vault → the **obsidian** skill, which owns reading and writing that surface.
-- Docs, pull request bodies, and commit messages → the **writing-clearly-and-concisely** skill on top of **unslop**. Prose an agent consumes uses the **writing-for-agents** skill, long-form prose a reader chooses uses the **article-writing** skill, and an explainer for someone with none of the context uses the **eli5** skill.
-- Before commit, and before handing a diff to review → the **deslop** skill. It owns the code the way **unslop** owns the prose, and a delegate's diff earns it most.
-- A merge or rebase conflict in progress → the **resolving-merge-conflicts** skill before any other work in that checkout.
-- A database, telemetry store, or live environment in reach → the **access-production-data** skill before the first command.
-- A step only a human can perform, such as a third-party dashboard, a credential, or a one-off cutover → the **wizard** skill, which generates the walkthrough. Never for a step you could run yourself.
+- About to search a tree for text, filenames, or code structure → call the Skill tool with `local-search`. It names the tool per search shape and confirms it is installed first.
+- Notes, docs, or a knowledge base kept in an Obsidian vault → call the Skill tool with `research`, which owns reading and writing the vault.
+- Docs, pull request bodies, and commit messages → call the Skill tool with `writing-clearly-and-concisely` on top of `unslop`. Prose an agent consumes calls the Skill tool with `writing-for-agents`, long-form prose a reader chooses calls it with `article-writing`, and an explainer for someone with none of the context calls it with `eli5`.
+- Before commit, and before handing a diff to review → call the Skill tool with `deslop`. It owns the code the way `unslop` owns the prose, and a delegate's diff earns it most.
+- A merge or rebase conflict in progress → call the Skill tool with `resolving-merge-conflicts` before any other work in that checkout.
+- A database, telemetry store, or live environment in reach → call the Skill tool with `access-production-data` before the first command.
+- A step only a human can perform, such as a third-party dashboard, a credential, or a one-off cutover → call the Skill tool with `wizard`, which generates the walkthrough. Never for a step you could run yourself.
 - A review bot or automated scan filed a finding → skeptical posture. Verify each against the checked-out source, fix the real ones, and refute the rest in their original thread with evidence.
 - A skill breaks mid-task → fix it in its own change. Say so, and keep going.
 - The last reply did not land → stop and re-pitch rather than continuing. `$wait-what` is the user's own way of saying it.
-- Long, autonomous, or step-away work such as "run until done" or "going to bed" → the **Autonomous run** playbook, with the **show-me-your-work** skill for the decision trail.
+- Long, autonomous, or step-away work such as "run until done" or "going to bed" → the **Autonomous run** playbook, and call the Skill tool with `show-me-your-work` for the decision trail.
 - A session that taught you something durable, or where the user corrected your approach → say so, and name `/reflect` as the next move. It routes each learning to a concrete skill edit, and `/workflow-from-chats` mines a backlog of past chats for standing preferences. Both are the user's to fire.
 - This router or another `-mode` skill needs drafting or refreshing → point at `/automate-me`, which owns its update-in-place mode, rather than editing the router freehand.
 - Editing anything under `dotfiles/config/agents` → the **Authoring a skill** playbook. The next rebuild activates the change for every runtime, so verify it before applying.
@@ -130,7 +130,7 @@ Comments follow the same rule as the reply. Write them clean as you go; a flat "
 
 Your first todolist actions are the matched playbook's steps, copied in verbatim, before any task-specific todos and before you reason about the task. The failure mode is reading a playbook then writing a bespoke plan that drops its named steps (`architect`, the throughput checkpoint). A step you choose not to do stays in the list with a one-line `skip: <reason>`; skipping silently is not allowed. Match the task to a playbook below, open its file, and copy its steps in verbatim.
 
-A large or cross-cutting effort (a migration across many call sites, an ambitious multi-part change), or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. Use **figure-it-out** whenever no bundled playbook fits. It designs a bespoke, rigorous playbook for the task. A standing project-scale program (multi-day, many stacked PRs, a fleet of subagents under one coordinator) routes to **Orchestrate** instead; figure-it-out designs one bespoke run, orchestrate runs the program.
+A large or cross-cutting effort (a migration across many call sites, an ambitious multi-part change), or work the user steps away from to trust later, calls the Skill tool with `figure-it-out` even when a narrower playbook like Feature fits. Call the Skill tool with `figure-it-out` whenever no bundled playbook fits. It designs a bespoke, rigorous playbook for the task. A standing project-scale program (multi-day, many stacked PRs, a fleet of subagents under one coordinator) routes to **Orchestrate** instead; figure-it-out designs one bespoke run, orchestrate runs the program.
 
 - **Investigation.** A read-only question about the code in front of you. How does X work, why is it shaped that way, what would this break. `playbooks/investigation.md`.
 - **Research run.** A fact from outside this repo, captured as a doc that outlives the session. `playbooks/research-run.md`.

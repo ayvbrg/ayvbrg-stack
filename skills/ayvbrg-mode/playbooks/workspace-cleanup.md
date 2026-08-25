@@ -5,7 +5,7 @@
 Deletion is the one thing here you cannot undo. The rule is inventory first, classify second, delete third, and never in one pass.
 
 1. Inventory before you touch anything. `git worktree list` per repo, the branches and their upstreams, and the `.workspaces` and `.worktrees` directories. Report sizes so the user can see what the reclaim is worth.
-   The vault's local cleanup rules define its disposable clone cache and the evidence that makes each clone recreatable. Load them through the **research** skill before classifying research clones.
+   The vault's local cleanup rules define its disposable clone cache and the evidence that makes each clone recreatable. Load them by calling the Skill tool with `research` before classifying research clones.
 2. Classify each entry and show the classification before deleting.
    - **Safe.** Merged into its base.
    - **Unsafe.** Unmerged commits, uncommitted changes, stashes, untracked files that are not build output, or an open pull request still pointing at the branch.

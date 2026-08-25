@@ -43,8 +43,8 @@ broken map.
 
 ## Research
 
-Durable findings from outside this repo live in the shared research vault. Use
-the global `research` skill to investigate a question, query what is already
+Durable findings from outside this repo live in the shared research vault. Call
+the Skill tool with `research` to investigate a question, query what is already
 known, or re-check a finding against a moved upstream. Link a vault page rather
 than adding a `docs/research/` directory here.
 

@@ -30,7 +30,7 @@ When no transcript resolves, write a tight digest of the session yourself and pa
 
 ### 2. Spawn three reviewers in parallel
 
-One batch, three reviewers, per the **dispatching-parallel-agents** skill. Each reads the transcript or digest and returns findings. They do not write files, because you apply every edit yourself.
+One batch, three reviewers, by calling the Skill tool with `dispatching-parallel-agents`. Each reads the transcript or digest and returns findings. They do not write files, because you apply every edit yourself.
 
 | Lens | Prompt template |
 |---|---|
@@ -58,7 +58,7 @@ For each approved item, follow its Routing field:
 
 - **Trivial existing-skill edit.** A bullet, a tightened sentence, a stale fact. Do it directly.
 - **Substantive existing-skill edit.** A new section, a pattern table, more than about ten lines. Run the **Authoring a skill** playbook.
-- **Description not triggering.** The skill exists and did not fire when it should have. Sharpen the pointer wording per the **writing-for-agents** skill before considering anything heavier.
+- **Description not triggering.** The skill exists and did not fire when it should have. Call the Skill tool with `writing-for-agents` and sharpen the pointer wording before considering anything heavier.
 - **New skill.** Run the **Authoring a skill** playbook rather than inventing the shape ad hoc.
 
 Backlog items go to the tracker. They are not skill edits, and only the Accepted list waits on approval.

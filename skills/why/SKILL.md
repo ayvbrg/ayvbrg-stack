@@ -17,7 +17,7 @@ Historical context spreads across seven evidence categories: source control hist
 
 **Opt-in connectors are the exception to coverage.** Slack and Notion are queried only when the user named that connector in the current task, per `~/.agents/AGENTS.md`. Availability is not authorization, and this skill's default sweep is not either. Unnamed, they are recorded as not-searched with the reason, and you say what naming them would add.
 
-**Parallel work:** When two or more evidence categories are available as independent workstreams, read and follow [`dispatching-parallel-agents`](../dispatching-parallel-agents/SKILL.md). It owns agent selection, task construction, routing, capacity, concurrency, and result integration. This skill defines the evidence categories, source-specific prompts, access constraints, and final output.
+**Parallel work:** When two or more evidence categories are available as independent workstreams, call the Skill tool with `dispatching-parallel-agents` and follow it. It owns agent selection, task construction, routing, capacity, concurrency, and result integration. This skill defines the evidence categories, source-specific prompts, access constraints, and final output.
 
 ## Operating Posture
 
@@ -121,7 +121,7 @@ Source control is always available through git and `gh`. For the other six, clas
 
 Aim for a complete **coverage map**, not a minimal one. A null result from an issue tracker is evidence the decision was not ticketed, a useful fact in itself. Document the null, don't skip the search.
 
-Create one independent workstream per available category. Each workstream owns one source or MCP. If only one category is available, investigate it directly. If two or more are available, use `dispatching-parallel-agents` to construct and dispatch the assignments.
+Create one independent workstream per available category. Each workstream owns one source or MCP. If only one category is available, investigate it directly. If two or more are available, call the Skill tool with `dispatching-parallel-agents` to construct and dispatch the assignments.
 
 Fill [`references/investigator-prompt.md`](references/investigator-prompt.md) for each category with:
 
