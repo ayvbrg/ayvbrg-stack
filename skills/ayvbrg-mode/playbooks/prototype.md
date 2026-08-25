@@ -3,7 +3,7 @@
 **Throwaway code that answers one question.** Reach for it whenever you are about to ask the user something a running artifact could answer instead. The ask is the slow path, and a sketch hands them a result to react to rather than a decision to make.
 
 1. Write the question down in one sentence, and write what each possible answer would change. A prototype with no question attached becomes an unfinished feature.
-2. Run the **prototype** skill. It branches on the question. "Does this logic or state model feel right" builds a single shareable HTML file that pushes the state machine through the hard cases. "What should this look like" builds several radically different variations on one route, switchable from a bar in the page.
+2. Call the Skill tool with `prototype`. It branches on the question. "Does this logic or state model feel right" builds a single shareable HTML file that pushes the state machine through the hard cases. "What should this look like" builds several radically different variations on one route, switchable from a bar in the page.
 3. Keep it throwaway and mark it so. No tests, no error handling past what makes it run, no abstractions. One command to start it.
 4. Surface the state after every action, so the answer is visible rather than inferred.
 5. Answer the question. State the verdict and the evidence behind it. An inconclusive prototype is a real result, so say that rather than picking the option you started out liking.

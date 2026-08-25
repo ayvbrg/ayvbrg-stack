@@ -27,7 +27,7 @@ Read every deletion against the source. Reject an edit to application code, a de
 
 Restore a comment only by naming the exact exception it falls under and proving the constraint holds today on a live path. A kill you cannot refute stands. A keep you cannot prove dies. Reshape flags on surprises in our own code stay actionable, and those comments do not come back.
 
-Run `/how` or `/why` on the named symbol before ruling on a thin `IMPORTANT` or `do not remove` claim.
+Call the Skill tool with `how` or `why` on the named symbol before ruling on a thin `IMPORTANT` or `do not remove` claim.
 
 Then audit what it missed: every lint and type suppression in scope. A suppression whose rule catches real bugs or protects correctness or safety becomes a `MUST KILL` on the guilty symbol.
 
@@ -39,7 +39,7 @@ Done when every deletion and every flag is accepted, restored with its exception
 
 Fix trivial accepted flags directly: delete the dead path, drop the parameter, use the real API.
 
-Run `/architect` once over the whole accepted set and its surrounding code when any fix needs a shape. Stop at the sketch. This step implements it.
+Call the Skill tool with `architect` once over the whole accepted set and its surrounding code when any fix needs a shape. Stop at the sketch. This step implements it.
 
 Land the smallest root-cause fix inside the scope and remove every workaround the report named. **principle-fix-root-causes** and **principle-redesign-from-first-principles** set the intent — fix causes, and redesign as though the requirement had always been there. Neither widens the fence. A root cause outside the scope gets the smallest in-scope fix and an open item.
 

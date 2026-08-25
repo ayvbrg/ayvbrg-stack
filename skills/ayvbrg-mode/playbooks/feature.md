@@ -2,9 +2,9 @@
 
 **You own the design. Plan, review, verify.** Delegate the implementation and stay in the lead.
 
-1. Run the **how** skill over the affected subsystem. You cannot design against code you have not traced.
-2. Name the data shape and its organizing structure before any logic, per **principle-model-the-domain**. The **domain-modeling** skill owns the terminology, the CONTEXT.md files, and the ADRs when the area has none. A state machine over scattered booleans. A table or registry over a branch cascade. A typed model over a shape assumption repeated across files.
-3. Run the **architect** skill for parallel design exploration when the change crosses a function boundary. It runs the **arena** skill. Skipping stays in the list as `architect skipped: <reason>`, so the design decision never folds silently into the implementation.
+1. Call the Skill tool with `how` over the affected subsystem. You cannot design against code you have not traced.
+2. Name the data shape and its organizing structure before any logic, per **principle-model-the-domain**. Call the Skill tool with `domain-modeling`; it owns the terminology, the CONTEXT.md files, and the ADRs when the area has none. A state machine over scattered booleans. A table or registry over a branch cascade. A typed model over a shape assumption repeated across files.
+3. Call the Skill tool with `architect` for parallel design exploration when the change crosses a function boundary. It calls the Skill tool with `arena`. Skipping stays in the list as `architect skipped: <reason>`, so the design decision never folds silently into the implementation.
 4. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply keeps its item with `n/a: <reason>`.
    - **Blocking first steps.** What gates run before any fan-out.
    - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.

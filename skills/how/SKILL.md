@@ -12,7 +12,7 @@ Two modes:
 1. **Explain** (default). Explore the codebase and produce a clear explanation
 2. **Critique.** Explain first, then dispatch independent architectural critics
 
-**Parallel work:** Whenever exploration or critique can be split into two or more independent workstreams, read and follow [`dispatching-parallel-agents`](../dispatching-parallel-agents/SKILL.md). It owns agent selection, task construction, routing, capacity, concurrency, and result integration. This skill defines only the domain decomposition, prompts, and human-facing output.
+**Parallel work:** Whenever exploration or critique can be split into two or more independent workstreams, call the Skill tool with `dispatching-parallel-agents` and follow it. It owns agent selection, task construction, routing, capacity, concurrency, and result integration. This skill defines only the domain decomposition, prompts, and human-facing output.
 
 Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `how explorer`, `how explainer`, and `how critics`. A missing route inherits the parent model.
 
@@ -32,7 +32,7 @@ Identify the scope. If ambiguous, state your best-guess interpretation before ex
 **Assess complexity to decide the approach:**
 
 - **Direct** (a single module, a small utility, a narrow question like "how does function X work"): explore and explain it yourself. Go to Step 2b.
-- **Parallel** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): apply the Independence Gate in `dispatching-parallel-agents`. If the question splits into independent exploration angles, go to Step 2a; otherwise go to Step 2b.
+- **Parallel** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): call the Skill tool with `dispatching-parallel-agents` and apply its Independence Gate. If the question splits into independent exploration angles, go to Step 2a; otherwise go to Step 2b.
 
 When in doubt, work directly. Use parallel exploration only after you can name independent slices.
 
@@ -46,7 +46,7 @@ Decompose the question into 2-4 parallel exploration angles, each a distinct sli
 
 The right decomposition depends on the question. Narrow questions may need two angles; broad subsystems may need up to four.
 
-For each angle, fill [`references/explorer-prompt.md`](references/explorer-prompt.md) with the original question and that angle. Use `dispatching-parallel-agents` to construct and dispatch the read-only assignments on the `how explorer` route, then review their evidence. Every angle must be accounted for, and gaps or contradictions must be resolved against the code.
+For each angle, fill [`references/explorer-prompt.md`](references/explorer-prompt.md) with the original question and that angle. Call the Skill tool with `dispatching-parallel-agents` to construct and dispatch the read-only assignments on the `how explorer` route, then review their evidence. Every angle must be accounted for, and gaps or contradictions must be resolved against the code.
 
 Then proceed to Step 3.
 
@@ -95,7 +95,7 @@ Read the `how critics` panel from `docs/agents/models.md` and choose one indepen
 3. The architectural critique rubric from `references/critique-rubric.md`
 4. One assigned critique angle
 
-Use `dispatching-parallel-agents` to construct and dispatch the read-only assignments, one per configured `how critics` entry, then review their evidence before proceeding.
+Call the Skill tool with `dispatching-parallel-agents` to construct and dispatch the read-only assignments, one per configured `how critics` entry, then review their evidence before proceeding.
 
 ### Step 3. Lead Judgment
 

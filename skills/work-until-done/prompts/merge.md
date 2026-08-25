@@ -32,7 +32,7 @@ Ticket: `{{TICKET_REF}}`
      {{TICKET_BRANCH}}
    ```
 
-3. When the merge conflicts, load `resolving-merge-conflicts` and resolve them
+3. When the merge conflicts, call the Skill tool with `resolving-merge-conflicts` and resolve them
    in the session worktree. Commit per the rules file.
 4. Run the pinned verification commands with cwd `{{SESSION_WORKTREE}}`:
 

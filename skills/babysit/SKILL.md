@@ -42,8 +42,8 @@ Do all inspection, editing, verification, commits, and pushes from this clone.
    expands scope; take that conflict to the user. Refute false positives in
    their original threads with evidence.
 4. Bring in the latest base when the repository requires it or the pull
-   request conflicts. Follow the repository's published-branch policy and load
-   `resolving-merge-conflicts` for a conflict. Fix the confirmed finding set in
+   request conflicts. Follow the repository's published-branch policy and call
+   the Skill tool with `resolving-merge-conflicts` for a conflict. Fix the confirmed finding set in
    the clone. Load the owning diagnostic, current documentation, design, or
    domain skill when its trigger fires. Add a regression check at the real
    behavior seam for each bug when a valid seam exists. Preserve existing
@@ -51,7 +51,7 @@ Do all inspection, editing, verification, commits, and pushes from this clone.
 5. Run the repository gate for the affected area. Inspect the diff and test
    changes yourself. A deleted test, new skip, weakened assertion, secret, or
    unrelated edit blocks publication.
-6. Use `commit-push` to commit the intended fix and update the existing pull
+6. Call the Skill tool with `commit-push` to commit the intended fix and update the existing pull
    request. Push normally. A history rewrite requires explicit force-push
    authorization. Record the new head SHA.
 7. Reply in each original thread with the fix SHA and verification command.

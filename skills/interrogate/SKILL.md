@@ -31,7 +31,7 @@ Reviewers challenge whether the work achieves the intent well, not whether the i
 
 ## Step 3: Spawn reviewers
 
-Launch every reviewer in one batch, read-only, per the **dispatching-parallel-agents** skill. A reviewer does not edit, commit, or delegate further.
+Launch every reviewer in one batch, read-only, by calling the Skill tool with `dispatching-parallel-agents`. A reviewer does not edit, commit, or delegate further.
 
 Launch one reviewer per `interrogate reviewers` entry. The configured list owns the fan-out, including repeated or inheritance entries. Model-family diversity is the reason for the default list; route entries outside the current harness through the **Delegate** playbook.
 

@@ -25,7 +25,7 @@ Update mode changes the rest of the flow. Step 1 mines only history since the sk
 
 Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`, and split the range into slices mined in parallel, per `dispatching-parallel-agents`. A pattern in one slice is noise; a pattern in two or more, across two or more runtimes, is a finding.
 
-Split the range into slices and mine them in parallel, per **dispatching-parallel-agents**. Each miner reads its slice, hunts the signals below, and returns a short structured list with evidence pointers. Keep the bulk out of the main thread, per **principle-guard-the-context-window**.
+Split the range into slices and mine them in parallel by calling the Skill tool with `dispatching-parallel-agents`. Each miner reads its slice, hunts the signals below, and returns a short structured list with evidence pointers. Keep the bulk out of the main thread, per **principle-guard-the-context-window**.
 
 Signals worth hunting:
 
@@ -62,7 +62,7 @@ An existing `-mode` skill shows the shape and the granularity. Read it for that,
 
 ### 4. Draft the skill
 
-Author it through the **writing-for-agents** skill, and read its `SKILL-MECHANICS.md` for the invocation choice.
+Call the Skill tool with `writing-for-agents` to author it, and read its `SKILL-MECHANICS.md` for the invocation choice.
 
 - **Path.** `dotfiles/config/agents/skills/<handle>-mode/SKILL.md`, which the next `./bootstrap.sh --apply` activates in every runtime.
 - **Handle.** The user's chosen identifier.
@@ -72,7 +72,7 @@ Author it through the **writing-for-agents** skill, and read its `SKILL-MECHANIC
 
 ### 5. Iterate on the prose
 
-Run the **unslop** skill over every line. Show the draft and take feedback, and expect several rounds. Cut hard, because a mode skill is not a manual.
+Call the Skill tool with `unslop` and run it over every line. Show the draft and take feedback, and expect several rounds. Cut hard, because a mode skill is not a manual.
 
 ### 6. Land it
 
@@ -95,5 +95,5 @@ Tighten the description only if the trigger turns out to misfire in practice.
 
 ## When not to use
 
-- A task-specific skill rather than working conventions. Go straight to **writing-for-agents**.
+- A task-specific skill rather than working conventions. Call the Skill tool with `writing-for-agents` directly.
 - One narrow workflow, like how the user writes commit messages. That is an ordinary skill, not a mode.

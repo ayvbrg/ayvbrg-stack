@@ -50,8 +50,8 @@ rules:
 
 {{GITHUB_VOICE}}
 
-Load `unslop` and `writing-clearly-and-concisely` before drafting the body.
-Load `commit-push` and use its publish operation after preflight, with the
+Call the Skill tool with `unslop` and `writing-clearly-and-concisely` before drafting the body.
+Call the Skill tool with `commit-push` and use its publish operation after preflight, with the
 constraint that the pull request already exists as a draft.
 
 ## Preflight
