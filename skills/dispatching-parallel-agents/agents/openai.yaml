@@ -1,4 +1,0 @@
-interface:
-  display_name: "Dispatch Parallel Agents"
-  short_description: "Coordinate independent work in parallel"
-  default_prompt: "Use $dispatching-parallel-agents to split this work into independent workstreams and coordinate them concurrently."

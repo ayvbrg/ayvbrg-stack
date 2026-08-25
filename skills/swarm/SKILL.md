@@ -9,8 +9,6 @@ Fan out N parallel workers. They cover separate slices, race the same brief, or 
 
 Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `swarm workers`. A missing route inherits the parent model.
 
-The **dispatching-parallel-agents** skill decides *whether* to fan out and owns the brief shape. This skill is what you run once that gate passes and N is more than two.
-
 ## Start
 
 Open a todolist with one entry per phase before launching anything.

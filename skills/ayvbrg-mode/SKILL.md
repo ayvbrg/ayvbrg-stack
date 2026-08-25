@@ -23,8 +23,7 @@ Remaining triggers:
 - Any code → name the data shape and its organizing structure first, per **principle-model-the-domain**.
 - Code crossing a function boundary → call the Skill tool with `architect` for parallel design exploration. It calls the Skill tool with `arena`. Call the Skill tool with `arena` directly when one attempt would lock in the wrong shape.
 - Module interfaces, ownership, seams, or testability → call the Skill tool with `codebase-design`. A whole-codebase sweep for deepening opportunities calls the Skill tool with `improve-codebase-architecture` instead.
-- Fan-out past two workers → call the Skill tool with `swarm` for slices, races, and coverage sweeps. Check first whether a script does it in one pass, per **principle-build-the-lever**.
-- Two or more workstreams with no shared mutable state and no ordering → call the Skill tool with `dispatching-parallel-agents`. Handing a bounded task to a coding agent outside this session is the **Delegate** playbook.
+- Parallel fan-out → call the Skill tool with `swarm` for coverage matrices, races, gauntlets, and exploration partitions. Use `arena` for design or code bakeoffs with base selection and grafting. Check first whether a script does it in one pass, per **principle-build-the-lever**.
 - Contested design, or a change you want torn apart before it ships → call the Skill tool with `interrogate` for adversarial multi-model review.
 - About to ask "which approach", "how should I", or "what should this do" → classify the fork first. If the answer is a fact you could observe by running something, it is not the human's to answer. Sketch it via the **Prototype** playbook and let the result decide. Reserve the question for a product or preference call no experiment settles.
 - Notes, docs, or a knowledge base kept in an Obsidian vault → call the Skill tool with `research`, which owns reading and writing the vault.

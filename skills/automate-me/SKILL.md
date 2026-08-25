@@ -23,9 +23,9 @@ Update mode changes the rest of the flow. Step 1 mines only history since the sk
 
 ### 1. Mine the history
 
-Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`, and split the range into slices mined in parallel, per `dispatching-parallel-agents`. A pattern in one slice is noise; a pattern in two or more, across two or more runtimes, is a finding.
+Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`. Split the range into slices and mine them in parallel. A pattern in one slice is noise. A pattern in two or more slices, across two or more runtimes, is a finding.
 
-Split the range into slices and mine them in parallel by calling the Skill tool with `dispatching-parallel-agents`. Each miner reads its slice, hunts the signals below, and returns a short structured list with evidence pointers. Keep the bulk out of the main thread, per **principle-guard-the-context-window**.
+Spawn one miner per slice in one batch. Each miner reads its slice, hunts the signals below, and returns a short structured list with evidence pointers. Keep the bulk out of the main thread, per **principle-guard-the-context-window**.
 
 Signals worth hunting:
 

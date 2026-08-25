@@ -10,9 +10,7 @@ Explore the codebase to answer "how does X work?" questions. Produce clear archi
 Two modes:
 
 1. **Explain** (default). Explore the codebase and produce a clear explanation
-2. **Critique.** Explain first, then dispatch independent architectural critics
-
-**Parallel work:** Whenever exploration or critique can be split into two or more independent workstreams, call the Skill tool with `dispatching-parallel-agents` and follow it. It owns agent selection, task construction, routing, capacity, concurrency, and result integration. This skill defines only the domain decomposition, prompts, and human-facing output.
+2. **Critique.** Explain first, then spawn independent architectural critics
 
 Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `how explorer`, `how explainer`, and `how critics`. A missing route inherits the parent model.
 
@@ -32,9 +30,9 @@ Identify the scope. If ambiguous, state your best-guess interpretation before ex
 **Assess complexity to decide the approach:**
 
 - **Direct** (a single module, a small utility, a narrow question like "how does function X work"): explore and explain it yourself. Go to Step 2b.
-- **Parallel** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): call the Skill tool with `dispatching-parallel-agents` and apply its Independence Gate. If the question splits into independent exploration angles, go to Step 2a; otherwise go to Step 2b.
+- **Parallel** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): spawn parallel explorer agents when you can name independent exploration angles. Go to Step 2a only after those angles are clear. Otherwise go to Step 2b.
 
-When in doubt, work directly. Use parallel exploration only after you can name independent slices.
+When in doubt, work directly. You can always spawn explorers if direct reading hits a wall.
 
 ### Step 2a. Explore (parallel path only)
 
@@ -46,19 +44,19 @@ Decompose the question into 2-4 parallel exploration angles, each a distinct sli
 
 The right decomposition depends on the question. Narrow questions may need two angles; broad subsystems may need up to four.
 
-For each angle, fill [`references/explorer-prompt.md`](references/explorer-prompt.md) with the original question and that angle. Call the Skill tool with `dispatching-parallel-agents` to construct and dispatch the read-only assignments on the `how explorer` route, then review their evidence. Every angle must be accounted for, and gaps or contradictions must be resolved against the code.
+For each angle, fill [`references/explorer-prompt.md`](references/explorer-prompt.md) with the original question and that angle. Spawn all read-only explorers in one batch on the `how explorer` route, then review their evidence. Every angle must be accounted for, and gaps or contradictions must be resolved against the code.
 
 Then proceed to Step 3.
 
 ### Step 2b. Direct Explain
 
-Dispatch one read-only `ayvbrg-agent` on the `how explainer` route. Give it the question and [`references/explainer-prompt.md`](references/explainer-prompt.md), omitting the explorer-findings input. Review its file-and-line evidence before presenting it.
+Explore and explain the question yourself. Read [`references/explainer-prompt.md`](references/explainer-prompt.md) for the output shape. Ground the answer in file-and-line evidence before presenting it.
 
 Proceed to Step 4.
 
 ### Step 3. Synthesize (parallel path only)
 
-Once all explorers return, dispatch one read-only `ayvbrg-agent` on the `how explainer` route with their findings and [`references/explainer-prompt.md`](references/explainer-prompt.md). Reconcile overlap and contradictions, check uncertain claims against the code, and use the resulting explanation only after its evidence survives that review.
+Once all explorers return, synthesize their findings using [`references/explainer-prompt.md`](references/explainer-prompt.md). Reconcile overlap and contradictions, check uncertain claims against the code, and use the resulting explanation only after its evidence survives that review.
 
 ### Step 4. Present
 
@@ -95,7 +93,7 @@ Read the `how critics` panel from `docs/agents/models.md` and choose one indepen
 3. The architectural critique rubric from `references/critique-rubric.md`
 4. One assigned critique angle
 
-Call the Skill tool with `dispatching-parallel-agents` to construct and dispatch the read-only assignments, one per configured `how critics` entry, then review their evidence before proceeding.
+Spawn the read-only critic assignments in one batch, one per configured `how critics` entry, then review their evidence before proceeding.
 
 ### Step 3. Lead Judgment
 

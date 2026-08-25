@@ -24,13 +24,13 @@ Skip a trivial or off-topic session, and skip one already covered by a skill you
 
 ### 1. Locate the session
 
-Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`, and split the range into slices mined in parallel, per `dispatching-parallel-agents`. A pattern in one slice is noise; a pattern in two or more, across two or more runtimes, is a finding. Scope the search to the current project.
+Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`. Split the range into slices and mine them in parallel. A pattern in one slice is noise. A pattern in two or more slices, across two or more runtimes, is a finding. Scope the search to the current project.
 
 When no transcript resolves, write a tight digest of the session yourself and pass that to the reviewers instead. The reviewers need the record, not the file.
 
 ### 2. Spawn three reviewers in parallel
 
-One batch, three reviewers, by calling the Skill tool with `dispatching-parallel-agents`. Each reads the transcript or digest and returns findings. They do not write files, because you apply every edit yourself.
+Spawn the three reviewers in one batch. Each reads the transcript or digest and returns findings. They do not write files, because you apply every edit yourself.
 
 | Lens | Prompt template |
 |---|---|

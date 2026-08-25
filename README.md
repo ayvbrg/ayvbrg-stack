@@ -184,7 +184,6 @@ The steps and role prompts live in the skill.
 | [`/design-taste-frontend`](skills/design-taste-frontend/SKILL.md) | A frontend that must not read as templated UI. |
 | [`/deslop`](skills/deslop/SKILL.md) | Strip machine-written residue from a diff before commit or review. |
 | [`/diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | A hard bug or a performance regression, from reproduction to root cause. |
-| [`/dispatching-parallel-agents`](skills/dispatching-parallel-agents/SKILL.md) | Two or more workstreams with no shared mutable state and no ordering. |
 | [`/domain-modeling`](skills/domain-modeling/SKILL.md) | Terminology, domain models, CONTEXT.md files, or ADRs. |
 | [`/eli5`](skills/eli5/SKILL.md) | A dead-simple picture explainer of how something works. |
 | [`/exa-web-search`](skills/exa-web-search/SKILL.md) | Current information from the web, or full content from known URLs. |
