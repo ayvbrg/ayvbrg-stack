@@ -2,6 +2,10 @@
 name: ayvbrg-mode
 description: "Apply ayvbrg's engineering playbooks in the current conversation for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work"
 disable-model-invocation: true
+mode: true
+icon: crown
+color: yellow
+reminder: New task? Playbook match or rigor needed -> apply /poteto-mode. Casual turn or user opts out -> don't.
 ---
 
 # Ayvbrg mode
