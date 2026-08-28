@@ -1,6 +1,0 @@
-interface:
-  display_name: "Babysit Pull Request"
-  short_description: "Watch and fix one GitHub pull request until green."
-  default_prompt: "Use $babysit to monitor and fix this GitHub pull request URL until it is ready to merge."
-policy:
-  allow_implicit_invocation: true

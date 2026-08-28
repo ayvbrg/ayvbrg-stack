@@ -1,7 +1,0 @@
-interface:
-  display_name: "Pi Coding Agent"
-  short_description: "Delegate one bounded coding task to Pi Coding Agent."
-  default_prompt: "Use $pi-coding-agent to delegate this coding task to Pi Coding Agent."
-
-policy:
-  allow_implicit_invocation: false

@@ -21,6 +21,6 @@ prefix, reviewed SHA, base, or stricter publication gate; those constraints
 override the defaults here.
 
 Remote publication requires the user's push, publish, or pull request intent.
-Merging requires a separate explicit request. Call the Skill tool with `babysit` only when the
-user also asked to monitor the published pull request, and pass it the final
-GitHub pull request URL.
+Merging requires a separate explicit request. When the user also asked to
+monitor the published pull request, hand its final GitHub URL to the
+[Babysit playbook](../ayvbrg-mode/playbooks/babysit.md).

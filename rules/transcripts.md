@@ -9,7 +9,7 @@ alwaysApply: false
 Read this before any skill that mines chat history: `recall`, `reflect`,
 `show-me-your-work`, `automate-me`.
 
-Five harnesses write history on this machine, in three formats. Read the store
+Four harnesses write history on this machine, in two formats. Read the store
 belonging to the harness you are running in. Reading another harness's store is
 allowed only when the user asks for it by name.
 
@@ -31,13 +31,6 @@ object per line, one line per message.
 
 Partitioned by date, not by workspace. Filter to the workspace by reading each
 session's opening record.
-
-## Pi — JSONL
-
-    ~/.pi/agent/sessions/--<slug>--/<timestamp>_<uuid>.jsonl
-
-`<slug>` follows the Claude Code rule but is wrapped in leading and trailing
-double dashes.
 
 ## OpenCode — SQLite
 

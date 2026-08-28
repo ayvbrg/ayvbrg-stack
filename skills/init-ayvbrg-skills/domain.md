@@ -1,51 +1,21 @@
-# Domain Docs
+---
+layout: single-context
+context-entry: CONTEXT.md
+adr-roots:
+  - docs/adr
+---
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+# Domain documentation
 
-## Before exploring, read these
+Read the context entry relevant to the code being changed. Read ADRs from the
+listed roots when they touch that area. Missing paths are not an error.
 
-- **`CONTEXT.md`** at the repo root, or
-- **`CONTEXT-MAP.md`** at the repo root if it exists: it points at one `CONTEXT.md` per context. Read each one relevant to the topic.
-- **`docs/adr/`**: read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
+For `single-context`, `CONTEXT.md` is the repository glossary and domain map.
+For `multi-context`, set `context-entry` to `CONTEXT-MAP.md`; it points to the
+relevant per-context `CONTEXT.md` files. Keep system-wide ADRs in `docs/adr/`
+and list any context-specific ADR roots in frontmatter.
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence or suggest creating them upfront. Call the Skill tool with `domain-modeling` when terms or decisions get resolved. The `grill-with-docs` and `improve-codebase-architecture` skills make that call when needed.
-
-## File structure
-
-Single-context repo (most repos):
-
-```
-/
-├── CONTEXT.md
-├── docs/adr/
-│   ├── 0001-event-sourced-orders.md
-│   └── 0002-postgres-for-write-model.md
-└── src/
-```
-
-Multi-context repo (presence of `CONTEXT-MAP.md` at the root):
-
-```
-/
-├── CONTEXT-MAP.md
-├── docs/adr/                          ← system-wide decisions
-└── src/
-    ├── ordering/
-    │   ├── CONTEXT.md
-    │   └── docs/adr/                  ← context-specific decisions
-    └── billing/
-        ├── CONTEXT.md
-        └── docs/adr/
-```
-
-## Use the glossary's vocabulary
-
-When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `CONTEXT.md`. Don't drift to synonyms the glossary explicitly avoids.
-
-If the concept you need isn't in the glossary yet, reconsider whether you are inventing language the project does not use. If the gap is real, Call the Skill tool with `domain-modeling`.
-
-## Flag ADR conflicts
-
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
-
-> _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_
+Use the glossary's terms in code, tests, issues, and plans. When a real concept
+is missing or a decision changes, use `domain-modeling` to update the context
+document or record an ADR. Surface contradictions with an existing ADR instead
+of silently overriding it.

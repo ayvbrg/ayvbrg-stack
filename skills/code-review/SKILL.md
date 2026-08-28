@@ -10,7 +10,8 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
-The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, give the user this instruction. Call the Skill tool with `setup-matt-pocock-skills`.
+Read `docs/agents/issue-tracker.md`. If it is missing, call the Skill tool with
+`init-ayvbrg-skills`, then resume with the generated tracker contract.
 
 ## Process
 
