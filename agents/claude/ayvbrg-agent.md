@@ -1,7 +1,7 @@
 ---
 name: ayvbrg-agent
-description: Routing target for `/ayvbrg-mode` and any request for ayvbrg's style. Resume an existing `ayvbrg-agent` for the conversation rather than spawning a sibling. Reads the `ayvbrg-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting `generalPurpose` skips that read and drifts.
-is_background: true
+description: Runs ayvbrg-mode for requests to work in ayvbrg's style. Reuse this agent for the conversation instead of spawning a sibling.
+background: true
 ---
 
 # ayvbrg subagent

@@ -1,99 +1,109 @@
 ---
 name: automate-me
-description: "Draft or revise the personal -mode skill from mined session history and direct questions. Use for /automate-me, 'create or refresh my mode skill', or capturing working conventions into a skill."
+description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via writing-for-agents + unslop, optionally pulling fresh evidence from recent transcripts."
 disable-model-invocation: true
 ---
 
 # Automate me
 
-Turn the user's working conventions into a skill agents follow. The output is one `-mode` skill.
+A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
-This sequences three things rather than replacing them. A mining pass over session history, the **writing-for-agents** skill for authoring, and the **unslop** skill for prose.
+This skill orchestrates three others: an inline mining pass (see step 1), `writing-for-agents` for authoring, and `unslop` for prose discipline. It sequences them; it doesn't replace them.
 
 ## Flow
 
-### 0. Check for an existing mode skill
+### 0. Check for an existing skill
 
-Look for `~/.agents/skills/*-mode/SKILL.md`. When one exists, confirm intent before touching it.
+Look recursively for `.agents/skills/**/*-mode/SKILL.md` and `~/.agents/skills/*-mode/SKILL.md` matching the user's handle. Mode skills can live in a personal category directory (`.agents/skills/<handle>/`), not only at the top level. If one exists, confirm intent with a structured question (unless they already said "update my skill" or similar):
 
-- **Update** is the default for a repeat run.
-- **Start fresh** is rare. Ask why first.
+- Update the existing skill (default for repeat runs)
+- Start fresh (rare; ask why before doing it)
 
-Update mode changes the rest of the flow. Step 1 mines only history since the skill last changed, from `git log -1 --format=%cI <path>`. Step 2 asks what has changed or is missing rather than what to capture from zero. Step 4 edits in place, preserving sections the user has not contradicted, revising the ones with new evidence, and adding a section only for a genuinely new rule.
+Update mode changes the rest of the flow:
+- Step 1 mines only history since the skill was last edited (`git log -1 --format=%cI <path>`).
+- Step 2 asks what's changed or missing, not what to capture from zero.
+- Step 4 edits the existing file in place. Preserve sections the user hasn't contradicted; revise ones with new evidence; add new sections only for genuinely new rules.
 
-### 1. Mine the history
+### 1. Mine their history
 
-Each runtime's CLI skill owns where it keeps history and how the records are shaped: `~/.agents/skills/claude-code-cli/SKILL.md`, `codex-cli`, and `opencode-cli`. Sessions run to gigabytes, so route the reading to subagents and keep summaries in the main thread, per `principle-guard-the-context-window`. Split the range into slices and mine them in parallel. A pattern in one slice is noise. A pattern in two or more slices, across two or more runtimes, is a finding.
+Locate the active workspace's transcripts before fanning out. Resolve this harness's transcript store from `~/.agents/rules/transcripts.md` and scope it to the active workspace. Never sweep every workspace. That crosses workspace boundaries and reads private chats from unrelated projects.
 
-Spawn one miner per slice in one batch. Each miner reads its slice, hunts the signals below, and returns a short structured list with evidence pointers. Keep the bulk out of the main thread, per **principle-guard-the-context-window**.
+Survey recent agent conversations within that scope for recurring patterns. Dispatch one `recall miners` agent per history slice (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Each miner reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
 
-Signals worth hunting:
+- Response preferences (length, tone, format, "dumb it down" corrections)
+- Delegation habits (subagents, models, specialized workflows, parallelism)
+- Verification posture (what "done" means; unit tests vs live repro; reviewers)
+- Code and prose discipline (style, principles cited, lint/format tools)
+- Process conventions (worktrees, commits, PRs, review/merge tooling)
+- Meta preferences (fixing skills mid-task, proposing new ones)
 
-- **Response preferences.** Length, tone, format, and any "dumb it down" correction.
-- **Corrections.** The highest-signal category by far. What the user pushed back on, and what they asked for instead.
-- **Delegation habits.** Subagents, parallelism, which runtime for which work.
-- **Verification posture.** What "done" means. A unit test, a live repro, a demo they drive themselves.
-- **Code and prose discipline.** Style, principles cited, tools that enforce it.
-- **Process conventions.** Worktrees, commits, pull requests, handoffs, cleanup.
-- **Meta preferences.** Fixing a skill mid-task, proposing new ones.
-
-Cross-check before elevating anything. A pattern in one slice is noise. A pattern in two or more slices, across two or more runtimes, is a finding.
+Cross-check across slices before elevating a signal. Patterns seen in 2+ slices are high-confidence; lone signals are weak and usually get dropped.
 
 ### 2. Ask the user directly
 
-Mining misses intent that has not come up yet. Ask with structured multi-choice rather than making them type from scratch. Lower cognitive load, higher hit rate.
+Mining misses intent that hasn't come up yet. Ask with a structured multiple-choice question rather than asking the user to type from scratch. Lower cognitive load, higher hit rate.
 
-Two rounds and one open question is usually enough. Start broad on which areas matter, follow up with specific options inside the selected areas, then one free-form question for whatever the options missed. Put the mined findings in front of them first, so they are reacting to evidence rather than recalling from memory.
+Shape: one or two questions with 4-6 options each, `allow_multiple: true` for category questions. Start broad ("Which areas matter most?"), then follow up on selected areas with specific options. After the structured rounds, one free-form chat question catches anything the options missed.
 
-### 3. Cluster the findings
+Don't dump 20 questions. Two structured rounds plus one open question is usually enough.
 
-Group the combined signals into sections. Use only what applies:
+### 3. Cluster findings
 
-- **Response style.** Length, tone, format.
-- **Autonomy.** What proceeds without asking, and what always pauses.
-- **Understand first.** Which skills to reach for when scoping or investigating.
-- **Subagents.** Fan-out defaults, work-to-runtime routing, isolation.
-- **Prose and code discipline.** Principles, style, the tools that enforce them.
-- **Review and verify.** Repro posture, what counts as proof.
-- **Process.** Worktrees, commits, pull requests, cleanup.
-- **Skills.** Authoring habits, fix-the-skill-first, proposing new ones.
+Group the combined signals into sections. Common ones (use only what applies):
 
-An existing `-mode` skill shows the shape and the granularity. Read it for that, not for its content, because the rules are not the same rules.
+- **Response style**: length, tone, format.
+- **Autonomy**: how much to do without asking; MCP tool use.
+- **Understand first**: which skills to reach for when scoping or investigating a change.
+- **Subagents**: default, parallelism, model-to-task, specialized workflows.
+- **Prose / code discipline**: principles, lint tools, style guides.
+- **Review and verify**: repro posture, verification skills, live-testing tools.
+- **Process**: git worktrees, commits, PRs, review/merge tooling.
+- **Skills**: skill-authoring habits, fix-the-skill-first, proposing new skills.
+
+Call the Skill tool with `ayvbrg-mode` and use its shape as a granularity reference. Don't copy its content; the user's rules are not the same as ayvbrg-mode's.
 
 ### 4. Draft the skill
 
-Call the Skill tool with `writing-for-agents` to author it, and read its `SKILL-MECHANICS.md` for the invocation choice.
+Call the Skill tool with `writing-for-agents` to author the skill. Placement:
 
-- **Path.** `dotfiles/config/agents/skills/<handle>-mode/SKILL.md`, which the next `./bootstrap.sh --apply` activates in every runtime.
-- **Handle.** The user's chosen identifier.
-- **Frontmatter.** `disable-model-invocation: true` by default. A mode skill is heavy and opinionated, so it applies when the user invokes it rather than auto-triggering on a description match. That also makes the description human-facing, so it is a one-line summary with the trigger list stripped.
-- **Companion.** `agents/openai.yaml` with `policy.allow_implicit_invocation: false` to match.
-- **Playbooks.** A task shape that only fires sometimes goes behind a pointer in `playbooks/`, not inline.
+- Path: preserve an existing mode skill's category. For a new mode, use `.agents/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle; otherwise default to `.agents/skills/<handle>-mode/SKILL.md` in the project (or `~/.agents/skills/<handle>-mode/` if the user prefers a personal skill).
+- Handle: the user's first name or chosen identifier.
+- Frontmatter `description`: trigger on their name + `/<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
+- Frontmatter formatting: follow `writing-for-agents`'s YAML rules. Keep `description` as one YAML scalar; quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.
+- Frontmatter `disable-model-invocation: true` by default. Mode skills are heavy and opinionated; they should only apply when the user explicitly invokes them (by name or slash command), not auto-trigger on description matching. Opt out only if the user explicitly wants their mode to apply on every turn.
 
-### 5. Iterate on the prose
+### 5. Iterate on prose
 
-Call the Skill tool with `unslop` and run it over every line. Show the draft and take feedback, and expect several rounds. Cut hard, because a mode skill is not a manual.
+Call the Skill tool with `writing-for-agents`. Call the Skill tool with `unslop`. Apply both to every line of agent-read prose, not only skills.
+
+Show the draft to the user and take feedback. Expect multiple iterations. Cut ruthlessly; a mode skill is not a manual.
 
 ### 6. Land it
 
-Follow whatever the user asked for. Absent an instruction, work in a worktree off main and open a pull request so the whole thing is reviewable as one diff.
+Work in a worktree off main. Commit and open a PR so the user can review it. Don't push to main directly.
 
 ## Guardrails
 
-- **Don't overfit to one conversation.** A preference stated once and contradicted later is noise. Require several instances.
-- **Don't be clever.** Restating another skill's contents, inventing metaphors, or writing poetic prose for an agent reader is cost with no benefit. Keep it operational.
-- **Reference, don't inline.** Other skills appear as path references, never as pasted excerpts. This is the rule most often broken, and each violation is a second copy that drifts.
-- **Keep sections minimal.** A section earns its place with a specific non-default rule. "Communicate clearly" is not one. "Short paragraphs. Tables when comparing options. Bullets only when the items are genuinely parallel." is.
-- **Name conventions generic.** Write "the user" in imperatives rather than a first name, because someone else may read or adopt it.
-- **Don't force symmetry.** No process rules worth writing down means no Process section. Sparse is fine. Bloated is not.
+- **Don't overfit to one conversation.** A preference stated once and contradicted another time is noise. Require multiple instances before codifying it.
+- **Don't be clever.** Restating other skills' contents, inventing metaphors, or writing "poetic" prose for an agent reader is cost without benefit. Keep it operational.
+- **Reference, don't inline.** Other skills the user relies on should appear as path references, not pasted excerpts. Same for any principle docs they maintain elsewhere.
+- **Keep sections minimal.** Only add a section if the user has a specific, non-default rule there. "Communicate clearly" is not a section. "Short paragraphs. Tables when comparing options. Bullets only when items are genuinely parallel." is.
+- **Name conventions generic.** Use "the user" or "the human" in imperatives, not the author's first name. Others may read or adopt the skill.
+- **Don't force symmetry.** If a user has no process rules worth writing down, skip the Process section entirely. Sparse is fine; bloated is not.
 
 ## Evaluation
 
-A mode skill is subjective output, so a benchmark loop buys nothing. Check it with the user. Does it read like them, and did it miss anything. Then ship.
+A `-mode` skill is subjective output. A `writing-for-agents`-style test/iterate benchmark loop isn't useful here. Vibe-check with the user: does it read like them? Did it miss anything? Then ship.
 
-Tighten the description only if the trigger turns out to misfire in practice.
+Run a description-optimization loop only if the skill's trigger accuracy turns out to be a problem in practice.
 
 ## When not to use
 
-- A task-specific skill rather than working conventions. Call the Skill tool with `writing-for-agents` directly.
-- One narrow workflow, like how the user writes commit messages. That is an ordinary skill, not a mode.
+- User wants a task-specific skill (not working conventions): `writing-for-agents` alone, no mining required.
+- User wants to capture one narrow workflow (e.g. "how I write commit messages"): that's a regular skill, not a mode skill.
+
+## Reference files
+
+- The **ayvbrg-mode** skill: example of the output shape.
+- The **unslop** skill: prose discipline for every line.
+- The **writing-for-agents** skill: skill authoring process and writing guidelines.

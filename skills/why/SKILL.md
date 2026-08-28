@@ -1,11 +1,9 @@
 ---
 name: why
-description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
+description: "Trace why code was built this way across history and connected evidence. Return cited rationale and gaps. Use how for runtime behavior."
 ---
 
 # Why
-
-Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `why investigators` and `why synthesizer`. A missing route inherits the parent model.
 
 Investigate the motivation and intent behind code. Why was it built this way? What edge cases were considered? What product, business, or operational constraints shaped the design? What alternatives were rejected, and why?
 
@@ -13,11 +11,7 @@ Companion to the `how` skill. `how` answers what the code does and how it works.
 
 ## How this skill works
 
-Historical context spreads across seven evidence categories: source control history, issue or ticket tracking, long-form documents, real-time team chat, infrastructure observability, error or exception tracking, and product analytics warehouses. You cannot predict from the question alone which one holds the answer, so the skill enumerates available MCPs at run time, maps each to a category, queries every available category in parallel, and records unavailable categories as gaps. It then synthesizes the evidence with explicit confidence calibration. Null results from searched categories are first-class evidence about how the decision was made; report them alongside positive findings. The default is coverage, not minimalism.
-
-**Opt-in connectors are the exception to coverage.** Slack and Notion are queried only when the user named that connector in the current task, per `~/.agents/AGENTS.md`. Availability is not authorization, and this skill's default sweep is not either. Unnamed, they are recorded as not-searched with the reason, and you say what naming them would add.
-
-**Parallel work:** When two or more evidence categories are available as independent workstreams, spawn the investigators in one batch. This skill owns the evidence categories, source-specific prompts, access constraints, routing, and final output.
+Historical context spreads across seven evidence categories: source control history, issue or ticket tracking, long-form documents, real-time team chat, infrastructure observability, error or exception tracking, and product analytics warehouses. You cannot predict from the question alone which one holds the answer, so the skill enumerates available MCPs at run time, maps each to a category, queries all seven in parallel, then synthesizes with explicit confidence calibration. Null results from searched categories are first-class evidence about how the decision was made; report them alongside positive findings. The default is coverage, not minimalism.
 
 ## Operating Posture
 
@@ -29,7 +23,7 @@ Concretely:
 - **Precision over polish.** Prefer the exact quote and citation over a smooth paraphrase. A reader should be able to follow any claim back to its source and verify it in under a minute.
 - **Consider what you haven't seen.** The evidence you find is a sample, not the whole truth. Before concluding, ask what you would expect to see if an alternative explanation were true, and whether you looked for it.
 - **Name the gaps.** If a thread goes cold, a source isn't searchable, or a question has no answer, document the gap. Don't paper it over with an authoritative-sounding guess.
-- **Hedge on purpose.** When evidence is indirect, your language should signal it ("appears to", "likely", "suggests"). Confidence-matching phrasing is a feature of the output, not a stylistic choice the final synthesis may override.
+- **Hedge on purpose.** When evidence is indirect, your language should signal it ("appears to", "likely", "suggests"). Confidence-matching phrasing is a feature of the output, not a stylistic choice the synthesizer may override.
 - **No shortcut by code-reading.** The code tells you what it does, rarely why it exists. Resist inferring intent from code shape.
 
 This posture is the working method, not a disclaimer.
@@ -49,7 +43,7 @@ Principles:
 - **Multiple hypotheses are valid.** When the evidence fits several stories, present them all with the evidence for each. Let the user triangulate.
 - **Beware rationalization.** Code that makes sense today may have been written for reasons that no longer apply, or for no good reason at all. Don't retrofit intent.
 
-Read [`references/epistemics.md`](references/epistemics.md) for the full confidence framework and phrasing guide. The final synthesis must follow it.
+Read `references/epistemics.md` for the full confidence framework and phrasing guide. The synthesizer must follow it.
 
 ## Step 1. Understand the Target and the Question
 
@@ -66,7 +60,7 @@ If the target is vague ("why do we do it this way?" with no clear referent), mak
 
 ## Step 2. Establish the Code Anchor
 
-Before dispatching investigators, anchor the investigation in concrete code. You need:
+Before spawning investigators, anchor the investigation in concrete code. You need:
 
 - The relevant file path(s) and line range(s)
 - The key symbols (function names, class names, constants)
@@ -97,15 +91,13 @@ gh pr view <number> --json title,body,author,createdAt,mergedAt,labels,closingIs
 
 Capture this as seed context (file paths, symbols, commits, PR numbers, linked ticket IDs). Pass it to the investigators so they don't rediscover it.
 
-## Step 3. Dispatch Parallel Investigators (default posture)
+## Step 3. Spawn Parallel Investigators (default posture)
 
 **Default to the full parallel investigation.** Each evidence category lives in a different kind of system, and you cannot tell from the question alone which one holds the answer without looking. So look across every available category, in parallel, by default.
 
 ### Discovery
 
-Before dispatching investigators, list the available MCPs from the current environment. Use the available-tools map when present. Otherwise use the environment's MCP discovery mechanism.
-
-Apply the connector authorization rules in `~/.agents/AGENTS.md` before classifying sources. Treat connectors without current-task authorization as unavailable.
+Before spawning investigators, list the MCP servers this harness has enabled. Use the available-tools map when present. Otherwise search the tool registry for MCP-provided tools.
 
 Map each available MCP to one evidence category:
 
@@ -121,24 +113,26 @@ Source control is always available through git and `gh`. For the other six, clas
 
 Aim for a complete **coverage map**, not a minimal one. A null result from an issue tracker is evidence the decision was not ticketed, a useful fact in itself. Document the null, don't skip the search.
 
-Create one independent workstream per available category. Each workstream owns one source or MCP. If only one category is available, investigate it directly. If two or more are available, dispatch the assignments in one batch on the `why investigators` route.
+Dispatch all matching investigators in one batch so they run concurrently. One investigator per category lets each specialize in one tool's query vocabulary and result shape. Don't ask one agent to cover multiple MCPs.
 
-Fill [`references/investigator-prompt.md`](references/investigator-prompt.md) for each category with:
+For each investigator:
+- **Role**: `why investigators`
+- **Access**: source tools enabled, with a read-only posture. The investigator writes nothing.
 
-1. The category playbook from [`references/source-playbook.md`](references/source-playbook.md), adapted to the available source
-2. [`references/sources/incident-postmortem.md`](references/sources/incident-postmortem.md) when the target code looks defensive, such as null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, or OOM handlers
-3. The code anchor from Step 2, including file paths, symbols, commit hashes, PR numbers, and ticket IDs
-4. The user's original question
-
-Each assignment needs read access to its source. It must not modify code or external state. Dispatch every capacity-eligible assignment before waiting, then review each result and its citations yourself.
+Each investigator gets:
+1. The base prompt from `references/investigator-prompt.md`
+2. The category playbook `references/sources/<source>.md` for the selected MCP, adapted from the examples in `references/source-playbook.md`
+3. The cross-cutting `references/sources/incident-postmortem.md` **if the target code looks defensive** (null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, OOM handlers)
+4. The code anchor from Step 2 (file paths, symbols, commit hashes, PR numbers, ticket IDs)
+5. The user's original question
 
 ### Investigator roster. One per available evidence category
 
-Create one investigation workstream per category that has a matching source. Each owns exactly one source or MCP.
+Spawn one investigator per category that has a matching MCP. Each owns exactly one tool or MCP.
 
 Each entry lists what the category physically contains and the kind of "why" it uniquely surfaces. Use it to know what to expect back, how to name a gap when a category returns empty, and (only in the rare provably-irrelevant case) to justify a skip. Every category overlaps, but each owns a kind of evidence the others cannot recover.
 
-1. **Source control investigator**. Git history, `gh` for PRs, code comments, tests. Always investigate this category; it is the only guaranteed source. Best at surfacing *implementation-time rationale captured during review*. PR descriptions stating the problem, review threads debating alternatives, inline comments encoding non-obvious constraints, test names that encode motivating edge cases, and commit messages linking tickets or incidents. Most trustworthy because it ties directly to the diff that shipped.
+1. **Source control investigator**. Git history, `gh` for PRs, code comments, tests. Always spawn; the only guaranteed source. Best at surfacing *implementation-time rationale captured during review*. PR descriptions stating the problem, review threads debating alternatives, inline comments encoding non-obvious constraints, test names that encode motivating edge cases, and commit messages linking tickets or incidents. Most trustworthy because it ties directly to the diff that shipped.
 
 2. **Issue / ticket tracker investigator** (e.g. Linear, Jira, GitHub Issues, Plane, Shortcut MCP). Tickets, project docs, status updates, spec attachments. Best at surfacing *the product or business forcing function*. Customer requests ("Acme needs X for their SOC2 audit"), compliance deadlines, parent-initiative framing ("Q3 enterprise readiness"), ticket-level scope changes, and labels that categorize the motivation (`customer:*`, `incident-followup`, `compliance`, `perf-regression`). Strongest when the why is external to engineering.
 
@@ -154,29 +148,34 @@ Each entry lists what the category physically contains and the kind of "why" it 
 
 ### When to skip an investigator
 
-Only skip with an **explicit, written justification** that goes in the final "Sources Consulted" section. Three valid reasons:
+Only skip with an **explicit, written justification** that goes in the final "Sources Consulted" section. Two valid reasons:
 
 - **No MCP is available for that category** in this environment. Flag this as a gap, not a choice. Example: "Real-time team chat skipped. No matching MCP available, so the conversational record was not searchable."
-- **The source requires authorization the user did not give.** Slack and Notion are the standing case: `~/.agents/AGENTS.md` makes them opt-in, so record them as not searched with that reason. This is a valid skip on its own; no further justification is owed.
 - **The source is provably irrelevant**, not just "probably irrelevant." A high bar. Example: "Error / exception tracking skipped. Target is a build-time script with no runtime code path." Not "probably not in error tracking, it's a feature not an error."
 
-"It's pure feature code, error tracking won't have anything" is **not** sufficient, and neither is "I doubt long-form docs would have this." Run the search; let the null result speak. An empty search costs one workstream. Missing a design document can produce the wrong answer.
+"It's pure feature code, error tracking won't have anything" is **not** sufficient, and neither is "I doubt long-form docs would have this." Run the search; let the null result speak. The cost of an investigator returning empty is one subagent. The cost of missing a design doc that actually exists is a wrong answer.
 
-If your scope assessment suggests a single-commit trivial target where the PR description already contains the complete answer, you may answer inline **only after** confirming every available category search would be redundant. Say so explicitly. This should be rare.
+If your scope assessment suggests a single-commit trivial target where the PR description already contains the complete answer, you may answer inline **only after** confirming all seven available category searches would be redundant. Say so explicitly. This should be rare.
 
 ## Step 4. Synthesize
 
-Dispatch one `ayvbrg-agent` on the `why synthesizer` route using [`references/synthesizer-prompt.md`](references/synthesizer-prompt.md) and [`references/epistemics.md`](references/epistemics.md). It gets:
+Dispatch one synthesizer:
 
+- **Role**: `why synthesizer`
+- **Access**: source tools enabled for citation spot-checks, with a read-only posture. The synthesizer writes nothing.
+
+The synthesizer gets:
 1. The investigator findings, including any null results and any categories skipped with justification
 2. The code anchor from Step 2 (file paths, symbols, commit hashes, PR numbers, ticket IDs)
 3. The user's original question
+4. The epistemics framework from `references/epistemics.md`
+5. The synthesizer prompt template from `references/synthesizer-prompt.md`
 
-Require a confidence-weighted, evidence-cited answer with separate direct-evidence and inference sections. Include gaps and null-result sources. Spot-check uncertain citations with read-only source access before presenting the synthesis.
+Its job is the final output: a confidence-weighted, evidence-cited narrative with clearly separated "what we know" and "what we're inferring" sections, plus honest acknowledgment of gaps and null-result sources.
 
 ## Step 5. Present
 
-Present the synthesis to the user. Add only context needed from the conversation. Preserve the confidence language. Dropping hedges to sound more authoritative is the exact failure mode this skill exists to prevent.
+Take the synthesizer's output and present it to the user. You may lightly edit for clarity or add context from the conversation, but **do not rewrite the confidence language**. The epistemic framing is the product. Dropping the hedges to sound more authoritative is the exact failure mode this skill exists to prevent.
 
 ## Output Format
 
@@ -217,12 +216,12 @@ After the Sources Consulted block, if the user's `why` question is a precursor t
 - **Sycophantic agreement**. If the user suggests a reason ("I assume this is for performance?"), treat it as a hypothesis and check the evidence independently, don't just confirm it.
 - **Skipping the gaps section**. An honest accounting of what you couldn't find out is part of the value.
 - **Skipping investigators by anticipation**. Deciding up front that "long-form docs probably don't have this" or "this isn't an error tracking thing" without searching. The default-to-all-seven posture prevents this. A null result is a data point; a skipped search is a blind spot.
-- **Combining evidence categories in one assignment**. Each MCP has its own query vocabulary, result shape, and pitfalls. Keep one investigation workstream per category.
+- **Collapsing investigators into one agent**. Each MCP has its own query vocabulary, result shape, and pitfalls; pooling them dilutes specialization and makes coverage harder to reason about. Always one investigator per category.
 
 ## Reference Files
 
-- `references/epistemics.md`. Confidence tiers and phrasing guide. The final synthesis must follow it.
-- `references/investigator-prompt.md`. Base prompt template for investigation assignments.
+- `references/epistemics.md`. Confidence tiers and phrasing guide. The synthesizer must follow it.
+- `references/investigator-prompt.md`. Base prompt template for investigator subagents.
 - `references/source-playbook.md`. Index pointing at the category playbooks below.
 - `references/sources/*.md`. One self-contained example playbook per category, plus cross-cutting `incident-postmortem.md`. Give an investigator the single file that matches its category and adapt it to the available MCP.
-- `references/synthesizer-prompt.md`. Template for final synthesis, including the output format.
+- `references/synthesizer-prompt.md`. Prompt template for the synthesizer subagent, including the output format.

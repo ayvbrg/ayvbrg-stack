@@ -16,7 +16,7 @@ That reader is the whole constraint. They cannot ask a follow-up, so anything th
 
 **Ground it in artifacts they can open.** A SHA, a file path as `path/to/file.py:42`, a command they can run, a link. Never fabricate a link, a citation, or a transcript reference; link only what you produced or read this session.
 
-**Run `unslop` over it**, and `writing-clearly-and-concisely` on top for anything longer than a couple of sentences. Both own the prose rules; this skill owns the audience.
+**Run `unslop` over it** for anything longer than a couple of sentences. Both own the prose rules; this skill owns the audience.
 
 **A message to another human is an irreversible write.** It pauses for the user, per `ayvbrg-mode`'s Autonomy section, however reversible the underlying change was.
 

@@ -1,6 +1,6 @@
 ---
 name: cursor-sdk
-description: "Delegate one bounded coding task to a local Cursor SDK agent on the latest versioned Grok model at xhigh effort in fast mode."
+description: "Delegate one bounded coding task to a local Cursor SDK agent with caller-supplied model parameters."
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ Delegate through the [Cursor Python SDK](https://cursor.com/docs/sdk/python). Th
 
 - `uv` is installed.
 - `CURSOR_API_KEY` is set in the login shell. Check without printing it: `zsh -lic '[[ -n ${CURSOR_API_KEY:-} ]]'`.
-- The account has SDK access and exposes a versioned Grok model with `xhigh` and `fast=true` parameters.
+- The account has SDK access and exposes the requested model and parameters.
 
 ## Prepare
 
@@ -25,7 +25,6 @@ Write the brief to `$RUN_DIR/task.md` and this script to `$RUN_DIR/delegate.py` 
 ```python
 import json
 import os
-import re
 import sys
 import traceback
 from pathlib import Path
@@ -39,14 +38,9 @@ from cursor_sdk import (
     SandboxOptions,
 )
 
-REQUESTED_MODEL = ""
-
-
-def grok_version(model_id: str) -> tuple[int, ...] | None:
-    match = re.fullmatch(r"grok-(\d+(?:\.\d+)*)", model_id)
-    if match is None:
-        return None
-    return tuple(int(part) for part in match.group(1).split("."))
+REQUESTED_MODEL = "<model>"
+REQUESTED_EFFORT = "<effort>"
+REQUESTED_FAST = "<fast>"
 
 
 def parameter_accepting(model, value: str, name: str):
@@ -100,43 +94,35 @@ def main() -> None:
         raise RuntimeError("The delegation task file is empty")
 
     catalog = Cursor.models.list()
-    if REQUESTED_MODEL:
-        matches = [model for model in catalog if model.id == REQUESTED_MODEL]
-        if len(matches) != 1:
-            raise RuntimeError(f"Resolved model is absent from the live catalog: {REQUESTED_MODEL}")
-        model = matches[0]
-    else:
-        grok_models = [model for model in catalog if grok_version(model.id) is not None]
-        if not grok_models:
-            available = ", ".join(
-                model.id for model in catalog if "grok" in model.id.lower()
-            )
-            raise RuntimeError(
-                f"No versioned Grok model is available. Grok entries: {available or 'none'}"
-            )
-        model = max(grok_models, key=lambda item: grok_version(item.id))
-    effort = parameter_accepting(model, "xhigh", "effort")
+    matches = [model for model in catalog if model.id == REQUESTED_MODEL]
+    if len(matches) != 1:
+        raise RuntimeError(f"Resolved model is absent from the live catalog: {REQUESTED_MODEL}")
+    model = matches[0]
+    effort = parameter_accepting(model, REQUESTED_EFFORT, "effort")
     fast = next(
         (
             parameter
             for parameter in model.parameters
             if parameter.id == "fast"
-            and "true" in {choice.value for choice in parameter.values}
+            and REQUESTED_FAST in {choice.value for choice in parameter.values}
         ),
         None,
     )
     if fast is None:
-        raise RuntimeError(f"{model.id} does not expose fast=true for this account")
+        raise RuntimeError(
+            f"{model.id} does not expose fast={REQUESTED_FAST} for this account"
+        )
 
     selection = ModelSelection(
         id=model.id,
         params=[
-            ModelParameterValue(id=effort.id, value="xhigh"),
-            ModelParameterValue(id=fast.id, value="true"),
+            ModelParameterValue(id=effort.id, value=REQUESTED_EFFORT),
+            ModelParameterValue(id=fast.id, value=REQUESTED_FAST),
         ],
     )
     print(
-        f"Delegating with {selection.id} ({effort.id}=xhigh, {fast.id}=true)",
+        f"Delegating with {selection.id} "
+        f"({effort.id}={REQUESTED_EFFORT}, {fast.id}={REQUESTED_FAST})",
         flush=True,
     )
 
@@ -174,7 +160,7 @@ finally:
 raise SystemExit(exit_code)
 ```
 
-The script discovers the account's live model catalog before starting the paid run. When the user names a model, resolve it with `cursor-agent --list-models` under the rule in `docs/agents/models.md` (written by `/setup-ayvbrg-stack`), then write that exact id into `REQUESTED_MODEL`. The SDK catalog verifies it again before launch. Without a request, the script selects the newest versioned Grok entry. It stops if the selected entry cannot satisfy the requested parameters, or if the completed run has no final reply. `SandboxOptions(enabled=False)` runs the agent with host-level authority, matching the other delegate skills.
+Replace the three placeholders with the model, effort, and fast values supplied by the caller. The SDK catalog verifies them before launch. Once launched, a run with no final reply fails without a second dispatch. `SandboxOptions(enabled=False)` runs the agent with host-level authority, matching the other delegate skills.
 
 ## Run
 
@@ -200,6 +186,6 @@ Read `result.md`, inspect the diff, and run the brief's verification commands yo
 
 ## Boundaries
 
-- Cursor's live model catalog is the source of truth for model IDs and parameters; do not hard-code a guessed Grok version.
+- Cursor's live model catalog verifies the requested model ID and parameters before the paid run.
 - A local SDK agent reads, edits, and runs tools with the authority of its process, and the sandbox is off. Use a separate worktree.
 - The SDK emits typed status, task, and tool-call messages through `run.messages()`. See the [stream-events documentation](https://cursor.com/docs/sdk/python#stream-events).

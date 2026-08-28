@@ -1,6 +1,6 @@
 interface:
   display_name: "Cursor SDK"
-  short_description: "Delegate one bounded coding task to a local Cursor SDK agent on the latest versioned Grok model at xhigh effort in fast mode."
+  short_description: "Delegate one bounded coding task to a local Cursor SDK agent with caller-supplied model parameters."
   default_prompt: "Use $cursor-sdk to delegate this coding task to the Cursor SDK."
 
 policy:

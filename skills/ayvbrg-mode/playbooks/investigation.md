@@ -1,11 +1,14 @@
 ### Investigation
 
-**Read-only. The deliverable is a cited answer, not a change.** Resist the pull to start fixing what you find.
+**You own the answer. Plan, route, write.**
 
-1. Pin the question. One sentence, and the form of answer that would settle it. "How does X work", "why is Y shaped this way", "what would this change break", "should we do A or B".
-2. Fan out only when the question needs independent lanes. Call the Skill tool with `how` for runtime flow and ownership, `why` for design rationale and regression history, and `blast-radius` for what a change reaches beyond its diff. Run only the lanes the question needs, in parallel when more than one is needed, and combine what they return.
-3. Ground every claim in a real `file:line`. A search that finds nothing is a finding, so record it. Never invent a caller, a flag, or an API.
-4. Grade your confidence and say where each fact stopped. You said so. You pointed at the line. You showed the bad case cannot happen. You ran it. You reproduced it in the running system. Anything you could not get to "you ran it" is marked unproven rather than rounded up.
-5. When the question is a fork between two designs and the evidence does not settle it, run the **Prototype** playbook rather than asking. When the fork is contested and expensive, take it to the user rather than deciding it yourself.
+Read-only requests: "how does X work?", "why was Y built this way?", "are we sure about Z?", "should we do X or Y?". They produce a cited explanation or a recommendation, not a code change.
 
-**Reply.** The answer, the evidence behind it with real citations, the confidence level of each load-bearing fact, and what you checked and cleared.
+1. Call the Skill tool with `how`. Use Explain mode for narrow questions and Critique mode for "are we sure?" For motivation questions, Call the Skill tool with `why`.
+2. Throughput checkpoint stays one line: `throughput checkpoint: n/a, read-only investigation`. The four-item version is for code-shaped work.
+3. Produce the `how`-shaped output (Overview / Key Concepts / How It Works / Where Things Live / Gotchas), or a recommendation with a tradeoffs table if the request is a decision between alternatives.
+4. Call the Skill tool with `unslop` for the reply.
+
+No PR, no babysit, no `architect` unless the investigation precedes a code change. If it does, hand back to the user and re-route to Bug fix or Feature.
+
+**Reply:** the investigation output. For "are we sure?" answers, include your real judgment with reasons. Push back if the premise is wrong (see Autonomy).

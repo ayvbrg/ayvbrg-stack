@@ -1,6 +1,6 @@
 interface:
   display_name: "Arena"
-  short_description: "Spawn N candidates, pick a base, graft the best of the losers"
+  short_description: "Race N parallel candidates, then graft the best parts into one"
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

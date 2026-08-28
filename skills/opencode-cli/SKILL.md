@@ -20,7 +20,7 @@ Write the brief to a file, then run. `opencode2 run` takes it as the message and
 ```bash
 RUN_DIR=$(mktemp -d "${TMPDIR:-/tmp}/opencode-delegate.XXXXXX")
 # write the brief to "$RUN_DIR/task.md" with the file-edit tool
-DELEGATE_MODEL="<OpenCode route value>"
+DELEGATE_MODEL="<model>"
 (cd "<target>" && opencode2 run \
   --auto \
   --model "$DELEGATE_MODEL" \
@@ -39,7 +39,7 @@ jq -rs '
 ' "$RUN_DIR/stream.log" > "$RUN_DIR/result.md"
 ```
 
-Set `DELEGATE_MODEL` from the chosen route's OpenCode cell in `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. The variant stays joined after `#`. When the value is `inherit-parent` or `auto`, remove the `--model` line. A user-named agent or variant still overrides the route. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
+Set `DELEGATE_MODEL` to the model supplied by the caller. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
 
 ## Accept
 

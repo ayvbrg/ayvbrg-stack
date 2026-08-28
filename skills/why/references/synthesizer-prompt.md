@@ -1,6 +1,6 @@
-# Synthesis prompt template
+# Synthesizer Prompt Template
 
-Use this template to synthesize the final answer. Fill in the placeholders.
+Build the synthesizer's prompt from this template; fill in the placeholders.
 
 ---
 

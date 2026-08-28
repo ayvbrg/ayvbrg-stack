@@ -1,16 +1,29 @@
 ### Opening a PR
 
-**Invoked at the end of every building playbook.** Remote publication needs the user's push, publish, or pull request intent. A commit request stops at the local commit.
+Invoked at the end of every other playbook.
 
-1. Read `~/.agents/rules/github.md` before the first GitHub write. It owns titles, descriptions, alerts, threads, and the attribution callouts.
-2. Inspect the working tree and stage only what belongs to this change. Unrelated work stays out, and a secret or an ignored environment file in the diff blocks the push.
-3. Run the repository gate for the affected area. The gate output is what you cite in Verification, so run it rather than recalling it.
-4. Call the Skill tool with `deslop` and run it over the diff. It strips the narrating comments, the defensive branches, and the silencing casts that a delegate leaves behind, before a reviewer has to read them.
-5. Rebase into small ordered commits that each end in a check, per **principle-sequence-verifiable-units**. For a bug, the failing repro lands before the fix so the history tells the story. Capture `git rev-parse origin/<head>^{tree}` before the rebase and compare it against `git rev-parse HEAD^{tree}` after: an unchanged tree hash is the proof the rewrite moved no code. A noisy history or a diff a reviewer cannot enter calls the Skill tool with `make-pr-easy-to-review`, which owns the grouping order and that check.
-6. Gather what only you can supply. The problem the change solves in the user's words, the gate output for Verification, the real risks, and the links for governing issues, related pull requests, migrations, flags, and required ordering.
-7. Draft the title and body per `~/.agents/rules/communication.md`, then inspect recently merged pull requests. The repository's live convention overrides the global one.
-8. Call the Skill tool with `unslop` and `writing-clearly-and-concisely` and run both over the title and body.
-9. Call the Skill tool with `commit-push` and pass the drafted title and body. Use its commit playbook for a local commit and its publish playbook for a push or pull request. Open a non-draft pull request unless the user asked for a draft, and end its body with the attribution callout.
-10. Merging needs a separate explicit request. Start **Babysit** only when the user also asked you to monitor it.
+**Worktree.** Work from a git worktree off main; subagents inherit it. Multiple subagents on the same branch each get their own worktree, or `git fetch && git reset --hard origin/<branch>` between them. Dirty branch with unrelated work: patch out, fresh worktree, apply. Snarled worktree: reset from main, redo minimally.
 
-**Reply.** The pull request URL as `https://github.com/<owner>/<repo>/pull/<number>`, the head SHA, and the gate output you cited.
+**Commits.** Commit liberally; rebase into small, ordered commits before opening PRs. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit; new commit when separable.
+
+**PRs.** Call the Skill tool with `deslop` over the diff before commit. Call the Skill tool with `no-comments` before review. Call the Skill tool with `technical-writing` for every PR title, PR description, and commit body. Then Call the Skill tool with `unslop`. Apply every technical-writing layer except Diátaxis. Use one word for each action, keep articles, and avoid `-ing` when a plain verb works.
+
+**Titles.** Use Conventional Commits in the form `type(scope): subject`. Use `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf` as the type. Use the changed area, such as `pstack` or `ayvbrg-mode`, as the scope. Keep the subject short and imperative. Call the Skill tool with `technical-writing`. Then Call the Skill tool with `unslop`, as you do for the body. Name a real symbol when one carries the change. For example, `fix(pstack): retarget opening-a-pr babysit trigger`. Do not add a trailing period.
+
+**Descriptions.** Use these sections in order. Drop a section when it is empty.
+
+- `## Why`. State the intent and why this approach fits.
+- `## Scope`. State facts from the diff. Name real symbols and paths. Name both sides of a rename or retarget. State what is in and out when the boundary matters.
+- `## Tradeoffs`. State real choices only. Skip this section when there are none.
+- `## Blast Radius`. State who and what the change touches. Explain why the change is safe or risky. If main is red without the fix, name the continuing cost.
+- `## Verification`. State how you ran each check and its rigor. Name the real path, such as the repo's control skill, **playwright-cli**, or the targeted tests. State the outcome of each check, not only the command name.
+
+After these sections, attach videos or screenshots when they prove a claim. Do not use `## Summary` or `## Test plan` boilerplate. A commit body does not restate its subject.
+
+**Size and stacks.** Prefer five narrow PRs to one large PR. Stack follow-ups with Graphite (`gt`), and keep the ordered stack visible to reviewers. Branch from main only for independent work. Rebase on `main` before substantial stack work.
+
+**Readiness.** Open every PR ready, never as a draft. Cloud-agent PR tools default to draft, so set `draft: false` on every PR creation call. If a PR still opens as a draft, run the host's ready command, such as `gh pr ready <number>`. Run `gh pr view <number>` before you refer to PR status.
+
+**Babysit.** Opening a PR does not start a babysit. Post the URL and keep building. Finish the phase or stack first. Run a separate babysit pass only when the user asks for one after the whole stack exists. A babysit for each new PR stalls the build and spends checks on commits that later waves restart. Push back when feedback drifts from intent.
+
+A subagent that opens a PR follows this sequence. Call the Skill tool with `interrogate`. Call the Skill tool with `deslop`. Call the Skill tool with `no-comments`. It returns the URL and does not babysit. Return to the parent.

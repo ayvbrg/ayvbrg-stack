@@ -1,5 +1,0 @@
-interface:
-  display_name: "Work Until Done"
-  short_description: "Run or resume a multi-repo implementation session."
-policy:
-  allow_implicit_invocation: false

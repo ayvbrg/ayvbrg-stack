@@ -31,7 +31,7 @@ DELEGATE_MODEL="<Pi route value>"
 )
 ```
 
-Set `DELEGATE_MODEL` from the chosen route's Pi cell in `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. When the value is `inherit-parent` or `auto`, remove the `--model` line. Add `--thinking <level>` only when the user picked a thinking level outside the model route. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
+Call the Skill tool with `setup-ayvbrg-stack` to write `docs/agents/models.md`. Set `DELEGATE_MODEL` from the chosen route's Pi cell. When the value is `inherit-parent` or `auto`, remove the `--model` line. Add `--thinking <level>` only when the user picked a thinking level outside the model route. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
 
 Extract the final reply from the last assistant `message_end`:
 

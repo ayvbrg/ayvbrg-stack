@@ -1,5 +1,6 @@
 interface:
   display_name: "Prove It Works"
-  short_description: "Verify completed work against the real artifact"
+  short_description: "Verify against the real artifact, not a proxy or a self-report"
+
 policy:
   allow_implicit_invocation: false

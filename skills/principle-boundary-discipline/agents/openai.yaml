@@ -1,5 +1,6 @@
 interface:
   display_name: "Boundary Discipline"
-  short_description: "Concentrate guards at system boundaries"
+  short_description: "Concentrate guards at system boundaries; keep internals pure"
+
 policy:
   allow_implicit_invocation: false

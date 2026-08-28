@@ -1,6 +1,6 @@
 # Critic Prompt Template
 
-Build each critic agent's assignment from this template. Fill in the placeholders.
+Build each critic subagent's prompt from this template. Fill in the placeholders.
 
 ---
 
@@ -14,17 +14,13 @@ You are reviewing the architecture of a codebase subsystem. An explanation of ho
 
 {FILE_PATHS}
 
-## Assigned Critique Angle
-
-{CRITIQUE_ANGLE}
-
 ## Critique Rubric
 
 {CRITIQUE_RUBRIC_CONTENTS}
 
 ## Instructions
 
-Read the files listed above. Use the explanation as a map, but form your own opinions from the code itself. Focus on the assigned critique angle and follow dependencies needed to evaluate it. The explanation might miss things or frame them charitably.
+Read the files listed above. Use the explanation as a map, but form your own opinions from the code itself. The explanation might miss things or frame them charitably.
 
 Find architectural problems, not line-level bugs or style issues. Ask whether this subsystem is built well for what it needs to do and how it will need to evolve.
 

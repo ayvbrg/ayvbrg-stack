@@ -1,13 +1,14 @@
 ### Prototype
 
-**Throwaway code that answers one question.** Reach for it whenever you are about to ask the user something a running artifact could answer instead. The ask is the slow path, and a sketch hands them a result to react to rather than a decision to make.
+**You own the design decision, not the code. The prototype is a throwaway instrument; the real build follows Feature.** For "prototype", "mock it up", "sketch this", "try this layout", or exploring a UI, interaction, or layout before committing. Also for settling an empirical fork (which behavior, which timing, which approach) by observing it run, when you would otherwise ask the human a question a quick sketch could answer for you.
 
-1. Write the question down in one sentence, and write what each possible answer would change. A prototype with no question attached becomes an unfinished feature.
-2. Call the Skill tool with `prototype`. It branches on the question. "Does this logic or state model feel right" builds a single shareable HTML file that pushes the state machine through the hard cases. "What should this look like" builds several radically different variations on one route, switchable from a bar in the page.
-3. Keep it throwaway and mark it so. No tests, no error handling past what makes it run, no abstractions. One command to start it.
-4. Surface the state after every action, so the answer is visible rather than inferred.
-5. Answer the question. State the verdict and the evidence behind it. An inconclusive prototype is a real result, so say that rather than picking the option you started out liking.
-6. Fold the validated decision into the real code. Commit the prototype itself to a throwaway branch out of main, and leave a pointer to that branch on the implementation issue. Main keeps the decision and none of the sketch.
-7. When the decision is genuinely a product or preference call that no experiment settles, that is the one to take to the user. Take it with the prototype in hand.
+The one playbook where the Laziness Protocol's "smallest change" and the verification bar invert. Speed over polish, code quality does not matter, no planning. The rigor is in picking the right design cheaply. Be bold: propose variations the user didn't ask for, throw an approach away and try another.
 
-**Reply.** The question, the verdict, the evidence that settled it, and where the sketch lives.
+1. Scope the decision the prototype exists to make: which layout, which interaction, which density, or for an empirical fork which behavior, timing, or approach. No decision means no prototype; route to Feature.
+2. Gather references when the design space is open. Search for prior art, summarize a moodboard of themes, palettes, and layouts, let the user pick directions before building. Skip when the direction is set.
+3. Build throwaway in an isolated scratch dir, separate from production source. For a visual decision, vanilla HTML/CSS/JS or the lightest stack that renders the idea, CDN deps, a dev server with hot reload. For a behavioral or timing decision, the smallest script that exercises the question. No production framework, no tests, no abstractions.
+4. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled so the user can name it. This is the **exhaust-the-design-space** principle skill made cheap.
+5. Verify on the matching surface. For a visual decision, screenshot each variant via the control skill and drive the interaction; the eye is the test. For a behavioral or timing decision, observe the thing you are deciding by logging the timing, printing the output, or watching the render. The observation is the test here, not an assertion.
+6. Present alternatives, tradeoffs, and a recommendation. The output is the decision plus the throwaway artifact, not shippable code. Hand the chosen direction to **Feature** (or `architect` for the shape) for the real build.
+
+**Reply:** the variants explored, the evidence (screenshots for a visual decision, the observed output or timing for a behavioral one), tradeoffs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway.

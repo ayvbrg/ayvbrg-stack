@@ -1,7 +1,6 @@
 interface:
   display_name: "Never Block on the Human"
-  short_description: "Keep reversible work moving asynchronously"
-  default_prompt: "Use $principle-never-block-on-the-human to keep this reversible work moving without a checkpoint."
+  short_description: "Proceed on reversible work; confirm only irreversible actions"
 
 policy:
   allow_implicit_invocation: false

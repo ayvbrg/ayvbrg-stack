@@ -20,7 +20,7 @@ Write the brief to a file, then run in print mode with streamed JSON so progress
 ```bash
 RUN_DIR=$(mktemp -d "${TMPDIR:-/tmp}/claude-delegate.XXXXXX")
 # write the brief to "$RUN_DIR/task.md" with the file-edit tool
-DELEGATE_MODEL="<Claude Code route value>"
+DELEGATE_MODEL="<model>"
 (
   cd "<target>"
   claude -p "$(<"$RUN_DIR/task.md")" \
@@ -32,7 +32,7 @@ DELEGATE_MODEL="<Claude Code route value>"
 jq -rs '[.[] | select(.type == "result")] | last | .result' "$RUN_DIR/stream.log" > "$RUN_DIR/result.md"
 ```
 
-Set `DELEGATE_MODEL` from the chosen route's Claude Code cell in `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. When the value is `inherit-parent` or `auto`, remove the `--model` line. Leave `--effort` unset so Claude Code's default applies unless the user chose one. Add `--max-budget-usd <amount>` only when the user set a spend limit. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
+Set `DELEGATE_MODEL` to the model supplied by the caller. Leave `--effort` unset unless the caller supplies one. Add `--max-budget-usd <amount>` only when the caller supplies a spend limit. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
 
 ## Accept
 

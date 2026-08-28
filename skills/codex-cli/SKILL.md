@@ -20,8 +20,8 @@ Write the brief to a file, then run. `codex exec` reads it from stdin, streams J
 ```bash
 RUN_DIR=$(mktemp -d "${TMPDIR:-/tmp}/codex-delegate.XXXXXX")
 # write the brief to "$RUN_DIR/task.md" with the file-edit tool
-DELEGATE_MODEL="<Codex route model>"
-DELEGATE_EFFORT="<Codex route effort>"
+DELEGATE_MODEL="<model>"
+DELEGATE_EFFORT="<effort>"
 codex exec \
   --dangerously-bypass-approvals-and-sandbox \
   --model "$DELEGATE_MODEL" \
@@ -33,7 +33,7 @@ codex exec \
   2> "$RUN_DIR/stderr.log" | tee "$RUN_DIR/stream.log"
 ```
 
-Split the chosen route's Codex `model@effort` cell from `docs/agents/models.md` into `DELEGATE_MODEL` and `DELEGATE_EFFORT`. The file is written by `/setup-ayvbrg-stack` from `codex debug models`. When the value is `inherit-parent` or `auto`, remove both overrides. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
+Set `DELEGATE_MODEL` and `DELEGATE_EFFORT` to the values supplied by the caller. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
 
 ## Accept
 

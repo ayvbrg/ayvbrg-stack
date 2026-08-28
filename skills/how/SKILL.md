@@ -1,6 +1,6 @@
 ---
 name: how
-description: Explain code architecture, runtime flow, ownership, and where code should live.
+description: "Explain code architecture, runtime flow, ownership, and where code should live. Use why for rationale."
 ---
 
 # How
@@ -10,9 +10,7 @@ Explore the codebase to answer "how does X work?" questions. Produce clear archi
 Two modes:
 
 1. **Explain** (default). Explore the codebase and produce a clear explanation
-2. **Critique.** Explain first, then spawn independent architectural critics
-
-Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses `how explorer`, `how explainer`, and `how critics`. A missing route inherits the parent model.
+2. **Critique.** Explain first, then spawn several agents to independently identify architectural issues
 
 ## Explain Mode
 
@@ -29,12 +27,12 @@ Identify the scope. If ambiguous, state your best-guess interpretation before ex
 
 **Assess complexity to decide the approach:**
 
-- **Direct** (a single module, a small utility, a narrow question like "how does function X work"): explore and explain it yourself. Go to Step 2b.
-- **Parallel** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): spawn parallel explorer agents when you can name independent exploration angles. Go to Step 2a only after those angles are clear. Otherwise go to Step 2b.
+- **Simple** (a single module, a small utility, a narrow question like "how does function X work"): skip explorer agents; the explainer explores and explains in a single pass. Go to Step 2b.
+- **Complex** (a subsystem spanning multiple files/services, a cross-cutting feature, a full architectural overview): spawn parallel explorer agents first, then hand off to the explainer. Go to Step 2a.
 
-When in doubt, work directly. You can always spawn explorers if direct reading hits a wall.
+When in doubt, lean simple. You can always spawn explorers if the explainer hits a wall.
 
-### Step 2a. Explore (parallel path only)
+### Step 2a. Explore (complex questions only)
 
 Decompose the question into 2-4 parallel exploration angles, each a distinct slice of the subsystem so explorers don't duplicate work. Example split for "how does the rate limiter work?":
 
@@ -42,25 +40,47 @@ Decompose the question into 2-4 parallel exploration angles, each a distinct sli
 - Explorer 2: request path and enforcement
 - Explorer 3: configuration and metrics infrastructure
 
-The right decomposition depends on the question. Narrow questions may need two angles; broad subsystems may need up to four.
+The right decomposition depends on the question. Use your judgment. Narrow questions: 2 explorers is fine. Broad subsystems: up to 4.
 
-For each angle, fill [`references/explorer-prompt.md`](references/explorer-prompt.md) with the original question and that angle. Spawn all read-only explorers in one batch on the `how explorer` route, then review their evidence. Every angle must be accounted for, and gaps or contradictions must be resolved against the code.
+Spawn all explorers in a single message:
+
+- **Role**: `how explorer`
+- **Access**: read-only. Explorers gather facts and write nothing.
+
+Each explorer gets the same base prompt from `references/explorer-prompt.md` plus a specific exploration angle naming its slice. Each explorer should:
+- Start broad: Glob for relevant directories, Grep for key types/interfaces/class names
+- Follow the thread: from an entry point, trace the call chain (callers, callees, data flow, type definitions)
+- Read the actual code, don't guess from file names
+- Stop when it can describe the full path from input to output (or trigger to effect) without hand-waving any step
+- Note things that are surprising, non-obvious, or that a newcomer would get wrong
+
+Each explorer returns structured findings: components found, flow traced, files read, anything non-obvious. Overlap between explorers is fine; the explainer reconciles.
 
 Then proceed to Step 3.
 
-### Step 2b. Direct Explain
+### Step 2b. Direct Explain (simple questions)
 
-Explore and explain the question yourself. Read [`references/explainer-prompt.md`](references/explainer-prompt.md) for the output shape. Ground the answer in file-and-line evidence before presenting it.
+Spawn a single subagent that explores and explains in one pass:
+
+- **Role**: `how explainer`
+- **Access**: read-only.
+
+The agent does its own exploration (Glob, Grep, Read) and writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
 
 Proceed to Step 4.
 
-### Step 3. Synthesize (parallel path only)
+### Step 3. Synthesize (complex questions only)
 
-Once all explorers return, synthesize their findings using [`references/explainer-prompt.md`](references/explainer-prompt.md). Reconcile overlap and contradictions, check uncertain claims against the code, and use the resulting explanation only after its evidence survives that review.
+Once all explorers return, spawn a single subagent to synthesize their findings into one coherent explanation:
+
+- **Role**: `how explainer`
+- **Access**: read-only.
+
+The explainer gets all explorers' findings and writes the human-facing explanation (output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the slices into a unified picture.
 
 ### Step 4. Present
 
-Present the explanation to the user. Add only context needed from the conversation.
+Present the explainer's output to the user. You may lightly edit for clarity or add context from the conversation, but don't substantially rewrite. The explainer's communication is the product.
 
 ### Output Format
 
@@ -84,16 +104,18 @@ Triggered when the user asks for architectural issues, problems, or improvements
 
 Run the full explain flow above (Steps 1-4). You must understand the architecture before critiquing it.
 
-### Step 2. Dispatch Critics
+### Step 2. Spawn Critics
 
-Read the `how critics` panel from `docs/agents/models.md` and choose one independent critique angle per entry from [`references/critique-rubric.md`](references/critique-rubric.md), grouping related lenses when the panel has fewer entries than useful angles. For each angle, fill [`references/critic-prompt.md`](references/critic-prompt.md) with:
+After the explanation is complete, spawn one architectural critic per entry in the `how critics` role list, all in a single message. Cross-family disagreement is the point, so a list that resolves to one model family is a weaker panel; say so rather than letting it pass.
 
+For each critic:
+- **Role**: one entry from the `how critics` list. Treat its reasoning level as a floor and escalate when the architecture warrants deeper analysis.
+- **Access**: read-only.
+
+Read `references/critic-prompt.md` for the prompt template. Each critic gets:
 1. The explanation from Step 1 (so they don't re-explore)
 2. The relevant file paths (so they can read the actual code)
 3. The architectural critique rubric from `references/critique-rubric.md`
-4. One assigned critique angle
-
-Spawn the read-only critic assignments in one batch, one per configured `how critics` entry, then review their evidence before proceeding.
 
 ### Step 3. Lead Judgment
 

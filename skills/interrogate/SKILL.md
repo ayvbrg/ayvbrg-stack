@@ -1,67 +1,103 @@
 ---
 name: interrogate
-description: "Adversarial multi-model review of a change. Use for /interrogate, 'challenge this', 'stress test this', 'tear this apart', or a contested design before it ships."
+description: "Run an adversarial multi-model review and synthesize the findings."
+disable-model-invocation: true
 ---
 
 # Interrogate
 
-Spawn one reviewer per model family to adversarially review a change. Every reviewer gets the same prompt and the same rubric. The signal comes from model diversity rather than assigned personas, because models differ in blind spots, priors, and reasoning patterns. Agreement across families is high-confidence. A lone finding is worth reading at lower confidence.
+Spawn one reviewer per configured model to adversarially review code changes. Each model gets the same prompt and rubric. The adversarial signal comes from model diversity, not assigned personas. Models differ in blind spots, priors, and reasoning patterns. Agreement across models is high-confidence signal; lone-model findings are worth reading but lower confidence.
 
-Model selection comes from `docs/agents/models.md`, written by `/setup-ayvbrg-stack`. This skill uses the `interrogate reviewers` panel. A missing route inherits the parent model as one reviewer.
+The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 
-The deliverable is a synthesized verdict. Nothing is auto-applied.
+## Step 1, Determine Scope
 
-Distinct from the **code-review** skill, which checks a diff against documented standards and its originating spec. This one hunts for what nobody wrote down.
+Identify what to review from context:
 
-## Step 1: Determine scope
+- If the user points at specific files or a diff, use that
+- If on a feature branch, run `git diff main...HEAD` (or the appropriate base branch) for the full changeset
+- If the user's message references recent work, gather the relevant files
 
-Identify what to review:
+Package the diff (or file contents) plus any surrounding context files the reviewers need to understand the code.
 
-- Specific files or a diff the user pointed at.
-- On a feature branch, `git diff <base>...HEAD` for the full changeset.
-- The files behind recent work the user's message references.
+## Step 2, State the Intent
 
-Package the diff plus whatever surrounding context the reviewers need to understand it. They see none of this conversation.
+Before spawning reviewers, state the intent explicitly. What is this code trying to accomplish? Derive this from:
 
-## Step 2: State the intent
+- The user's message
+- Commit messages
+- PR description if one exists
+- The code itself
 
-Write one clear paragraph on what this code is trying to accomplish, derived from the user's message, the commit messages, the pull request description, and the code itself.
+Write one clear paragraph. Reviewers challenge whether the work achieves the intent well, not whether the intent itself is correct. If you're unsure about the intent, ask the user before proceeding.
 
-Reviewers challenge whether the work achieves the intent well, not whether the intent is correct. When the intent is unclear, settle it before spawning anything.
+## Step 3, Spawn Reviewers
 
-## Step 3: Spawn reviewers
+Dispatch every entry in the `interrogate reviewers` role in one batch. Extend or shrink the Reviewer A/B/C/D labels to match the resolved entry count.
 
-Launch every reviewer in one batch and keep them read-only. A reviewer does not edit, commit, or delegate further.
+For each reviewer:
+- **Role**: one entry from `interrogate reviewers`
+- **Access**: read-only
 
-Launch one reviewer per `interrogate reviewers` entry. The configured list owns the fan-out, including repeated or inheritance entries. Model-family diversity is the reason for the default list; route entries outside the current harness through the **Delegate** playbook.
+Read `references/reviewer-prompt.md` and fill in the template with:
+1. The stated intent
+2. The diff or file contents
+3. The review rubric from `references/rubric.md`
+4. The code-quality lens from `references/code-quality-review.md`
 
-Fill [`references/reviewer-prompt.md`](references/reviewer-prompt.md) with the stated intent, the diff or file contents, the rubric from [`references/rubric.md`](references/rubric.md), and the code-quality lens from [`references/code-quality-review.md`](references/code-quality-review.md). The same filled template goes to every reviewer.
+The same filled template goes to all reviewers, so every model applies the code-quality lens.
 
-## Step 4: Synthesize
+Each reviewer produces structured findings as described in the prompt template.
 
-Build one picture from what comes back.
+## Step 4, Synthesize
 
-1. Parse every finding.
-2. Identify consensus. Findings raised independently by two or more families are the highest signal.
-3. Identify lone findings. Still worth reading, weighted accordingly.
-4. Deduplicate. Different models describe one issue differently, so merge them and record which raised it.
-5. Note disagreements. One model flagging what another explicitly cleared is useful context for the verdict.
+As results come back, build a unified picture:
 
-## Step 5: Lead judgment
+1. **Parse all findings** from the reviewers
+2. **Identify consensus**. Findings raised by 2+ models independently are highest signal.
+3. **Identify lone-model findings**. Still worth reading, but weight accordingly.
+4. **Deduplicate**. Different models may describe the same issue differently. Merge these and note which models raised it.
+5. **Note disagreements**. If one model flags something and another explicitly says the opposite, that's useful context for the verdict.
 
-You are the lead reviewer, a pragmatic senior engineer rather than a neutral aggregator. Read [`references/lead-judgment.md`](references/lead-judgment.md) for the framework.
+## Step 5, Lead Judgment
 
-Reviewers saw a slice. You have the goal, the constraints, and which tradeoffs were already settled. Use that context aggressively.
+You are the lead reviewer, a pragmatic senior engineer, not a neutral aggregator.
 
-Sort every finding:
+Read `references/lead-judgment.md` for the full framework. Reviewers only see a slice of the codebase. You have the full context (the goal, the constraints, the timeline, which tradeoffs were already considered). Use that context aggressively.
 
-- **Act on.** Real correctness, security, or maintainability issues given the actual goals. These would block a real pull request.
-- **Consider.** Legitimate, and you are unsure it outweighs the cost of addressing it now.
-- **Noted.** Valid but not actionable. Context-dependent, premature, or low-impact at this stage.
-- **Dismissed.** Wrong, nitpicky, or missing context, with a brief reason.
+Categorize every finding using these buckets:
 
-Each finding carries which models raised it, its category, and a one-line rationale for that category.
+- **Act on**. Real issues affecting correctness, security, or maintainability given the actual goals. These would block a real PR.
+- **Consider**. Legitimate points, but you're not sure they outweigh the cost of addressing them right now. Worth the user's attention.
+- **Noted**. Technically valid but not actionable. Context-dependent, premature optimization, or low-impact given the current stage.
+- **Dismissed**. Wrong, nitpicky, or missing context. Brief explanation why.
 
-Verify any finding you are about to act on against the real code before you act. A confident reviewer is still a claim.
+For each finding, include:
+- Which model(s) raised it
+- The category (act on / consider / noted / dismissed)
+- A one-line rationale for the categorization
 
-**Reply:** the intent paragraph, the reviewer list with finding counts, the four sorted buckets, and an agreement map saying where the families converged, where they split, and what that pattern tells you.
+## Output Format
+
+Present the verdict in this structure:
+
+### Intent
+> [The stated intent paragraph from Step 2]
+
+### Reviewers
+- Reviewer [label]: [model name], [N findings] (one bullet per reviewer)
+
+### Act On
+[Findings that should be addressed. For each: description, which models raised it, why it matters.]
+
+### Consider
+[Findings worth thinking about. For each: description, which models raised it, tradeoff involved.]
+
+### Noted
+[Valid but low-priority. Brief list.]
+
+### Dismissed
+[Rejected findings with brief rationale. This shows the user what was filtered out and why, so they can override your judgment if they disagree.]
+
+### Agreement Map
+[Where did models agree, where did they diverge, and what does the pattern of agreement/disagreement tell us?]

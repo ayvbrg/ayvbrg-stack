@@ -1,15 +1,12 @@
-### Authoring a skill
+### Authoring or modifying a skill
 
-1. Call the Skill tool with `writing-for-agents`, and read its `SKILL-MECHANICS.md` when the document is a skill rather than an AGENTS.md.
-2. Decide invocation first; gate the skill unless an agent or another skill must reach it on its own. The skills context budget is finite. When descriptions start truncating, move rarely fired skills to user-invoked instead of shortening every description.
-3. Place each piece on the ladder. A playbook that fires for one task shape goes behind a pointer.
-4. End every step on a checkable completion criterion.
-5. Phrase the target behavior, and pair any remaining ban with it.
-6. Delete every sentence that fails the no-op test.
-7. Add `agents/openai.yaml` beside `SKILL.md` with `interface.display_name` and `interface.short_description`. Set `policy.allow_implicit_invocation: false` to match a `disable-model-invocation: true` frontmatter, so the two do not disagree.
-8. Call the Skill tool with `unslop` and run it over the whole file, then read it once as the agent will. Contradictions between two sections are the defect this catches, and they are invisible while you are writing.
-9. Verify the reach rather than assuming it. Confirm the file resolves through the symlink, and confirm every skill and path the document names actually exists. A pointer to a skill you do not have installed fails silently.
-10. Editing `config/agents/AGENTS.md` puts the change in front of every runtime on every turn. Weigh each added line against that, and check it still reads correctly from Claude, Codex, OpenCode, and Cursor, which each read it through a different link.
-11. Run **Opening a PR** when the change lives in a repository.
+**You own the skill's voice.** Agent-facing prose has a higher bar than human prose; unhelpful sentences become instructions.
 
-**Reply.** What the document now makes the agent do differently, the invocation choice and why, what you deleted, and which runtimes you confirmed pick it up.
+1. Call the Skill tool with `writing-for-agents`.
+2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
+3. Test cases if structural; skip if subjective.
+4. Run **Opening a PR**.
+
+When in doubt, delete; prose earns its keep by changing a decision. Tell it to do the thing and skip the reason. Explain only when the rule is confusing without one. Match tone to scope. Point at structural sources (types, READMEs, config); hardcoded details go stale (the **encode-lessons-in-structure** principle skill). Delegate to other skills by path; don't restate. A workflow you keep hitting but isn't captured → propose a new skill.
+
+**Reply:** summary of the skill, key design decisions, validation notes.

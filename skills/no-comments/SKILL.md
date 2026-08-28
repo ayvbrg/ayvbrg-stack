@@ -1,60 +1,24 @@
 ---
 name: no-comments
-description: Spawn comment-sicko over a diff, audit its report, fix what it flags, and encode the constraints behind the comments that survive. Use before review, or for "kill the comments", "this diff is over-commented".
+description: "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
+disable-model-invocation: true
 ---
 
 # No comments
 
-`comment-sicko` deletes comments and flags reshape targets. It never writes application code. This skill owns everything after its report lands: what you accept, what you restore, what you fix, and what you encode.
+Spawn Comment Sicko. Act on accepted findings.
 
-Defer to its fresh perspective. The agent that wrote a comment is the one that will argue for it.
-
-Distinct from the **deslop** skill, which sweeps a whole diff for machine-written code and edits it in place. This one is a second opinion on the comments alone.
+Authoring agents defend comments. Defer to Comment Sicko's fresh perspective.
 
 ## Scope
 
-The files or diff the caller names. Otherwise the working tree plus `git diff <base>...HEAD`, base `main`.
+Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree.
 
-## Step 1: Spawn
+## Steps
 
-Spawn `comment-sicko` with the scope and nothing else. Its rules live in its own definition, and a restatement in your brief competes with them.
-
-Done when its report and its diff are both in hand.
-
-## Step 2: Audit the report
-
-Read every deletion against the source. Reject an edit to application code, a deletion outside the scope, a comment one of its keep-list exceptions actually protects, a `MUST KILL` whose stated reason misreads the code, and a flag that treats deliberate code as guilty.
-
-Restore a comment only by naming the exact exception it falls under and proving the constraint holds today on a live path. A kill you cannot refute stands. A keep you cannot prove dies. Reshape flags on surprises in our own code stay actionable, and those comments do not come back.
-
-Call the Skill tool with `how` or `why` on the named symbol before ruling on a thin `IMPORTANT` or `do not remove` claim.
-
-Then audit what it missed: every lint and type suppression in scope. A suppression whose rule catches real bugs or protects correctness or safety becomes a `MUST KILL` on the guilty symbol.
-
-One rejected report earns a revert and a rerun with the failure named. A second fails this skill. Report it open and stop.
-
-Done when every deletion and every flag is accepted, restored with its exception named, or rejected with a reason.
-
-## Step 3: Fix
-
-Fix trivial accepted flags directly: delete the dead path, drop the parameter, use the real API.
-
-Call the Skill tool with `architect` once over the whole accepted set and its surrounding code when any fix needs a shape. Stop at the sketch. This step implements it.
-
-Land the smallest root-cause fix inside the scope and remove every workaround the report named. **principle-fix-root-causes** and **principle-redesign-from-first-principles** set the intent — fix causes, and redesign as though the requirement had always been there. Neither widens the fence. A root cause outside the scope gets the smallest in-scope fix and an open item.
-
-Done when the repository gate passes and no named workaround survives in scope.
-
-## Step 4: Encode the constraints
-
-A constraint comment says `do not remove`, `do not change wording`, or `talk to X first`. It is asking for an enforcement the code does not have, which is **principle-encode-lessons-in-structure** pointed at a comment.
-
-Build the cheapest in-scope type, runtime check, test, or lint that makes the comment redundant, then delete the comment. It is a reversible edit inside the diff you are already reviewing, so it does not wait on the human.
-
-When the encoding would reach outside the diff's scope, delete the comment anyway, report the constraint as open, and sketch the work it needs.
-
-Done when every constraint comment is either encoded or reported open.
-
-## Reply
-
-Deletion count, comments restored with their exceptions, reruns, the architect sketch, fixes landed, encodings offered and taken, constraints left unenforced, and open work.
+1. Dispatch the registered `comment-sicko` subagent. Pass the scope. Do not restate its rules.
+2. Inspect its report and diff. Reject application-code edits, scope escapes, exception-protected deletions, misstated `MUST KILL` reasons, and flags that treat kept intentional code as guilty. Reshape flags on our-code surprises stay actionable. Do not restore those comments. A keep survives only with proof it is about something we cannot change. Audit missed scoped lint and TypeScript suppressions. Correctness or safety suppressions stay actionable `MUST KILL`s. Restore deletions only with exact exceptions and scoped proof. Before accepting thin `IMPORTANT` or `do not remove` kills or keeps, Call the Skill tool with `how` or Call the Skill tool with `why` on their symbol. If a kill is ambiguous, do not restore. If a keep is refuted or still ambiguous, delete it. Revert and rerun one rejected report with the failure named. Reject a second, report it open, and fail `no-comments`.
+3. Fix trivial accepted flags directly by deleting a dead path, dropping a parameter, or using the real API. If any fix needs a shape, Call the Skill tool with `architect` once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 4 implements.
+4. Implement the smallest root-cause fix in scope. Remove every named workaround. If the root cause is out of scope, land the smallest in-scope fix and report the rest open. The **principle-fix-root-causes** and **principle-redesign-from-first-principles** skills guide intent only: fix real causes, redesign as if requirements always existed, never bolt on symptom guards. Neither authorizes widening the fence nor fixing instances outside it.
+5. Constraint comments say `do not remove`, `do not change wording`, or `talk to X before changing`. Leave keeps about things we cannot change. Offer the cheapest in-scope type, runtime, test, or CI lint. Wait for interactive approval. Unattended and eval require caller pre-approval. If approved, encode then delete. Otherwise delete, report the constraint open, and sketch out-of-scope work.
+6. Report the deletion count, restored comments, reruns, architect sketch, fixes, encoding offers, encodings, unenforced constraints, and other open work.

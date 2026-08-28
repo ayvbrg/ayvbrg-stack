@@ -1,5 +1,6 @@
 interface:
   display_name: "Separate Before Serializing Shared State"
-  short_description: "Eliminate sharing before reaching for a lock"
+  short_description: "Eliminate the sharing before reaching for a lock"
+
 policy:
   allow_implicit_invocation: false

@@ -18,3 +18,7 @@ own AGENTS.md, CLAUDE.md, or `docs/` conflict, the repo wins.**
   Notion
 - [Communication](~/.agents/rules/communication.md) — before any GitHub write,
   or any message that leaves this session for another human
+- [Transcripts](~/.agents/rules/transcripts.md) — before reading this machine's
+  agent chat history
+- [Models](~/.agents/rules/models.md) — before resolving a named skill role or
+  delegating through a CLI

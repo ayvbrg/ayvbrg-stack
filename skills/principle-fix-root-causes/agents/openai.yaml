@@ -1,7 +1,6 @@
 interface:
   display_name: "Fix Root Causes"
-  short_description: "Trace bugs to their underlying root causes"
-  default_prompt: "Use $principle-fix-root-causes to trace this bug to its root cause."
+  short_description: "Reproduce, trace the symptom to its cause, and fix it there"
 
 policy:
   allow_implicit_invocation: false

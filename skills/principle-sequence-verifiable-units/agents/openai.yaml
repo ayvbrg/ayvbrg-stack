@@ -1,5 +1,6 @@
 interface:
   display_name: "Sequence Verifiable Units"
-  short_description: "Break work into units that each end verifiable"
+  short_description: "Break work into units that each end in a verifiable state"
+
 policy:
   allow_implicit_invocation: false

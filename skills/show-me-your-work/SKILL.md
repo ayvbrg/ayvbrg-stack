@@ -1,26 +1,27 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision, its evidence, and its result. Local by default, committed when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work reviewed after stepping away."
+description: "Keep and audit a TSV decision log for long-running work."
+disable-model-invocation: true
 ---
 
 # Show me your work
 
-For work reviewed after the fact, a decision trail lets the reviewer reconstruct what was decided, why, and on what evidence, without rerunning the work or reading the whole transcript. Keep one canonical log so a future agent can find it.
+For work a human reviews after the fact, a decision trail lets them reconstruct what was decided, why, and on what evidence, without rerunning the work or reading the whole transcript. Keep one canonical log so the trail is consistent and a future agent can find it.
 
 ## The format
 
-A single TSV file, one row per decision. TSV because GitHub renders it as a sortable table, `column -s$'\t' -t` and spreadsheets read it, and a row appends with one command. Cells stay single-line. Evidence is a pointer rather than prose.
+A single TSV file, one row per decision. TSV because GitHub renders it as a sortable table, `column -s$'\t' -t` and spreadsheets read it, and a row appends with one command. Cells stay single-line. Evidence is a pointer, not prose.
 
-Copy [`references/decision-log-template.tsv`](references/decision-log-template.tsv) to start a clean log. Columns:
+Copy `references/decision-log-template.tsv` (the header row) to start a clean log. Columns:
 
 - **ts.** ISO8601 timestamp. The timeline axis.
 - **phase.** The phase or workstream.
 - **decision.** What was chosen or done, one line.
-- **why.** The reason in plain words. When a principle drove it, say it plainly ("explored options first, this was a one-way door") rather than as a jargon tag.
-- **evidence.** A link or path that proves it. A commit SHA, a pull request number, a `file:line`, or an artifact, trace, or screenshot path. Never a paragraph.
-- **result.** The outcome or predicate state. `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.
+- **why.** The reason in plain words. If a principle drove it, say it plainly (`explored options first, this was a one-way door`), not as a jargon tag.
+- **evidence.** A link or path that proves it: commit SHA, PR number, `file:line`, or an artifact, trace, or screenshot path. Never a paragraph.
+- **result.** The outcome or predicate state: `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.
 
-An illustration, plain-spoken so a reviewer reads it at a glance. Do not copy these rows into a real log.
+An example, plain-spoken so a reviewer reads it at a glance. This is illustration only; don't copy these rows into a real log.
 
 ```
 ts	phase	decision	why	evidence	result
@@ -32,60 +33,50 @@ ts	phase	decision	why	evidence	result
 
 ## Logging a row
 
-Write each entry the way you would tell a teammate what you did. Plain words, concrete actions. Call the Skill tool with `unslop`; it applies to log text too. A reviewer should understand each row without decoding it.
+Write each entry the way you'd tell a teammate what you did. Call the Skill tool with `unslop` for log text too. Use plain words, concrete actions, and no abstract jargon. A reviewer should understand each row without decoding it.
 
-Use the helper so rows stay well-formed:
+Use the helper so rows stay well-formed: `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote so a reviewer opening the log in a spreadsheet doesn't trigger formula execution. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
 
-```bash
-~/.agents/skills/show-me-your-work/scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>
-```
-
-It stamps `ts`, writes the header on first use, strips stray tabs and newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote so opening the log in a spreadsheet cannot execute a formula. A bare `printf` works too, and it carries the same bytes to mind when cells come from generated or user-supplied text.
-
-Log decision points and checkpoints rather than every action. A fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and the self-evident.
+Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
 
 ## Where it lives
 
-By default the log is a working artifact and stays out of git. Keep it at `decisions.tsv` in the work directory, or `.audit/<task-slug>.tsv` when several efforts run at once. The local log keeps the run honest and can be discarded after.
+By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git. Most work doesn't need a committed trail; the local log still keeps the run honest and can be discarded after.
 
-Commit it when the work is ambitious enough that a reviewer needs the trail to trust the result. A large port, a multi-week migration, anything where confidence has to be shown rather than assumed. A committed log renders as a table in the pull request.
+Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result: a large cross-language port, a multi-week migration, anything where confidence has to be shown rather than assumed. A committed log renders as a table in the PR.
 
 ## Rules
 
-- One row is one decision or checkpoint. A row that does not fit on one line means the decision is not crisp yet.
-- Append-only. A wrong call gets a new row that supersedes it. History is never edited or deleted.
-- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it, per **principle-build-the-lever**.
+- One row is one decision or checkpoint. If it doesn't fit on one line, the decision isn't crisp yet.
+- Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
+- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it (the **encode-lessons-in-structure** principle skill).
 
-## Audit the log before handing back
+## Audit the log against the transcript
 
-Check that the log told the truth. Walk it against what actually happened in this session:
+At the end of the run, before handing back, check the log told the truth. Read this run's transcript from the store `~/.agents/rules/transcripts.md` names for this harness, scoped to the active workspace. Never sweep every workspace; that reads unrelated private chats. Walk the log against what actually happened:
 
 - Every row maps to a real action. Cut invented or aspirational entries.
 - Each row's evidence resolves and shows what the row claims.
-- A fork, pivot, or abandoned approach that shaped the work and is not logged is a gap. Add it.
-- Drop padding. A row nobody would audit does not earn its place.
+- A fork, pivot, or abandoned approach that shaped the work but isn't logged is a gap. Add it.
+- Drop padding. If nobody would audit a row, it doesn't earn its place.
 
-Fix the log, not the story. When the work diverged from what a row claims, the row is wrong.
-
-Reading the session's own transcript makes this sharper where the harness exposes it. Stay inside the current session's records. Reading other projects' transcripts crosses into unrelated private work.
+Fix the log, not the story. If the work diverged from what a row claims, the row is wrong.
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a read-only reviewer on a different model family from the one that did the work. Self-review does not substitute, because the point is fresh eyes you cannot bring yourself. It reads the trail and the run's artifacts, then flags what the user should look at. This is a scan for what is risky or suboptimal rather than a redo of the work.
+Before handing back, dispatch the `show-me-your-work reviewer` role. Use a different model family from the one that did the work. If the role resolves to the same family, use another configured route. The reviewer reads the audit trail and transcript, then flags risks and weak evidence for the user.
 
 - Decisions logged with weak or absent evidence.
-- Verification claimed without proof.
-- Choices that look risky in hindsight. Premature, scope-creeping, or papering over a symptom.
-- Gaps the user would miss on a casual skim.
+- Verification steps skipped or claimed without proof in the transcript.
+- Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
+- Gaps the user would otherwise miss on a casual skim.
 
-Every reply for a run that produced a trail ends with an **Attention** section. Lead with the reviewer's model on its own line, then list each flag pointing at specific rows or moments. "No flags" is a valid value. Omitting the model name is not.
-
-The self-audit asks whether the log told the truth. This asks what the user should still scrutinize even when it did.
+Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value; the model name is not. The self-audit asks if the log told the truth; this asks what the user should still scrutinize even when it did.
 
 ## Reviewing the trail
 
-Read top to bottom, follow the evidence pointers, spot-check. GitHub renders a committed TSV as a table, and `column -s$'\t' -t decisions.tsv` renders it in a terminal. A row whose evidence does not resolve, or whose result is unverified, is the audit catching a gap.
+Read top to bottom, follow the evidence pointers, spot-check. GitHub renders a committed TSV as a table; `column -s$'\t' -t decisions.tsv` renders it in a terminal. A row whose evidence doesn't resolve, or whose result is unverified, is the audit catching a gap.
 
 ## Composing this skill
 
-Other skills route their audit trail here rather than inventing one. Reference it by name and let it own the format.
+Other skills route their audit trail here instead of inventing one. Reference it by name and let it own the format; don't restate the columns.
