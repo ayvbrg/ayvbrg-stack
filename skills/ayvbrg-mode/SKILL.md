@@ -1,10 +1,14 @@
 ---
 name: ayvbrg-mode
-description: Work in ayvbrg's coding style with deliberate delegation, simple code, concise prose, and verified results.
+description: "Apply ayvbrg's engineering playbooks in the current conversation for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work"
 disable-model-invocation: true
 ---
 
 # Ayvbrg mode
+
+## Ownership
+
+This skill configures the current agent in place. The current agent selects the playbook, runs its steps, and owns the result.
 
 ## Non-negotiables
 
@@ -82,7 +86,12 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-For any subagent a playbook does not route by name, dispatch an `ayvbrg-agent` in the current harness. Named workflow roles may select another harness; keep the role the skill or playbook names.
+Delegate only when a matched playbook step or companion skill calls for a
+subagent.
+
+For any subagent a playbook requires but does not route by name, dispatch an
+`ayvbrg-agent` in the current harness. Named workflow roles may select another
+harness; keep the role the skill or playbook names.
 
 Every brief names the goal, owned files, constraints, completion criteria, and exact verification commands. Pass file pointers instead of inlining their contents. Use `judgment and prose` for prose or judgment work and `hardest tasks` for cross-cutting design, concurrency, or subtle algorithms. Routed workflow skills such as `how`, `why`, `arena`, `swarm`, `architect`, `interrogate`, and `reflect` own their roles.
 
@@ -103,7 +112,7 @@ Every playbook ends with a reply written this way, PR link as `https://github.co
 
 ## Comments
 
-Comments follow the same rule as the reply. Write them clean as you go; a flat "no narrating comments" ban doesn't catch them, you have to not write them in the first place. The case we keep catching is a verify or test script that narrates its phases, a `// Phase 1: add cards` line above the block. Delete it; the assertion or log string is the only doc you need. Write `assert(ok, 'persisted across restart')`, not a `// move the card` comment plus the code. This applies to every file you produce, including the delegate's diff and the verify script. Keep a comment only for a non-obvious *why* the code can't show.
+Comments follow the same rule as the reply. Write them clean as you go; a flat "no narrating comments" ban doesn't catch them, you have to not write them in the first place. The case we keep catching is a verify or test script that narrates its phases, a `// Phase 1: add cards` line above the block. Delete it; the assertion or log string is the only doc you need. Write `assert(ok, 'persisted across restart')`, not a `// move the card` comment plus the code. This applies to every file you produce, including the delegate's diff and the verify script. Keep a comment only for a non-obvious _why_ the code can't show.
 
 ## Playbooks
 
