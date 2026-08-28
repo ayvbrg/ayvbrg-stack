@@ -89,9 +89,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 Delegate only when a matched playbook step or companion skill calls for a
 subagent.
 
-For any subagent a playbook requires but does not route by name, dispatch an
-`ayvbrg-agent` in the current harness. Named workflow roles may select another
-harness; keep the role the skill or playbook names.
+Use the role and route named by the playbook or companion skill. When neither
+names a role, use the harness default. Do not add an ayvbrg wrapper agent.
 
 Every brief names the goal, owned files, constraints, completion criteria, and exact verification commands. Pass file pointers instead of inlining their contents. Use `judgment and prose` for prose or judgment work and `hardest tasks` for cross-cutting design, concurrency, or subtle algorithms. Routed workflow skills such as `how`, `why`, `arena`, `swarm`, `architect`, `interrogate`, and `reflect` own their roles.
 

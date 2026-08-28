@@ -25,9 +25,9 @@ The fixer uses `bug-fix`. Adversarial review uses the
 `interrogate reviewers` panel with the same `review.md` brief for every entry.
 The over-engineering reviewer and pull request writer use `judgment and prose`.
 
-Fan-out (explorer, implementers, merger, fixer) through `ayvbrg-agent` when the
-runtime catalogs it. Otherwise the harness default, with the `ayvbrg-mode` and
-principles reads at the top of the brief.
+Fan-out (explorer, implementers, merger, fixer) through the role named by this
+playbook. Use the harness default when no role is named. Put the `ayvbrg-mode`
+and principles reads at the top of the brief.
 
 When the user names a provider for a role, Call the Skill tool with
 `<provider-cli-skill>` and pass the substituted prompt as its brief.

@@ -15,12 +15,11 @@ paths, and concurrency. Delegate skills only execute the supplied parameters.
 
 A missing role, route, or route parameter stops the dispatch. When a delegate
 reports that its CLI, SDK, authentication, or model is unavailable before work
-starts, the caller falls back to `inherit-parent`: dispatch an `ayvbrg-agent`
-subagent inside the current harness with the parent model and reasoning effort,
-without a model override. In a route list, replace only the unavailable entry so
-the fan-out count stays unchanged. Once a delegate starts, surface its failure
-instead of starting a second agent. Role assignments never default to
-`inherit-parent`.
+starts, the caller falls back to `inherit-parent`: use the current harness's
+default agent with the parent model and reasoning effort, without a model
+override. In a route list, replace only the unavailable entry so the fan-out
+count stays unchanged. Once a delegate starts, surface its failure instead of
+starting a second agent. Role assignments never default to `inherit-parent`.
 
 ## Routes
 
