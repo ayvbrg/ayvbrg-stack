@@ -65,8 +65,9 @@ exists.
    `.env` files into each ticket worktree.
 
 5. When an implementer finishes, dispatch a merger to merge its branch into
-   that repo's session branch and run the repo's checks there. Then remove the
-   ticket worktree and branch.
+   that repo's session branch and run the repo's checks there. Push the session
+   branch to origin yourself after each accepted merge; opening the pull
+   request stays with step 8. Then remove the ticket worktree and branch.
 
 6. A merge that unblocks tickets moves the frontier. Dispatch new implementers
    immediately. Repeat steps 4 through 6 until every ticket is merged or blocked.
