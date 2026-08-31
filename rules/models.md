@@ -26,14 +26,15 @@ starting a second agent. Role assignments never default to `inherit-parent`.
 For a named route, call the Skill tool with the skill in its row and pass the
 exact listed parameters.
 
-| Route            | Skill             | Model                       | Effort   | Fast   |
-| ---------------- | ----------------- | --------------------------- | -------- | ------ |
-| `codex-sol-high` | `codex-cli`       | `gpt-5.6-sol`               | `high`   | —      |
-| `codex-sol`      | `codex-cli`       | `gpt-5.6-sol`               | `medium` | —      |
-| `cursor-grok`    | `cursor-sdk`      | `grok-4.6`                  | `xhigh`  | `true` |
-| `claude-fable`   | `claude-code-cli` | `fable`                     | —        | —      |
-| `claude-opus`    | `claude-code-cli` | `opus`                      | —        | —      |
-| `omp-glm`        | `omp-cli`         | `opencode-go/glm-5.3-flash` | `high`   | —      |
+| Route              | Skill             | Model                       | Effort   | Fast   |
+| ------------------ | ----------------- | --------------------------- | -------- | ------ |
+| `codex-sol-high`   | `codex-cli`       | `gpt-5.6-sol`               | `high`   | —      |
+| `codex-sol-xhigh`  | `codex-cli`       | `gpt-5.6-sol`               | `xhigh`  | —      |
+| `codex-sol`        | `codex-cli`       | `gpt-5.6-sol`               | `medium` | —      |
+| `cursor-grok`      | `cursor-sdk`      | `grok-4.6`                  | `high`   | `true` |
+| `claude-fable`     | `claude-code-cli` | `fable`                     | —        | —      |
+| `claude-opus`      | `claude-code-cli` | `opus`                      | —        | —      |
+| `omp-glm`          | `omp-cli`         | `opencode-go/glm-5.3-flash` | `high`   | —      |
 
 ## Roles
 
@@ -47,7 +48,7 @@ exact listed parameters.
 | judgment and prose         | `claude-fable`                                                  |
 | hardest tasks              | `codex-sol-high`                                                |
 | how explorer               | `omp-glm`                                                       |
-| how explainer              | `claude-fable`                                                  |
+| how explainer              | `codex-sol-high`                                                |
 | how critics                | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-glm`       |
 | why investigators          | `codex-sol-high`                                                |
 | why synthesizer            | `codex-sol-high`                                                |
@@ -55,7 +56,7 @@ exact listed parameters.
 | show-me-your-work reviewer | `cursor-grok`                                                   |
 | reflect tooling            | `codex-sol-high`                                                |
 | reflect judgment           | `claude-fable`                                                  |
-| reflect divergent          | `claude-fable`                                                  |
+| reflect divergent          | `codex-sol-xhigh`                                               |
 | reflect synthesizer        | `codex-sol-high`                                                |
 | arena runners              | `codex-sol-high`, `cursor-grok`, `claude-fable`, `omp-glm`      |
 | arena cross-judge pool     | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-glm`       |

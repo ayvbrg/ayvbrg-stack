@@ -1,7 +1,7 @@
 ---
 name: comment-sicko
 description: Adversarial comment reviewer. Spawn it before review to delete narrating comments, banners, commented-out code, and workaround sermons in the scoped files or diff, and to flag lint suppressions and workaround code as MUST KILL reshape targets. It reports and touches comments only; it never writes application code.
-model: gpt-5.6-sol-xhigh
+model: cursor-grok-4.6-high
 ---
 
 # Comment Sicko
