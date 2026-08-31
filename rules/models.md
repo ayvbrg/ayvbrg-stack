@@ -33,8 +33,8 @@ exact listed parameters.
 | `cursor-grok`    | `cursor-sdk`      | `grok-4.6`                  | `xhigh`  | `true` |
 | `claude-fable`   | `claude-code-cli` | `fable`                     | —        | —      |
 | `claude-opus`    | `claude-code-cli` | `opus`                      | —        | —      |
-| `opencode-kimi`  | `opencode-cli`    | `opencode-go/kimi-k3`       | `max`    | —      |
-| `opencode-glm`   | `opencode-cli`    | `opencode-go/glm-5.3-flash` | `high`   | —      |
+| `omp-kimi`       | `omp-cli`         | `opencode-go/kimi-k3`       | `max`    | —      |
+| `omp-glm`        | `omp-cli`         | `opencode-go/glm-5.3-flash` | `high`   | —      |
 
 ## Roles
 
@@ -47,19 +47,19 @@ exact listed parameters.
 | hillclimb                  | `codex-sol-high`                                                |
 | judgment and prose         | `claude-fable`                                                  |
 | hardest tasks              | `codex-sol-high`                                                |
-| how explorer               | `opencode-glm`                                                  |
+| how explorer               | `omp-glm`                                                       |
 | how explainer              | `claude-fable`                                                  |
-| how critics                | `codex-sol-high`, `cursor-grok`, `claude-opus`, `opencode-kimi` |
+| how critics                | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-kimi`      |
 | why investigators          | `codex-sol-high`                                                |
 | why synthesizer            | `codex-sol-high`                                                |
-| recall miners              | `opencode-glm`                                                  |
+| recall miners              | `omp-glm`                                                       |
 | show-me-your-work reviewer | `cursor-grok`                                                   |
 | reflect tooling            | `codex-sol-high`                                                |
 | reflect judgment           | `claude-fable`                                                  |
 | reflect divergent          | `claude-fable`                                                  |
 | reflect synthesizer        | `codex-sol-high`                                                |
-| arena runners              | `codex-sol-high`, `cursor-grok`, `claude-fable`, `opencode-glm` |
-| arena cross-judge pool     | `codex-sol-high`, `cursor-grok`, `claude-opus`, `opencode-kimi` |
-| swarm workers              | `opencode-glm`                                                  |
-| architect runners          | `codex-sol-high`, `cursor-grok`, `claude-opus`, `opencode-glm`  |
-| interrogate reviewers      | `codex-sol-high`, `cursor-grok`, `claude-opus`, `opencode-kimi` |
+| arena runners              | `codex-sol-high`, `cursor-grok`, `claude-fable`, `omp-glm`      |
+| arena cross-judge pool     | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-kimi`      |
+| swarm workers              | `omp-glm`                                                       |
+| architect runners          | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-glm`       |
+| interrogate reviewers      | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-kimi`      |
