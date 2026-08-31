@@ -116,7 +116,7 @@ Aim for a complete **coverage map**, not a minimal one. A null result from an is
 Dispatch all matching investigators in one batch so they run concurrently. One investigator per category lets each specialize in one tool's query vocabulary and result shape. Don't ask one agent to cover multiple MCPs.
 
 For each investigator:
-- **Role**: `why investigators`
+- **Role**: `why investigators`, resolved through `~/.agents/rules/models.md` before spawning; the route names the skill to invoke and the model parameters to pass
 - **Access**: source tools enabled, with a read-only posture. The investigator writes nothing.
 
 Each investigator gets:
@@ -161,7 +161,7 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 
 Dispatch one synthesizer:
 
-- **Role**: `why synthesizer`
+- **Role**: `why synthesizer`, resolved through `~/.agents/rules/models.md` before spawning
 - **Access**: source tools enabled for citation spot-checks, with a read-only posture. The synthesizer writes nothing.
 
 The synthesizer gets:

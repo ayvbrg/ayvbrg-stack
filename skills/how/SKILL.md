@@ -44,7 +44,7 @@ The right decomposition depends on the question. Use your judgment. Narrow quest
 
 Spawn all explorers in a single message:
 
-- **Role**: `how explorer`
+- **Role**: `how explorer`, resolved through `~/.agents/rules/models.md` before spawning; the route names the skill to invoke and the model parameters to pass
 - **Access**: read-only. Explorers gather facts and write nothing.
 
 Each explorer gets the same base prompt from `references/explorer-prompt.md` plus a specific exploration angle naming its slice. Each explorer should:
@@ -62,7 +62,7 @@ Then proceed to Step 3.
 
 Spawn a single subagent that explores and explains in one pass:
 
-- **Role**: `how explainer`
+- **Role**: `how explainer`, resolved through `~/.agents/rules/models.md` before spawning; the route names the skill to invoke and the model parameters to pass
 - **Access**: read-only.
 
 The agent does its own exploration (Glob, Grep, Read) and writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
@@ -73,7 +73,7 @@ Proceed to Step 4.
 
 Once all explorers return, spawn a single subagent to synthesize their findings into one coherent explanation:
 
-- **Role**: `how explainer`
+- **Role**: `how explainer`, resolved through `~/.agents/rules/models.md` before spawning
 - **Access**: read-only.
 
 The explainer gets all explorers' findings and writes the human-facing explanation (output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the slices into a unified picture.
@@ -109,7 +109,7 @@ Run the full explain flow above (Steps 1-4). You must understand the architectur
 After the explanation is complete, spawn one architectural critic per entry in the `how critics` role list, all in a single message. Cross-family disagreement is the point, so a list that resolves to one model family is a weaker panel; say so rather than letting it pass.
 
 For each critic:
-- **Role**: one entry from the `how critics` list. Treat its reasoning level as a floor and escalate when the architecture warrants deeper analysis.
+- **Role**: one entry from the `how critics` list, resolved through `~/.agents/rules/models.md` before spawning. Treat its reasoning level as a floor and escalate when the architecture warrants deeper analysis.
 - **Access**: read-only.
 
 Read `references/critic-prompt.md` for the prompt template. Each critic gets:

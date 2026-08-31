@@ -33,7 +33,7 @@ Write one clear paragraph. Reviewers challenge whether the work achieves the int
 
 ## Step 3, Spawn Reviewers
 
-Dispatch every entry in the `interrogate reviewers` role in one batch. Extend or shrink the Reviewer A/B/C/D labels to match the resolved entry count.
+Resolve the `interrogate reviewers` role through `~/.agents/rules/models.md`, then dispatch every entry in one batch; each route names the skill to invoke and the model parameters to pass. Extend or shrink the Reviewer A/B/C/D labels to match the resolved entry count.
 
 For each reviewer:
 - **Role**: one entry from `interrogate reviewers`

@@ -20,5 +20,6 @@ own AGENTS.md, CLAUDE.md, or `docs/` conflict, the repo wins.**
   or any message that leaves this session for another human
 - [Transcripts](~/.agents/rules/transcripts.md) — before reading this machine's
   agent chat history
-- [Models](~/.agents/rules/models.md) — before resolving a named skill role or
-  delegating through a CLI
+
+The Model routes section below is rendered from `~/.agents/rules/models.md` at
+deploy time; edit that file, not this section.
