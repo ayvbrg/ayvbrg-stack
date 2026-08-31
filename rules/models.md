@@ -33,7 +33,6 @@ exact listed parameters.
 | `cursor-grok`    | `cursor-sdk`      | `grok-4.6`                  | `xhigh`  | `true` |
 | `claude-fable`   | `claude-code-cli` | `fable`                     | —        | —      |
 | `claude-opus`    | `claude-code-cli` | `opus`                      | —        | —      |
-| `omp-kimi`       | `omp-cli`         | `opencode-go/kimi-k3`       | `max`    | —      |
 | `omp-glm`        | `omp-cli`         | `opencode-go/glm-5.3-flash` | `high`   | —      |
 
 ## Roles
@@ -49,7 +48,7 @@ exact listed parameters.
 | hardest tasks              | `codex-sol-high`                                                |
 | how explorer               | `omp-glm`                                                       |
 | how explainer              | `claude-fable`                                                  |
-| how critics                | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-kimi`      |
+| how critics                | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-glm`       |
 | why investigators          | `codex-sol-high`                                                |
 | why synthesizer            | `codex-sol-high`                                                |
 | recall miners              | `omp-glm`                                                       |
@@ -59,7 +58,7 @@ exact listed parameters.
 | reflect divergent          | `claude-fable`                                                  |
 | reflect synthesizer        | `codex-sol-high`                                                |
 | arena runners              | `codex-sol-high`, `cursor-grok`, `claude-fable`, `omp-glm`      |
-| arena cross-judge pool     | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-kimi`      |
+| arena cross-judge pool     | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-glm`       |
 | swarm workers              | `omp-glm`                                                       |
 | architect runners          | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-glm`       |
-| interrogate reviewers      | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-kimi`      |
+| interrogate reviewers      | `codex-sol-high`, `cursor-grok`, `claude-opus`, `omp-glm`       |
