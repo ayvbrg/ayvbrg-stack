@@ -6,12 +6,28 @@ The skill-specific branch of [`writing-for-agents`](SKILL.md): what changes when
 
 Two choices, trading the two loads:
 
-- A **model-invoked** skill keeps a `description`, so the agent can fire it autonomously, and other skills can reach it. You can still type its name: model-invocation always _includes_ user reach; a description only ever adds agent discovery, never removes the human's. The description is the skill's top-level context pointer, forced to stay loaded at all times: permanent context load in exchange for discoverability. A model-invoked skill whose content is all reference is also one home for shared reference: another skill can invoke it, so reference needed by several skills lives in one place. Mechanics: omit `disable-model-invocation`, and write a model-facing description carrying the trigger branches (the pointer-writing rules in `SKILL.md` apply in full).
-- A **user-invoked** skill strips the description from the agent's reach: only the human typing its name can invoke it, and no other skill can. Zero context load, but it spends cognitive load: you are the index that must remember it exists. Mechanics: set `disable-model-invocation: true`; the `description` becomes human-facing: a one-line summary, trigger lists stripped.
+- A **model-invoked** skill keeps a `description`, so the agent can discover and
+  fire it autonomously. The human can still type its name. Model invocation adds
+  agent discovery without removing human reach. The description is the skill's
+  top-level context pointer and stays loaded at all times. That permanent context
+  load buys discoverability. A model-invoked skill whose content is all reference
+  is also one home for shared reference because another skill can discover it.
+  Omit `disable-model-invocation`, and write a model-facing description carrying
+  the trigger branches. The pointer-writing rules in `SKILL.md` apply in full.
+- A **user-invoked** skill strips its description from automatic discovery. A
+  human can name it. An already-loaded workflow can dispatch it by name. The
+  global [`skills.md`](../../rules/skills.md) rule uses the harness's Skill tool
+  when available and reads the skill manually otherwise. This keeps zero
+  description context while allowing deterministic child workflows. Set
+  `disable-model-invocation: true`. The `description` becomes a human-facing
+  one-line summary with trigger lists stripped.
 
-Pick model-invocation only when the agent must reach the skill on its own, or another skill must. If it only ever fires by hand, make it user-invoked and pay no context load.
+Pick model-invocation only when the agent must discover the skill from task
+context. Keep a deterministically named child workflow user-invoked and dispatch
+it explicitly.
 
-Shared reference that two user-invoked skills both need can live in neither: with no descriptions, neither can fire the other. Push it to a plain file outside the skill system: external reference any skill can point at.
+Shared reference that two user-invoked skills both need is not a child workflow.
+Push it to a plain file outside the skill system that any skill can point at.
 
 ## Splitting by invocation
 
@@ -19,4 +35,8 @@ The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split of
 
 ## Router skills
 
-When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each, so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no description, so nothing but the human can reach them.
+When user-invoked skills multiply past what you can remember, use a **router
+skill**. It is one user-invoked skill that names the others and when to reach for
+each, so the human has one skill to remember instead of many. The router
+explicitly dispatches its selected child through the global skill-dispatch rule.
+Child descriptions remain out of context until selected.

@@ -20,6 +20,8 @@ own AGENTS.md, CLAUDE.md, or `docs/` conflict, the repo wins.**
   or any message that leaves this session for another human
 - [Transcripts](~/.agents/rules/transcripts.md) — before reading this machine's
   agent chat history
+- [Skill dispatch](~/.agents/rules/skills.md). Read before following an
+  instruction to call a skill, or when the harness has no Skill tool
 
 The Model routes section below is rendered from `~/.agents/rules/models.md` at
 deploy time; edit that file, not this section.
