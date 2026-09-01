@@ -7,6 +7,12 @@ callout that ends every reply to an automated finding.
 
 ## Decision rubric
 
+Separate the defect claim from Bugbot's proposed remedy. Reproduce the failure
+chain first, classify the claim, then choose the smallest fix that the evidence
+supports. A suggested fix that widens a DTO, enum, wire field, persistence
+shape, or service boundary needs evidence from every affected consumer. A real
+finding does not make an unproven remedy safe.
+
 Classify each Bugbot thread before acting:
 
 - `fix`: The comment identifies a plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread.

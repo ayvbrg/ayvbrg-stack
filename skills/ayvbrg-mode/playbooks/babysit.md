@@ -17,6 +17,13 @@ Babysitting fails the same few ways every time. Each step below exists because t
 
    Stop at `READY` for one PR (single or stack mode). Queued mode never emits `READY`; a blocker-free frontier is a non-terminal `WAITING` with reason `merge-queue`. Report that frontier merge-ready and stop the watcher. Do not leave it running until merges happen — that is Shipping's job. If another actor merges the frontier and the watcher reports `ADVANCE`, continue with the new frontier. `COMPLETE` is also terminal if another actor finishes the queue.
 
+   Zero unresolved threads does not open the re-review gate. The gate opens
+   only after the watcher reaches its terminal verdict for the latest head and
+   a final audit confirms that the head is still current, no merge conflict
+   exists, verification evidence names that head, and no finding remains open.
+   Any later push closes the gate. Post at most one consolidated human re-review
+   comment while it is open.
+
    Watcher re-arms never authorize merging or arming merge-when-ready. Do not arm merge-when-ready or run `gt merge` or `gh pr merge` unless the user explicitly asked to merge, land, ship, or merge when ready. Route that request to `playbooks/shipping.md`. A stacked PR whose parent has no required checks may merge immediately into that parent when merge-when-ready is armed. This collapses review granularity. A lost-ref race can also mark it merged without updating the parent ref.
 
    Answer a user question mid-loop and continue. Only an explicit stop ends the loop before the stop verdict: `READY` in single or stack mode, or a `WAITING`/`merge-queue` report (or `COMPLETE`) in queued mode. For a queued stack, capture the PR list bottom-to-top once and pass the same frozen list to every rearm. Rediscovering the stack after a parent merges can lose retargeted descendants. Revise the list only for the sanctioned follow-up PR from step 4. Append it at the end, drop the merged owner, and rearm with the corrected snapshot. Step 4 creates that PR on top of the stack, so it merges last.
@@ -27,4 +34,4 @@ Babysitting fails the same few ways every time. Each step below exists because t
 
 `drive` ends at merge-ready. Landing the stack is `playbooks/shipping.md`, which verifies each PR independently before anything is armed, because green is not the same as safe.
 
-**Reply:** the mode, canonical pull request URL, latest head SHA, the frontier and its state with stack status as the watcher's four-column table, what you fixed versus dismissed with reasons, verification, what is still pending, and what needs the human. Leave `.workspaces/pr-<number>` in place for follow-up.
+**Reply:** the mode, canonical pull request URL, latest head SHA, the frontier and its state with stack status as the watcher's four-column table, what you fixed versus dismissed with reasons, verification, what is still pending, and what needs the human. Link the consolidated human re-review comment only when step 6's re-review gate was open. Leave `.workspaces/pr-<number>` in place for follow-up.

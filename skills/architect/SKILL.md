@@ -24,6 +24,11 @@ Build a real mental model of every system the new code touches. Call the Skill t
 
 Naming a file isn't grounding. Produce the traced model `how` prescribes. If the design redefines ownership or layering, Call the Skill tool with `why` on the existing shape so the rationale becomes a constraint, not a guess.
 
+Trace the closest shipped analogue before sketching. Map where it registers,
+validates, persists, routes, bills, and reaches consumers. That map is the
+default contract. Use a different contract only when code, history, or an
+affected consumer shows why the precedent cannot carry the new case.
+
 Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
 ## Phase B: Sketch

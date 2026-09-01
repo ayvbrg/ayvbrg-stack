@@ -27,6 +27,9 @@ The N candidates will receive the same prompt, so the prompt is the contract. Ge
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`. The rubric is the picker's tool in Phase D; candidates only see the task.
 3. Pick the runners. Use the caller's runner role, or `arena runners` when none was supplied. Resolve the role through `~/.agents/rules/models.md`, then dispatch every entry; its route list sets N.
 4. Assign output paths. Each candidate writes to its own location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`). N candidates writing to the same path is shared mutable state and fails the the **separate-before-serializing-shared-state** principle skill test.
+5. Record the minimum viable candidate count. Default to two; use a higher
+   caller-supplied minimum. Cross-judging and synthesis require at least two
+   completed candidates.
 
 ## Phase B: Fan out
 
@@ -34,7 +37,11 @@ Dispatch all N runners in one batch, each with the task, the path to the shared 
 
 The rationale is mandatory. Without it, the parent cannot tell whether a candidate's structure is principled or accidental, which makes Phase E grafting unreliable. Each rationale names the alternatives the candidate considered and what it rejected.
 
-If a candidate fails to produce output, proceed with N-1 and note the dropout in the synthesis record.
+If a route is unavailable before work starts, use the model-routing fallback
+and preserve N. If a candidate fails after starting, record the dropout without
+dispatching a replacement. Proceed only when the completed candidates meet the
+recorded minimum. Otherwise stop before cross-judging or synthesis and report
+the shortfall.
 
 ## Phase C: Cross-judge
 
