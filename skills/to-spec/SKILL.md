@@ -1,7 +1,6 @@
 ---
 name: to-spec
 description: Turn an established conversation into a tracker-backed spec.
-disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.

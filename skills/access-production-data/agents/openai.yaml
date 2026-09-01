@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $access-production-data to perform this production data operation safely."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

@@ -1,7 +1,6 @@
 ---
 name: figure-it-out
 description: "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scale rigor to the task, run a hypothesis loop, and log decisions through show-me-your-work. Use when the user says 'Call the Skill tool with `figure-it-out`', 'figure it out', or when no narrower playbook applies."
-disable-model-invocation: true
 ---
 
 # Figure it out

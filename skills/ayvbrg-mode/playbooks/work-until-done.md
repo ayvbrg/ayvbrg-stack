@@ -13,27 +13,34 @@ When the same defect class keeps showing up across tickets, edit the generating
 prompt (`implement.md` or `RULES.md`) before dispatching more implementers.
 Fix the process, not each instance by hand.
 
-## Roles
+## Delegates
 
 Read each prompt immediately before use and replace every placeholder. Set
 `{{RULES}}` to the absolute path of
 `references/work-until-done/RULES.md`.
 
-Model routes come from `~/.agents/rules/models.md`. Exploration uses `how explorer`.
-Implementers and the merger use `feature` or `refactoring`, based on the ticket.
-The fixer uses `bug-fix`. Adversarial review uses the
-`interrogate reviewers` panel with the same `review.md` brief for every entry.
-The over-engineering reviewer and pull request writer use `judgment and prose`.
+Use these direct delegate calls:
 
-Fan-out (explorer, implementers, merger, fixer) through the role named by this
-playbook. Use the harness default when no role is named. Put the `ayvbrg-mode`
-and principles reads at the top of the brief.
+- Exploration calls `omp-cli` with model `opencode-go/glm-5.3-flash` and effort
+  `high`.
+- Implementers, mergers, and fixers call `codex-cli` with model `gpt-5.6-sol`
+  and effort `high`.
+- Adversarial review starts these two delegates together with the same
+  `review.md` brief:
+  - Call the Skill tool with `codex-cli`, model `gpt-5.6-sol`, and effort
+    `xhigh`.
+  - Call the Skill tool with `claude-code-cli`, model `opus`, and no effort
+    override.
+- The over-engineering reviewer and pull request writer call
+  `claude-code-cli` with model `fable` and no effort override.
 
-When the user names a provider for a role, Call the Skill tool with
+Put the `ayvbrg-mode` and principles reads at the top of every brief.
+
+When the user names a provider for a delegate, Call the Skill tool with
 `<provider-cli-skill>` and pass the substituted prompt as its brief.
 
-| Role                    | Prompt                               | Writes               | Accepted result                                    |
-| ----------------------- | ------------------------------------ | -------------------- | -------------------------------------------------- |
+| Role                    | Prompt                                                     | Writes               | Accepted result                                    |
+| ----------------------- | ---------------------------------------------------------- | -------------------- | -------------------------------------------------- |
 | Implement one ticket    | [implement.md](../references/work-until-done/implement.md) | its ticket worktree  | `CANDIDATE <sha>` or `NO_CANDIDATE`                |
 | Merge one ticket        | [merge.md](../references/work-until-done/merge.md)         | the session worktree | `MERGED <sha>` or `NO_MERGE <reason>`              |
 | Adversarial review      | [review.md](../references/work-until-done/review.md)       | nothing              | `APPROVED <sha>` or `REQUEST_CHANGES <sha>`        |
@@ -73,8 +80,8 @@ exists.
    immediately. Repeat steps 4 through 6 until every ticket is merged or blocked.
 
 7. Per repo whose tickets are all merged, run one review pass on the session
-   worktree. Dispatch one adversarial reviewer per `interrogate reviewers` entry
-   with the same `review.md` brief, in separate contexts, plus one
+   worktree. Start the two adversarial delegates listed above with the same
+   `review.md` brief in separate contexts. Add one
    over-engineering reviewer. Triage every report. Dispatch one fixer with every
    confirmed finding and every accepted cut, then re-run the repo's checks.
 

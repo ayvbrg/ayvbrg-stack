@@ -1,7 +1,6 @@
 ---
 name: codex-cli
 description: "Delegate one bounded coding task to Codex CLI."
-disable-model-invocation: true
 ---
 
 # Codex CLI

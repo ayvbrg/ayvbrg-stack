@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $context7-docs to find current documentation and examples for this library."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

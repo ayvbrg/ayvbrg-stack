@@ -1,7 +1,6 @@
 ---
 name: create-verification-skill
 description: "Create a project-local skill that drives the real app and records proof."
-disable-model-invocation: true
 ---
 
 # Create a verification skill

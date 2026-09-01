@@ -1,6 +1,7 @@
 ---
 name: research
 description: Investigate questions against primary sources and file durable findings in the shared Obsidian and OKF vault at ~/codes/notes. Use for outside-repo research, repository or library understanding, source ingestion, vault queries, refreshes, or staleness checks.
+disable-model-invocation: true
 ---
 
 # Research

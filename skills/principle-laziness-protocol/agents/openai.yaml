@@ -3,4 +3,4 @@ interface:
   short_description: "Bias toward deletion and the smallest change that solves it"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

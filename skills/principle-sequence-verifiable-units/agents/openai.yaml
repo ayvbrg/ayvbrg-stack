@@ -3,4 +3,4 @@ interface:
   short_description: "Break work into units that each end in a verifiable state"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $exa-web-search to research this topic with current web sources."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

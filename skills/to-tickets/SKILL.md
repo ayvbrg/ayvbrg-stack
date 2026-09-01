@@ -1,7 +1,6 @@
 ---
 name: to-tickets
 description: Split an approved spec or plan into tracker-backed vertical-slice tickets with explicit blockers.
-disable-model-invocation: true
 ---
 
 # To Tickets

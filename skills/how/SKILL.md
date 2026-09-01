@@ -42,9 +42,9 @@ Decompose the question into 2-4 parallel exploration angles, each a distinct sli
 
 The right decomposition depends on the question. Use your judgment. Narrow questions: 2 explorers is fine. Broad subsystems: up to 4.
 
-Spawn all explorers in a single message:
+Start all explorers together. Call the Skill tool with `omp-cli` once per
+explorer. Use model `opencode-go/glm-5.3-flash` with effort `high`.
 
-- **Role**: `how explorer`, resolved through `~/.agents/rules/models.md` before spawning; the route names the skill to invoke and the model parameters to pass
 - **Access**: read-only. Explorers gather facts and write nothing.
 
 Each explorer gets the same base prompt from `references/explorer-prompt.md` plus a specific exploration angle naming its slice. Each explorer should:
@@ -60,9 +60,9 @@ Then proceed to Step 3.
 
 ### Step 2b. Direct Explain (simple questions)
 
-Spawn a single subagent that explores and explains in one pass:
+Call the Skill tool with `codex-cli` to start one subagent that explores and
+explains in one pass. Use model `gpt-5.6-sol` with effort `high`.
 
-- **Role**: `how explainer`, resolved through `~/.agents/rules/models.md` before spawning; the route names the skill to invoke and the model parameters to pass
 - **Access**: read-only.
 
 The agent does its own exploration (Glob, Grep, Read) and writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
@@ -71,9 +71,10 @@ Proceed to Step 4.
 
 ### Step 3. Synthesize (complex questions only)
 
-Once all explorers return, spawn a single subagent to synthesize their findings into one coherent explanation:
+Once all explorers return, Call the Skill tool with `codex-cli` to start one
+subagent that synthesizes their findings. Use model `gpt-5.6-sol` with effort
+`high`.
 
-- **Role**: `how explainer`, resolved through `~/.agents/rules/models.md` before spawning
 - **Access**: read-only.
 
 The explainer gets all explorers' findings and writes the human-facing explanation (output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the slices into a unified picture.
@@ -106,11 +107,21 @@ Run the full explain flow above (Steps 1-4). You must understand the architectur
 
 ### Step 2. Spawn Critics
 
-After the explanation is complete, spawn one architectural critic per entry in the `how critics` role list, all in a single message. Cross-family disagreement is the point, so a list that resolves to one model family is a weaker panel; say so rather than letting it pass.
+After the explanation is complete, start these four architectural critics
+together. Cross-family disagreement is the point. If fallback dispatch reduces
+the panel to one model family, say so rather than letting it pass.
+
+| Reviewer | Skill | Model | Parameters |
+| --- | --- | --- | --- |
+| A | `codex-cli` | `gpt-5.6-sol` | effort `high` |
+| B | `cursor-sdk` | `grok-4.6` | effort `high`, fast `true` |
+| C | `claude-code-cli` | `opus` | no effort override |
+| D | `omp-cli` | `opencode-go/glm-5.3-flash` | effort `high` |
 
 For each critic:
-- **Role**: one entry from the `how critics` list, resolved through `~/.agents/rules/models.md` before spawning. Treat its reasoning level as a floor and escalate when the architecture warrants deeper analysis.
 - **Access**: read-only.
+
+Call the Skill tool named in each row with exactly that row's model parameters.
 
 Read `references/critic-prompt.md` for the prompt template. Each critic gets:
 1. The explanation from Step 1 (so they don't re-explore)

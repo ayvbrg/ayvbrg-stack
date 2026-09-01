@@ -28,17 +28,24 @@ The parent finds its own transcript before fanning out. Resolve this harness's s
 
 Dispatch all three reviewers in one batch. Reviewers need source tools for context lookups such as tickets, chat threads, and observability traces. Their prompts forbid writes; the parent applies edits.
 
-| Lens | Role | Access | Prompt template |
+| Lens | Skill and model | Access | Prompt template |
 |---|---|---|---|
-| Judgment | `reflect judgment` | Source tools enabled; no writes | `references/judgment-reviewer.md` |
-| Tooling | `reflect tooling` | Source tools enabled; no writes | `references/tooling-reviewer.md` |
-| Divergent | `reflect divergent` | Source tools enabled; no writes | `references/divergent-reviewer.md` |
+| Judgment | `claude-code-cli`, model `fable`, no effort override | Source tools enabled; no writes | `references/judgment-reviewer.md` |
+| Tooling | `codex-cli`, model `gpt-5.6-sol`, effort `high` | Source tools enabled; no writes | `references/tooling-reviewer.md` |
+| Divergent | `codex-cli`, model `gpt-5.6-sol`, effort `xhigh` | Source tools enabled; no writes | `references/divergent-reviewer.md` |
 
-Pass each template verbatim, substituting the transcript path or digest where marked. Reviewers return findings in the subagent response body.
+Call the Skill tool named in each row with that row's model parameters. Pass
+each template verbatim, substituting the transcript path or digest where
+marked. Reviewers return findings in the subagent response body.
 
 ### 3. Synthesize
 
-Dispatch the `reflect synthesizer` role with source tools enabled and no write access. Its quality check includes spot-verifying citations. Use `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. The synthesizer returns a structured Accepted / Rejected / Backlog list.
+Call the Skill tool with `codex-cli` to dispatch the synthesizer. Use model
+`gpt-5.6-sol` with effort `high`, source tools enabled, and no write access. Its
+quality check includes spot-verifying citations. Use
+`references/synthesizer.md` verbatim, with each reviewer's full output inlined
+where marked. The synthesizer returns a structured Accepted / Rejected /
+Backlog list.
 
 ### 4. Structural enforcement check
 

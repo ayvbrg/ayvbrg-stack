@@ -1,6 +1,7 @@
 ---
 name: access-production-data
 description: Access production data and telemetry safely, including live queries, changes, flags, migrations, Databricks, Metabase, and SigNoz.
+disable-model-invocation: true
 ---
 
 # Access production data

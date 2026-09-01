@@ -1,12 +1,15 @@
 ---
 name: interrogate
 description: "Run an adversarial multi-model review and synthesize the findings."
-disable-model-invocation: true
 ---
 
 # Interrogate
 
-Spawn one reviewer per configured model to adversarially review code changes. Each model gets the same prompt and rubric. The adversarial signal comes from model diversity, not assigned personas. Models differ in blind spots, priors, and reasoning patterns. Agreement across models is high-confidence signal; lone-model findings are worth reading but lower confidence.
+Spawn reviewers on different model families to adversarially review code
+changes. Each model gets the same prompt and rubric. The adversarial signal
+comes from model diversity, not assigned personas. Agreement across models is
+high-confidence signal. Lone-model findings are worth reading but lower
+confidence.
 
 The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 
@@ -33,13 +36,22 @@ Write one clear paragraph. Reviewers challenge whether the work achieves the int
 
 ## Step 3, Spawn Reviewers
 
-Resolve the `interrogate reviewers` role through `~/.agents/rules/models.md`, then dispatch every entry in one batch; each route names the skill to invoke and the model parameters to pass. Extend or shrink the Reviewer A/B/C/D labels to match the resolved entry count.
+Start these reviewers together.
+
+| Reviewer | Skill             | Model         | Parameters                  |
+| -------- | ----------------- | ------------- | --------------------------- |
+| A        | `codex-cli`       | `gpt-5.6-sol` | effort `xhigh`              |
+| B        | `cursor-sdk`      | `grok-4.6`    | effort `xhigh`, fast `true` |
+| C        | `claude-code-cli` | `opus`        | no effort override          |
+
+Call the Skill tool named in each row with that row's model parameters.
 
 For each reviewer:
-- **Role**: one entry from `interrogate reviewers`
+
 - **Access**: read-only
 
 Read `references/reviewer-prompt.md` and fill in the template with:
+
 1. The stated intent
 2. The diff or file contents
 3. The review rubric from `references/rubric.md`
@@ -73,6 +85,7 @@ Categorize every finding using these buckets:
 - **Dismissed**. Wrong, nitpicky, or missing context. Brief explanation why.
 
 For each finding, include:
+
 - Which model(s) raised it
 - The category (act on / consider / noted / dismissed)
 - A one-line rationale for the categorization
@@ -82,22 +95,29 @@ For each finding, include:
 Present the verdict in this structure:
 
 ### Intent
+
 > [The stated intent paragraph from Step 2]
 
 ### Reviewers
+
 - Reviewer [label]: [model name], [N findings] (one bullet per reviewer)
 
 ### Act On
+
 [Findings that should be addressed. For each: description, which models raised it, why it matters.]
 
 ### Consider
+
 [Findings worth thinking about. For each: description, which models raised it, tradeoff involved.]
 
 ### Noted
+
 [Valid but low-priority. Brief list.]
 
 ### Dismissed
+
 [Rejected findings with brief rationale. This shows the user what was filtered out and why, so they can override your judgment if they disagree.]
 
 ### Agreement Map
+
 [Where did models agree, where did they diverge, and what does the pattern of agreement/disagreement tell us?]

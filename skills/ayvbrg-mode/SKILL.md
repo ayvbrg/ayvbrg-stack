@@ -93,10 +93,19 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 Delegate only when a matched playbook step or companion skill calls for a
 subagent.
 
-Use the role and route named by the playbook or companion skill. When neither
-names a role, use the harness default. Do not add an ayvbrg wrapper agent.
+Follow the direct delegate instructions in the matched playbook or companion
+skill. They name the CLI skill and model parameters when the workflow needs a
+specific model. For delegated prose or judgment work without a more specific
+owner, Call the Skill tool with `claude-code-cli` and model `fable`, with no
+effort override. For delegated cross-cutting design, concurrency, or subtle
+algorithm work without a more specific owner, Call the Skill tool with
+`codex-cli`, model `gpt-5.6-sol`, and effort `high`. Otherwise spawn a
+current-harness subagent without a model override. Do not add an ayvbrg wrapper
+agent.
 
-Every brief names the goal, owned files, constraints, completion criteria, and exact verification commands. Pass file pointers instead of inlining their contents. Use `judgment and prose` for prose or judgment work and `hardest tasks` for cross-cutting design, concurrency, or subtle algorithms. Routed workflow skills such as `how`, `why`, `arena`, `swarm`, `architect`, `interrogate`, and `reflect` own their roles.
+Every brief names the goal, owned files, constraints, completion criteria, and
+exact verification commands. Pass file pointers instead of inlining their
+contents. Each workflow owns its model choice and direct delegate call.
 
 You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary. A second opinion is the same prompt against a different model. Agreement is high-signal.
 
@@ -119,7 +128,22 @@ Comments follow the same rule as the reply. Write them clean as you go; a flat "
 
 ## Playbooks
 
-Your first todolist actions are the matched playbook's steps, copied in verbatim, before any task-specific todos and before you reason about the task. The failure mode is reading a playbook then writing a bespoke plan that drops its named steps (`architect`, the throughput checkpoint). A step you choose not to do stays in the list with a one-line `skip: <reason>`; skipping silently is not allowed. Match the task to a playbook below, open its file, and copy its steps in verbatim.
+Resolve the active workspace root from the current task. Use the Git top-level
+directory when available, otherwise use the current working directory. After
+selecting a playbook below, read the bundled `playbooks/<playbook>.md` in full.
+Then check `<workspace-root>/docs/agents/<playbook>.md` and read it in full when
+present. The workspace playbook extends the bundled playbook and overrides any
+conflicting instruction. Apply both files to the todolist without duplicating
+equivalent steps.
+
+Your first todolist actions are the resolved playbook steps, before any
+task-specific todos and before you reason about the task. Preserve each step's
+wording from its authoritative source. The failure mode is reading a playbook
+then writing a bespoke plan that drops its named steps (`architect`, the
+throughput checkpoint). A step you choose not to do stays in the list with a
+one-line `skip: <reason>`; skipping silently is not allowed. Match the task to a
+playbook below, resolve both files as described above, and copy the resulting
+steps into the todolist.
 
 For a large or cross-cutting effort, Call the Skill tool with `figure-it-out` even when a narrower playbook like Feature fits. This includes migrations across many call sites, ambitious multi-part changes, and work the user reviews after stepping away. Call the Skill tool with `figure-it-out` whenever no bundled playbook fits. A standing project-scale program routes to **Orchestrate** instead. Figure-it-out designs one bespoke run; Orchestrate runs a multi-day program with many stacked PRs and subagents.
 

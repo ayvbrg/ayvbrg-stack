@@ -3,4 +3,4 @@ interface:
   short_description: "Apply the layered docs standard for any technical prose"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

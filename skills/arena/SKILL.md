@@ -1,7 +1,6 @@
 ---
 name: arena
 description: "Spawn N parallel candidates at the same task, pick a base, and graft in the strongest parts of the other attempts. Use when the user says 'Call the Skill tool with `arena`', 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape."
-disable-model-invocation: true
 ---
 
 # Arena
@@ -24,10 +23,18 @@ Open a todolist with one entry per phase before launching anything. The arena ru
 The N candidates will receive the same prompt, so the prompt is the contract. Get it right before spawning anything.
 
 1. State the artifact each candidate is producing.
-2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`. The rubric is the picker's tool in Phase D; candidates only see the task.
-3. Pick the runners. Use the caller's runner role, or `arena runners` when none was supplied. Resolve the role through `~/.agents/rules/models.md`, then dispatch every entry; its route list sets N.
-4. Assign output paths. Each candidate writes to its own location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`). N candidates writing to the same path is shared mutable state and fails the the **separate-before-serializing-shared-state** principle skill test.
-5. Record the minimum viable candidate count. Default to two; use a higher
+2. When the artifact changes module or interface shape, use the caller's
+   `codebase-design` grounding. If none was supplied, Call the Skill tool with
+   `codebase-design`. Pass its vocabulary and seam constraints to every
+   candidate and the cross-judge. Skip this branch for other artifacts.
+3. Derive the rubric. State what success looks like for _this_ task, then turn it into 3-6 concrete gradeable criteria. For module or interface design, include depth, locality, and seam placement. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`. The rubric is the picker's tool in Phase D; candidates only see the task.
+4. Pick the direct delegate specifications. Use caller-supplied specifications when present. Each one names a CLI skill, model, and parameters. Otherwise use this three-runner panel:
+   - Call the Skill tool with `codex-cli`, model `gpt-5.6-sol`, and effort `xhigh`.
+   - Call the Skill tool with `cursor-sdk`, model `grok-4.6`, effort `xhigh`, and fast `false`.
+   - Call the Skill tool with `claude-code-cli`, model `opus`, and no effort override.
+
+5. Assign output paths. Each candidate writes to its own location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`). N candidates writing to the same path is shared mutable state and fails the the **separate-before-serializing-shared-state** principle skill test.
+6. Record the minimum viable candidate count. Default to two; use a higher
    caller-supplied minimum. Cross-judging and synthesis require at least two
    completed candidates.
 
@@ -37,15 +44,30 @@ Dispatch all N runners in one batch, each with the task, the path to the shared 
 
 The rationale is mandatory. Without it, the parent cannot tell whether a candidate's structure is principled or accidental, which makes Phase E grafting unreliable. Each rationale names the alternatives the candidate considered and what it rejected.
 
-If a route is unavailable before work starts, use the model-routing fallback
-and preserve N. If a candidate fails after starting, record the dropout without
+If a direct delegate is unavailable before work starts, use the skill-dispatch
+fallback and preserve N. If a candidate fails after starting, record the dropout without
 dispatching a replacement. Proceed only when the completed candidates meet the
 recorded minimum. Otherwise stop before cross-judging or synthesis and report
 the shortfall.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, choose one entry from the `arena cross-judge pool`, resolved through `~/.agents/rules/models.md`, preferring a different model family from the parent's. Dispatch one judge with read-only access. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Dispatching while candidates are still writing means the judge sees partial or empty outputs and reports them as dropouts.
+After all Phase B candidates complete, choose one read-only judge from this
+pool. Prefer a different model family from the parent.
+
+- Call the Skill tool with `codex-cli`, model `gpt-5.6-sol`, and effort `high`.
+- Call the Skill tool with `cursor-sdk`, model `grok-4.6`, effort `high`, and
+  fast `true`.
+- Call the Skill tool with `claude-code-cli`, model `opus`, and no effort
+  override.
+- Call the Skill tool with `omp-cli`, model `opencode-go/glm-5.3-flash`, and
+  effort `high`.
+
+The judge sees the rubric and the candidates by path label, scores each
+criterion, and recommends a base with rationale. It runs in parallel with the
+parent's reading in Phase D, not with the candidates themselves. Dispatching
+while candidates are still writing means the judge sees partial or empty
+outputs and reports them as dropouts.
 
 ## Phase D: Pick a base
 

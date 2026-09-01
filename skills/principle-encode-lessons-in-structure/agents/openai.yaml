@@ -3,4 +3,4 @@ interface:
   short_description: "Turn a repeated instruction into a lint, check, or script"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -3,4 +3,4 @@ interface:
   short_description: "Proceed on reversible work; confirm only irreversible actions"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

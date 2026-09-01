@@ -3,4 +3,4 @@ interface:
   short_description: "Build the tool that does or proves the work, not the work by hand"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -3,4 +3,4 @@ interface:
   short_description: "Route bulk to subagents; keep summaries in the main thread"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

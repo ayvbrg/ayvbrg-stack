@@ -31,8 +31,8 @@ rename, or remove a mapped source, update its pointer in the same change.
 <!-- ayvbrg-context:end -->
 ```
 
-Omit the triage pointer only when none of `triage`, `to-spec`, or `to-tickets`
-is available. Add one pointer to an existing verification guide or repository
+Omit the triage pointer only when neither `to-spec` nor `to-tickets` is
+available. Add one pointer to an existing verification guide or repository
 verification skill only when it contains a non-obvious local contract. Commands
 already visible in project configuration do not need a pointer or a copied
 manual.
@@ -45,7 +45,7 @@ Branch-specific facts live in:
 
 - `docs/agents/issue-tracker.md`
 - `docs/agents/domain.md`
-- `docs/agents/triage-labels.md`, when `triage`, `to-spec`, or `to-tickets` is installed
+- `docs/agents/triage-labels.md`, when `to-spec` or `to-tickets` is installed
 
 ## Process
 

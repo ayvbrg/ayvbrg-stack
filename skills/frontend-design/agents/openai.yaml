@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $frontend-design to shape a distinctive frontend direction for this interface."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

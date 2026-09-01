@@ -3,4 +3,4 @@ interface:
   short_description: "Race N parallel candidates, then graft the best parts into one"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

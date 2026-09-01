@@ -3,4 +3,4 @@ interface:
   short_description: "Cut the layers and hidden state a reader has to hold"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

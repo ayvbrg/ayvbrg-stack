@@ -3,4 +3,4 @@ interface:
   short_description: "Build or fix behavior test-first, red-green-refactor"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

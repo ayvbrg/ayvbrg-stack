@@ -1,7 +1,6 @@
 ---
 name: technical-writing
 description: "Apply Diátaxis, Google developer style, STE instructions, and Global English. Use when the user says 'Call the Skill tool with `technical-writing`' or asks to write or review docs, RFCs, readmes, PR descriptions, or commit messages."
-disable-model-invocation: true
 ---
 
 # Technical writing

@@ -3,4 +3,4 @@ interface:
   short_description: "Reproduce, trace the symptom to its cause, and fix it there"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

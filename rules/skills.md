@@ -15,9 +15,12 @@ A named skill is a required workflow. The harness only chooses how it starts.
 3. Otherwise, read the resolved `SKILL.md` in full, then read every reference it
    requires. Execute its steps with the harness's native tools. Apply this rule
    recursively when that skill names another skill.
-4. Resolve named roles through `~/.agents/rules/models.md`. Preserve the route's
-   runner count and model parameters. Use the route's documented fallback when
-   a runner is unavailable.
+4. Follow the selected skill's direct delegation instructions. It either names
+   a CLI skill and its model parameters or tells you to spawn a current-harness
+   subagent. If a named CLI, SDK, authentication method, or model is unavailable
+   before work starts, spawn a current-harness subagent without a model override
+   and preserve the requested runner count. Once a delegate starts, surface its
+   failure instead of replacing it.
 5. Finish the named skill's outputs and completion criteria. A missing Skill
    tool activates manual dispatch. It never makes the workflow optional.
 

@@ -1,7 +1,6 @@
 ---
 name: omp-cli
 description: "Delegate one bounded coding task to OMP."
-disable-model-invocation: true
 ---
 
 # OMP CLI

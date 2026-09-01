@@ -1,7 +1,0 @@
-interface:
-  display_name: "OpenCode CLI"
-  short_description: "Delegate one bounded coding task to OpenCode."
-  default_prompt: "Use $opencode-cli to delegate this coding task to OpenCode."
-
-policy:
-  allow_implicit_invocation: false

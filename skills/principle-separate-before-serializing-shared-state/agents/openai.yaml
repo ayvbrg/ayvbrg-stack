@@ -3,4 +3,4 @@ interface:
   short_description: "Eliminate the sharing before reaching for a lock"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

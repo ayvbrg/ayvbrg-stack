@@ -28,7 +28,7 @@ Update mode changes the rest of the flow:
 
 Locate the active workspace's transcripts before fanning out. Resolve this harness's transcript store from `~/.agents/rules/transcripts.md` and scope it to the active workspace. Never sweep every workspace. That crosses workspace boundaries and reads private chats from unrelated projects.
 
-Survey recent agent conversations within that scope for recurring patterns. Dispatch one `recall miners` agent per history slice (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Each miner reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
+Survey recent agent conversations within that scope for recurring patterns. Call the Skill tool with `omp-cli` once per history slice, using model `opencode-go/glm-5.3-flash` with effort `high` (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Start every miner together. Each miner reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Excalidraw Diagram Generator"
-  short_description: "Generate Excalidraw diagrams from a natural-language description"
-
-policy:
-  allow_implicit_invocation: true

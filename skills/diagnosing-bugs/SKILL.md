@@ -148,6 +148,29 @@ If a correct seam exists:
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
+### Classify before publication
+
+Give every proposed change one label:
+
+- **Direct repair.** The change is necessary for the original minimised repro
+  and Phase 1 loop to go green.
+- **Regression coverage.** The test or fixture proves the same failure chain
+  goes red before the repair and green after it.
+- **Optional hardening.** The change improves an adjacent failure path but the
+  original loop passes without it.
+
+Use the Phase 1 loop to decide. Remove each proposed code change in turn and
+re-run the original loop. A change is not direct repair when the loop stays
+green without it. Drop unrelated changes as out of scope.
+
+Rollout prerequisites contain only direct repair and regression coverage. Put
+optional hardening in a separate commit, pull request, or issue when that keeps
+its status clear. Describe it as defense in depth, not part of the root-cause
+fix.
+
+Phase 5 is complete when every changed artifact has one category and the
+rollout prerequisites contain no optional hardening.
+
 ## Phase 6: Cleanup
 
 Required before declaring done:

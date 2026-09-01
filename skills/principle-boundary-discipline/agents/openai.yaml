@@ -3,4 +3,4 @@ interface:
   short_description: "Concentrate guards at system boundaries; keep internals pure"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -1,7 +1,6 @@
 ---
 name: show-me-your-work
 description: "Keep and audit a TSV decision log for long-running work."
-disable-model-invocation: true
 ---
 
 # Show me your work
@@ -64,7 +63,12 @@ Fix the log, not the story. If the work diverged from what a row claims, the row
 
 ## Cross-model review of the trail
 
-Before handing back, dispatch the `show-me-your-work reviewer` role. Use a different model family from the one that did the work. If the role resolves to the same family, use another configured route. The reviewer reads the audit trail and transcript, then flags risks and weak evidence for the user.
+Before handing back, dispatch one reviewer from a different model family than
+the one that did the work. If the work used an OpenAI model, Call the Skill tool
+with `claude-code-cli` and model `opus`, with no effort override. Otherwise Call
+the Skill tool with `codex-cli` and model `gpt-5.6-sol` with effort `xhigh`. The
+reviewer reads the audit trail and transcript, then flags risks and weak
+evidence for the user.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

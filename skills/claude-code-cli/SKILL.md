@@ -1,7 +1,6 @@
 ---
 name: claude-code-cli
 description: "Delegate one bounded coding task to Claude Code."
-disable-model-invocation: true
 ---
 
 # Claude Code CLI

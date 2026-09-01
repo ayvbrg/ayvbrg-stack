@@ -1,7 +1,6 @@
 ---
 name: architect
 description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use when the user says 'Call the Skill tool with `architect`', 'architect this', 'design this', or for non-trivial work where jumping to code would lock in the wrong shape."
-disable-model-invocation: true
 ---
 
 # Architect
@@ -20,6 +19,11 @@ Open a todolist with one entry per phase before starting. Autonomous mode withou
 
 ## Phase A: Ground the problem
 
+Call the Skill tool with `codebase-design`. Use its module, interface, seam,
+adapter, depth, leverage, and locality vocabulary throughout the design. When
+the task reshapes existing modules, read its `DEEPENING.md` reference. Pass the
+resulting seam and dependency constraints to every Phase B candidate.
+
 Build a real mental model of every system the new code touches. Call the Skill tool with `how` over the relevant subsystems. Use critique mode if existing structure is the constraint or the design must push back on it.
 
 Naming a file isn't grounding. Produce the traced model `how` prescribes. If the design redefines ownership or layering, Call the Skill tool with `why` on the existing shape so the rationale becomes a constraint, not a guess.
@@ -29,11 +33,22 @@ validates, persists, routes, bills, and reaches consumers. That map is the
 default contract. Use a different contract only when code, history, or an
 affected consumer shows why the precedent cannot carry the new case.
 
-Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
+For genuinely greenfield work, skip only the existing-system tracing. Keep the
+`codebase-design` grounding.
 
 ## Phase B: Sketch
 
-Call the Skill tool with `arena` using the design-sketch task and the Phase A grounding artifacts. Use `architect runners` as its runner role. Pass `references/runner-prompt.md` as each runner's prompt. Each candidate produces a design package shaped per `references/rationale-template.md`: the caller's usage written first, then the type sketch, function signatures, module map, and prose rationale derived from it.
+Call the Skill tool with `arena` using the design-sketch task and the Phase A
+grounding artifacts. Supply these direct runner specifications:
+
+- `codex-cli` with model `gpt-5.6-sol` and effort `xhigh`.
+- `cursor-sdk` with model `grok-4.6`, effort `xhigh`, and fast `true`.
+- `claude-code-cli` with model `opus` and no effort override.
+
+Pass `references/runner-prompt.md` as each runner's prompt. Each candidate
+produces a design package shaped per `references/rationale-template.md`: the
+caller's usage written first, then the type sketch, function signatures, module
+map, and prose rationale derived from it.
 
 Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **exhaust-the-design-space** principle skill made concrete. Whole-shape alternatives, not point fixes inside one shape.
 
@@ -63,7 +78,7 @@ Deviations from the sketch are signal worth surfacing, not friction to absorb si
 
 If implementation keeps producing friction the sketch can't absorb, throw the sketch out. Don't bolt fixes onto a wrong design, per the **redesign-from-first-principles** and **fix-root-causes** principle skills.
 
-The signal is a *pattern*, not single instances. Tells:
+The signal is a _pattern_, not single instances. Tells:
 
 - The same shape of workaround appearing repeatedly across unrelated code.
 - Multiple unrelated edge cases that all need special-case branches.

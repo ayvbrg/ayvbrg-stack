@@ -70,7 +70,9 @@ replace its ownership or completion criteria.
 | --- | --- |
 | `how` | A nontrivial change first needs a map of the existing runtime flow and ownership. Example: "Add cache invalidation to the sync service." |
 | `why` | A request asks for motivation or regression history. Example: "This retry limit changed from five to two last month. Find out why." |
+| `diagnosing-bugs` | Bug Fix needs a tight repro, root-cause evidence, regression coverage, and change classification. |
 | `architect` | Code will cross a function or module boundary. Example: "Add retries across the HTTP adapter, service, and persistence boundary." |
+| `codebase-design` | Architect, or an Arena changing module shape, needs the shared module, interface, seam, depth, and locality vocabulary. |
 | `swarm` | The work needs parallel coverage, races, or partitions. Example: "Check all 34 packages for callers of the deprecated configuration key." |
 | `arena` | Several credible designs or implementations should compete. Example: "Produce competing parser implementations, choose a base, and graft the strongest parts." |
 | `interrogate` | A contested design needs adversarial review before shipping. Example: "Challenge every assumption in this authorization design." |
@@ -88,15 +90,6 @@ replace its ownership or completion criteria.
 | `tdd` | A bug has a cheap local failing test that can land before its fix. |
 | `to-spec` | A multi-phase plan needs an approved specification. |
 | `to-tickets` | The approved specification needs a dependency-ordered ticket graph. |
-
-## Bugbot and issue triage
-
-These routes are separate.
-
-- "Address the Bugbot comments on PR #412" selects Babysit in threads-only
-  mode and uses the Bugbot review rubric.
-- "Triage issue #412 and decide whether it is ready for an agent" calls the
-  separate `triage` skill.
 
 ## Principle skill examples
 

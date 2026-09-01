@@ -1,7 +1,6 @@
 ---
 name: cursor-sdk
 description: "Delegate one bounded coding task to a local Cursor SDK agent with caller-supplied model parameters."
-disable-model-invocation: true
 ---
 
 # Cursor SDK

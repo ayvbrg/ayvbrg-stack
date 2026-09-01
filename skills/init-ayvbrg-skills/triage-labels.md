@@ -9,7 +9,7 @@ labels:
 
 # Triage labels
 
-The frontmatter maps the triage workflow's canonical states to this tracker's
+The frontmatter maps the tracker workflows' canonical states to this tracker's
 label strings. Change only the right-hand value when the tracker uses another
 name.
 

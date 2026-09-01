@@ -3,4 +3,4 @@ interface:
   short_description: "Remove dead weight first, then build on the simpler base"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
