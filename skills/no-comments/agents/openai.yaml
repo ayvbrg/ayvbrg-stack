@@ -1,6 +1,3 @@
 interface:
   display_name: "No Comments"
   short_description: "Strip narrating comments; encode the constraints that survive"
-
-policy:
-  allow_implicit_invocation: false

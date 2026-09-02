@@ -1,7 +1,6 @@
 ---
 name: make-pr-easy-to-review
 description: "Prepare a pull request for review without changing behavior."
-disable-model-invocation: true
 ---
 
 # Make PR Easy to Review

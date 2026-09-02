@@ -1,7 +1,6 @@
 ---
 name: exa-web-search
 description: "Search current web sources and retrieve known pages through Exa."
-disable-model-invocation: true
 ---
 
 # Exa Web Search
@@ -21,6 +20,7 @@ Use the global `exa` server through `mcporter`; discover its live tools instead 
    ```
 
    Continue when the status is `ok`, both search and fetch tools are present, and `source.kind` is `local` with the global config path.
+
 2. Search with a natural-language description of the ideal result:
 
    ```bash

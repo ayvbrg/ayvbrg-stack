@@ -1,7 +1,6 @@
 ---
 name: context7-docs
 description: "Retrieve current library, framework, SDK, or API documentation from Context7."
-disable-model-invocation: true
 ---
 
 # Context7 Docs
@@ -21,6 +20,7 @@ Use the global `context7` server through `mcporter`; resolve the library and que
    ```
 
    Continue when the status is `ok`, both Context7 tools are present, and `source.kind` is `local` with the global config path.
+
 2. Unless the user supplied an exact `/org/project` or `/org/project/version` ID, resolve the library:
 
    ```bash
@@ -31,6 +31,7 @@ Use the global `context7` server through `mcporter`; resolve the library and que
    ```
 
    Select by exact name and requested version first, then documentation coverage, source reputation, benchmark score, and task relevance. Make at most three resolution calls per question.
+
 3. Query the selected library with the concrete implementation question:
 
    ```bash
@@ -41,6 +42,7 @@ Use the global `context7` server through `mcporter`; resolve the library and que
    ```
 
    Make at most three documentation calls per question; refine the query instead of repeating it.
+
 4. Answer with the selected library ID and version when available. Separate retrieved guidance from any inference or adaptation to the user's codebase.
 
 **Complete when:** the answer names the resolved library, addresses the exact question with current documentation evidence, and flags any unresolved version ambiguity.
