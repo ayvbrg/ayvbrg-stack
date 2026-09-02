@@ -1,13 +1,27 @@
 ---
-description: GitHub alerts, attribution callouts, pull request titles and descriptions, and review threads. Fires before the first GitHub write of a session.
+description: GitHub alerts, attribution callouts, review voice, and review threads. Always applied.
 globs:
-alwaysApply: false
+alwaysApply: true
 ---
 
 # GitHub communication
 
-Rules for agent-authored pull requests, reviews, comments, and replies. A
-repository's instructions and pull request template override this file.
+Rules for agent-authored reviews, comments, and replies. A repository's
+instructions override this file. Pull request titles, descriptions, and
+readiness live in `~/.agents/skills/ayvbrg-mode/playbooks/opening-a-pr.md`.
+
+## Voice
+
+Write every description, review, comment, and reply like a colleague who did
+the work. State the outcome, the evidence, and the fix. Leave your workflow
+out of it. The reader does not need to know where you ran things, what you
+dispatched, or what your internal ledger calls the findings. If a sentence
+describes your process instead of the code, delete it.
+
+```text
+BAD  I'm dispatching those against the detached `46f3203c` worktree, with the five previously open ledger findings (`R-001`, `R-003`, `R-007`) explicitly queued for retest.
+GOOD Retested the five open findings on the latest head. Two still fail and are answered in their threads; the other three pass.
+```
 
 ## Alerts
 
@@ -49,53 +63,12 @@ End every review body or inline finding with:
 > Reviewed by `<model-id>` via `<harness>` on behalf of @<github-user> for commit `<full-sha>`.
 ```
 
-End every pull request description with:
-
-```markdown
-> [!NOTE]
-> Changes authored by `<model-id>` via `<harness>`.
-```
+Pull request description attribution lives in
+`~/.agents/skills/ayvbrg-mode/playbooks/opening-a-pr.md`.
 
 Put the final callout directly after the body with one blank line before it.
 Post a review only after confirming the pull request head still equals the
 reviewed SHA.
-
-## Pull request titles
-
-Inspect the repository instructions, recently merged pull requests, and Git
-history. Follow the live repository convention. When no convention exists,
-use `type(scope): summary` with an imperative lowercase summary, no trailing
-period, and at most 72 characters.
-
-Prefer the outcome over the mechanism:
-
-```text
-BAD  perf(server): negotiate permessage-deflate on the websocket
-GOOD perf(server): cut websocket frame size by 70%+ with gzipping
-```
-
-Keep the title accurate to the full branch. A pull request title commonly
-becomes the squash-merge commit subject.
-
-## Pull request descriptions
-
-Open with the problem from the user's request or originating issue, then state
-the result. Do not lead with an implementation inventory.
-
-```text
-BAD  Removed contextual option builders from every new-thread entry point.
-GOOD The new-worktree preference was ignored on existing worktrees. New threads now honor it.
-```
-
-Use the repository template when it exists. Otherwise use `Summary`,
-`Verification`, and `Risks`. Include only implementation detail a reviewer
-needs. Link governing issues, related pull requests, deployment dependencies,
-migrations, environment changes, flags, and required ordering.
-
-Keep the pull request description focused on the current problem, result,
-verification, real risks, and required deployment context. Review threads and
-commits hold finding-level history. Put a real risk near the top in the matching
-alert. Open a ready pull request unless the user explicitly requests a draft.
 
 ## Reviews and replies
 

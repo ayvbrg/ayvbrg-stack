@@ -16,8 +16,8 @@ own AGENTS.md, CLAUDE.md, or `docs/` conflict, the repo wins.**
   outside the working repo
 - [Connectors](~/.agents/rules/connectors.md) — before reaching for Slack or
   Notion
-- [Communication](~/.agents/rules/communication.md) — before any GitHub write,
-  or any message that leaves this session for another human
+- [Communication](~/.agents/rules/communication.md) — always applied; every
+  message that leaves this session for another human
 - [Transcripts](~/.agents/rules/transcripts.md) — before reading this machine's
   agent chat history
 - [Skill dispatch](~/.agents/rules/skills.md). Read before following an

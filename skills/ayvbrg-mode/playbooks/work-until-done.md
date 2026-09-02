@@ -43,7 +43,7 @@ Use role specifications from `../references/delegates.md`:
 
 - Exploration uses Cheap explorer.
 - Implementers, mergers, and fixers use Heavy reasoning.
-- Adversarial review starts Heavy reasoning and one available Diversity panel row from another model family with the same `review.md` brief.
+- Adversarial review starts every available Reviewers row with the same `review.md` brief.
 - The over-engineering reviewer and pull request writer use Prose and judgment.
 
 Put the `ayvbrg-mode` and principles reads at the top of every brief.

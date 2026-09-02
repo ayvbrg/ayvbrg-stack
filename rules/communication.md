@@ -1,7 +1,7 @@
 ---
-description: Writing for a human who reads it without this conversation. Fires before any GitHub write, Slack message, review reply, issue comment, or commit message.
+description: Writing for a human who reads it without this conversation. Always applied; covers GitHub writes, Slack messages, review replies, issue comments, and commit messages.
 globs:
-alwaysApply: false
+alwaysApply: true
 ---
 
 # Communication
@@ -16,13 +16,17 @@ That reader is the whole constraint. They cannot ask a follow-up, so anything th
 
 **Ground it in artifacts they can open.** A SHA, a file path as `path/to/file.py:42`, a command they can run, a link. Never fabricate a link, a citation, or a transcript reference; link only what you produced or read this session.
 
+**Local-only references never travel.** ADRs and other decision records live on this machine only; a GitHub reviewer or Slack reader cannot open them. Never cite an ADR number or emit a banner like "ADR conflict / shared auth-contract drift" — carry the substance instead: what the decision says, why, and what it means for the change at hand.
+
 **Run `unslop` over it** for anything longer than a couple of sentences. Both own the prose rules; this skill owns the audience.
+
+**Narrate outcomes, not process.** "All five retest findings pass on the latest head" beats a report about worktrees, dispatches, and finding ledgers. The same rule holds in every GitHub message per `github.md`'s Voice section.
 
 **A message to another human is an irreversible write.** It pauses for the user, per `ayvbrg-mode`'s Autonomy section, however reversible the underlying change was.
 
 ## GitHub
 
-Read [github.md](github.md) before the first GitHub write of a session. It owns alerts, the attribution callouts, pull request titles and descriptions, and review threads.
+Read [github.md](github.md) before the first GitHub write of a session. It owns alerts, comment and review attribution, and review threads. Pull request titles, descriptions, and readiness live in `~/.agents/skills/ayvbrg-mode/playbooks/opening-a-pr.md`.
 
 ## Slack
 

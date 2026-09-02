@@ -19,3 +19,12 @@ Start the available rows together. Cross-family disagreement is the reason to us
 | C   | `claude-code-cli` | `fable`       | no effort override          |
 
 If a CLI is unavailable, run the remaining rows. Continue with one row when only one works, and state that the result lacks cross-model corroboration. A workflow that needs at least two completed candidates may keep its stricter minimum.
+
+## Reviewers
+
+Code review starts every row here, one reviewer per row, with the same filled prompt. The `interrogate` skill and the work-until-done review step both use this table. A model the user names explicitly replaces that row's default for the run. The panel's degradation rule applies.
+
+| Row | Skill             | Model         | Parameters         |
+| --- | ----------------- | ------------- | ------------------ |
+| A   | `codex-cli`       | `gpt-5.6-sol` | effort `high`      |
+| B   | `claude-code-cli` | `opus`        | no effort override |

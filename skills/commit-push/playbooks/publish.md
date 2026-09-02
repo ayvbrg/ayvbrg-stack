@@ -22,9 +22,9 @@ Read `~/.agents/rules/github.md` before the first GitHub write.
    only after an intentional rewrite and explicit authorization to force-push.
    Stop on authentication, permission, protected-branch, or remote rejection.
 6. Build the title and body from the user's intent, governing issues, current
-   diff, dependencies, risks, and verification. Use the repository
-   template and the GitHub communication contract. Remove placeholders and
-   stale claims.
+   diff, dependencies, risks, and verification. Follow
+   [`opening-a-pr.md`](../../ayvbrg-mode/playbooks/opening-a-pr.md). Remove
+   placeholders and stale claims.
 7. Create or update the pull request through a body file created by `mktemp`.
    Preserve an existing draft state. Create a draft only when the user asked
    for one.

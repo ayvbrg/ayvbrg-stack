@@ -25,7 +25,7 @@ Remaining triggers:
 - Any code → name the data shape first per **principle-type-system-discipline**.
 - Code crossing a function boundary → run the **architect** skill for parallel design exploration before implementing.
 - Parallel fan-out → run the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Run the **arena** skill for design or code bakeoffs with base selection and grafting.
-- Contested design → run the **interrogate** skill before shipping.
+- Asked to review a diff, branch, PR, or in-progress work, or a contested design before shipping → run the **interrogate** skill. It reads the workspace's coding standards and the originating spec and returns one bucketed verdict.
 - Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
 - Any prose surface → run the **unslop** skill. Your reply is a prose surface; write it per **Writing the reply**. For agent-facing prose, run the **writing-for-agents** skill.
 - Docs, RFCs, readmes, PR descriptions, or commit messages → run the **technical-writing** skill.

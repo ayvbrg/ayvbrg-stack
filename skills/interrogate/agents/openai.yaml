@@ -1,6 +1,6 @@
 interface:
   display_name: "Interrogate"
-  short_description: "Adversarial multi-model review of a change"
+  short_description: "Adversarial multi-model review against standards and spec"
 
 policy:
   allow_implicit_invocation: false

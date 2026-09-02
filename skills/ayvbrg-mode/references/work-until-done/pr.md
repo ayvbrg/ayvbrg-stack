@@ -27,8 +27,9 @@ Review notes:
 
 {{REVIEW_NOTES}}
 
-Read these first. They own the title, description, authorship, and attribution
-rules:
+Read `~/.agents/skills/ayvbrg-mode/playbooks/opening-a-pr.md` for titles,
+Why/Scope/Tradeoffs, and pull request attribution. Then read these voice
+sources:
 
 {{GITHUB_VOICE}}
 
@@ -53,8 +54,8 @@ Run the **commit-push** skill and use its publish operation after preflight. Ope
    `NO_PR push rejected`.
 2. Open the pull request ready with the title and body. Write a title for the full branch that follows the repository's
    live title convention, without the `RALPH:` prefix. Use the repository
-   pull request template when present. Otherwise use `Why`, `Scope`,
-   `Tradeoffs`, `Blast Radius`, and `Verification`. Omit empty sections.
+   pull request template when present. Otherwise use `Why`, `Scope`, and
+   `Tradeoffs`. Omit empty sections.
 3. Open the body with the problem and solution. Include only implementation
    details a reviewer needs, then include:
 

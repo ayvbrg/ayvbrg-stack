@@ -28,10 +28,12 @@ Sibling repos:
 
 ## Review
 
-Apply the `code-review` rubric yourself in this context. Its fixed point is
-`{{BASE}}`, its spec is the tickets above, and its standards sources are the
-standards list, so skip its discovery steps. Produce one report that covers
-standards and spec. Do not spawn further reviewers.
+Apply the `interrogate` lenses yourself in this context: its
+`references/rubric.md`, `references/code-quality-review.md`, and
+`references/smell-baseline.md`. Its base is `{{BASE}}`, its spec is the tickets
+above, and its standards sources are the standards list, so skip its scope,
+spec, standards, and dispatch steps. Produce one report that covers standards
+and spec. Do not spawn further reviewers.
 
 
 1. Read every standards file listed above. Each one is authoritative for this

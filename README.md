@@ -119,7 +119,8 @@ is the only source for delegate CLIs, models, and default parameters.
 | Heavy reasoning | Implementation, synthesis, and difficult judgment |
 | Cheap explorer | Source research, broad searches, and parallel coverage |
 | Prose and judgment | Review and writing |
-| Diversity panel | Competing implementations or adversarial review |
+| Diversity panel | Competing implementations or judges |
+| Reviewers | Code review fan-out for `interrogate` and work-until-done |
 
 Callers name a role instead of copying its model configuration. The registry's
 degradation rules apply when a CLI is unavailable.
@@ -139,7 +140,7 @@ replace its ownership or completion criteria.
 | `codebase-design` | Architect, or an Arena changing module shape, needs the shared module, interface, seam, depth, and locality vocabulary. |
 | `swarm` | The work needs parallel coverage, races, or partitions. Example: "Check all 34 packages for callers of the deprecated configuration key." |
 | `arena` | Several credible designs or implementations should compete. Example: "Produce competing parser implementations, choose a base, and graft the strongest parts." |
-| `interrogate` | A contested design needs adversarial review before shipping. Example: "Challenge every assumption in this authorization design." |
+| `interrogate` | A diff, branch, PR, or contested design needs adversarial review against the workspace's coding standards and spec. Example: "Review this branch against main." |
 | `figure-it-out` | A large or unusual workflow does not fit a bundled playbook. Example: "Migrate this home-grown RPC layer across the whole monorepo." |
 | `show-me-your-work` | Work is long, autonomous, or reviewed after the operator steps away. Example: "I am going to bed. Keep working and leave an auditable record of every decision." |
 | `reflect` | A completed or troubled session produced lessons worth keeping. Example: "Run a retrospective and propose durable skill or tooling improvements." |
