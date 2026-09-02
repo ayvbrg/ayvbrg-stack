@@ -1,6 +1,0 @@
-interface:
-  display_name: "Subtract Before You Add"
-  short_description: "Remove dead weight first, then build on the simpler base"
-
-policy:
-  allow_implicit_invocation: true

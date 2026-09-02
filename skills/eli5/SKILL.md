@@ -1,6 +1,6 @@
 ---
 name: eli5
-description: Explain a topic like I'm a 5 year old. Use when the user says "Call the Skill tool with `eli5`" or asks for a dead-simple picture explainer of how something works.
+description: "Create a simple picture-based explanation."
 disable-model-invocation: true
 ---
 

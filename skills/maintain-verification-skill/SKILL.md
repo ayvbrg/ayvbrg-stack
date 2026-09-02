@@ -1,6 +1,6 @@
 ---
 name: maintain-verification-skill
-description: "Keep a project's verification skill and feature map honest with parallel source readers, one live session, and at most one PR of proven corrections. Use when the user says 'Call the Skill tool with `maintain-verification-skill`' or 'audit the verify skill'."
+description: "Audit a project's verification skill and feature map against source and one live session."
 disable-model-invocation: true
 ---
 
@@ -22,11 +22,11 @@ Only edit the verification skill's own directory (its SKILL.md, features/, and a
 
 ## Pass
 
-0. **Locate the target.** Find the verification skill to maintain: the project-local skill whose body has launch/drive sections and a feature map (usually `.agents/skills/verify-*/`). Several candidates → ask which one; none → stop and offer this next step: Call the Skill tool with `create-verification-skill`.
+0. **Locate the target.** Find the verification skill to maintain: the project-local skill whose body has launch/drive sections and a feature map (usually `.agents/skills/verify-*/`). Several candidates → ask which one; none → stop and offer this next step: run the **create-verification-skill** skill.
 
 1. **Index hygiene.** Read the feature map README and glob its sibling files. Fix missing, extra, duplicate, or dead entries. Lightweight; no generated inventory.
 
-2. **Source wave.** Call the Skill tool with `omp-cli` once per feature file and start every call together. Use model `opencode-go/glm-5.3-flash` with effort `high` and read-only access. Each explains "how does this user-facing feature work?" from source, flags likely doc drift with citations, and returns one concise live-verification recipe. Source readers never drive the app or edit files. Return shape: feature summary / source entry points / likely drift or none / one recipe.
+2. **Source wave.** Start one read-only Cheap explorer from `../ayvbrg-mode/references/delegates.md` per feature file. Each explains the user-facing feature from source, cites likely documentation drift, and returns one concise live-verification recipe. Source readers do not drive the app or edit files. Return feature summary, source entry points, drift or none, and one recipe.
 
 3. **Reconcile.** Every feature file has a returned summary. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep recent churn for user-facing surfaces missing from the map — require a concrete source path before calling one missing.
 

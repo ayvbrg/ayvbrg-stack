@@ -1,15 +1,20 @@
 ---
 name: principle-redesign-from-first-principles
-description: "Apply when integrating a new requirement into an existing design. Redesign as if the requirement had been a foundational assumption from day one, instead of bolting it on."
+description: "Apply when integrating a new requirement, migration, or internal API replacement into an existing design."
+disable-model-invocation: true
 ---
 
 # Redesign From First Principles
 
-When integrating a change, don't bolt it onto the existing design. Redesign as if the requirement had been there from the start. The result should look like what we would have built if we'd known on day one.
+Define the target as if the new requirement had existed on day one. Converge on that shape instead of bolting it onto the current design.
 
-- Read all affected files and understand the current design holistically
-- Ask: "if we were writing this from scratch with this new requirement, what would we build?"
-- Propagate the change through every reference: types, docs, examples, rationale sections
-- Think about the redesign holistically, then deliver it incrementally
+1. Read the affected design and inventory every caller, type, test, document, and example.
+2. State the target module, interface, data shape, and call graph.
+3. Remove dead weight before construction.
+4. Migrate every internal caller and delete the legacy API in the same wave.
+5. Keep temporary breakage inside explicit, reversible phase boundaries.
+6. Verify each unit and the final runtime path.
 
-This is the method for preserving option value when integrating changes into an existing design.
+Compatibility adapters are exceptional. Use one only for a real external consumer, give it an owner and removal condition, and keep it out of the target architecture.
+
+The finished change has one path. No aliases, parallel implementations, deprecated exports, or tests that protect only the retired design.

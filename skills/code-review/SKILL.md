@@ -4,6 +4,8 @@ description: "Review the changes since a fixed point (commit, branch, tag, or me
 disable-model-invocation: true
 ---
 
+# Code review
+
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
@@ -11,8 +13,7 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
-Read `docs/agents/issue-tracker.md`. If it is missing, call the Skill tool with
-`init-ayvbrg-skills`, then resume with the generated tracker contract.
+Read `docs/agents/issue-tracker.md`. If it is missing, run the **init-ayvbrg-skills** skill, then resume with the generated tracker contract.
 
 ## Process
 

@@ -1,4 +1,4 @@
-### Work until done
+# Work until done
 
 You have a spec and its tickets. The tickets are a **task graph** with blocking
 relationships, so there is always a **frontier** of tickets ready to grab. The
@@ -19,25 +19,36 @@ Read each prompt immediately before use and replace every placeholder. Set
 `{{RULES}}` to the absolute path of
 `references/work-until-done/RULES.md`.
 
-Use these direct delegate calls:
+Common placeholders use these meanings:
 
-- Exploration calls `omp-cli` with model `opencode-go/glm-5.3-flash` and effort
-  `high`.
-- Implementers, mergers, and fixers call `codex-cli` with model `gpt-5.6-sol`
-  and effort `high`.
-- Adversarial review starts these two delegates together with the same
-  `review.md` brief:
-  - Call the Skill tool with `codex-cli`, model `gpt-5.6-sol`, and effort
-    `xhigh`.
-  - Call the Skill tool with `claude-code-cli`, model `opus`, and no effort
-    override.
-- The over-engineering reviewer and pull request writer call
-  `claude-code-cli` with model `fable` and no effort override.
+- `{{RULES}}`: absolute path of `RULES.md`
+- `{{SCRATCH}}`: empty directory created outside every worktree
+- `{{REPO}}`: repository name
+- `{{WORKTREE_PATH}}`: absolute path of the role's worktree
+- `{{BRANCH}}`: session or ticket branch
+- `{{STANDARDS}}`: coding-standard paths, or `none`
+- `{{NOTES}}`: shared exploration notes path, or `none`
+
+Each prompt header lists its additional placeholders. These values need explicit definitions:
+
+- `{{FINDINGS}}`: confirmed findings the fixer owns
+- `{{GITHUB_VOICE}}`: repository-specific pull request voice requirements
+- `{{REF_FORM}}`: tracker-reference wording required in the pull request
+- `{{REVIEWED_SHA}}`: exact candidate SHA approved by review
+- `{{REVIEW_NOTES}}`: confirmed review findings and fixes to mention, or `none`
+- `{{VERIFICATION}}`: completed check results for the pull request body
+- `{{VERIFY_COMMANDS}}`: exact commands the role must run
+
+Use role specifications from `../references/delegates.md`:
+
+- Exploration uses Cheap explorer.
+- Implementers, mergers, and fixers use Heavy reasoning.
+- Adversarial review starts Heavy reasoning and one available Diversity panel row from another model family with the same `review.md` brief.
+- The over-engineering reviewer and pull request writer use Prose and judgment.
 
 Put the `ayvbrg-mode` and principles reads at the top of every brief.
 
-When the user names a provider for a delegate, Call the Skill tool with
-`<provider-cli-skill>` and pass the substituted prompt as its brief.
+When the user names a provider for a delegate, run the named provider CLI skill and pass the substituted prompt as its brief.
 
 | Role                    | Prompt                                                     | Writes               | Accepted result                                    |
 | ----------------------- | ---------------------------------------------------------- | -------------------- | -------------------------------------------------- |
@@ -49,9 +60,8 @@ When the user names a provider for a delegate, Call the Skill tool with
 | Open PR ready           | [pr.md](../references/work-until-done/pr.md)               | the repository       | `PR <url>` or `NO_PR <reason>`                     |
 
 Create a scratch directory for every dispatch and render it into `{{SCRATCH}}`.
-A returned summary is a claim. Verify the SHA, clean tree, and checks before
-advancing. Accept a return only when that exact scratch directory no longer
-exists.
+Verify the returned SHA, clean tree, checks, and removal of that exact scratch
+directory before advancing.
 
 ## Steps
 
@@ -81,9 +91,9 @@ exists.
 
 7. Per repo whose tickets are all merged, run one review pass on the session
    worktree. Start the two adversarial delegates listed above with the same
-   `review.md` brief in separate contexts. Add one
-   over-engineering reviewer. Triage every report. Dispatch one fixer with every
-   confirmed finding and every accepted cut, then re-run the repo's checks.
+   `review.md` brief. Add one over-engineering reviewer. Triage every report.
+   Dispatch one fixer with confirmed findings and accepted cuts, then re-run
+   the repo's checks.
 
 8. Dispatch `pr.md` to open each PR ready. Never open a draft. Session
    worktrees and PR branches stay for local test runs. The human owns the

@@ -3,4 +3,4 @@ interface:
   short_description: "Build competing prototypes before committing to a novel design"
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

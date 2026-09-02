@@ -1,19 +1,19 @@
-### Multi-phase or multi-PR plan
+# Multi-phase or multi-PR plan
 
 **You own the plan, not the code. The plan is a checklist an owner runs box by box and the operator audits from the evidence.** For work that spans phases or stacked PRs. The plan is the deliverable. Do not implement.
 
 1. When the change is one or two files with an obvious approach, skip the plan. Say so and stop.
 2. Settle open questions by prototype before you write. For a question about layout, timing, behavior, or whether an API works, run `playbooks/prototype.md`. Keep the branch, the SHA, and the screenshots for Appendix A. Ask the operator only about a product or preference call that no run can settle. Give options (the **never-block-on-the-human** principle skill).
-3. Call the Skill tool with `to-spec`. Its approved, published spec owns the problem, solution, scope, implementation decisions, and testing seams. Keep its tracker reference.
-4. Call the Skill tool with `to-tickets` and pass the published spec reference. Its approved tickets own the work breakdown and blocker graph. Keep every ticket reference in dependency order.
-5. Call the Skill tool with `omp-cli` for each exploration slice. Use model `opencode-go/glm-5.3-flash` with effort `high` (the **guard-the-context-window** principle skill). Each explorer returns file pointers, conventions, test commands, and entry points. No inlined dumps.
-6. Copy the skeleton below into the plan file and fill every placeholder. Unless the operator names a path, write the file under the agent store's `docs/`. Keep every heading and sub-block in order. Write one section per approved ticket and map it to one eventual PR. Preserve the ticket's scope and blockers. Add only the implementation details, evidence, review gate, and PR mechanics needed to execute it. Each PR is one verifiable change with its own evidence (the **sequence-verifiable-units** principle skill). Name the execution playbook in **How to read this**. Pick between `playbooks/autopilot-full.md` and `playbooks/autopilot-stack.md` per the rule at the end of `playbooks/autopilot-stack.md`. A standing program takes `playbooks/orchestrate.md`.
-7. Call the Skill tool with `writing-for-agents`. Then Call the Skill tool with `unslop`. Keep the body in one Diátaxis mode: how-to. Put explanation and reference material in the appendices. Do not use abstract metaphors. Write like Hemingway. Each heading states a task or finding. Do not use long dashes or mid-sentence colons.
+3. Run the **to-spec** skill. Its approved, published spec owns the problem, solution, scope, implementation decisions, and testing seams. Keep its tracker reference.
+4. Run the **to-tickets** skill and pass the published spec reference. Its approved tickets own the work breakdown and blocker graph. Keep every ticket reference in dependency order.
+5. Use the Cheap explorer role in `../references/delegates.md` for each exploration slice. Each returns file pointers, conventions, test commands, and entry points.
+6. Copy and fill the skeleton below. Write one section per approved ticket and map it to one pull request. Preserve the ticket's scope and blockers. Each pull request ends in evidence per **principle-prove-it-works**. Name `autopilot-full`, `autopilot-stack`, or `orchestrate` as the execution playbook.
+7. Run the **writing-for-agents** skill. Then run the **unslop** skill. Keep the body in one Diátaxis mode: how-to. Put explanation and reference material in the appendices. Do not use abstract metaphors. Write like Hemingway. Each heading states a task or finding. Do not use long dashes or mid-sentence colons.
 8. Hand back the spec reference, ticket graph, and plan path, then stop. Execution starts on the operator's explicit go, under the execution playbook the plan names.
 
-**Verification.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked (the **prove-it-works** principle skill). That sentence is the verification rule. Every verification block opens with it. The live block is mandatory. Call the Skill tool with `swarm` and run ten lanes at the PR head. Use swarm's default `omp-cli` delegate with model `opencode-go/glm-5.3-flash` and effort `high`. Each lane drives the real surface through its control skill. Each lane is one box with a concrete scenario, the screenshot it saves, and its pass predicate. The perf block names the metric, the probe, the trunk baseline measured first, and the rule with the number that fails. A PR that changes an interaction is review-gated. The operator reviews it in chat with screenshots and a video before merge. A PR that changes no interaction writes `**Review gate.** None. <PR id> is not review-gated.` and no boxes under it.
+**Verification.** The skeleton owns one rule: a pull request passes only when its unit, live, and performance checks pass. Live verification uses ten `swarm` lanes with the Cheap explorer role from `../references/delegates.md`. Each lane names a scenario, artifact, and pass predicate. Interaction changes require operator review with screenshots and video.
 
-**Control skill.** Pick it by surface. For browser, Electron, and web UIs, Call the Skill tool with `playwright-cli`. For CLIs and TUIs, use the repo's verification skill. If none exists, Call the Skill tool with `create-verification-skill`. Native mobile uses the repo's simulator-driving skill. A PR that touches two surfaces gets lanes on both. A surface with no control skill is a risk in Appendix C, and its live block still names how each lane drives it.
+**Control skill.** Pick it by surface. For browser, Electron, and web UIs, run the **playwright-cli** skill. For CLIs and TUIs, use the repo's verification skill. If none exists, run the **create-verification-skill** skill. Native mobile uses the repo's simulator-driving skill. A PR that touches two surfaces gets lanes on both. A surface with no control skill is a risk in Appendix C, and its live block still names how each lane drives it.
 
 ````markdown
 # <Program> plan
@@ -30,55 +30,18 @@ Approved tickets: `<tracker references in dependency order>`.
 
 The program runs `config/agents/skills/ayvbrg-mode/playbooks/<execution playbook>.md`. <Who merges, and which tickets or PRs are the operator's items that stop at merge-ready.>
 
-Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+This plan's verification rule is unit, live, and performance checks all passing.
 
 ## Program checklist
 
-### Arm the program
+### Execution contract
 
-- [ ] State the spec, ticket graph, protocol, and plan to the operator, then stop. Start execution only on her explicit go.
-- [ ] On her go, write this standing objective to `GOAL.md` in the run directory and re-read it at every audit tick. "<The spec reference, ticket references and blockers, plan path, PR order, verification rule, who merges, and the done condition.>"
-- [ ] Read these from trunk at program start. Re-read them at every tick.
-  - [ ] `cat ~/.agents/skills/ayvbrg-mode/playbooks/<execution playbook>.md`
-  - [ ] `cat ~/.agents/skills/swarm/SKILL.md`
-  - [ ] `git show origin/main:<control skill path>`
-  - [ ] `cat ~/.agents/skills/ayvbrg-mode/playbooks/opening-a-pr.md`
-  - [ ] `cat ~/.agents/skills/<each other leaf skill the program uses>`
-- [ ] Arm the 30-minute audit tick. In a local session, a real terminal `/loop`. In a cloud root, a cloud-sleeper wake chain. Never leave the cadence to memory.
-- [ ] Use this tick prompt, verbatim. "Re-read the execution playbook from trunk and `GOAL.md`. Audit the operation against both and fix drift in this tick. Probe every active lane and judge progress by side effects only. Stand down a stuck lane and dispatch its replacement now. Then send the operator a status message, whether or not anything changed, with the queue table of ticket, PR, owner, state, and head SHA, the verdicts since the last tick, what merged, open operator gates, and blockers."
-- [ ] On the operator's hold or stand-down, send every owner a zero-writes order at once.
-
-### Spawn owners
-
-- [ ] Spawn one owner per approved ticket and its PR with the full lifecycle the execution playbook names.
-- [ ] Copy the approved ticket blocker graph here. Start dependent work only after its blockers merge, or base it on the blocker branch when the execution playbook stacks.
-  - [ ] <Ticket id / PR id> and <ticket id / PR id> are independent and first. Both branch from `main`.
-  - [ ] <Ticket id / PR id> after <blocking ticket id / PR id>.
-- [ ] Hold the file boundaries. <Ticket or PR id> touches only `<glob>`.
-- [ ] Hold the review gate. <Ticket or PR ids> change an interaction. They wait for the operator's review in chat with screenshots and a video before merge.
-
-### PR mechanics, for every PR
-
-- [ ] Open the PR ready, never draft, with `gh pr create` and `draft: false`, or with Graphite `gt` for a stack.
-- [ ] Run the repo's lint and typecheck once before the PR-facing push. Push with hooks on.
-- [ ] Call the Skill tool with `deslop` before each commit. Call the Skill tool with `no-comments` before review.
-- [ ] Triage every Bugbot and security-reviewer comment per `../references/bugbot-triage.md`.
-- [ ] Rebase onto current trunk before babysit and again before the merge-ready report.
-
-### Verdict and merge, for every PR
-
-- [ ] At the merge-ready head SHA, run the swarm per `~/.agents/skills/swarm/SKILL.md`. One gates lane. The ten live lanes from the PR's **Verify, live** block. The perf lane from its **Verify, perf** block. One audit lane that reads the diff and the receipts and distrusts the PR body.
-- [ ] Clean only when every lane is `PASS`. Findings go back to the owner. A new head gets a fresh swarm and a fresh verdict.
-- [ ] <The merge or append rule from the execution playbook, with the patch-id rule from `playbooks/shipping.md`.>
-
-### Boot recipe, for every live lane
-
-Each live lane runs on its own cloud VM at the PR head. Drive through the repo's control skill: **playwright-cli** for browser UIs, otherwise the verification skill built by **create-verification-skill**.
-
-- [ ] `git fetch origin <head-branch> && git checkout <head SHA>`.
-- [ ] <Start the backend and the surface. Wait for ready.>
-- [ ] <Deliver input only through the control skill's commands. Name the read-only diagnostics.>
-- [ ] Save every screenshot to `/tmp/swarm-<pr-id>/worker-<n>/<slug>.png` and return the paths with the report.
+- [ ] State the spec, ticket graph, execution playbook, and plan to the operator. Start only on explicit go.
+- [ ] Copy the ticket blocker graph here. Name each pull request's file boundary and operator review gate.
+- [ ] Run the owner lifecycle, audit tick, status report, and terminal condition from `<execution playbook>` without restating them here.
+- [ ] Apply `opening-a-pr.md` and `bugbot-triage.md` to every pull request.
+- [ ] Apply the execution playbook's verdict and merge rule at the exact head SHA.
+- [ ] Drive each live lane through the matching control skill and save its evidence under `/tmp/swarm-<pr-id>/worker-<n>/`.
 
 ## <Ticket title> (<ticket id> / <PR id or TBD>)
 
@@ -98,11 +61,11 @@ Each live lane runs on its own cloud VM at the PR head. Drive through the repo's
 
 - [ ] <One observable result, with the exact log line or screen state.>
 
-**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, unit.**
 
 - [ ] <Test file and the case it gains.> Run `<command>`.
 
-**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten swarm lanes at the PR head, per the boot recipe. Each lane calls `omp-cli` with model `opencode-go/glm-5.3-flash` and effort `high`.
+**Verify, live.** Ten swarm lanes at the pull request head, using the Cheap explorer role.
 
 - [ ] Lane 1. <Scenario.> Save `<slug>.png`. Pass when <predicate>.
 - [ ] Lane 2. <Scenario.> Save `<slug>.png`. Pass when <predicate>.
@@ -115,7 +78,7 @@ Each live lane runs on its own cloud VM at the PR head. Drive through the repo's
 - [ ] Lane 9. <Scenario.> Save `<slug>.png`. Pass when <predicate>.
 - [ ] Lane 10. <Scenario.> Save `<slug>.png`. Pass when <predicate>.
 
-**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, perf.**
 
 - [ ] Metric. <What is measured.>
 - [ ] Probe. <The command or procedure, run at trunk and at the head, interleaved.>

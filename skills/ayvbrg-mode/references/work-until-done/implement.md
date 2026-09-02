@@ -1,20 +1,7 @@
-<!--
-Placeholders:
-  {{RULES}}           Absolute path of RULES.md
-  {{SCRATCH}}         Absolute path of an empty directory the orchestrator
-                      created with mktemp -d outside every worktree
-  {{TICKET_REF}}      Issue reference, or the ticket id from the spec
-  {{TICKET}}          Absolute path or URL of the ticket
-  {{SPEC}}            Absolute path or URL of the parent spec, or "none"
-  {{NOTES}}           Absolute path of the shared exploration notes directory,
-                      or "none"
-  {{REPO}}            Repository name
-  {{WORKTREE_PATH}}   Absolute path to this ticket's worktree
-  {{BRANCH}}          sess/<slug>-<ticket-id>
-  {{STANDARDS}}       Absolute paths of this repo's coding standards docs, or
-                      "none"
-  {{VERIFY_COMMANDS}} Commands to run with cwd={{WORKTREE_PATH}}
--->
+# Implementation brief
+
+<!-- Additional placeholders: TICKET_REF, TICKET, SPEC, VERIFY_COMMANDS. -->
+Scratch: `{{SCRATCH}}`
 
 Implement {{TICKET_REF}} in `{{WORKTREE_PATH}}`.
 

@@ -16,7 +16,7 @@ Two choices, trading the two loads:
   the trigger branches. The pointer-writing rules in `SKILL.md` apply in full.
 - A **user-invoked** skill strips its description from automatic discovery. A
   human can name it. An already-loaded workflow can dispatch it by name. The
-  global [`skills.md`](../../rules/skills.md) rule uses the harness's Skill tool
+  global [`skills.md`](../../rules/skills.md) rule uses native skill invocation
   when available and reads the skill manually otherwise. This keeps zero
   description context while allowing deterministic child workflows. Set
   `disable-model-invocation: true`. The `description` becomes a human-facing

@@ -1,123 +1,43 @@
 ---
 name: interrogate
 description: "Run an adversarial multi-model review and synthesize the findings."
+disable-model-invocation: true
 ---
 
 # Interrogate
 
-Spawn reviewers on different model families to adversarially review code
-changes. Each model gets the same prompt and rubric. The adversarial signal
-comes from model diversity, not assigned personas. Agreement across models is
-high-confidence signal. Lone-model findings are worth reading but lower
-confidence.
+Use model diversity to review the same change against the same intent and lenses. Return a verdict. Do not apply changes.
 
-The deliverable is a synthesized verdict. Do NOT auto-apply changes.
+## Step 1. Scope
 
-## Step 1, Determine Scope
+Resolve the review target from the user's files, diff, branch, or recent work. Package the target with the surrounding context needed to understand it.
 
-Identify what to review from context:
+State the intended outcome in one paragraph from the request, commits, pull request, and code. Reviewers judge whether the work achieves that intent.
 
-- If the user points at specific files or a diff, use that
-- If on a feature branch, run `git diff main...HEAD` (or the appropriate base branch) for the full changeset
-- If the user's message references recent work, gather the relevant files
+## Step 2. Dispatch
 
-Package the diff (or file contents) plus any surrounding context files the reviewers need to understand the code.
+Start every available row in the Diversity panel from `../ayvbrg-mode/references/delegates.md`. Its degradation rule applies. If one row remains, continue and state that the verdict has no cross-model corroboration.
 
-## Step 2, State the Intent
+Each reviewer is read-only and receives:
 
-Before spawning reviewers, state the intent explicitly. What is this code trying to accomplish? Derive this from:
+1. the intent
+2. the target and context
+3. `references/rubric.md`
+4. `references/code-quality-review.md`
+5. any caller-supplied extra lens
+6. `references/reviewer-prompt.md`
 
-- The user's message
-- Commit messages
-- PR description if one exists
-- The code itself
+Use the same filled prompt for every reviewer. Different personas would blur the model-family signal.
 
-Write one clear paragraph. Reviewers challenge whether the work achieves the intent well, not whether the intent itself is correct. If you're unsure about the intent, ask the user before proceeding.
+## Step 3. Judge
 
-## Step 3, Spawn Reviewers
+Read `references/lead-judgment.md`. Merge duplicate findings and note which reviewers raised each one. Agreement raises confidence. A lone finding still gets judged on evidence.
 
-Start these reviewers together.
+Assign every finding to one bucket:
 
-| Reviewer | Skill             | Model         | Parameters                  |
-| -------- | ----------------- | ------------- | --------------------------- |
-| A        | `codex-cli`       | `gpt-5.6-sol` | effort `xhigh`              |
-| B        | `cursor-sdk`      | `grok-4.6`    | effort `xhigh`, fast `true` |
-| C        | `claude-code-cli` | `opus`        | no effort override          |
+- **Act on.** A real correctness, security, or maintainability problem that blocks the stated intent.
+- **Consider.** A real concern whose benefit may not repay its cost now.
+- **Noted.** Valid context with no current action.
+- **Dismissed.** Wrong, nitpicky, or missing context.
 
-Call the Skill tool named in each row with that row's model parameters.
-
-For each reviewer:
-
-- **Access**: read-only
-
-Read `references/reviewer-prompt.md` and fill in the template with:
-
-1. The stated intent
-2. The diff or file contents
-3. The review rubric from `references/rubric.md`
-4. The code-quality lens from `references/code-quality-review.md`
-
-The same filled template goes to all reviewers, so every model applies the code-quality lens.
-
-Each reviewer produces structured findings as described in the prompt template.
-
-## Step 4, Synthesize
-
-As results come back, build a unified picture:
-
-1. **Parse all findings** from the reviewers
-2. **Identify consensus**. Findings raised by 2+ models independently are highest signal.
-3. **Identify lone-model findings**. Still worth reading, but weight accordingly.
-4. **Deduplicate**. Different models may describe the same issue differently. Merge these and note which models raised it.
-5. **Note disagreements**. If one model flags something and another explicitly says the opposite, that's useful context for the verdict.
-
-## Step 5, Lead Judgment
-
-You are the lead reviewer, a pragmatic senior engineer, not a neutral aggregator.
-
-Read `references/lead-judgment.md` for the full framework. Reviewers only see a slice of the codebase. You have the full context (the goal, the constraints, the timeline, which tradeoffs were already considered). Use that context aggressively.
-
-Categorize every finding using these buckets:
-
-- **Act on**. Real issues affecting correctness, security, or maintainability given the actual goals. These would block a real PR.
-- **Consider**. Legitimate points, but you're not sure they outweigh the cost of addressing them right now. Worth the user's attention.
-- **Noted**. Technically valid but not actionable. Context-dependent, premature optimization, or low-impact given the current stage.
-- **Dismissed**. Wrong, nitpicky, or missing context. Brief explanation why.
-
-For each finding, include:
-
-- Which model(s) raised it
-- The category (act on / consider / noted / dismissed)
-- A one-line rationale for the categorization
-
-## Output Format
-
-Present the verdict in this structure:
-
-### Intent
-
-> [The stated intent paragraph from Step 2]
-
-### Reviewers
-
-- Reviewer [label]: [model name], [N findings] (one bullet per reviewer)
-
-### Act On
-
-[Findings that should be addressed. For each: description, which models raised it, why it matters.]
-
-### Consider
-
-[Findings worth thinking about. For each: description, which models raised it, tradeoff involved.]
-
-### Noted
-
-[Valid but low-priority. Brief list.]
-
-### Dismissed
-
-[Rejected findings with brief rationale. This shows the user what was filtered out and why, so they can override your judgment if they disagree.]
-
-### Agreement Map
-
-[Where did models agree, where did they diverge, and what does the pattern of agreement/disagreement tell us?]
+Return the intent, available reviewers, the four buckets, and meaningful agreements or disagreements. Every finding names its reviewers and gives one sentence of judgment.

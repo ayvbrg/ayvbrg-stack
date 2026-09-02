@@ -14,11 +14,15 @@ Use `${RESEARCH_VAULT:-$HOME/codes/notes}`. If that directory is absent, stop an
 research vault is not available at the configured path. Do not fall back to another vault.
 
 Before acting, read the vault's `AGENTS.md`, `README.md`, `.docs/research.md`, `.docs/security.md`,
-and `research/SCHEMA.md`. Call the Skill tool for any applicable repository-local Obsidian skill under
+and `research/SCHEMA.md`. Run any applicable repository-local Obsidian skill under
 `.agents/skills/` before editing Markdown, Bases, or Obsidian configuration.
 
 Those files own filing, OKF metadata, source capture, repository pins, security, and maintenance
 commands. Do not duplicate their rules here.
+
+When new source investigation is required, start a background agent with the Cheap explorer role in
+`../ayvbrg-mode/references/delegates.md`. Keep working while it reads. Require primary sources and
+give it the vault contract needed to return filing-ready evidence.
 
 ## Work
 

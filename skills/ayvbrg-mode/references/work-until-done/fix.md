@@ -1,22 +1,7 @@
-<!--
-Placeholders:
-  {{RULES}}           Absolute path of RULES.md
-  {{SCRATCH}}         Absolute path of an empty directory the orchestrator
-                      created with mktemp -d outside every worktree
-  {{TICKETS}}         Governing tickets: ref, title, and path or URL of each
-                      ticket and parent spec
-  {{REPO}}            Repository name
-  {{WORKTREE_PATH}}   Absolute path to the writable session worktree
-  {{BRANCH}}          sess/<slug>
-  {{CANDIDATE}}       Full SHA that received the findings
-  {{FINDINGS}}        Confirmed bug findings with evidence, plus accepted
-                      over-engineering cuts
-  {{VERIFY_COMMANDS}} Commands to run with cwd={{WORKTREE_PATH}}
-  {{STANDARDS}}       Absolute paths of this repo's coding standards docs, or
-                      "none"
-  {{NOTES}}           Absolute path of the shared exploration notes directory,
-                      or "none"
--->
+# Fix brief
+
+<!-- Additional placeholders: TICKETS, CANDIDATE, FINDINGS, VERIFY_COMMANDS. -->
+Scratch: `{{SCRATCH}}`
 
 Fix the confirmed findings in `{{WORKTREE_PATH}}`.
 

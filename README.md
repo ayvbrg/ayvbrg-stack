@@ -2,13 +2,61 @@
 
 This directory holds the shared agent rules, skills, roles, and playbooks.
 
+## Deployment
+
+`config/agents` is the source of truth. Home Manager links the same global
+instruction file into each harness's user-level path.
+
+| Consumer | Global instruction path |
+| --- | --- |
+| Shared Agent Skills provider | `~/.agents/AGENTS.md` |
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Codex | `~/.codex/AGENTS.md` |
+| Cursor | `~/.cursor/rules/agents.mdc` |
+| Oh My Pi | `~/.omp/agent/AGENTS.md` |
+| OpenCode | `~/.config/opencode/AGENTS.md` |
+
+OMP loads `~/.omp/agent/AGENTS.md` through its native user provider at priority
+100. It can also discover `~/.agents/AGENTS.md` through the shared provider at
+priority 70. The native file wins when both point to this source.
+
+Home Manager also links the shared skill root into `~/.agents/skills` and
+`~/.claude/skills`. Harness-specific agent roles remain under
+`agents/<harness>/`.
+
+Use relative links between skill documents so the bundle also works from a
+workspace `.agents/skills` directory. Use `~/.agents/...` for executable
+commands whose current directory is arbitrary.
+
 ## Use ayvbrg mode
 
-Start a request with `Call the Skill tool with ayvbrg-mode.` The mode chooses
-one primary playbook from the work being requested. It then loads companion
-skills and principle skills when their conditions apply.
+| Client | Invocation |
+| --- | --- |
+| OMP | `/skill:ayvbrg-mode <request>` |
+| Cursor or Claude Code | `/ayvbrg-mode <request>` |
+| Codex | `$ayvbrg-mode <request>` or select it from `/skills` |
 
-The examples below describe intent. Exact trigger phrases are unnecessary.
+Skill documents say `Run the **<name>** skill`. The shared
+[`rules/skills.md`](rules/skills.md) dispatch rule maps that instruction to the
+harness's native invocation or reads the resolved `SKILL.md` directly.
+
+Pstack-derived skills disable implicit model invocation. `ayvbrg-mode` is the
+primary router and loads companion skills and principles when their conditions
+apply. You can still invoke any companion skill directly by name.
+
+Within an active mode, requests describe intent. Exact trigger phrases are
+unnecessary.
+
+## Routing model
+
+| Layer | Selected by | Responsibility |
+| --- | --- | --- |
+| Global instructions | Harness startup | Always-on behavior, rule map, and safety constraints |
+| `ayvbrg-mode` | Explicit user invocation | Chooses one primary playbook |
+| Primary playbook | Mode, from task intent | Owns the workflow and completion criteria |
+| Companion skill | Mode or playbook trigger | Adds a focused method without replacing the playbook |
+| Principle skill | Its condition in the mode or playbook | Applies one design or verification constraint |
+| Delegate role | The owning skill, through `references/delegates.md` | Chooses a runner and model without changing workflow ownership |
 
 ## Choose the primary playbook
 
@@ -61,6 +109,21 @@ The examples below describe intent. Exact trigger phrases are unnecessary.
 | Build, verify, and merge independent PRs autonomously. | Autopilot-full |
 | Build a reviewed stack that the operator will land. | Autopilot-stack |
 
+## Choose delegate roles
+
+[`skills/ayvbrg-mode/references/delegates.md`](skills/ayvbrg-mode/references/delegates.md)
+is the only source for delegate CLIs, models, and default parameters.
+
+| Role | Use |
+| --- | --- |
+| Heavy reasoning | Implementation, synthesis, and difficult judgment |
+| Cheap explorer | Source research, broad searches, and parallel coverage |
+| Prose and judgment | Review and writing |
+| Diversity panel | Competing implementations or adversarial review |
+
+Callers name a role instead of copying its model configuration. The registry's
+degradation rules apply when a CLI is unavailable.
+
 ## Companion skill examples
 
 Companion skills add a focused method to the selected playbook. They do not
@@ -70,6 +133,7 @@ replace its ownership or completion criteria.
 | --- | --- |
 | `how` | A nontrivial change first needs a map of the existing runtime flow and ownership. Example: "Add cache invalidation to the sync service." |
 | `why` | A request asks for motivation or regression history. Example: "This retry limit changed from five to two last month. Find out why." |
+| `research` | A question needs outside-repository evidence or a durable finding in the shared vault. New source investigation uses the Cheap explorer role. |
 | `diagnosing-bugs` | Bug Fix needs a tight repro, root-cause evidence, regression coverage, and change classification. |
 | `architect` | Code will cross a function or module boundary. Example: "Add retries across the HTTP adapter, service, and persistence boundary." |
 | `codebase-design` | Architect, or an Arena changing module shape, needs the shared module, interface, seam, depth, and locality vocabulary. |
@@ -93,34 +157,50 @@ replace its ownership or completion criteria.
 
 ## Principle skill examples
 
-Principles are conditional leaf skills. The selected playbook loads a
-principle when the request or implementation reaches its condition.
+Principles are explicit leaf skills. The selected playbook loads one when the
+request or implementation reaches its condition.
 
 | Principle | Example condition |
 | --- | --- |
 | `Laziness Protocol` | "Refactor this service. Add an abstraction only if it removes more complexity than it creates." |
 | `Foundational Thinking` | "Design the data model and concurrency ownership before implementing the scheduler." |
-| `Redesign from First Principles` | "Add offline operation as if it had been required from the first version." |
-| `Subtract Before You Add` | "Replace this legacy pipeline. Delete dead stages before introducing the new path." |
-| `Minimize Reader Load` | "This module takes five files to understand. Simplify the path from request to result." |
-| `Outcome-Oriented Execution` | "Complete the migration without leaving permanent compatibility layers between the old and new systems." |
+| `Minimize Reader Load` | "Delete dead stages and shorten the path from request to result before adding the replacement." |
+| `Redesign from First Principles` | "Add offline operation as if it had been required from the first version, migrate every caller, and remove the old path." |
 | `Experience First` | "Choose between the simpler implementation and the interaction users will understand immediately." |
 | `Exhaust the Design Space` | "There is no precedent for this interaction. Try several credible designs before choosing." |
-| `Build the Lever` | "Rename this protocol across 200 files and give reviewers a repeatable way to verify it." |
-| `Model the Domain` | "These twelve booleans describe upload state. Replace them with a structure that represents valid transitions." |
 | `Boundary Discipline` | "Validate webhook input once at the HTTP boundary and keep the domain logic typed and pure." |
-| `Type System Discipline` | "Redesign these IDs and result types so invalid combinations cannot compile." |
+| `Type System Discipline` | "Replace these upload-state booleans with types that represent only valid transitions." |
 | `Make Operations Idempotent` | "This deployment command may restart after any step. Re-running it must converge safely." |
-| `Migrate Callers Then Delete Legacy APIs` | "Introduce the new client API, migrate every caller, and remove the old API in the same change." |
 | `Separate Before Serializing Shared State` | "Eight agents need to update this migration. Give each one separate files or branches before considering a lock." |
-| `Prove It Works` | "Drive the real upload flow against the built application instead of stopping at unit tests." |
+| `Prove It Works` | "Deliver this migration in checked units, then drive the real upload flow against the built application." |
 | `Fix Root Causes` | "The reconnect bug causes three symptoms. Find the mechanism instead of patching each symptom." |
-| `Sequence Work into Verifiable Units` | "Split this migration into commits where each commit passes its own check and can be reviewed independently." |
 | `Guard the Context Window` | "Analyze these large traces and 40 package reports without copying raw output into the coordinator conversation." |
 | `Never Block on the Human` | "Choose a reversible implementation detail yourself, test it, and show me the result." |
-| `Encode Lessons in Structure` | "Agents keep forgetting this restriction. Add a validation check instead of another paragraph of instructions." |
+| `Encode Lessons in Structure` | "Agents keep forgetting this restriction. Encode it in metadata or a check instead of adding another reminder." |
 
 A request can activate several companion skills and principles while keeping
 one primary playbook. A cross-module feature, for example, selects Feature and
-then loads `how`, `architect`, `arena`, `Model the Domain`, and `Prove It Works`
-as their conditions arise.
+then loads `how`, `architect`, `arena`, `Type System Discipline`, and
+`Prove It Works` as their conditions arise.
+
+## Sources and adaptations
+
+- [Oh My Pi](https://github.com/can1357/oh-my-pi) defines the native and shared
+  context providers, their precedence, and the `/skill:<name>` command.
+- OpenAI's [Codex skills](https://developers.openai.com/codex/skills) documents
+  `$<skill-name>` mentions and the `/skills` selector.
+- [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) is the
+  upstream for `ayvbrg-mode`, its playbooks, and the principle set. This
+  repository adds cross-harness role metadata, centralized delegate models,
+  and local consolidations.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills) provide several
+  workflow skills. Local adaptations preserve the shared-vault research
+  contract, tracker setup, and explicit invocation policy.
+- OpenAI's [Harness engineering: leveraging Codex in an agent-first
+  world](https://openai.com/index/harness-engineering/) informed the short
+  instruction map, progressive disclosure, and mechanically enforced
+  invariants.
+- Anthropic's [The new rules of context engineering for Claude 5 generation
+  models](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models)
+  informed the skill diet, deduplication, and removal of constraints that
+  frontier models handle without repeated instructions.

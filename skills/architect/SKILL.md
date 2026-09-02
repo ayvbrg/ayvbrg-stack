@@ -1,32 +1,27 @@
 ---
 name: architect
-description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use when the user says 'Call the Skill tool with `architect`', 'architect this', 'design this', or for non-trivial work where jumping to code would lock in the wrong shape."
+description: "Sketch types, signatures, and module structure before implementation."
+disable-model-invocation: true
 ---
 
 # Architect
 
 Design before implementing. Sketch types, function signatures, class shapes, and module boundaries with `not implemented` bodies and pseudocode. Synthesize across multiple model perspectives, then fill in code against the chosen sketch. If implementation proves the sketch wrong, throw it out and redesign.
 
-## Start
+## Phases
 
-Open a todolist with one entry per phase before starting. Autonomous mode without checkpoints needs the list to show phase position and keep phases from silently disappearing.
-
-1. Ground
-2. Sketch
-3. Agree
-4. Implement
-5. Scrap
+Track Ground, Sketch, Agree, Implement, and Scrap in the task list.
 
 ## Phase A: Ground the problem
 
-Call the Skill tool with `codebase-design`. Use its module, interface, seam,
+Run the **codebase-design** skill. Use its module, interface, seam,
 adapter, depth, leverage, and locality vocabulary throughout the design. When
 the task reshapes existing modules, read its `DEEPENING.md` reference. Pass the
 resulting seam and dependency constraints to every Phase B candidate.
 
-Build a real mental model of every system the new code touches. Call the Skill tool with `how` over the relevant subsystems. Use critique mode if existing structure is the constraint or the design must push back on it.
+Build a real mental model of every system the new code touches. Run the **how** skill over the relevant subsystems. When existing structure is the constraint or the design must push back on it, run the **interrogate** skill and add `../how/references/critique-rubric.md` as a review lens.
 
-Naming a file isn't grounding. Produce the traced model `how` prescribes. If the design redefines ownership or layering, Call the Skill tool with `why` on the existing shape so the rationale becomes a constraint, not a guess.
+Naming a file isn't grounding. Produce the traced model `how` prescribes. If the design redefines ownership or layering, run the **why** skill on the existing shape so the rationale becomes a constraint, not a guess.
 
 Trace the closest shipped analogue before sketching. Map where it registers,
 validates, persists, routes, bills, and reaches consumers. That map is the
@@ -38,12 +33,9 @@ For genuinely greenfield work, skip only the existing-system tracing. Keep the
 
 ## Phase B: Sketch
 
-Call the Skill tool with `arena` using the design-sketch task and the Phase A
-grounding artifacts. Supply these direct runner specifications:
-
-- `codex-cli` with model `gpt-5.6-sol` and effort `xhigh`.
-- `cursor-sdk` with model `grok-4.6`, effort `xhigh`, and fast `true`.
-- `claude-code-cli` with model `opus` and no effort override.
+Run the **arena** skill using the design-sketch task, Phase A
+grounding, and `references/runner-prompt.md`. Use Arena's default Diversity
+panel from `../ayvbrg-mode/references/delegates.md`.
 
 Pass `references/runner-prompt.md` as each runner's prompt. Each candidate
 produces a design package shaped per `references/rationale-template.md`: the
@@ -62,9 +54,9 @@ Arena returns one synthesized design package. The synthesis decision populates t
 
 Default: proceed directly to implementation with the synthesized design. No human checkpoint.
 
-Opt in to a checkpoint when the invoker says "Call the Skill tool with `architect` and stop for a checkpoint," "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
+Opt in to a checkpoint when the invoker adds "stop for a checkpoint" while invoking `architect`, says "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
 
-The synthesis can ship as its own commit either way. That's the "scaffold first" mode of the **foundational-thinking** principle skill; subsequent commits read as filling in bodies against a stable contract. Planned and scoped breakage during fill-in is fine, per the **outcome-oriented-execution** principle skill. For adversarial pressure on the design before implementing, Call the Skill tool with `interrogate` on the synthesized sketch.
+The synthesis may ship as its own scaffold commit. For adversarial pressure before implementation, run the **interrogate** skill on the synthesized sketch.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 
@@ -76,7 +68,7 @@ Deviations from the sketch are signal worth surfacing, not friction to absorb si
 
 ## Phase E: Scrap when the architecture is wrong
 
-If implementation keeps producing friction the sketch can't absorb, throw the sketch out. Don't bolt fixes onto a wrong design, per the **redesign-from-first-principles** and **fix-root-causes** principle skills.
+If implementation keeps producing friction the sketch cannot absorb, throw it out and apply **principle-redesign-from-first-principles** with **principle-fix-root-causes**.
 
 The signal is a _pattern_, not single instances. Tells:
 
@@ -87,13 +79,13 @@ The signal is a _pattern_, not single instances. Tells:
 - Callers having to know the abstraction's internal rules to use it.
 - Two or more independent Phase D deviations of the same shape across the implementation. Surfacing deviations is Phase D's job; a repeated pattern of them is Phase E's trigger.
 
-Use judgment. A few edge cases don't condemn an architecture. Some problems are legitimately complex; complexity in the data is not complexity in the design. The rewrite signal is repeated friction of the same shape, not single hard cases.
+Repeated friction across independent paths triggers a redesign. A lone hard case does not.
 
 When you scrap:
 
-1. Call the Skill tool with `how` over what's been built. The implementation lessons enter the new design as inputs, not vibes.
-2. Redesign as if the new constraints had been day-one assumptions, per redesign-from-first-principles.
-3. Subtract before adding, per the **subtract-before-you-add** principle skill. The new sketch should be smaller than the old one before it grows.
+1. Run the **how** skill over what's been built. The implementation lessons enter the new design as inputs, not vibes.
+2. Apply `principle-redesign-from-first-principles` with the new constraints.
+3. Apply `principle-minimize-reader-load`; the new sketch starts smaller.
 4. Return to Phase B and re-run arena.
 
 ## Outputs

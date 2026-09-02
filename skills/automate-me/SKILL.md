@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via writing-for-agents + unslop, optionally pulling fresh evidence from recent transcripts."
+description: "Draft or revise the user's personal mode skill from their preferences."
 disable-model-invocation: true
 ---
 
@@ -28,7 +28,7 @@ Update mode changes the rest of the flow:
 
 Locate the active workspace's transcripts before fanning out. Resolve this harness's transcript store from `~/.agents/rules/transcripts.md` and scope it to the active workspace. Never sweep every workspace. That crosses workspace boundaries and reads private chats from unrelated projects.
 
-Survey recent agent conversations within that scope for recurring patterns. Call the Skill tool with `omp-cli` once per history slice, using model `opencode-go/glm-5.3-flash` with effort `high` (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Start every miner together. Each miner reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
+Survey recent agent conversations within that scope for recurring patterns. Use the Cheap explorer role in `../ayvbrg-mode/references/delegates.md` once per history slice and start every miner together. Each miner reads the workspace-scoped transcripts and returns a short structured list with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)
@@ -60,11 +60,11 @@ Group the combined signals into sections. Common ones (use only what applies):
 - **Process**: git worktrees, commits, PRs, review/merge tooling.
 - **Skills**: skill-authoring habits, fix-the-skill-first, proposing new skills.
 
-Call the Skill tool with `ayvbrg-mode` and use its shape as a granularity reference. Don't copy its content; the user's rules are not the same as ayvbrg-mode's.
+Run the **ayvbrg-mode** skill and use its shape as a granularity reference. Don't copy its content; the user's rules are not the same as ayvbrg-mode's.
 
 ### 4. Draft the skill
 
-Call the Skill tool with `writing-for-agents` to author the skill. Placement:
+Run the **writing-for-agents** skill to author the skill. Placement:
 
 - Path: preserve an existing mode skill's category. For a new mode, use `.agents/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle; otherwise default to `.agents/skills/<handle>-mode/SKILL.md` in the project (or `~/.agents/skills/<handle>-mode/` if the user prefers a personal skill).
 - Handle: the user's first name or chosen identifier.
@@ -74,7 +74,7 @@ Call the Skill tool with `writing-for-agents` to author the skill. Placement:
 
 ### 5. Iterate on prose
 
-Call the Skill tool with `writing-for-agents`. Call the Skill tool with `unslop`. Apply both to every line of agent-read prose, not only skills.
+Run the **writing-for-agents** skill. Run the **unslop** skill. Apply both to every line of agent-read prose, not only skills.
 
 Show the draft to the user and take feedback. Expect multiple iterations. Cut ruthlessly; a mode skill is not a manual.
 

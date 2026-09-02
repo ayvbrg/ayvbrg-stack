@@ -29,11 +29,20 @@ Read this file once, then follow the task prompt.
 
 ## Commits
 
-Call the Skill tool with `commit-push` and run its commit operation with one override. The subject
+Run the **commit-push** skill and run its commit operation with one override. The subject
 is `RALPH: <type>(<scope>): <summary>` within 72 characters. The body uses the
 `Summary:`, `Rationale:`, and `Tests:` sections only, with no prose paragraphs
 and no `Co-authored-by` trailer.
 Preserve every commit that predates your task.
+
+## Read-only review
+
+When the prompt supplies `{{BASE}}`, `{{CANDIDATE}}`, and `{{DIFF_PATH}}`:
+
+- Keep every worktree read-only. The commit rules do not apply.
+- Confirm the worktree is clean and HEAD equals `{{CANDIDATE}}`.
+- Inspect the log and three-dot diff from `{{BASE}}` to `{{CANDIDATE}}`.
+- Read `{{DIFF_PATH}}` when present; compute the diff when it is `none`.
 
 ## Context
 

@@ -5,7 +5,7 @@ description: "Delegate one bounded coding task to OMP."
 
 # OMP CLI
 
-Delegate through [Oh My Pi](https://github.com/can1357/oh-my-pi). The brief follows the Subagents section of `~/.agents/skills/ayvbrg-mode/SKILL.md`: goal, files, constraints, what done looks like, and the exact verification commands. OMP discovers the managed `~/.agents/AGENTS.md` and `~/.agents/skills` itself.
+Delegate through [Oh My Pi](https://github.com/can1357/oh-my-pi). The brief follows the Subagents section of `~/.agents/skills/ayvbrg-mode/SKILL.md`: goal, files, constraints, what done looks like, and the exact verification commands. OMP discovers the managed `~/.omp/agent/AGENTS.md` through its native provider and the shared `~/.agents/skills` through its agents provider.
 
 ## Prerequisites
 

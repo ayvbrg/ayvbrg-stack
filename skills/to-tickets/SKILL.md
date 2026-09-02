@@ -8,7 +8,7 @@ description: Split an approved spec or plan into tracker-backed vertical-slice t
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
 Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`. If either
-is missing, call the Skill tool with `init-ayvbrg-skills`, then resume with the
+is missing, run the **init-ayvbrg-skills** skill, then resume with the
 generated contracts.
 
 ## Process
@@ -67,7 +67,9 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
-<local-ticket-template>
+#### Local ticket template
+
+```markdown
 
 # <NN>: <Ticket title>
 
@@ -80,9 +82,11 @@ Do NOT close or modify any parent issue.
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
 
-</local-ticket-template>
+```
 
-<issue-template>
+#### Issue tracker template
+
+```markdown
 
 ## Parent
 
@@ -101,6 +105,6 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 - A reference to each blocking ticket, or "None (can start immediately)".
 
-</issue-template>
+```
 
 In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

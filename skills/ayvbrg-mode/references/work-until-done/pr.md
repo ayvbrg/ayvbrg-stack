@@ -1,23 +1,7 @@
-<!--
-Placeholders:
-  {{RULES}}             Absolute path of RULES.md
-  {{SCRATCH}}           Absolute path of an empty directory the orchestrator
-                        created with mktemp -d outside every worktree
-  {{REPO}}              Repository name
-  {{WORKTREE_PATH}}     Absolute path to the session worktree
-  {{BRANCH}}            sess/<slug>
-  {{REVIEWED_SHA}}      Full session SHA the review and checks passed on
-  {{TICKETS}}           Tickets resolved in this repo, with refs, titles, URLs,
-                        or "none" for a spec-only session
-  {{SPECS}}             Distinct parent specs used by this PR, or "none"
-  {{GITHUB_VOICE}}      Absolute paths of the GitHub voice docs
-                        (docs/agents/github.md and/or ~/.agents/rules/github.md)
-  {{REF_FORM}}          Closing keyword and cross-repo reference form
-  {{VERIFICATION}}      Final verification commands and results
-  {{REVIEW_NOTES}}      Confirmed findings with their dispositions: fixed with
-                        SHA, refuted with evidence, or deferred with reason,
-                        plus every confirmed Warning and every accepted cut
--->
+# Pull request brief
+
+<!-- Additional placeholders: REVIEWED_SHA, TICKETS, SPECS, GITHUB_VOICE, REF_FORM, VERIFICATION, REVIEW_NOTES. -->
+Scratch: `{{SCRATCH}}`
 
 Open a ready pull request for `{{REPO}}`.
 
@@ -48,9 +32,9 @@ rules:
 
 {{GITHUB_VOICE}}
 
-Call the Skill tool with `technical-writing` before drafting the body.
-Call the Skill tool with `unslop` after drafting the body.
-Call the Skill tool with `commit-push` and use its publish operation after preflight. Open the pull request ready, never as a draft.
+Run the **technical-writing** skill before drafting the body.
+Run the **unslop** skill after drafting the body.
+Run the **commit-push** skill and use its publish operation after preflight. Open the pull request ready, never as a draft.
 
 ## Preflight
 

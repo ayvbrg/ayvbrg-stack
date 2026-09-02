@@ -1,19 +1,9 @@
-<!--
-Placeholders:
-  {{RULES}}          Absolute path of RULES.md
-  {{SCRATCH}}        Absolute path of an empty directory the orchestrator
-                     created with mktemp -d outside every worktree
-  {{REPO}}           Repository name
-  {{WORKTREE_PATH}}  Absolute path to the read-only session worktree
-  {{BASE}}           Full origin/main SHA the branch was reviewed against
-  {{CANDIDATE}}      Full session HEAD SHA
-  {{DIFF_PATH}}      Absolute path of the patch for {{BASE}}..{{CANDIDATE}}, or
-                     "none" (compute the three-dot diff yourself)
--->
+# Simplification brief
 
-Review the integrated branch in `{{WORKTREE_PATH}}` for over-engineering only.
-Read `{{RULES}}` first. Keep every worktree read-only; the commits section of
-the rules does not apply to you.
+<!-- Additional placeholders: BASE, CANDIDATE, DIFF_PATH. -->
+Scratch: `{{SCRATCH}}`
+
+Review the integrated branch in `{{WORKTREE_PATH}}` and propose simplifications that preserve behavior and scope. Read `{{RULES}}` first.
 
 Your only job: find what to delete. Correctness, security, and performance
 belong to the adversarial reviewers. A single smoke test or assert-based
@@ -26,9 +16,7 @@ Diff under review: `{{DIFF_PATH}}`
 
 ## Review
 
-1. Confirm the worktree is clean and HEAD equals `{{CANDIDATE}}`. Inspect the
-   three-dot diff against `{{BASE}}` (read `{{DIFF_PATH}}` when present).
-2. Hunt only unnecessary complexity. The diff's best outcome is getting shorter.
+1. Hunt only unnecessary complexity. The diff's best outcome is getting shorter.
 
 ## Format
 

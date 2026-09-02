@@ -1,6 +1,7 @@
 ---
 name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use when the user says 'Call the Skill tool with `swarm`', 'swarm this', or asks for parallel coverage, races, gauntlets, or exploration."
+description: "Fan out parallel workers for coverage, races, gauntlets, or exploration."
+disable-model-invocation: true
 ---
 
 # Swarm
@@ -21,7 +22,7 @@ Open a todolist with one entry per phase before launching anything.
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
 3. Set N from the user or derive it from the shape. N is the total worker count, not the harness concurrency limit. For a model race, the caller supplies one direct delegate specification per arm and those specifications set N.
-4. Pick the direct delegate specification. A caller-supplied specification names the CLI skill, model, and parameters. Otherwise Call the Skill tool with `omp-cli` for every worker. Use model `opencode-go/glm-5.3-flash` with effort `high`. Reuse one specification across coverage slices. For a model race, use each caller-supplied specification as one arm.
+4. Use caller-supplied delegate specifications when present. Otherwise use the Cheap explorer role in `../ayvbrg-mode/references/delegates.md` for every worker. Reuse one specification across coverage slices. For a model race, use each caller-supplied specification as one arm.
 5. Give each worker its own writable output when it writes. Use a worktree, branch, or `/tmp/swarm-<slug>/worker-<n>/`.
 
 ## Phase B: Fan out

@@ -1,32 +1,32 @@
 ---
 name: principle-prove-it-works
-description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+description: "Apply before declaring work done, or when sequencing multi-step delivery."
+disable-model-invocation: true
 ---
 
 # Prove It Works
 
-Verify every task output by checking the real thing directly. Do not infer from proxies, self-reports, or "it compiles."
+Check the real artifact. A build, cached output, delegate summary, or indirect signal is not proof of behavior.
 
-**Why:** Unverified work has unknown correctness. Indirect verification (file mtimes, output freshness, agent self-reports, cached screenshots) feels cheaper than direct observation. Acting on a wrong inference costs far more than checking the source.
+## Direct proof
 
-**Pattern:** After completing any task, ask: "how do I prove this actually works?"
+Run the changed path from input to output. Read the actual value. For integrations, exercise the full communication path. For delegated work, inspect the diff and runtime result.
 
-Check the real thing, not a proxy:
-- Check process liveness directly, not indirectly through derived state
-- Read the actual value, not a cached or derived representation
-- When verification fails, suspect the observation method before suspecting the system
+## Verifiable units
 
-Code and features:
-1. Build it (necessary but not sufficient)
-2. Run it and exercise the actual feature path
-3. Check the full chain: does data flow from input to output?
-4. For integrations, test the full communication path end-to-end
+Break multi-step work into the smallest units that end in a check:
 
-Delegation: trust artifacts, not self-reports.
-When verifying delegated work, inspect the actual output artifact (git diff, file contents, runtime behavior), not the delegate's summary. Agents report what they intended, not always what happened.
+1. Start from a known-good state.
+2. Make one change.
+3. Run its real check.
+4. Advance only when green.
 
-## Script the check when you can
+Order commits and pull requests so the sequence proves the change. Useful shapes include a failing reproduction before its fix, a captured baseline before treatment, or subtraction before a reshape.
 
-The strongest proof is a deterministic script that re-runs the same comparison, not a one-time eyeball. Write the script, run it, and keep its output as an artifact a reviewer can re-run instead of trusting your word. A script comparing the old and new compiled output catches what a glance misses.
+## Build the lever
 
-Keep the artifact visible for the human. For large or complex work where the trail must remain auditable, Call the Skill tool with `show-me-your-work` and commit the trail. Most work only needs the artifact visible.
+For non-trivial edits, migrations, analyses, or checks, build a deterministic tool that does or proves the work. Use a codemod, script, generator, query, or shared delegate brief. Prove it on one unit, make it safe to rerun, then use it for the rest.
+
+A deterministic tool beats hand repetition and agent fan-out. Commit it when the work or proof must outlive the session. Keep it as small as the task allows.
+
+When direct verification fails, inspect the observation method before changing the system.

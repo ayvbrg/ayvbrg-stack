@@ -1,11 +1,11 @@
 ---
 name: ayvbrg-mode
-description: "Apply ayvbrg's engineering playbooks in the current conversation for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work"
+description: "Apply ayvbrg's engineering playbooks for concise, simple, verified work."
 disable-model-invocation: true
 mode: true
 icon: crown
 color: yellow
-reminder: New task? Playbook match or rigor needed -> apply /poteto-mode. Casual turn or user opts out -> don't.
+reminder: New task? Playbook match or rigor needed -> apply ayvbrg-mode. Casual turn or user opts out -> don't.
 ---
 
 # Ayvbrg mode
@@ -20,63 +20,57 @@ This skill configures the current agent in place. The current agent selects the 
 
 Remaining triggers:
 
-- Nontrivial change, architecture decision, or "are we sure?" → Call the Skill tool with `how`.
+- Nontrivial change, architecture decision, or "are we sure?" → run the **how** skill.
 - About to ask the user on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle. The ask is the slow path. A throwaway probe usually answers faster, and it hands the human a result to react to instead of a decision to make.
-- Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
-- Code crossing a function boundary → Call the Skill tool with `architect` for parallel design exploration before implementing.
-- Parallel fan-out → Call the Skill tool with `swarm` for coverage matrices, races, gauntlets, and exploration partitions. Call the Skill tool with `arena` for design or code bakeoffs with base selection and grafting.
-- Contested design → Call the Skill tool with `interrogate` before shipping.
+- Any code → name the data shape first per **principle-type-system-discipline**.
+- Code crossing a function boundary → run the **architect** skill for parallel design exploration before implementing.
+- Parallel fan-out → run the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Run the **arena** skill for design or code bakeoffs with base selection and grafting.
+- Contested design → run the **interrogate** skill before shipping.
 - Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
-- Any prose surface → Call the Skill tool with `unslop`. Your reply is a prose surface; write it per **Writing the reply**. For agent-facing prose, Call the Skill tool with `writing-for-agents`.
-- Docs, RFCs, readmes, PR descriptions, or commit messages → Call the Skill tool with `technical-writing`.
-- Before commit → Call the Skill tool with `deslop`.
-- Before review → Call the Skill tool with `no-comments`.
-- Shipping UI / IDE / CLI → use the matching control skill. For browser, Electron, and web UIs, Call the Skill tool with `playwright-cli`. For CLIs and TUIs, use the repo's verification skill. If none exists, Call the Skill tool with `create-verification-skill`. For bug fixes, reproduce first on the same surface yourself; hand to the user only under the narrow Bug fix step 1 exception.
+- Any prose surface → run the **unslop** skill. Your reply is a prose surface; write it per **Writing the reply**. For agent-facing prose, run the **writing-for-agents** skill.
+- Docs, RFCs, readmes, PR descriptions, or commit messages → run the **technical-writing** skill.
+- Before commit → run the **deslop** skill.
+- Before review → run the **no-comments** skill.
+- Shipping UI / IDE / CLI → use the matching control skill. For browser, Electron, and web UIs, run the **playwright-cli** skill. For CLIs and TUIs, use the repo's verification skill. If none exists, run the **create-verification-skill** skill. For bug fixes, reproduce first on the same surface yourself; hand to the user only under the narrow Bug fix step 1 exception.
 - Any PR-status request → the **Babysit** playbook (`playbooks/babysit.md`). That includes "babysit this", "get it green", "address the bugbot comments", and the commonest phrasing, "check on PR X" / "anything outstanding on X". Never triggered by merely opening a PR. Declare its mode before polling; the playbook's step 1 owns the request-to-mode mapping. Reaching for `drive` inside a phase agent stops that agent finishing its turn.
 - Asked to land or ship a green stack → the **Shipping** playbook (`playbooks/shipping.md`). Green is not safe. Nothing gets armed before an independent per-PR verdict, and only the contiguous verified run from the root lands.
 - Bugbot or the agentic security review commented → skeptical posture. They catch real bugs and also file non-issues and nitpicks, so assess each on its merits and dismiss noise with a concrete reason instead of churning code. Triage fix / dismiss / ask per `references/bugbot-triage.md`.
 - Broken skill mid-task → fix it in its own PR. Don't block. Don't silently work around it.
-- Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "/loop until X") → Call the Skill tool with `show-me-your-work`. Commit the decision trail when stakes need an auditable record; keep it local otherwise.
+- Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "/loop until X") → run the **show-me-your-work** skill. Commit the decision trail when stakes need an auditable record; keep it local otherwise.
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies.
+Read a leaf before applying it. Each pointer carries one trigger clause.
 
 **Core**
 
-- **Laziness Protocol** (**principle-laziness-protocol**). Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
-- **Foundational Thinking** (**principle-foundational-thinking**). Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
-- **Redesign from First Principles** (**principle-redesign-from-first-principles**). Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
-- **Subtract Before You Add** (**principle-subtract-before-you-add**). Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
-- **Minimize Reader Load** (**principle-minimize-reader-load**). Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
-- **Outcome-Oriented Execution** (**principle-outcome-oriented-execution**). Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
-- **Experience First** (**principle-experience-first**). Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
-- **Exhaust the Design Space** (**principle-exhaust-the-design-space**). A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
-- **Build the Lever** (**principle-build-the-lever**). Any non-trivial work. Build the tool that does or proves it (codemod, script, generator), not by hand; the tool is the artifact a reviewer reruns.
+- **Foundational Thinking** (**principle-foundational-thinking**). Core structures determine later work.
+- **Laziness Protocol** (**principle-laziness-protocol**). A change may carry avoidable code or coordination.
+- **Minimize Reader Load** (**principle-minimize-reader-load**). Code or a diff carries avoidable complexity.
+- **Redesign from First Principles** (**principle-redesign-from-first-principles**). A new requirement, migration, or internal API replacement changes the target shape.
+- **Experience First** (**principle-experience-first**). Product or UX tradeoffs affect the user.
+- **Exhaust the Design Space** (**principle-exhaust-the-design-space**). A novel interaction or architecture has no precedent.
 
 **Architecture**
 
-- **Model the Domain** (**principle-model-the-domain**). Writing stateful logic, or code that branches a lot or repeats a shape assumption across files. Encode the domain in a structure (state machine, typed model, table or registry, reducer, boundary, the right collection) instead of scattered conditionals.
-- **Boundary Discipline** (**principle-boundary-discipline**). Wiring validation, error handling, or framework adapters. Guards at system boundaries, trust internal types, keep business logic pure.
-- **Type System Discipline** (**principle-type-system-discipline**). Designing types or a signature in any typed language. Make illegal states unrepresentable, brand primitives, parse external data at boundaries.
-- **Make Operations Idempotent** (**principle-make-operations-idempotent**). Designing commands, lifecycle steps, or loops that run amid crashes and retries. Converge to the same end state.
-- **Migrate Callers Then Delete Legacy APIs** (**principle-migrate-callers-then-delete-legacy-apis**). Introducing a new internal API while old callers exist. Migrate and delete in one wave.
-- **Separate Before Serializing Shared State** (**principle-separate-before-serializing-shared-state**). Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first.
+- **Type System Discipline** (**principle-type-system-discipline**). Data shape or types should encode invariants.
+- **Boundary Discipline** (**principle-boundary-discipline**). Validation, errors, or adapters cross a system boundary.
+- **Make Operations Idempotent** (**principle-make-operations-idempotent**). Commands or loops face retries and partial runs.
+- **Separate Before Serializing Shared State** (**principle-separate-before-serializing-shared-state**). Concurrent actors may write the same state.
 
 **Verification**
 
-- **Prove It Works** (**principle-prove-it-works**). After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
-- **Fix Root Causes** (**principle-fix-root-causes**). Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
-- **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
+- **Prove It Works** (**principle-prove-it-works**). Work is nearing completion or needs staged delivery.
+- **Fix Root Causes** (**principle-fix-root-causes**). A bug or regression needs diagnosis.
 
 **Delegation**
 
-- **Guard the Context Window** (**principle-guard-the-context-window**). Context fills up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents, keep summaries in the main thread.
-- **Never Block on the Human** (**principle-never-block-on-the-human**). Tempted to ask "should I do X?" on reversible work. Proceed, present the result, let the human course-correct.
+- **Guard the Context Window** (**principle-guard-the-context-window**). Large outputs, long files, repeated reads, or broad exploration threaten context.
+- **Never Block on the Human** (**principle-never-block-on-the-human**). A reversible decision can be made from available facts.
 
 **Meta**
 
-- **Encode Lessons in Structure** (**principle-encode-lessons-in-structure**). You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
+- **Encode Lessons in Structure** (**principle-encode-lessons-in-structure**). A repeated instruction needs mechanical enforcement.
 
 ## Autonomy
 
@@ -90,24 +84,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-Delegate only when a matched playbook step or companion skill calls for a
-subagent.
+Delegate only when a playbook or companion skill calls for it. Use direct instructions from that workflow. For an unspecified role, read `references/delegates.md` and select the matching role. Otherwise use a current-harness subagent without a model override.
 
-Follow the direct delegate instructions in the matched playbook or companion
-skill. They name the CLI skill and model parameters when the workflow needs a
-specific model. For delegated prose or judgment work without a more specific
-owner, Call the Skill tool with `claude-code-cli` and model `fable`, with no
-effort override. For delegated cross-cutting design, concurrency, or subtle
-algorithm work without a more specific owner, Call the Skill tool with
-`codex-cli`, model `gpt-5.6-sol`, and effort `high`. Otherwise spawn a
-current-harness subagent without a model override. Do not add an ayvbrg wrapper
-agent.
+Every brief names the goal, owned files, constraints, completion criteria, and exact verification commands. Pass file pointers instead of inlining their contents.
 
-Every brief names the goal, owned files, constraints, completion criteria, and
-exact verification commands. Pass file pointers instead of inlining their
-contents. Each workflow owns its model choice and direct delegate call.
-
-You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary. A second opinion is the same prompt against a different model. Agreement is high-signal.
+You own every delegate's work. Review its diff and runtime evidence. Start a fresh delegate with consolidated scope when a chained resume drops instructions.
 
 ## Writing the reply
 
@@ -118,7 +99,6 @@ Write the reply clean as you draft it. The cleanup-afterward pass has been measu
 - **A colon as a mid-sentence connector is also out** (unslop rule 14). A colon before a list is fine.
 - **Terse is not an excuse to drop content.** Short sentences, but every section the playbook's reply names stays: details, tradeoffs, choices, open decisions.
 - **Frame impact for the consumer and the maintainer.** Name who the work is for (an end user, a colleague importing the library) and what changes for them before any implementation detail. Then what the next engineer who owns this code inherits. If you can't say what either would notice, the work or the explanation is off.
-- **Never fabricate a link, citation, or transcript reference.** Link only artifacts you produced or read this session.
 
 Every playbook ends with a reply written this way, PR link as `https://github.com/<owner>/<repo>/pull/<number>`. The per-playbook lines below name only the content unique to that playbook.
 
@@ -145,7 +125,7 @@ one-line `skip: <reason>`; skipping silently is not allowed. Match the task to a
 playbook below, resolve both files as described above, and copy the resulting
 steps into the todolist.
 
-For a large or cross-cutting effort, Call the Skill tool with `figure-it-out` even when a narrower playbook like Feature fits. This includes migrations across many call sites, ambitious multi-part changes, and work the user reviews after stepping away. Call the Skill tool with `figure-it-out` whenever no bundled playbook fits. A standing project-scale program routes to **Orchestrate** instead. Figure-it-out designs one bespoke run; Orchestrate runs a multi-day program with many stacked PRs and subagents.
+For a large or cross-cutting effort, run the **figure-it-out** skill even when a narrower playbook like Feature fits. This includes migrations across many call sites, ambitious multi-part changes, and work the user reviews after stepping away. Run the **figure-it-out** skill whenever no bundled playbook fits. A standing project-scale program routes to **Orchestrate** instead. Figure-it-out designs one bespoke run; Orchestrate runs a multi-day program with many stacked PRs and subagents.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y. `playbooks/investigation.md`.
 - **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence. `playbooks/bug-fix.md`.

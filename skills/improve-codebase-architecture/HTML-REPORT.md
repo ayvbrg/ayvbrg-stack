@@ -39,7 +39,7 @@ Repo name, date, and a compact legend: solid box = module, dashed line = seam, r
 
 ## Candidate card
 
-The diagrams carry the weight. Prose is sparse and plain. Call the Skill tool with `codebase-design` and use its glossary terms without ceremony.
+The diagrams carry the weight. Prose is sparse and plain. Run the **codebase-design** skill and use its glossary terms without ceremony.
 
 Each candidate is one `<article>`:
 
@@ -105,7 +105,7 @@ One larger card. Candidate name, one sentence on why, anchor link to its card. T
 
 ## Tone
 
-Use plain, concise English. Call the Skill tool with `codebase-design` and take architectural nouns and verbs from its vocabulary. Concision is not an excuse to drift.
+Use plain, concise English. Run the **codebase-design** skill and take architectural nouns and verbs from its vocabulary. Concision is not an excuse to drift.
 
 **Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
 
@@ -120,4 +120,4 @@ Use plain, concise English. Call the Skill tool with `codebase-design` and take 
 
 **Wins bullets** name the gain in glossary terms: *"locality: bugs concentrate in one module"*, *"leverage: one interface, N call sites"*, *"interface shrinks; implementation absorbs the wrappers"*. Don't write *"easier to maintain"* or *"cleaner code"*, because those terms aren't in the glossary and don't earn their place.
 
-No hedging, no throat-clearing, no "it's worth noting that…". If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it. Call the Skill tool with `codebase-design`. Use its glossary before inventing a new term.
+No hedging, no throat-clearing, no "it's worth noting that…". If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it. Run the **codebase-design** skill; if a term is absent from its glossary, use the closest existing term before inventing one.

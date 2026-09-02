@@ -1,15 +1,7 @@
-<!--
-Placeholders:
-  {{RULES}}             Absolute path of RULES.md
-  {{SCRATCH}}           Absolute path of an empty directory the orchestrator
-                        created with mktemp -d outside every worktree
-  {{REPO}}              Repository name
-  {{SESSION_WORKTREE}}  Absolute path to the session (PR branch) worktree
-  {{SESSION_BRANCH}}    sess/<slug>
-  {{TICKET_BRANCH}}     sess/<slug>-<ticket-id>
-  {{TICKET_REF}}        Issue reference, or the ticket id from the spec
-  {{VERIFY_COMMANDS}}   Commands to run with cwd={{SESSION_WORKTREE}}
--->
+# Merge brief
+
+<!-- Additional placeholders: SESSION_WORKTREE, SESSION_BRANCH, TICKET_BRANCH, TICKET_REF, VERIFY_COMMANDS. -->
+Scratch: `{{SCRATCH}}`
 
 Merge `{{TICKET_BRANCH}}` into `{{SESSION_BRANCH}}` in `{{SESSION_WORKTREE}}`.
 
@@ -32,7 +24,7 @@ Ticket: `{{TICKET_REF}}`
      {{TICKET_BRANCH}}
    ```
 
-3. When the merge conflicts, Call the Skill tool with `resolving-merge-conflicts` and resolve them
+3. When the merge conflicts, run the **resolving-merge-conflicts** skill and resolve them
    in the session worktree. Commit per the rules file.
 4. Run the pinned verification commands with cwd `{{SESSION_WORKTREE}}`:
 

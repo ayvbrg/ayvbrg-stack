@@ -1,6 +1,7 @@
 ---
 name: create-verification-skill
 description: "Create a project-local skill that drives the real app and records proof."
+disable-model-invocation: true
 ---
 
 # Create a verification skill
@@ -40,4 +41,4 @@ Run its own instructions end to end once: launch, doctor, drive ONE mapped featu
 
 ## 5. Offer the maintenance loop
 
-Offer this next step: Call the Skill tool with `maintain-verification-skill` to keep the map honest as the app changes. Suggest a cadence only if they ask.
+Offer this next step: run the **maintain-verification-skill** skill to keep the map honest as the app changes. Suggest a cadence only if they ask.

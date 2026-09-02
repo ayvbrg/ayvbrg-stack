@@ -84,7 +84,7 @@ A UI loop is the weakest kind: slow, flaky, and easy to fake. If Phase 1 left yo
 - **Drive it like a user.** Arrange preconditions freely: fixtures, flags, permissions, a seeded account. Reach the symptom itself only through actions a user could take. Setting internal state, calling a hidden method, writing to storage, or patching the DOM gives you a symptom you manufactured, not the one reported. Inspection stays read-only; a query that changes state is a UI action and must earn that name.
 - **Prove the capture.** Have a second read-only reader answer one question about the screenshot or recording: does it visibly show the state that separates broken from correct? If the answer is no or unsure, capture better evidence or report that you could not reproduce.
 
-Call the Skill tool with `playwright-cli` to drive the browser, record video, or capture a trace.
+Run the **playwright-cli** skill to drive the browser, record video, or capture a trace.
 
 ### Minimise
 

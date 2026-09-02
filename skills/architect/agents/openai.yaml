@@ -3,4 +3,4 @@ interface:
   short_description: "Sketch types, signatures, and module structure before code"
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # A wizard walks a human through a manual procedure, step by step.
-# To generate this file, Call the Skill tool with `wizard`.
+# To generate this file, run the **wizard** skill.
 #
 # Everything above the "STAGES" marker is the wizard library: do not hand-edit
 # it. Author the per-step stages below the marker.

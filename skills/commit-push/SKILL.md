@@ -1,6 +1,6 @@
 ---
 name: commit-push
-description: Commit intended Git changes or publish a branch by pushing and creating or updating its GitHub pull request. Use for commit, push, publish, or open/update PR requests. A commit-only request stays local.
+description: "Commit changes, or publish a branch and its pull request."
 ---
 
 # Commit and push

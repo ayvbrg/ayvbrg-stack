@@ -1,4 +1,4 @@
-### Eval
+# Eval
 
 **You own the experiment design. Plan, blind, run, synthesize.**
 
@@ -19,9 +19,9 @@ Evals test how a change affects agent behavior before promoting it: a new skill 
 1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
 2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
 3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Spawn N parallel candidates.** Call the Skill tool with `arena` and follow Phase B. Use different models. Each works in its own sanitized directory with the same prompt.
+4. **Spawn N parallel candidates.** Run the **arena** skill and follow Phase B. Use different models. Each works in its own sanitized directory with the same prompt.
 5. **Spawn one blinded judge.** Follow `arena` Phase C with a different model family. The judge sees outputs by sanitized label and the rubric, never a model name.
-6. **Verify the chain from transcripts, not self-report.** Read each candidate's local transcript from the store `~/.agents/rules/transcripts.md` names for this harness, scoped to the active workspace. Never sweep every workspace; that crosses workspace boundaries and reads private chats from unrelated projects. Look at which files each candidate actually opened. Citing a principle is not reading its leaf skill, and reading it is not applying it. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
+6. **Verify the chain from transcripts.** Resolve each candidate's transcript through `~/.agents/rules/transcripts.md`, scoped to the active workspace. Grade the files it read and the resulting code shape, not its claims.
 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
 
 **Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.

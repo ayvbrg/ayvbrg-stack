@@ -21,4 +21,4 @@ own AGENTS.md, CLAUDE.md, or `docs/` conflict, the repo wins.**
 - [Transcripts](~/.agents/rules/transcripts.md) — before reading this machine's
   agent chat history
 - [Skill dispatch](~/.agents/rules/skills.md). Read before following an
-  instruction to call a skill, or when the harness has no Skill tool
+  instruction to run another skill, or when native skill invocation is unavailable

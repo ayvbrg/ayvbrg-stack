@@ -1,6 +1,6 @@
 ---
 name: exa-web-search
-description: Exa web research and page retrieval. Use when current information requires web search, when the user asks to search with Exa, or when full content is needed from known URLs.
+description: "Search current web sources and retrieve known pages through Exa."
 disable-model-invocation: true
 ---
 

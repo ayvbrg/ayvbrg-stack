@@ -3,4 +3,4 @@ interface:
   short_description: "Explain architecture, runtime flow, and where code belongs"
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

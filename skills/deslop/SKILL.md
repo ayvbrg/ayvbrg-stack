@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Remove AI-generated code slop from a diff before it is committed or reviewed. Use before a commit, before opening a pull request, or when a diff reads as machine-written.
+description: "Remove machine-written code patterns before commit or review."
 ---
 
 # Remove AI code slop

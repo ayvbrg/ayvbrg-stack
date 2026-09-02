@@ -3,4 +3,4 @@ interface:
   short_description: "Verify against the real artifact, not a proxy or a self-report"
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

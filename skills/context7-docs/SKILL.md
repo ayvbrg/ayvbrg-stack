@@ -1,6 +1,6 @@
 ---
 name: context7-docs
-description: Context7 library documentation and code examples. Use when implementation depends on current package, framework, SDK, or API docs, or when the user asks to consult Context7.
+description: "Retrieve current library, framework, SDK, or API documentation from Context7."
 disable-model-invocation: true
 ---
 
