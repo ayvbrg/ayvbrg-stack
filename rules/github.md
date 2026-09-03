@@ -53,14 +53,14 @@ End every agent-authored comment or reply with:
 
 ```markdown
 > [!NOTE]
-> Posted by `<model-id>` via `<harness>` on behalf of @<github-user>.
+> Posted by `<model-id>` via `<harness>`
 ```
 
 End every review body or inline finding with:
 
 ```markdown
 > [!NOTE]
-> Reviewed by `<model-id>` via `<harness>` on behalf of @<github-user> for commit `<full-sha>`.
+> Reviewed by `<model-id>` via `<harness>`
 ```
 
 Pull request description attribution lives in

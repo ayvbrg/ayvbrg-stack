@@ -39,10 +39,8 @@ Every Slack message ends with the attribution line, so the reader knows an agent
 ```markdown
 <actual text>
 
---- _<model-slug> replying on behalf of ayushman_
+--- _posted by <model-slug>_
 ```
-
-The identity is always `ayushman`, whatever GitHub login is authenticated.
 
 ## Issue and review comments
 
