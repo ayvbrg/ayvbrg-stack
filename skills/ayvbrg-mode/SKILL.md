@@ -76,7 +76,7 @@ Read a leaf before applying it. Each pointer carries one trigger clause.
 
 **Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
 
-**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
+**Always pause** for irreversible writes: force-push to shared branches, deploys or actions that trigger them, including merge-title release markers, data deletion, customer messages.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
 
@@ -140,7 +140,7 @@ For a large or cross-cutting effort, run the **figure-it-out** skill even when a
 - **Authoring or modifying a skill.** Writing or editing a SKILL.md. `playbooks/authoring-a-skill.md`.
 - **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it. `playbooks/eval.md`.
 - **Babysit.** Driving a PR or a stack to merge-ready: conflicts, review threads, CI. `playbooks/babysit.md`.
-- **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run with Graphite merge-when-ready. `playbooks/shipping.md`.
+- **Shipping.** The half after Babysit. Independently verify green PRs, order them by dependency, then land them through each repository's merge path. `playbooks/shipping.md`.
 - **Work until done.** A spec and ticket graph to implement across one or more repositories, ending with one reviewed PR per repository. This is the specific route for "ralph", "run until done", or "going to bed" when tickets already define the work. `playbooks/work-until-done.md`.
 - **Autonomous run.** One long task with no approved ticket graph, driven to a checkable predicate without stopping. This route also covers "/loop until X" when `/loop` is a harness command. `playbooks/autonomous-run.md`.
 - **Orchestrate.** A standing project handed to one coordinator chat: multi-day, many stacked PRs, dozens to hundreds of subagents, minimal human turns ("run this whole project", "own this migration until it lands"). Distinct from Autonomous run, which drives one task to a predicate; work one agent could finish inside the session's budget routes there, not here, however program-shaped the phrasing sounds. `playbooks/orchestrate.md`.
