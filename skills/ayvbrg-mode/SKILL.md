@@ -84,7 +84,7 @@ Read a leaf before applying it. Each pointer carries one trigger clause.
 
 ## Subagents
 
-Delegate only when a playbook or companion skill calls for it. Use direct instructions from that workflow. For an unspecified role, read `references/delegates.md` and select the matching role. Otherwise use a current-harness subagent without a model override.
+Delegate only when a playbook or companion skill calls for it. Use direct instructions from that workflow. For an unspecified role, read `references/delegates.md`, select the matching role, and dispatch it through the **delegate** skill. Otherwise use a current-harness subagent without a model override.
 
 Every brief names the goal, owned files, constraints, completion criteria, and exact verification commands. Pass file pointers instead of inlining their contents.
 

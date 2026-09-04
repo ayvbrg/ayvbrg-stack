@@ -1,11 +1,6 @@
----
-name: claude-code-cli
-description: "Delegate one bounded coding task to Claude Code."
----
+# Claude Code CLI runner
 
-# Claude Code CLI
-
-Delegate through [Claude Code](https://code.claude.com/docs/en/cli-reference). The brief follows the Subagents section of `~/.agents/skills/ayvbrg-mode/SKILL.md`: goal, files, constraints, what done looks like, and the exact verification commands. Claude Code loads that file itself through `~/.claude/CLAUDE.md`.
+Run through [Claude Code](https://code.claude.com/docs/en/cli-reference). Claude Code loads the shared instructions itself through `~/.claude/CLAUDE.md`.
 
 ## Prerequisites
 
@@ -14,7 +9,7 @@ Delegate through [Claude Code](https://code.claude.com/docs/en/cli-reference). T
 
 ## Run
 
-Write the brief to a file, then run in print mode with streamed JSON so progress and the final reply share one log:
+Run in print mode with streamed JSON so progress and the final reply share one log:
 
 ```bash
 RUN_DIR=$(mktemp -d "${TMPDIR:-/tmp}/claude-delegate.XXXXXX")
@@ -31,11 +26,7 @@ DELEGATE_MODEL="<model>"
 jq -rs '[.[] | select(.type == "result")] | last | .result' "$RUN_DIR/stream.log" > "$RUN_DIR/result.md"
 ```
 
-Set `DELEGATE_MODEL` to the model supplied by the caller. Leave `--effort` unset unless the caller supplies one. Add `--max-budget-usd <amount>` only when the caller supplies a spend limit. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
-
-## Accept
-
-Read `result.md`, inspect the diff, and run the brief's verification commands yourself. Delegation authorizes edits inside the named checkout; commits, pushes, and other external writes need the user's request.
+Set `DELEGATE_MODEL` to the model supplied by the caller. Leave `--effort` unset unless the caller supplies one. Add `--max-budget-usd <amount>` only when the caller supplies a spend limit. Read `result.md` for the final reply.
 
 ## Boundaries
 

@@ -28,7 +28,7 @@ Update mode changes the rest of the flow:
 
 Locate the active workspace's transcripts before fanning out. Resolve this harness's transcript store from `~/.agents/rules/transcripts.md` and scope it to the active workspace. Never sweep every workspace. That crosses workspace boundaries and reads private chats from unrelated projects.
 
-Survey recent agent conversations within that scope for recurring patterns. Use the Cheap explorer role in `../ayvbrg-mode/references/delegates.md` once per history slice and start every miner together. Each miner reads the workspace-scoped transcripts and returns a short structured list with evidence pointers. Default signals worth hunting:
+Survey recent agent conversations within that scope for recurring patterns. Use the Fast miner role in `../ayvbrg-mode/references/delegates.md` once per history slice and start every miner together. Each miner reads the workspace-scoped transcripts and returns a short structured list with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)

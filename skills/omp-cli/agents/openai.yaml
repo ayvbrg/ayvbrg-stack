@@ -1,7 +1,0 @@
-interface:
-  display_name: "OMP CLI"
-  short_description: "Delegate one bounded coding task to OMP."
-  default_prompt: "Use $omp-cli to delegate this coding task to OMP."
-
-policy:
-  allow_implicit_invocation: true

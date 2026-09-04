@@ -1,7 +1,0 @@
-interface:
-  display_name: "Codex CLI"
-  short_description: "Delegate one bounded coding task to Codex CLI."
-  default_prompt: "Use $codex-cli to delegate this coding task to the Codex CLI."
-
-policy:
-  allow_implicit_invocation: true

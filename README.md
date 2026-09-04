@@ -216,10 +216,7 @@ needs them. Use the table when you want one skill directly.
 | [`access-production-data`](skills/access-production-data/SKILL.md) | Query production data and telemetry under the repo's access rules. |
 | [`genmedia`](skills/genmedia/SKILL.md) | Operate fal.ai image, video, and audio endpoints. |
 | [`gemini-api-dev`](skills/gemini-api-dev/SKILL.md) | Build against Gemini API hosted models and current SDKs. |
-| [`claude-code-cli`](skills/claude-code-cli/SKILL.md) | Delegate one bounded coding task to Claude Code. |
-| [`codex-cli`](skills/codex-cli/SKILL.md) | Delegate one bounded coding task to Codex CLI. |
-| [`omp-cli`](skills/omp-cli/SKILL.md) | Delegate one bounded coding task to OMP. |
-| [`cursor-sdk`](skills/cursor-sdk/SKILL.md) | Delegate one bounded coding task to a local Cursor SDK agent. |
+| [`delegate`](skills/delegate/SKILL.md) | Hand one bounded coding task to a named model. Native subagent when the harness serves the model, its CLI otherwise. |
 
 </details>
 
@@ -266,21 +263,26 @@ was skipped.
 
 Do not put a model id in a prompt or a skill. Name a role.
 [`skills/ayvbrg-mode/references/delegates.md`](skills/ayvbrg-mode/references/delegates.md)
-is the only source for CLI, model, and default parameters. Skills and playbooks
-say `Use the Heavy reasoning role in ../ayvbrg-mode/references/delegates.md`.
-The registry maps that role to a runner.
+is the only source for model, default parameters, and CLI runner. Skills and
+playbooks say `Use the Heavy reasoning role in
+../ayvbrg-mode/references/delegates.md`. Every role dispatches through the
+[`delegate`](skills/delegate/SKILL.md) skill. It spawns a subagent in the
+current harness when that harness serves the model. Codex serves `gpt-5.6-sol`
+and the codex-router models. Claude Code serves `claude-fable-5-1` and `opus`. A model the
+harness cannot serve runs through its CLI runner.
 
-If you name a model, it replaces that row's default for the run. If a CLI is
+If you name a model, it replaces that row's default for the run. If a runner is
 missing, the remaining rows run. One completed row is allowed. State that the
 result has no cross-model corroboration.
 
-| Role | Skill | Model | Parameters | Use |
+| Role | Model | Parameters | CLI runner | Use |
 | --- | --- | --- | --- | --- |
-| Heavy reasoning | `codex-cli` | `gpt-5.6-sol` | effort `high` | Implementation, synthesis, and difficult judgment. |
-| Cheap explorer | `omp-cli` | `opencode-go/glm-5.3-flash` | effort `high` | Source research, broad searches, and parallel coverage. |
-| Prose and judgment | `claude-code-cli` | `fable` | no effort override | Review and writing. |
-| Diversity panel | `codex-cli`, `cursor-sdk`, `claude-code-cli` | `gpt-5.6-sol`, `grok-4.6`, `fable` | see `delegates.md` | Competing implementations or judges. Start every available row together. |
-| Reviewers | `codex-cli`, `claude-code-cli` | `gpt-5.6-sol`, `opus` | see `delegates.md` | Code review fan-out for `interrogate` and work-until-done. Same prompt on every row. |
+| Heavy reasoning | `gpt-5.6-sol` | effort `high` | Codex | Implementation, synthesis, and difficult judgment. |
+| Cheap explorer | `opencode-go/glm-5.3-flash` | effort `high` | Codex | Source research, broad searches, and parallel coverage. |
+| Fast miner | `opencode-go-responses/muse-spark-1.3-contributor` | effort `high` | Codex | Transcript mining, log sweeps, and one-pass summaries of many files. |
+| Prose and judgment | `claude-fable-5-1` | no effort override | Claude Code | Review and writing. |
+| Diversity panel | `gpt-5.6-sol`, `grok-4.6`, `claude-fable-5-1` | see `delegates.md` | Codex, Cursor SDK, Claude Code | Competing implementations or judges. Start every available row together. |
+| Reviewers | `gpt-5.6-sol`, `opus` | see `delegates.md` | Codex, Claude Code | Code review fan-out for `interrogate` and work-until-done. Same prompt on every row. |
 
 Every brief names the goal, owned files, constraints, completion criteria, and
 exact verification commands. Pass file paths. Do not paste file contents into

@@ -23,7 +23,7 @@ The task, grounding, and rubric are fixed before dispatch. Candidates see the ta
 
 Start every candidate together. Each writes the artifact and a short rationale naming alternatives considered and rejected.
 
-Apply the delegate registry's CLI degradation rule. A candidate that fails after starting is a dropout, not a replacement slot. Stop before selection when fewer than the recorded minimum finish.
+Apply the delegate registry's degradation rule. A candidate that fails after starting is a dropout, not a replacement slot. Stop before selection when fewer than the recorded minimum finish.
 
 ## Select
 

@@ -1,11 +1,6 @@
----
-name: cursor-sdk
-description: "Delegate one bounded coding task to a local Cursor SDK agent with caller-supplied model parameters."
----
+# Cursor SDK runner
 
-# Cursor SDK
-
-Delegate through the [Cursor Python SDK](https://cursor.com/docs/sdk/python). The brief follows the Subagents section of `~/.agents/skills/ayvbrg-mode/SKILL.md`: goal, files, constraints, what done looks like, and the exact verification commands. Cursor loads that file itself through `~/.cursor/rules/agents.mdc`.
+Run through the [Cursor Python SDK](https://cursor.com/docs/sdk/python). Cursor loads the shared instructions itself through `~/.cursor/rules/agents.mdc`.
 
 ## Prerequisites
 
@@ -159,7 +154,7 @@ finally:
 raise SystemExit(exit_code)
 ```
 
-Replace the three placeholders with the model, effort, and fast values supplied by the caller. The SDK catalog verifies them before launch. Once launched, a run with no final reply fails without a second dispatch. `SandboxOptions(enabled=False)` runs the agent with host-level authority, matching the other delegate skills.
+Replace the three placeholders with the model, effort, and fast values supplied by the caller. The SDK catalog verifies them before launch. Once launched, a run with no final reply fails without a second dispatch. `SandboxOptions(enabled=False)` runs the agent with host-level authority, matching the other runners.
 
 ## Run
 
@@ -177,11 +172,7 @@ zsh -lic 'exec "$@"' cursor-sdk \
 
 The login shell loads `CURSOR_API_KEY` from the user's configured environment. Passing the command as positional arguments avoids interpolating task paths or secrets into shell source.
 
-Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused. Typed status, task, and tool-call events stay readable in `$RUN_DIR/stream.log`.
-
-## Accept
-
-Read `result.md`, inspect the diff, and run the brief's verification commands yourself. Delegation authorizes edits inside the named checkout; commits, pushes, and other external writes need the user's request.
+Typed status, task, and tool-call events stay readable in `$RUN_DIR/stream.log`. Read `result.md` for the final reply.
 
 ## Boundaries
 

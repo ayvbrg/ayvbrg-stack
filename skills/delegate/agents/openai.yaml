@@ -1,0 +1,7 @@
+interface:
+  display_name: "Delegate"
+  short_description: "Delegate one bounded coding task to a named model through a subagent or its CLI."
+  default_prompt: "Use $delegate to hand this coding task to the named model."
+
+policy:
+  allow_implicit_invocation: true

@@ -48,7 +48,7 @@ Use role specifications from `../references/delegates.md`:
 
 Put the `ayvbrg-mode` and principles reads at the top of every brief.
 
-When the user names a provider for a delegate, run the named provider CLI skill and pass the substituted prompt as its brief.
+When the user names a model for a delegate, pass that model to the **delegate** skill with the substituted prompt as its brief.
 
 | Role                    | Prompt                                                     | Writes               | Accepted result                                    |
 | ----------------------- | ---------------------------------------------------------- | -------------------- | -------------------------------------------------- |

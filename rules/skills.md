@@ -19,11 +19,11 @@ A named skill is a required workflow. The harness only chooses how it starts.
    requires. Execute its steps with the harness's native tools. Apply this rule
    recursively when that skill names another skill.
 5. Follow the selected skill's direct delegation instructions. It either names
-   a CLI skill and its model parameters or tells you to spawn a current-harness
-   subagent. If a named CLI, SDK, authentication method, or model is unavailable
-   before work starts, spawn a current-harness subagent without a model override
-   and preserve the requested runner count. Once a delegate starts, surface its
-   failure instead of replacing it.
+   a delegate role or model, dispatched through the `delegate` skill, or tells
+   you to spawn a current-harness subagent. If a named CLI, SDK, authentication
+   method, or model is unavailable before work starts, spawn a current-harness
+   subagent without a model override and preserve the requested runner count.
+   Once a delegate starts, surface its failure instead of replacing it.
 6. Finish the named skill's outputs and completion criteria. Missing native
    invocation activates manual dispatch. It never makes the workflow optional.
 

@@ -1,11 +1,6 @@
----
-name: codex-cli
-description: "Delegate one bounded coding task to Codex CLI."
----
+# Codex CLI runner
 
-# Codex CLI
-
-Delegate through [Codex CLI](https://developers.openai.com/codex/cli/reference). The brief follows the Subagents section of `~/.agents/skills/ayvbrg-mode/SKILL.md`: goal, files, constraints, what done looks like, and the exact verification commands. Codex loads that file itself through `~/.codex/AGENTS.md`.
+Run through [Codex CLI](https://developers.openai.com/codex/cli/reference). Codex loads the shared instructions itself through `~/.codex/AGENTS.md`. Its model catalog is the codex-router merged catalog, so router models such as `opencode-go-responses/muse-spark-1.3-contributor` are valid `--model` values.
 
 ## Prerequisites
 
@@ -14,7 +9,7 @@ Delegate through [Codex CLI](https://developers.openai.com/codex/cli/reference).
 
 ## Run
 
-Write the brief to a file, then run. `codex exec` reads it from stdin, streams JSONL progress through `tee` so the run is readable while live, and writes the final reply on exit:
+`codex exec` reads the brief from stdin, streams JSONL progress through `tee` so the run is readable while live, and writes the final reply on exit:
 
 ```bash
 RUN_DIR=$(mktemp -d "${TMPDIR:-/tmp}/codex-delegate.XXXXXX")
@@ -32,11 +27,7 @@ codex exec \
   2> "$RUN_DIR/stderr.log" | tee "$RUN_DIR/stream.log"
 ```
 
-Set `DELEGATE_MODEL` and `DELEGATE_EFFORT` to the values supplied by the caller. Keep the process attached; when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
-
-## Accept
-
-Read `result.md`, inspect the diff, and run the brief's verification commands yourself. Delegation authorizes edits inside the named checkout; commits, pushes, and other external writes need the user's request.
+Set `DELEGATE_MODEL` to the exact catalog slug and `DELEGATE_EFFORT` to a level that slug accepts. The Codex models section of `../SKILL.md` has the lookup. Read `result.md` for the final reply.
 
 ## Boundaries
 
