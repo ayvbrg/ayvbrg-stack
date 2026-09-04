@@ -23,7 +23,8 @@ To inspect the links, run `./link-agent-skills.sh check`. The script refuses to
 replace a path that exists and is not a symlink.
 
 The skill root is a directory symlink, so `git pull` updates skill files in
-place. Rerun the script only when a new target path is added.
+place. `AGENTS.md` is a copy at `~/.local/state/dotfiles/AGENTS.md`, so rerun
+the script after editing it or when a new target path is added.
 
 ## Start a task
 
@@ -34,7 +35,6 @@ place. Rerun the script only when a new target path is added.
 | Client | Invocation |
 | --- | --- |
 | Cursor or Claude Code | `/ayvbrg-mode <request>` |
-| OMP | `/skill:ayvbrg-mode <request>` |
 | Codex | `$ayvbrg-mode <request>` or pick it from `/skills` |
 
 Prompts in this guide use the Cursor form.
