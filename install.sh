@@ -26,13 +26,17 @@ The checkout must already exist. Pull, then run this script. It does not
 install Nix, packages, or the rest of the Mac configuration.
 
 AGENTS.md is copied to $AGENTS_GLOBAL_STATE and every harness links to that
-copy, matching bootstrap.sh and Home Manager. Rerun after editing it.
+copy, matching bootstrap.sh and Home Manager. Codex agent roles are copied
+(not symlinked) because Codex rejects symlinks for those files. Rerun after
+editing AGENTS.md, a custom agent, or the opencode config.
 EOF
 }
 
 agent_skill_copies() {
   cat <<EOF
 $ROOT/config/agents/AGENTS.md|$AGENTS_GLOBAL_STATE
+$ROOT/config/agents/agents/codex/ci-watcher.toml|$HOME/.codex/agents/ci-watcher.toml
+$ROOT/config/agents/agents/codex/comment-sicko.toml|$HOME/.codex/agents/comment-sicko.toml
 EOF
 }
 
@@ -43,6 +47,8 @@ $ROOT/config/agents/rules|$HOME/.agents/rules
 $ROOT/config/agents/skills|$HOME/.agents/skills
 $AGENTS_GLOBAL_STATE|$HOME/.claude/CLAUDE.md
 $ROOT/config/agents/skills|$HOME/.claude/skills
+$ROOT/config/agents/agents/claude/ci-watcher.md|$HOME/.claude/agents/ci-watcher.md
+$ROOT/config/agents/agents/claude/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 $AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.cursor/rules/agents.mdc
 $ROOT/config/agents/rules/python.md|$HOME/.cursor/rules/python.mdc
@@ -51,6 +57,23 @@ $ROOT/config/agents/rules/connectors.md|$HOME/.cursor/rules/connectors.mdc
 $ROOT/config/agents/rules/communication.md|$HOME/.cursor/rules/communication.mdc
 $ROOT/config/agents/rules/github.md|$HOME/.cursor/rules/github.mdc
 $ROOT/config/agents/rules/genmedia.md|$HOME/.cursor/rules/genmedia.mdc
+$ROOT/config/agents/agents/cursor/ci-watcher.md|$HOME/.cursor/agents/ci-watcher.md
+$ROOT/config/agents/agents/cursor/comment-sicko.md|$HOME/.cursor/agents/comment-sicko.md
+$AGENTS_GLOBAL_STATE|$HOME/.config/opencode/AGENTS.md
+$ROOT/config/opencode/agents|$HOME/.config/opencode/agents
+$ROOT/config/opencode/cli.json|$HOME/.config/opencode/cli.json
+$ROOT/config/opencode/opencode.jsonc|$HOME/.config/opencode/opencode.jsonc
+$ROOT/config/opencode/package-lock.json|$HOME/.config/opencode/package-lock.json
+$ROOT/config/opencode/package.json|$HOME/.config/opencode/package.json
+$ROOT/config/opencode/service.json|$HOME/.config/opencode/service.json
+EOF
+}
+
+legacy_agent_paths() {
+  cat <<EOF
+$HOME/.claude/agents/ayvbrg-agent.md
+$HOME/.cursor/agents/ayvbrg-agent.md
+$HOME/.codex/agents/ayvbrg-agent.toml
 EOF
 }
 
@@ -58,6 +81,10 @@ require_checkout() {
   [[ -e "$ROOT/.git" ]] || fail "run this from a git checkout of the dotfiles"
   [[ -d "$ROOT/config/agents/skills" ]] || fail "agent skills are missing at $ROOT/config/agents/skills"
   [[ -f "$ROOT/config/agents/AGENTS.md" ]] || fail "global agent instructions are missing"
+  [[ -d "$ROOT/config/agents/agents/claude" ]] || fail "claude agents are missing at $ROOT/config/agents/agents/claude"
+  [[ -d "$ROOT/config/agents/agents/cursor" ]] || fail "cursor agents are missing at $ROOT/config/agents/agents/cursor"
+  [[ -d "$ROOT/config/agents/agents/codex" ]] || fail "codex agents are missing at $ROOT/config/agents/agents/codex"
+  [[ -d "$ROOT/config/opencode/agents" ]] || fail "opencode agents are missing at $ROOT/config/opencode/agents"
 }
 
 current_link() {
@@ -87,6 +114,14 @@ link_path() {
   ln -s "$source" "$target"
 }
 
+remove_legacy_agents() {
+  local target
+  while IFS= read -r target; do
+    [[ -n "$target" ]] || continue
+    rm -f "$target"
+  done < <(legacy_agent_paths)
+}
+
 apply_links() {
   local source target
   require_checkout
@@ -98,6 +133,7 @@ apply_links() {
   while IFS='|' read -r source target; do
     link_path "$source" "$target"
   done < <(agent_skill_links)
+  remove_legacy_agents
   success "Agent skills are linked from this checkout."
 }
 
@@ -129,6 +165,13 @@ inspect_links() {
     fi
     printf '%b  %s\n' "$status" "$target"
   done < <(agent_skill_links)
+  while IFS= read -r target; do
+    [[ -n "$target" ]] || continue
+    if [[ -e "$target" || -L "$target" ]]; then
+      printf '%b  %s (legacy, should be removed)\n' "${YELLOW}legacy${RESET}" "$target"
+      drift=1
+    fi
+  done < <(legacy_agent_paths)
   ((drift == 0)) || fail "one or more agent skill links differ from this checkout"
   success "Every agent skill link matches this checkout."
 }
