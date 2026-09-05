@@ -1,5 +1,6 @@
 interface:
   display_name: "Handoff"
-  short_description: "Compact a conversation into a handoff"
+  short_description: "Save current context for another agent to continue"
+  default_prompt: "Use $handoff to save the current conversation as a handoff for a fresh agent, tailored to the next session's stated focus."
 policy:
   allow_implicit_invocation: false

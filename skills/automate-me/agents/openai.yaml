@@ -1,6 +1,7 @@
 interface:
   display_name: "Automate Me"
-  short_description: "Capture the user's working style as a personal -mode skill"
+  short_description: "Turn working preferences into a personal mode skill"
+  default_prompt: "Use $automate-me to create or update my personal mode skill from the preferences in this conversation."
 
 policy:
   allow_implicit_invocation: false

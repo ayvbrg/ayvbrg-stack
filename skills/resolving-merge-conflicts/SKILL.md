@@ -1,6 +1,6 @@
 ---
 name: resolving-merge-conflicts
-description: "Use when you need to resolve an in-progress git merge/rebase conflict."
+description: "Use when a Git merge or rebase is in progress and conflicts need resolution through completion of that operation."
 ---
 
 # Resolving merge conflicts

@@ -1,6 +1,6 @@
 ---
 name: wait-what
-description: "Stop. That last message did not land: re-pitch it."
+description: "Use when the user says \"wait, what?\", says the last explanation did not make sense, or asks for the current point to be re-explained with context and simpler technical language."
 disable-model-invocation: true
 ---
 

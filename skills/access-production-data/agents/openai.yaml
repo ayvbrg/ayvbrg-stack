@@ -1,7 +1,7 @@
 interface:
   display_name: "Access Production Data"
-  short_description: "Safely access production data and telemetry"
-  default_prompt: "Use $access-production-data to perform this production data operation safely."
+  short_description: "Query or change production data within a defined scope"
+  default_prompt: "Use $access-production-data for the production data operation described in this task, within its specified target and scope."
 
 policy:
   allow_implicit_invocation: false

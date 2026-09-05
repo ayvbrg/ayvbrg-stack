@@ -1,6 +1,7 @@
 interface:
   display_name: "Deslop"
-  short_description: "Remove AI-generated code slop from a diff"
+  short_description: "Remove AI code patterns introduced by a branch"
+  default_prompt: "Use $deslop to remove AI-written code patterns introduced by this branch while preserving its intended behavior."
 
 policy:
   allow_implicit_invocation: true

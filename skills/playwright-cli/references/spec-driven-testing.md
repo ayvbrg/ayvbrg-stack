@@ -99,8 +99,7 @@ Map out:
 - Persistence: reload, local/session storage, URL fragments.
 - Navigation: which controls change the URL, back/forward behaviour.
 
-**Important**: Do not just open the app url with playwright-cli, always go through the test to capture any custom setup done there.
-**Important**: Stop the background test when done exploring.
+**Important**: Do not just open the app url with playwright-cli, always go through the test to capture any custom setup done there. **Important**: Stop the background test when done exploring.
 
 ### 1.4 Write the spec file
 

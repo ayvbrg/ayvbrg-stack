@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: "Use when creating or editing skills, AGENTS.md, CLAUDE.md, or other instructions and reference documents that agents consume, including descriptions and context pointers that determine when those documents load."
 ---
 
 # Writing for agents

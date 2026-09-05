@@ -1,6 +1,7 @@
 interface:
   display_name: "Fix Root Causes"
-  short_description: "Reproduce, trace the symptom to its cause, and fix it there"
+  short_description: "Repair the cause behind a failure or workaround"
+  default_prompt: "Use $principle-fix-root-causes to trace this failure to its confirmed cause and repair it within the authorized scope."
 
 policy:
   allow_implicit_invocation: false

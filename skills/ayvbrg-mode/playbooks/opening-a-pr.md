@@ -1,12 +1,12 @@
 # Opening a PR
 
-Invoked at the end of every other playbook.
+Invoked when repository changes are complete. Verify, commit, push, and create or update a ready GitHub PR without asking for Git approval. Follow [Repository delivery and authorization](../../../rules/authorization.md) for scope, explicit stopping points, and the user-owned merge boundary.
 
 **Worktree.** Work from a git worktree off main; subagents inherit it. Multiple subagents on the same branch each get their own worktree, or `git fetch && git reset --hard origin/<branch>` between them. Dirty branch with unrelated work: patch out, fresh worktree, apply. Snarled worktree: reset from main, redo minimally.
 
-**Commits.** Commit liberally; rebase into small, ordered commits before opening PRs. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit; new commit when separable.
+**Commits.** Commit liberally; rebase into small, ordered commits before opening PRs. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit; new commit when separable. The [commit workflow](../../commit-push/playbooks/commit.md) owns cleanup and commit-message preparation.
 
-**PRs.** Run the **no-comments** skill before review. Run the **technical-writing** skill for every title, description, and commit body. Then run the **unslop** skill. Apply every technical-writing layer except Diátaxis. GitHub alerts, comment attribution, and review threads stay in [`github.md`](../../../rules/github.md).
+**PRs.** Run [make-pr-easy-to-review](../../make-pr-easy-to-review/SKILL.md) before review, or reuse its completed pass for an unchanged target. It owns cleanup and calls [no-comments](../../no-comments/SKILL.md) when relevant. Run [technical-writing](../../technical-writing/SKILL.md) for every PR title and description. Then run [unslop](../../unslop/SKILL.md). Apply every technical-writing layer except Diátaxis. GitHub alerts, comment attribution, and review threads stay in [GitHub](../../../rules/github.md).
 
 **Titles.** Inspect the repository instructions, recently merged pull requests, and Git history. Follow the live repository convention. When no convention exists, use Conventional Commits in the form `type(scope): subject`. Use `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf`. Keep the subject short, imperative, and at most 72 characters. Name a real symbol when one carries the change. Do not add a trailing period.
 
@@ -45,10 +45,14 @@ Resolve the authenticated login with `gh api user -q .login`. Use the acting mod
 
 Put the callout directly after the body with one blank line before it.
 
-**Size and stacks.** Prefer five narrow PRs to one large PR. Stack follow-ups with Graphite (`gt`), and keep the ordered stack visible to reviewers. Branch from main only for independent work. Rebase on `main` before substantial stack work.
+**Size and stacks.** Prefer small, focused PRs split at coherent review boundaries. Use GitHub native stacks for dependent changes. The root branch builds on the intended trunk and its PR targets that trunk. Each child branch builds on its parent's current tip and its PR targets that parent branch. Branch independent work from the intended trunk.
+
+Before substantial stack work, refresh the trunk and inspect the current branch order and parent tips. Rebase the root onto the trunk when needed, then rebase affected children onto their updated parents in dependency order. When a parent changes, update its descendants in the same order, preserving each layer's own commits. Verify the resulting parent tips and PR bases before publication.
+
+Publish the PRs needed to deliver the task, updating existing PRs for the same work. Before using `gh stack submit`, identify every branch and PR it will affect: the command pushes branches, creates PRs, and updates their bases and stack membership. Keep that full affected set within the task scope under [Authorization](../../../rules/authorization.md). Preserve unrelated layers. Check the installed command's `--help` and the [GitHub stack command reference](https://docs.github.com/en/pull-requests/reference/stacked-prs-cli-commands). After publication, verify the PR bases and native stack membership on GitHub, and link the ordered stack for reviewers.
 
 **Readiness.** Open every PR ready, never as a draft, unless the user explicitly requests a draft. Cloud-agent PR tools default to draft, so set `draft: false` on every PR creation call. If a PR still opens as a draft, run the host's ready command, such as `gh pr ready <number>`. Run `gh pr view <number>` before you refer to PR status.
 
 **Babysit.** Opening a PR does not start a babysit. Post the URL and keep building. Finish the phase or stack first. Run a separate babysit pass only when the user asks for one after the whole stack exists. A babysit for each new PR stalls the build and spends checks on commits that later waves restart. Push back when feedback drifts from intent.
 
-A subagent that opens a PR calls `interrogate` and the **no-comments** skill. It returns the URL and does not babysit.
+Before assigning PR publication to a subagent, the parent completes the cleanup pass above and runs [Interrogate](../../interrogate/SKILL.md). Give the publishing leaf the reviewed candidate, cleanup and review results, and the authorized branch and PR targets. It follows the publication requirements above and returns the URL and published head. If publication requires a change to the reviewed candidate, return that change to the parent for verification and review before publishing. The parent owns all further dispatch. The publishing leaf does not babysit.

@@ -1,5 +1,6 @@
 interface:
   display_name: "To Spec"
-  short_description: "Turn a conversation into a spec"
+  short_description: "Turn established decisions into a tracker-backed spec"
+  default_prompt: "Use $to-spec to turn our established discussion into a specification on the project's configured issue tracker."
 policy:
   allow_implicit_invocation: true

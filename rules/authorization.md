@@ -1,0 +1,29 @@
+---
+description: Default repository delivery through GitHub pull requests, task scope, and authorization for external services, deployments, and destructive actions.
+alwaysApply: true
+---
+
+# Authorization
+
+Authorization applies within the user's requested task scope. Preserve unrelated work. Existing authorization remains valid for the same target, action, and scope. Ask again when the target, action, or consequences exceed that scope. Instructions to keep working do not expand authorization.
+
+## Local work and Git
+
+- Complete repository changes by verifying, committing, pushing, and creating or updating a ready GitHub pull request. Use [Opening a PR](../skills/ayvbrg-mode/playbooks/opening-a-pr.md) and return the published URL and verified head. Update an existing PR for the work instead of creating a duplicate. No separate Git approval is needed.
+- Manage the task-owned branches and PRs directly, including rebases, PR base updates, and stack maintenance. Use `--force-with-lease` for necessary history rewrites and inspect remote changes after a failed lease before retrying. Preserve unrelated branches and work.
+- Leave PRs open for the user to review and merge. Merge or enable auto-merge only when the user requests it for the target PRs.
+- A request to address pull request feedback includes replies to comments and resolution of handled threads. Status-only requests remain read-only.
+
+Honor explicit limits such as commit-only, push-only, local-only, draft, or prepare-for-review. Read-only tasks end with their requested answer. An implementation delegate may return verified work to a parent that owns publication; the parent completes delivery once the assigned work is integrated. If a Git operation triggers a deployment, obtain authorization for that deployment first.
+
+## External services
+
+Slack and Notion access requires the user to name the service in the task. Access stays within the task scope. Naming a service permits relevant access. Writes require an explicit request.
+
+If an unsearched connector materially limits the answer, explain what was not searched and what access would resolve.
+
+Carry out an explicit request to send a message or update external content directly, without a second confirmation.
+
+## Deployments and destructive actions
+
+Each deployment or destructive action requires explicit user authorization for its target and action. Permission for one target or action does not cover another. This requirement also applies when another operation triggers the deployment or destructive action.

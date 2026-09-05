@@ -1,4 +1,4 @@
 interface:
   display_name: "Context7 Docs"
-  short_description: "Query current library docs via Context7"
-  default_prompt: "Use $context7-docs to find current documentation and examples for this library."
+  short_description: "Find current library documentation through Context7"
+  default_prompt: "Use $context7-docs to answer this implementation question from the requested library's current documentation."

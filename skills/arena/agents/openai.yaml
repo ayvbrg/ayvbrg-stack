@@ -1,6 +1,7 @@
 interface:
   display_name: "Arena"
-  short_description: "Race N parallel candidates, then graft the best parts into one"
+  short_description: "Compare candidates and combine compatible ideas"
+  default_prompt: "Use $arena to compare competing solutions to this task and integrate the strongest compatible ideas into one result."
 
 policy:
   allow_implicit_invocation: false

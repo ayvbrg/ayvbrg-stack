@@ -1,6 +1,7 @@
 interface:
   display_name: "Interrogate"
-  short_description: "Adversarial multi-model review against standards and spec"
+  short_description: "Review code or designs against intent and standards"
+  default_prompt: "Use $interrogate to review this change or design against its intent, spec, and coding standards without editing it."
 
 policy:
   allow_implicit_invocation: false

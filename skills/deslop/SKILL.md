@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: "Remove machine-written code patterns before commit or review."
+description: "Use before committing code changes, when preparing code for review, or when the user asks to remove AI-written code patterns from a branch's diff."
 ---
 
 # Remove AI code slop

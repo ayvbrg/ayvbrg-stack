@@ -1,6 +1,7 @@
 interface:
   display_name: "Initialize Ayvbrg Skills"
-  short_description: "Create a small cross-harness repository map"
+  short_description: "Set up or repair the repository's agent context map"
+  default_prompt: "Use $init-ayvbrg-skills to set up or repair this repository's agent context map while preserving existing instructions."
 
 policy:
   allow_implicit_invocation: true

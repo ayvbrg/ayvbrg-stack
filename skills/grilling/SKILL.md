@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: "Use when the user asks to be grilled, wants an interview to stress-test a plan, decision, or idea, or a planning workflow needs the user to resolve a tree of dependent decisions."
 disable-model-invocation: true
 ---
 

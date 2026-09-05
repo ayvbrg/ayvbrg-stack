@@ -1,37 +1,14 @@
-# Publish
+# Publish a pull request
 
 Publish the intended branch and leave an accurate open pull request.
 
-Read `~/.agents/rules/github.md` before the first GitHub write.
+Follow [Repository delivery](../../../rules/authorization.md#local-work-and-git) for the task scope. Read [GitHub communication](../../../rules/github.md) before drafting the PR. Publish completed repository changes without asking for Git approval. Honor an explicit local-only or preparation-only limit by returning the prepared work and verification at that boundary.
 
-1. Confirm `gh auth status`, the remote repository, target base, and a
-   non-default current branch. Inspect the full branch diff and commit list
-   against the base.
-2. When intended changes remain uncommitted, run the commit playbook first.
-   Require a clean tree apart from preserved out-of-scope changes that cannot
-   enter the publication.
-3. Run the repository gate for the full branch. Record any check that cannot
-   run.
-4. Fetch the target base and inspect any pull request already tied to the
-   branch. Rebase an unpublished branch onto the latest base. Follow the
-   repository's published-branch policy for an existing pull request.
-5. For an existing pull request, verify the checked-out branch's upstream is
-   its writable head repository and push to that upstream. For a new pull
-   request, use `origin` unless the repository instructions name another
-   publication remote. Never guess across a fork. Use `--force-with-lease`
-   only after an intentional rewrite and explicit authorization to force-push.
-   Stop on authentication, permission, protected-branch, or remote rejection.
-6. Build the title and body from the user's intent, governing issues, current
-   diff, dependencies, risks, and verification. Follow
-   [`opening-a-pr.md`](../../ayvbrg-mode/playbooks/opening-a-pr.md). Remove
-   placeholders and stale claims.
-7. Create or update the pull request through a body file created by `mktemp`.
-   Preserve an existing draft state. Create a draft only when the user asked
-   for one.
-8. Re-read the pull request URL, head SHA, title, and body from GitHub. Confirm
-   the published head equals the reviewed local head.
+1. Confirm `gh auth status`, the remote repository, target base, and a non-default current branch. Inspect the full branch diff and commit list against the base.
+2. Inspect any existing PR and preserve the intended base and stack relationships. Prepare the change according to [Opening a PR](../../ayvbrg-mode/playbooks/opening-a-pr.md), including cleanup, commit organization, and repository readiness requirements.
+3. Run [Push](push.md) to commit any remaining intended changes, verify the final head, and publish the branch. Use its returned SHA and verification results for the PR.
+4. Build the title and body from the user's intent, governing issues, current diff, dependencies, risks, and completed verification. Follow the title, description, and attribution guidance in [Opening a PR](../../ayvbrg-mode/playbooks/opening-a-pr.md). Remove placeholders and stale claims.
+5. Create or update the pull request through a body file created by `mktemp`. Mark completed work ready for review unless the user requested a draft. Preserve any user-reserved draft boundary.
+6. Re-read the pull request URL, head SHA, base, title, and body from GitHub. Confirm the published head equals the verified local head and the base matches the intended topology.
 
-Complete when the remote branch matches the reviewed local head and the open
-pull request accurately describes it. Return the pull request URL and full
-head SHA. Do not merge or begin monitoring unless the user separately asked
-for those actions.
+Complete when the remote branch matches the reviewed local head and the open pull request accurately describes it. Return the pull request URL and full head SHA. Return control to the calling workflow for any authorized monitoring or merging.

@@ -1,3 +1,4 @@
 interface:
   display_name: "Research"
-  short_description: "Investigate primary sources; file findings in the shared vault"
+  short_description: "Investigate sources and preserve reusable findings"
+  default_prompt: "Use $research to answer this question from primary sources and save reusable findings under the configured vault's rules."

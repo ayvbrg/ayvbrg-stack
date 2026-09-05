@@ -1,39 +1,37 @@
 ---
 name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+description: "Use when the user or a workflow wants test-first feature development or bug repair, asks for \"red-green-refactor\", or needs integration tests that verify behavior through agreed public interfaces."
 disable-model-invocation: true
 ---
 
-# Test-Driven Development
+# Test-driven development
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+Use the red → green loop to test behavior through public interfaces. Every section applies on every cycle. Consult them before and during the loop.
 
-When exploring the codebase, read `CONTEXT.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+When you explore the codebase, read its `CONTEXT.md` if one exists. Use the project's domain language for test names and interfaces, and follow the ADRs for the affected area.
 
 ## What a good test is
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
+Verify behavior through public interfaces. Tests should survive changes to internal structure when behavior stays the same. A test such as "user can check out with a valid cart" states the capability it verifies.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+See [test examples](tests.md) and [mocking guidelines](mocking.md).
 
 ## Seams: where tests go
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+A **seam** is the public boundary where a test observes behavior. Test at that interface without accessing internals.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+**Test only at agreed seams.** Before writing tests, record the seams under test. Reuse a boundary already approved in the spec, design decisions, or conversation when it covers the current work. Ask the user only when the boundary is unresolved or needs to change. Confirm that choice before writing tests at a new or changed boundary. Choose seams that cover critical paths and complex logic.
 
-Ask: "What's the public interface, and which seams should we test?"
-
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), run the **codebase-design** skill for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+When module depth, seam placement, or the public interface is unresolved, consult [Codebase design](../codebase-design/SKILL.md). It owns the shared vocabulary for modules, interfaces, depth, seams, adapters, leverage, and locality. Use it as a reference, not a separate design session.
 
 ## Anti-patterns
 
-- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
-- **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
-- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
+- **Implementation coupling.** A test mocks internal collaborators, calls private methods, or checks a side channel such as the database instead of the public interface. It breaks after a refactor even though behavior has not changed.
+- **Tautological assertions.** A test derives the expected value the same way as the implementation, such as `expect(add(a, b)).toBe(a + b)`. Other examples include a snapshot derived by repeating the implementation or a constant asserted equal to itself. Derive expected values independently from a known-good literal, a worked example, or the spec.
+- **Horizontal slicing.** Writing all tests before all implementation commits to test structure before the earlier cycles can inform it. Work in **vertical slices**: one test → one implementation → repeat. Use each cycle's result to choose the next test.
 
 ## Rules of the loop
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `interrogate` skill), not the red → green implementation cycle.
+- **Refactoring belongs to review.** Follow [Interrogate](../interrogate/SKILL.md) at the review stage. Keep refactoring outside the red → green implementation cycle.

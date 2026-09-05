@@ -1,10 +1,10 @@
 ---
 name: principle-type-system-discipline
-description: "Apply when data shape or types should encode invariants."
+description: "Use before writing logic that needs a data model, when choosing types to encode invariants, or when scattered booleans, repeated shape assumptions, unsafe casts, or distributed branching expose a missing model."
 disable-model-invocation: true
 ---
 
-# Type System Discipline
+# Type system discipline
 
 Choose a data structure that matches the domain before writing its logic. Scattered booleans, repeated shape assumptions, and branching across files signal a missing model.
 
@@ -16,7 +16,7 @@ Reach for:
 - a queue, cache, index, graph, tree, or normalized collection when access patterns demand it
 - one module that owns a body of domain knowledge and its invariants
 
-Prefer boring local code when a structure would add indirection without deleting branches, duplicated rules, invalid states, or lifecycle risk.
+Prefer straightforward local code when a structure would add indirection without removing branches, duplicated rules, invalid states, or lifecycle risk.
 
 In typed languages, use the compiler to enforce the model:
 

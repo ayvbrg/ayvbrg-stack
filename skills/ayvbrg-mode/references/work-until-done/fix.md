@@ -1,60 +1,35 @@
 # Fix brief
 
-<!-- Additional placeholders: TICKETS, CANDIDATE, FINDINGS, VERIFY_COMMANDS. -->
-Scratch: `{{SCRATCH}}`
+Fill the repository, branch, worktree, task-rules path, candidate, governing tickets, confirmed findings or integration failure, applicable standards, verification commands, and scratch path. Use `none` for optional inputs. Supply accessible tracker references or snapshots with source references and retrieval times. Dispatch with the Implementer role from [Delegate roles](../delegates.md).
 
-Fix the confirmed findings in `{{WORKTREE_PATH}}`.
+Fix the assigned defects in `{{WORKTREE_PATH}}`.
 
-Read `{{RULES}}` first. Change only what the confirmed findings and accepted
-cuts require. Keep the branch local.
+Read `{{RULES}}` first. You own this worktree for the assignment. Keep the branch local. Other agents may work elsewhere; preserve their changes.
 
-Repository: `{{REPO}}`
-Branch: `{{BRANCH}}`
-Candidate under fix: `{{CANDIDATE}}`
-Exploration notes: `{{NOTES}}`
+Repository: `{{REPO}}` Branch: `{{BRANCH}}` Candidate: `{{CANDIDATE}}` Scratch: `{{SCRATCH}}`
 
-Governing tickets:
+Governing tickets and relevant context:
 
 {{TICKETS}}
 
-Standards:
-
-{{STANDARDS}}
-
-Confirmed findings and accepted cuts:
+Confirmed findings, accepted cuts, or integration failure evidence:
 
 {{FINDINGS}}
 
-## Fix
+Applicable standards:
 
-1. Read the tickets from the paths above and the code each finding names. A
-   finding is a claim. Confirm it against the real code path before editing.
-   Mark a claim that dissolves as refuted and give the evidence.
-2. Read every standards file listed above.
-3. Build a reproduction that goes red on the defect before forming a fix when
-   a finding lacks a tight repro, is flaky, or is a performance regression.
-   Check current external package, framework, SDK, or API behavior against its
-   documentation when a finding depends on it. Add a failing regression check
-   at the real behavior seam. If no valid seam exists, record that limitation
-   instead of adding a shallow test.
-4. Make the smallest root-cause fix that stays inside the governing tickets.
-   For an accepted cut, delete or shrink exactly what the cut names. Use the
-   narrowest change and regression check that cover the full confirmed defect
-   family.
-5. Use `DEFER` with a reason when the fix needs behavior outside the governing
-   tickets. This includes a sibling case, an unenforced bound, or an
-   unrequested redesign. Leave that code unchanged.
-6. Commit on `{{BRANCH}}` per the rules file.
-7. Run the pinned verification commands with cwd `{{WORKTREE_PATH}}`:
+{{STANDARDS}}
+
+## Work
+
+1. Confirm the branch and candidate match the assignment. For an in-progress merge or rebase, inspect the supplied failure state before proceeding. Report unexpected changes as a blocker and preserve them.
+2. Check each finding against the affected code and ticket requirements. Refute unsupported claims with evidence. Defer changes outside the assigned scope with a reason.
+3. Fix confirmed defects at their cause. For conflicts, use [resolving-merge-conflicts](../../../resolving-merge-conflicts/SKILL.md). Preserve both sides' required behavior and add a meaningful regression check when the defect warrants one. Report any missing verification seam.
+4. Run the supplied verification commands from the assigned worktree:
 
    {{VERIFY_COMMANDS}}
 
-   Fix failures caused by this pass. Report every remaining failure exactly.
+   Fix failures caused by the assignment and report unrelated failures.
+5. Commit the correction through the task rules. Return the candidate SHA, each finding marked fixed, refuted, or deferred, check results, and any remaining blocker. Leave integration and publication to the parent.
 
-Return the commit SHA and subject, each finding marked fixed, deferred, or
-refuted, regression checks added, and each verification result. End with
-exactly one line:
-
-`CANDIDATE <full-sha>`
-
-Use `NO_CANDIDATE` instead when no commit was produced.
+End with `CANDIDATE <full-sha>` when a correction was committed. Use `NO_CANDIDATE <reason>` when no correction was produced. A candidate is not an acceptance verdict; report failed or incomplete checks even when a commit exists.

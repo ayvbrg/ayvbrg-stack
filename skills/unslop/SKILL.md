@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing. Must always apply.
+description: "Use whenever drafting or editing prose, including replies, documentation, and workflow artifacts, or when the user asks to remove AI writing patterns or make text sound more natural."
 ---
 
 # Unslop

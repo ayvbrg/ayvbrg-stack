@@ -1,6 +1,7 @@
 interface:
   display_name: "Figure It Out"
-  short_description: "Design an auditable playbook when no narrower one fits"
+  short_description: "Design a verifiable workflow for complex work"
+  default_prompt: "Use $figure-it-out to design and execute a verifiable workflow for this effort within the stated scope."
 
 policy:
   allow_implicit_invocation: false

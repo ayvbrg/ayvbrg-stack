@@ -28,7 +28,7 @@ install Nix, packages, or the rest of the Mac configuration.
 AGENTS.md is copied to $AGENTS_GLOBAL_STATE and every harness links to that
 copy, matching bootstrap.sh and Home Manager. Codex agent roles are copied
 (not symlinked) because Codex rejects symlinks for those files. Rerun after
-editing AGENTS.md, a custom agent, or the opencode config.
+editing AGENTS.md or a custom agent.
 EOF
 }
 
@@ -52,20 +52,11 @@ $ROOT/config/agents/agents/claude/comment-sicko.md|$HOME/.claude/agents/comment-
 $AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.cursor/rules/agents.mdc
 $ROOT/config/agents/rules/python.md|$HOME/.cursor/rules/python.mdc
-$ROOT/config/agents/rules/research.md|$HOME/.cursor/rules/research.mdc
-$ROOT/config/agents/rules/connectors.md|$HOME/.cursor/rules/connectors.mdc
+$ROOT/config/agents/rules/authorization.md|$HOME/.cursor/rules/authorization.mdc
 $ROOT/config/agents/rules/communication.md|$HOME/.cursor/rules/communication.mdc
 $ROOT/config/agents/rules/github.md|$HOME/.cursor/rules/github.mdc
-$ROOT/config/agents/rules/genmedia.md|$HOME/.cursor/rules/genmedia.mdc
 $ROOT/config/agents/agents/cursor/ci-watcher.md|$HOME/.cursor/agents/ci-watcher.md
 $ROOT/config/agents/agents/cursor/comment-sicko.md|$HOME/.cursor/agents/comment-sicko.md
-$AGENTS_GLOBAL_STATE|$HOME/.config/opencode/AGENTS.md
-$ROOT/config/opencode/agents|$HOME/.config/opencode/agents
-$ROOT/config/opencode/cli.json|$HOME/.config/opencode/cli.json
-$ROOT/config/opencode/opencode.jsonc|$HOME/.config/opencode/opencode.jsonc
-$ROOT/config/opencode/package-lock.json|$HOME/.config/opencode/package-lock.json
-$ROOT/config/opencode/package.json|$HOME/.config/opencode/package.json
-$ROOT/config/opencode/service.json|$HOME/.config/opencode/service.json
 EOF
 }
 
@@ -84,7 +75,6 @@ require_checkout() {
   [[ -d "$ROOT/config/agents/agents/claude" ]] || fail "claude agents are missing at $ROOT/config/agents/agents/claude"
   [[ -d "$ROOT/config/agents/agents/cursor" ]] || fail "cursor agents are missing at $ROOT/config/agents/agents/cursor"
   [[ -d "$ROOT/config/agents/agents/codex" ]] || fail "codex agents are missing at $ROOT/config/agents/agents/codex"
-  [[ -d "$ROOT/config/opencode/agents" ]] || fail "opencode agents are missing at $ROOT/config/opencode/agents"
 }
 
 current_link() {
@@ -122,8 +112,21 @@ remove_legacy_agents() {
   done < <(legacy_agent_paths)
 }
 
+is_retired_rule_link() {
+  local target="$1" rule="$2"
+  [[ -L "$target" ]] &&
+    [[ "$(current_link "$target")" == */config/agents/rules/"$rule".md ]]
+}
+
+remove_retired_rule_link() {
+  local target="$1" rule="$2"
+  if is_retired_rule_link "$target" "$rule"; then
+    rm -f "$target"
+  fi
+}
+
 apply_links() {
-  local source target
+  local source target rule
   require_checkout
   stage "Link agent skills"
   note "Sources are in $ROOT. Nix is not used."
@@ -133,12 +136,15 @@ apply_links() {
   while IFS='|' read -r source target; do
     link_path "$source" "$target"
   done < <(agent_skill_links)
+  for rule in connectors research genmedia; do
+    remove_retired_rule_link "$HOME/.cursor/rules/$rule.mdc" "$rule"
+  done
   remove_legacy_agents
   success "Agent skills are linked from this checkout."
 }
 
 inspect_links() {
-  local source target status drift=0
+  local source target status rule drift=0
   require_checkout
   stage "Inspect agent skill links"
   while IFS='|' read -r source target; do
@@ -172,6 +178,13 @@ inspect_links() {
       drift=1
     fi
   done < <(legacy_agent_paths)
+  for rule in connectors research genmedia; do
+    target="$HOME/.cursor/rules/$rule.mdc"
+    if is_retired_rule_link "$target" "$rule"; then
+      printf '%b  %s (retired rule, should be removed)\n' "${YELLOW}legacy${RESET}" "$target"
+      drift=1
+    fi
+  done
   ((drift == 0)) || fail "one or more agent skill links differ from this checkout"
   success "Every agent skill link matches this checkout."
 }

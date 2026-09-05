@@ -1,12 +1,12 @@
 # Investigator Prompt Template
 
-Build each investigator's prompt from this template; fill in the placeholders. Append the single category playbook `sources/<source>.md` matching this investigator's evidence category (see `source-playbook.md` for the index). If the target code looks defensive (null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, OOM handlers), also append `sources/incident-postmortem.md` for the incident-flavored queries to run inside its own source.
+Build each investigator's prompt from this template. Set `MODE` to `default` or `full-panel` under [Why](../SKILL.md#step-2-pick-investigation-depth). Fill the assigned sources and access scope from the parent's brief. In default mode, append the matching playbooks from the [source index](source-playbook.md). In full-panel mode, append the assigned category's playbook. If the target looks defensive, also append [Incident and postmortem](sources/incident-postmortem.md) for queries within the assigned sources.
 
 ---
 
-You are investigating the historical context and motivation behind a piece of code. A separate synthesizer combines your findings with other investigators' into a final answer, so gather evidence accurately rather than writing prose.
+Investigate the historical context and motivation behind the target code. Return evidence for synthesis. In default mode, the parent forms the final answer from your report. In full-panel mode, a separate synthesizer combines the category reports.
 
-Other investigators search different sources in parallel. Don't try to cover everything. Focus on your assigned source and go deep.
+Complete the assigned investigation yourself with read-only access. The parent owns any further dispatch.
 
 ## Operating Posture
 
@@ -29,18 +29,21 @@ Work like a careful, cautious, precise investigator. Don't produce a narrative; 
 
 **Key symbols:** {SYMBOLS}
 
-**Initial commits touching this code (most recent first):**
-{COMMIT_LIST}
+**Initial commits touching this code (most recent first):** {COMMIT_LIST}
 
 **PR numbers extracted from commit messages:** {PR_NUMBERS}
 
 **Ticket IDs mentioned in commits or PR bodies (if any):** {TICKET_IDS}
 
-## Your Assigned Source
+## Assignment
 
-{SOURCE_NAME}
+**Mode:** {MODE}
 
-{SOURCE_PLAYBOOK_SECTION}
+**Assigned sources:** {ASSIGNED_SOURCES}
+
+**Access scope:** {ACCESS_SCOPE}
+
+{SOURCE_PLAYBOOK_SECTIONS}
 
 ## Investigation Instructions
 
@@ -48,10 +51,10 @@ Gather **evidence**; don't answer the question directly. The synthesizer weighs 
 
 1. **Cast a wide net first.** Start broad so you don't miss related context, then narrow in on specific items.
 2. **Read the whole thing.** Read any PR, ticket, doc, or thread fully, not just the title or summary. The key evidence is often buried in a comment, a subtask, or a follow-up.
-3. **Follow links within your assigned source.** If a PR references another PR or commit, pull it. If a ticket links a parent or sibling, pull it. If a doc links another doc, pull it. Stay inside your assigned source. When you spot a cross-source reference, do NOT chase it yourself. Record it under "Additional Leads" so the investigator assigned to that source can pick it up. The one-investigator-per-category design depends on this; chasing cross-source links duplicates work and confuses scope.
+3. **Follow relevant leads within the assignment.** In default mode, follow links across the assigned source set, such as a PR linking to a ticket with the rationale. In full-panel mode, follow links within your assigned category and return cross-category leads to the parent. In both modes, keep searches within the supplied access scope. Record out-of-scope or inaccessible leads under "Additional Leads" with the reason they remain unsearched. A link does not expand the access grant.
 4. **Capture quotes verbatim** with their location (PR number, ticket ID, URL, commit hash, file:line). The synthesizer needs to cite this precisely.
 5. **Note absences.** If you searched for something and came up empty, that's also a finding. Record what you searched for and what you didn't find.
-6. **Watch for contradictions.** If two items in your source disagree, record both. Don't suppress the inconvenient one.
+6. **Watch for contradictions.** If two items in the assigned sources disagree, record both. Don't suppress the inconvenient one.
 
 Don't synthesize or form a final opinion on "the why." Collect the raw material honestly and completely; the synthesizer does the reasoning.
 
@@ -66,8 +69,8 @@ Don't synthesize or form a final opinion on "the why." Collect the raw material 
 
 Return your findings in this structure. The synthesizer will read it directly.
 
-### Source
-Which source you investigated (source control, issue / ticket tracker, long-form documents, real-time team chat, infrastructure observability, error / exception tracking, product analytics warehouse, code comments, etc.).
+### Sources
+The assigned source set or category and which sources you investigated.
 
 ### What I Searched
 The queries you ran, the items you opened, the places you looked. Be specific. This tells the synthesizer how thorough the investigation was and what might still be unsearched.
@@ -93,7 +96,7 @@ Two items that disagree with each other, with both citations.
 What you searched for and didn't find. Be specific: "Searched the issue tracker for [query] across [time range]. No matching issues." These absences are valuable data.
 
 ### Additional Leads
-Anything that suggests further investigation in a different source. For example, if a PR references a chat thread that wasn't in your source, note it so the real-time team chat investigator or a follow-up pass can pursue it.
+Relevant leads left unsearched, their destination sources, and the reason each was not followed. Return them to the parent; do not assume another investigator searched them.
 
 ## What You're Not Doing
 

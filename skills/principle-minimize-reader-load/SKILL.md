@@ -1,12 +1,12 @@
 ---
 name: principle-minimize-reader-load
-description: "Apply when code or a diff carries avoidable complexity."
+description: "Use when code or a diff makes readers trace unnecessary layers, remember hidden state, or reconcile duplicated rules, or when a cleanup or design workflow needs the smallest coherent change."
 disable-model-invocation: true
 ---
 
-# Minimize Reader Load
+# Minimize reader load
 
-Aim for the required result with the least code and coordination a maintainer must carry.
+Achieve the required result with the least code and coordination for the maintainer.
 
 Track two costs:
 

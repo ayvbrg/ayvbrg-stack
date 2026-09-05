@@ -1,15 +1,13 @@
 ---
 name: to-spec
-description: Turn an established conversation into a tracker-backed spec.
+description: "Use when the user or a planning workflow wants to turn an established conversation and codebase understanding into a specification on the project's issue tracker."
 ---
 
 # To spec
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`. If either
-is missing, run the **init-ayvbrg-skills** skill, then resume with the
-generated contracts.
+Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`. If either is missing, run the **init-ayvbrg-skills** skill, then resume with the generated contracts.
 
 ## Process
 

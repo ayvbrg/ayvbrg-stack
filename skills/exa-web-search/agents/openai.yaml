@@ -1,4 +1,4 @@
 interface:
   display_name: "Exa Web Search"
-  short_description: "Search and fetch the web through Exa"
-  default_prompt: "Use $exa-web-search to research this topic with current web sources."
+  short_description: "Find and retrieve current web evidence through Exa"
+  default_prompt: "Use $exa-web-search to answer this question with current web evidence and direct source links."

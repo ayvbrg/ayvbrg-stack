@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Teach the user a new skill or concept, within this workspace.
+description: "Use when the user wants to learn a skill or concept over multiple sessions in the current workspace, start a teaching workspace, or continue lessons grounded in their learning mission and records."
 disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---

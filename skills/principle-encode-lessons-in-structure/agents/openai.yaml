@@ -1,6 +1,7 @@
 interface:
   display_name: "Encode Lessons in Structure"
-  short_description: "Turn a repeated instruction into a lint, check, or script"
+  short_description: "Enforce recurring lessons through code or tooling"
+  default_prompt: "Use $principle-encode-lessons-in-structure to find the strongest practical enforcement for this recurring correction."
 
 policy:
   allow_implicit_invocation: false

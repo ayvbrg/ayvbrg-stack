@@ -1,7 +1,7 @@
 interface:
   display_name: "Playwright CLI"
-  short_description: "Automate browsers with Playwright CLI"
-  default_prompt: "Use $playwright-cli to automate and inspect this browser workflow."
+  short_description: "Drive browser workflows and verify Playwright tests"
+  default_prompt: "Use $playwright-cli to drive and inspect the browser workflow described in this task and capture evidence of the result."
 
 policy:
   allow_implicit_invocation: true

@@ -1,6 +1,7 @@
 interface:
   display_name: "Experience First"
-  short_description: "Choose user delight over implementation convenience"
+  short_description: "Weigh design choices from the user's perspective"
+  default_prompt: "Use $principle-experience-first to assess this design choice from the perspectives of its users and maintainers."
 
 policy:
   allow_implicit_invocation: false

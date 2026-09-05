@@ -1,13 +1,31 @@
 # Autonomous run
 
-**You own the exit condition. Define done, then drive to it without stopping.** For "going to bed" / "run until done" / "/loop until X".
+Pursue one objective until its completion condition is verified. Use for an explicit request to work toward a goal or keep working until a stated outcome. Codex's native goal lifecycle owns continuation across turns; this playbook owns the work contract.
 
-1. State the exit condition as a checkable predicate before the first iteration (tests green, repro fixed, all N PRs merged, pixel-diff zero). A vague goal stalls; a predicate lets you stop.
-2. Pick the wake mechanism using the harness's `/loop` command when it has one (a harness built-in, not a skill). An event to watch (CI, a merge, a ref advancing) gets a watcher subagent that wakes you on the event, with a long time-based heartbeat as fallback. No event gets a fixed-interval heartbeat sized to when the result is worth re-checking.
-3. Each iteration makes the smallest change the evidence justifies, verifies it against the predicate, commits if it advanced, discards changes that didn't help. Belt-and-suspenders that "might help" gets reverted, not left to ride.
-   Apply **principle-prove-it-works** to each unit before the next.
-4. Mid-run discoveries are yours. Address broken skills, related bugs, flaky verifiers, review noise, tooling failures, orphaned follow-ups, and fixable drift yourself via ayvbrg-mode. Put out-of-band fixes in their own PR. Do not park reversible work for the human or stop to ask. Surface only irreversible actions, genuine product or preference calls no experiment can settle, or a real dead end. Keep the predicate as the main drive, and return to it after each side fix.
-5. Run the **show-me-your-work** skill. Checkpoint every iteration with one row for what changed and whether the predicate moved. A run with no trail can't be audited or resumed.
-6. Stop when the predicate is met. A plateau is not a stop, so keep going and pivot your approach to push past it. Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory.
+## Define the goal
 
-**Reply:** the exit condition, iterations run, what landed, what was discarded, final predicate state.
+State the outcome, scope, constraints, and observable proof of completion. Preserve user-specified budgets and stopping points. A request to explain or plan a goal ends with that output; it does not start execution.
+
+For an approved spec and ticket graph, use [Work until done](work-until-done.md) as the execution process. Otherwise select the relevant task workflow from [Playbooks](../SKILL.md#playbooks). The goal supplies persistence without replacing that workflow's implementation or review requirements.
+
+## Use the native lifecycle
+
+In Codex, inspect the available goal tools and current goal state. Continue an existing goal when it matches the request. Create a goal only when the user explicitly requests one; do not infer a new goal from an ordinary task or silently replace a different active goal. Set a token budget only when the user explicitly supplies one. Follow the live tool schema for lifecycle operations and status transitions.
+
+Use [Codex goals](https://learn.chatgpt.com/use-cases/follow-goals) for the user-facing `/goal` controls. The user controls pause, resume, and clearing the goal. A status question or correction steers the active task; it does not end it unless the user asks to stop or changes the objective.
+
+If native goals are unavailable, continue within the current session and state that automatic continuation between turns is unavailable. Do not construct a replacement timer or heartbeat loop to simulate goal mode.
+
+## Make progress
+
+Choose the next action from the current evidence, execute through the selected workflow, and check its result against the objective. Fix blockers within scope; record unrelated discoveries for later. Follow [Authorization](../../../rules/authorization.md) for operations and delivery.
+
+Keep working while useful progress is possible. Wait on an available event or status tool only when progress depends on external work. Change approach when evidence rules out the current one; repeated identical failures are not progress.
+
+Run [show-me-your-work](../../show-me-your-work/SKILL.md) for the decision trail. Use [Pause safely](pause-safely.md) for an explicit pause.
+
+## Finish
+
+Mark the goal complete only after the requested outcome and delivery are verified. Do not weaken the objective or report partial work as complete. For a blocker, preserve the evidence and next action, continue independent work, and follow the goal tool's criteria before marking it blocked. Respect a user stop or a runtime-enforced limit; neither establishes success.
+
+**Reply:** objective, verified outcome, delivery links, material unresolved items, and any exact blocker. Report budget usage when the native goal tools require it.

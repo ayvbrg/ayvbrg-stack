@@ -1,15 +1,13 @@
 ---
 name: to-tickets
-description: Split an approved spec or plan into tracker-backed vertical-slice tickets with explicit blockers.
+description: "Use when the user or a planning workflow wants to split an approved spec, plan, or established conversation into implementation tickets with explicit dependencies, including staged tickets for a wide mechanical refactor."
 ---
 
 # To Tickets
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`. If either
-is missing, run the **init-ayvbrg-skills** skill, then resume with the
-generated contracts.
+Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`. If either is missing, run the **init-ayvbrg-skills** skill, then resume with the generated contracts.
 
 ## Process
 

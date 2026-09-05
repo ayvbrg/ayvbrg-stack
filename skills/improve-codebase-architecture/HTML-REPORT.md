@@ -1,6 +1,6 @@
-# HTML Report Format
+# HTML report format
 
-The architectural review is rendered as a single self-contained HTML file in the OS temp directory. Tailwind and Mermaid both come from CDNs. Mermaid handles graph-shaped diagrams reliably; hand-built divs and inline SVG handle the more editorial visuals (mass diagrams, cross-sections). Mix the two: don't lean on Mermaid for everything, it'll start to look generic.
+Render the review as a single HTML file in the OS temp directory, with Tailwind and Mermaid loaded from CDNs. Mix Mermaid graphs with custom divs and inline SVG for mass diagrams and cross-sections.
 
 ## Scaffold
 
@@ -39,7 +39,7 @@ Repo name, date, and a compact legend: solid box = module, dashed line = seam, r
 
 ## Candidate card
 
-The diagrams carry the weight. Prose is sparse and plain. Run the **codebase-design** skill and use its glossary terms without ceremony.
+Let the diagrams explain the proposed change. Keep prose sparse and plain, using the [Codebase design glossary](../codebase-design/SKILL.md#glossary).
 
 Each candidate is one `<article>`:
 
@@ -105,11 +105,7 @@ One larger card. Candidate name, one sentence on why, anchor link to its card. T
 
 ## Tone
 
-Use plain, concise English. Run the **codebase-design** skill and take architectural nouns and verbs from its vocabulary. Concision is not an excuse to drift.
-
-**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
-
-**Never substitute:** component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module).
+Use plain, concise English and the Codebase design vocabulary. Keep its exact terms even when a synonym would be shorter. Use "module" when you mean a module, rather than "layer" or "wrapper."
 
 **Phrasings that fit the style:**
 
@@ -120,4 +116,4 @@ Use plain, concise English. Run the **codebase-design** skill and take architect
 
 **Wins bullets** name the gain in glossary terms: *"locality: bugs concentrate in one module"*, *"leverage: one interface, N call sites"*, *"interface shrinks; implementation absorbs the wrappers"*. Don't write *"easier to maintain"* or *"cleaner code"*, because those terms aren't in the glossary and don't earn their place.
 
-No hedging, no throat-clearing, no "it's worth noting that…". If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it. Run the **codebase-design** skill; if a term is absent from its glossary, use the closest existing term before inventing one.
+Remove hedging and filler. If a sentence works as a bullet, use a bullet. Cut bullets that add nothing. Use the closest existing glossary term before inventing one.

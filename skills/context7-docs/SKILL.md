@@ -1,6 +1,6 @@
 ---
 name: context7-docs
-description: "Retrieve current library, framework, SDK, or API documentation from Context7."
+description: "Use when an implementation question needs current library, framework, SDK, or API documentation, or the user asks for a documentation lookup through Context7."
 ---
 
 # Context7 Docs

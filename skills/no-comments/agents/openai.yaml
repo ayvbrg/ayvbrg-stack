@@ -1,3 +1,4 @@
 interface:
   display_name: "No Comments"
-  short_description: "Strip narrating comments; encode the constraints that survive"
+  short_description: "Audit comments, suppressions, and documented workarounds"
+  default_prompt: "Use $no-comments to audit comments and suppressions in the specified diff and address accepted findings within its scope."

@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: "Keep and audit a TSV decision log for long-running work."
+description: "Use when the user asks for an auditable decision trail, work is long-running, autonomous, or multi-phase, or a workflow needs a log of decisions and evidence for review after the user returns."
 disable-model-invocation: true
 ---
 
@@ -31,7 +31,7 @@ The log is append-only. Correct a bad row with a later row. Keep evidence as a p
 
 ## Audit
 
-Before handoff, resolve this run's transcript through `~/.agents/rules/transcripts.md`, scoped to the active workspace.
+Before handoff, audit the trail against the available conversation context and linked artifacts. If the user explicitly requests recall or a history search, read the [transcript rule](../../rules/transcripts.md) before retrieving stored history.
 
 Check every row:
 
@@ -40,12 +40,12 @@ Check every row:
 - Material forks, pivots, and abandoned approaches appear.
 - Padding is absent.
 
-Fix the log when it diverges from the transcript.
+Fix the log when it diverges from the evidence. Mark claims you cannot verify as unverified.
 
 ## Optional cross-model review
 
 Run this only when the user asks or when a committed trail records high-stakes work. Pick one available row from the Diversity panel in `../ayvbrg-mode/references/delegates.md`, from a different model family than the worker when possible.
 
-The reviewer reads the transcript and trail, then flags unsupported decisions, skipped verification, risky choices, and missing events. End the handoff with an Attention section naming the reviewer and its flags. `No flags` is valid.
+Give the reviewer the trail, available session context, linked artifacts, and any authorized transcript with its access boundaries. The reviewer flags unsupported decisions, skipped verification, risky choices, and missing events. End the handoff with an Attention section naming the reviewer and its flags. `No flags` is valid.
 
 Other skills point here instead of restating this format.

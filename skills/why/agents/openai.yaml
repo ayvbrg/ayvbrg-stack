@@ -1,6 +1,7 @@
 interface:
   display_name: "Why"
-  short_description: "Trace design rationale across every evidence source, with citations"
+  short_description: "Investigate the evidence behind a design decision"
+  default_prompt: "Use $why to investigate why this code was designed this way, separating direct evidence, inference, and unanswered questions."
 
 policy:
   allow_implicit_invocation: false

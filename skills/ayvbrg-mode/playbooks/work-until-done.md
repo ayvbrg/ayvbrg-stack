@@ -1,103 +1,29 @@
 # Work until done
 
-You have a spec and its tickets. The tickets are a **task graph** with blocking
-relationships, so there is always a **frontier** of tickets ready to grab. The
-goal is a ready pull request per affected repo that implements the whole graph.
+Implement an approved spec and ticket graph from the configured tracker. Work through unblocked tickets until the requested scope is verified and published as reviewed PRs, or remaining work has an evidenced blocker. The main agent owns the task graph, integration, finding triage, acceptance, and publication. Implementer subagents own code edits, including review fixes.
 
-Keep subagent communication sparse. Point to the spec, tickets, research notes,
-and previous commits. Do not duplicate information available at those pointers.
+## Execution
 
-Run implementer subagents in the background when the harness supports it.
+1. **Read the graph.** Fetch the supplied spec or parent tracker item and its tickets through the repository's configured tracker. Resolve each ticket's repository, blockers, acceptance criteria, and verification requirements. Reuse approved decisions and relevant evidence. Investigate missing context where it affects implementation; use an exploration delegate when useful. Report inaccessible or contradictory requirements and continue independent work that is sufficiently specified.
+2. **Assign work.** Pick tickets whose blockers are satisfied. Delegate implementation work with exclusive file and worktree ownership. Run independent tickets concurrently and serialize coupled work. Carry the ticket scope, acceptance criteria, verification commands, context, and authorized operations in each brief. Give every writer a known base that includes its completed prerequisites.
+3. **Implement and integrate.** Workers return local commits and verification evidence. The main agent accepts their results through [delegate](../../delegate/SKILL.md#accept), integrates them into the task's branches, and dispatches an implementer for code changes required by conflicts or integration failures. Give that implementer exclusive ownership of the affected worktree while it runs. The main agent performs clean Git integration and acceptance checks; it leaves code edits to workers. Follow [Opening a PR](opening-a-pr.md) for worktrees, commits, and PR structure. Run affected checks on the integrated result; ticket completion depends on its acceptance criteria holding there.
+4. **Advance the graph.** Start newly unblocked tickets as prerequisites finish. Keep a compact record of ticket state, branch and head, verification, and blockers. A failed delegate is not a completed ticket; follow the [delegate fallback policy](../../delegate/SKILL.md#choose-the-runner) and record unfinished assignments as blockers until they can resume under that policy. Continue ready work rather than waiting for every current worker to finish.
+5. **Review and fix.** Run two independent adversarial reviewers against the same integrated candidate, base, spec, and tickets. Use the two rows in [Reviewers](../references/delegates.md#reviewers) with the same filled brief. Neither reviewer may have implemented the candidate. Keep their assessments separate until both return, and keep the candidate unchanged during review. Apply [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) to unavailable or failed reviewers, preserving both required assessments and disclosing substitutions. If a working substitute is unavailable, report review as incomplete and continue other independent work. The main agent judges and deduplicates findings, then dispatches one fresh implementer subagent to fix all confirmed defects and accepted cuts within scope. Give it exclusive access to the affected worktree or worktrees. Use a separate simplification review when complexity warrants it. Recheck affected behavior after fixes and obtain follow-up review where the change invalidates the prior judgment.
+6. **Publish and finish.** After both reviews complete and accepted blocking findings are resolved, the main agent publishes through [Opening a PR](opening-a-pr.md), updating existing task PRs where appropriate. Follow [Authorization](../../../rules/authorization.md) for the requested stopping point. Report each ticket's outcome, PR URLs and verified heads, checks performed, reviewer identities and substitutions, and any deferred findings or blockers. Mark the run complete only when all requested acceptance criteria hold, review covers the final candidate, and delivery is confirmed. If work remains blocked, report a partial result with the exact dependency or decision needed to resume.
 
-When the same defect class keeps showing up across tickets, edit the generating
-prompt (`implement.md` or `RULES.md`) before dispatching more implementers.
-Fix the process, not each instance by hand.
+## Delegation
 
-## Delegates
+Use [delegate](../../delegate/SKILL.md) for model selection, runner choice, self-contained briefs, ownership, and lifecycle cleanup. Its Codex settings apply unchanged. Use the Implementer role from [Delegate roles](../references/delegates.md), with its explicit medium reasoning setting, for ticket implementation, integration corrections, and review fixes. Use the two [Reviewers](../references/delegates.md#reviewers) rows for review. Exploration uses Cheap explorer. Choose additional models only for a defined contribution.
 
-Read each prompt immediately before use and replace every placeholder. Set
-`{{RULES}}` to the absolute path of
-`references/work-until-done/RULES.md`.
+Read a role brief only when dispatching that role:
 
-Common placeholders use these meanings:
+| Assignment                                     | Brief                                                        | Result                                          |
+| ---------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------- |
+| Implement a ticket                             | [Implementation](../references/work-until-done/implement.md) | Candidate SHA, check results, limitations       |
+| Fix confirmed findings or integration failures | [Fix](../references/work-until-done/fix.md)                  | Candidate SHA, findings resolved, check results |
+| Review a candidate                             | [Review](../references/work-until-done/review.md)            | Findings and verdict at the candidate SHA       |
+| Assess unnecessary complexity                  | [Simplification](../references/work-until-done/simplify.md)  | Supported cuts, or no findings                  |
 
-- `{{RULES}}`: absolute path of `RULES.md`
-- `{{SCRATCH}}`: empty directory created outside every worktree
-- `{{REPO}}`: repository name
-- `{{WORKTREE_PATH}}`: absolute path of the role's worktree
-- `{{BRANCH}}`: session or ticket branch
-- `{{STANDARDS}}`: coding-standard paths, or `none`
-- `{{NOTES}}`: shared exploration notes path, or `none`
+Fill the selected brief's placeholders and resolve its context links for the worker's environment. Pass tracker references when the worker can read them. Otherwise include the relevant fetched content or an accessible local snapshot, with its source reference and retrieval time. A URL alone is insufficient when the worker lacks tracker access. Supply applicable repository instructions and needed references; the full mode and principle collection are not prerequisites for every worker.
 
-Each prompt header lists its additional placeholders. These values need explicit definitions:
-
-- `{{FINDINGS}}`: confirmed findings the fixer owns
-- `{{GITHUB_VOICE}}`: repository-specific pull request voice requirements
-- `{{REF_FORM}}`: tracker-reference wording required in the pull request
-- `{{REVIEWED_SHA}}`: exact candidate SHA approved by review
-- `{{REVIEW_NOTES}}`: confirmed review findings and fixes to mention, or `none`
-- `{{VERIFICATION}}`: completed check results for the pull request body
-- `{{VERIFY_COMMANDS}}`: exact commands the role must run
-
-Use role specifications from `../references/delegates.md`:
-
-- Exploration uses Cheap explorer.
-- Implementers, mergers, and fixers use Heavy reasoning.
-- Adversarial review starts every available Reviewers row with the same `review.md` brief.
-- The over-engineering reviewer and pull request writer use Prose and judgment.
-
-Put the `ayvbrg-mode` and principles reads at the top of every brief.
-
-When the user names a model for a delegate, pass that model to the **delegate** skill with the substituted prompt as its brief.
-
-| Role                    | Prompt                                                     | Writes               | Accepted result                                    |
-| ----------------------- | ---------------------------------------------------------- | -------------------- | -------------------------------------------------- |
-| Implement one ticket    | [implement.md](../references/work-until-done/implement.md) | its ticket worktree  | `CANDIDATE <sha>` or `NO_CANDIDATE`                |
-| Merge one ticket        | [merge.md](../references/work-until-done/merge.md)         | the session worktree | `MERGED <sha>` or `NO_MERGE <reason>`              |
-| Adversarial review      | [review.md](../references/work-until-done/review.md)       | nothing              | `APPROVED <sha>` or `REQUEST_CHANGES <sha>`        |
-| Over-engineering review | [simplify.md](../references/work-until-done/simplify.md)   | nothing              | cut list ending in `net:` or `Lean already. Ship.` |
-| Fix confirmed findings  | [fix.md](../references/work-until-done/fix.md)             | the session worktree | `CANDIDATE <sha>` or `NO_CANDIDATE`                |
-| Open PR ready           | [pr.md](../references/work-until-done/pr.md)               | the repository       | `PR <url>` or `NO_PR <reason>`                     |
-
-Create a scratch directory for every dispatch and render it into `{{SCRATCH}}`.
-Verify the returned SHA, clean tree, checks, and removal of that exact scratch
-directory before advancing.
-
-## Steps
-
-1. Read the spec and tickets until you can name each ticket's repo and blockers.
-   A root with sibling clones is multi-repo; each ticket names its repo.
-
-2. (optional) Dispatch an exploration subagent for codebase or docs legwork the
-   tickets need. It saves markdown notes to a directory outside every repo
-   (`mktemp -d`), readable by every later subagent.
-
-3. Pick a kebab-case session slug. Per affected repo, create `sess/<slug>` with
-   a session worktree under `.workspaces/<slug>/`. Symlink gitignored `.env`
-   files from the clone into it. Done when each affected repo has a session
-   branch and worktree.
-
-4. Dispatch one implementer per frontier ticket, each in its own worktree under
-   `.workspaces/<slug>/` on its own branch, in the background. Symlink the same
-   `.env` files into each ticket worktree.
-
-5. When an implementer finishes, dispatch a merger to merge its branch into
-   that repo's session branch and run the repo's checks there. Push the session
-   branch to origin yourself after each accepted merge; opening the pull
-   request stays with step 8. Then remove the ticket worktree and branch.
-
-6. A merge that unblocks tickets moves the frontier. Dispatch new implementers
-   immediately. Repeat steps 4 through 6 until every ticket is merged or blocked.
-
-7. Per repo whose tickets are all merged, run one review pass on the session
-   worktree. Start the two adversarial delegates listed above with the same
-   `review.md` brief. Add one over-engineering reviewer. Triage every report.
-   Dispatch one fixer with confirmed findings and accepted cuts, then re-run
-   the repo's checks.
-
-8. Dispatch `pr.md` to open each PR ready. Never open a draft. Session
-   worktrees and PR branches stay for local test runs. The human owns the
-   merge. Done when each finished repo has a ready PR URL or a recorded blocker.
-
-**Reply.** Pull request URLs, findings fixed and deferred, and any blocked
-ticket with its evidence.
+[Task rules](../references/work-until-done/RULES.md) define the shared worker boundaries. Set `{{RULES}}` to that file's absolute path or include its content when the worker cannot read the local file. The main agent provides an optional scratch directory through `{{SCRATCH}}`, or `none`. Preserve verification receipts before removing disposable artifacts.

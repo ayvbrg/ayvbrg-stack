@@ -1,6 +1,6 @@
 ---
 name: genmedia
-description: "Operate fal.ai image, video, and audio endpoints through genmedia."
+description: "Use when the user or a media workflow wants to generate or edit media through fal.ai or genmedia, select an endpoint or inspect its parameters and pricing, upload an input, manage a generation job, or configure the genmedia CLI."
 disable-model-invocation: true
 ---
 

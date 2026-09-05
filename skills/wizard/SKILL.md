@@ -1,6 +1,6 @@
 ---
 name: wizard
-description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
+description: "Use when the user needs a guided script for steps only they can perform, such as provisioning services, collecting credentials or CI secrets, navigating a third-party dashboard, or carrying out a manual migration or cutover. Agent-runnable steps alone do not trigger this skill."
 disable-model-invocation: true
 ---
 

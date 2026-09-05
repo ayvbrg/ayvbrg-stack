@@ -1,6 +1,6 @@
 ---
 name: exa-web-search
-description: "Search current web sources and retrieve known pages through Exa."
+description: "Use when a question needs current web evidence, a known page must be retrieved, or the user asks to search or fetch sources through Exa."
 ---
 
 # Exa Web Search

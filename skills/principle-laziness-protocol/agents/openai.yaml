@@ -1,6 +1,7 @@
 interface:
   display_name: "Laziness Protocol"
-  short_description: "Bias toward deletion and the smallest change that solves it"
+  short_description: "Find the smallest change with the least coordination"
+  default_prompt: "Use $principle-laziness-protocol to simplify this proposed change and remove unnecessary code, layers, or signal threading."
 
 policy:
   allow_implicit_invocation: false

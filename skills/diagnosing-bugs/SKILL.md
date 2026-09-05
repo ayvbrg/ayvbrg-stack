@@ -1,25 +1,23 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: "Use when the user asks to diagnose or debug a bug, reports broken behavior, exceptions, failures, or slowness, or needs a claimed fix checked against a reproducible failure."
 ---
 
-# Diagnosing Bugs
+# Diagnosing bugs
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+When you explore the codebase, read its `CONTEXT.md` if one exists. Check ADRs for the relevant modules.
 
 ## Redact
 
-This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.
+Before you show commands, outputs, or captured artifacts, replace every secret with `<REDACTED>`. Use environment variables for credentials in feedback loops. Captured artifacts can contain authentication headers. Quote only the lines needed for diagnosis, with secrets redacted.
 
 If the redacted output is not enough to diagnose the bug, say so and ask the user.
 
 ## Phase 1: Build a feedback loop
 
-**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
-
-Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
+Prioritize a **tight** feedback loop that fails on the reported bug. Bisection, hypothesis tests, and instrumentation use that signal to distinguish causes. Keep trying different ways to build the loop until it meets the completion criterion or you reach the access and evidence blocker below.
 
 ### Ways to construct one, in roughly this order
 
@@ -32,13 +30,11 @@ Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give
 7. **Property / fuzz loop.** If the bug is "sometimes wrong output", run 1000 random inputs and look for the failure mode.
 8. **Bisection harness.** If the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so you can `git bisect run` it.
 9. **Differential loop.** Run the same input through old-version vs new-version (or two configs) and diff outputs.
-10. **HITL bash script.** Last resort. If a human must click, drive _them_ with `scripts/hitl-loop.template.sh` so the loop is still structured. Captured output feeds back to you.
-
-Build the right feedback loop, and the bug is 90% fixed.
+10. **Human-in-the-loop bash script.** As a last resort, use the [human-in-the-loop template](scripts/hitl-loop.template.sh) to guide required human actions and capture their output.
 
 ### Tighten the loop
 
-Treat the loop as a product. Once you have _a_ loop, **tighten** it:
+Once the loop runs, **tighten** it:
 
 - Can I make it faster? (Cache setup, skip unrelated init, narrow the test scope.)
 - Can I make the signal sharper? (Assert on the specific symptom, not "didn't crash".)
@@ -50,7 +46,7 @@ A 30-second flaky loop is barely better than no loop; a 2-second deterministic o
 
 The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not, so keep raising the rate until it's debuggable.
 
-### When you genuinely cannot build a loop
+### When you cannot build a loop
 
 Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a redacted captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.
 
@@ -61,7 +57,7 @@ Phase 1 is done when the loop is **tight** and **red-capable**: you can name **o
 - [ ] **Red-capable**: it drives the actual bug code path and asserts the **user's exact symptom**, so it can go red on this bug and green once fixed. Not "runs without erroring"; it must be able to _catch this specific bug_.
 - [ ] **Deterministic**: same verdict every run (flaky bugs: a pinned, high reproduction rate, per above).
 - [ ] **Fast**: seconds, not minutes.
-- [ ] **Agent-runnable**: you can run it unattended; a human in the loop only via `scripts/hitl-loop.template.sh`.
+- [ ] **Agent-runnable**: you can run it unattended. Use the [human-in-the-loop template](scripts/hitl-loop.template.sh) when human actions are required.
 
 If you catch yourself reading code to build a theory before this command exists, **stop: jumping straight to a hypothesis is the exact failure this skill prevents.** No red-capable command, no Phase 2.
 
@@ -84,13 +80,13 @@ A UI loop is the weakest kind: slow, flaky, and easy to fake. If Phase 1 left yo
 - **Drive it like a user.** Arrange preconditions freely: fixtures, flags, permissions, a seeded account. Reach the symptom itself only through actions a user could take. Setting internal state, calling a hidden method, writing to storage, or patching the DOM gives you a symptom you manufactured, not the one reported. Inspection stays read-only; a query that changes state is a UI action and must earn that name.
 - **Prove the capture.** Have a second read-only reader answer one question about the screenshot or recording: does it visibly show the state that separates broken from correct? If the answer is no or unsure, capture better evidence or report that you could not reproduce.
 
-Run the **playwright-cli** skill to drive the browser, record video, or capture a trace.
+Run [playwright-cli](../playwright-cli/SKILL.md) to drive the browser, record video, or capture a trace.
 
 ### Minimise
 
 Once it's red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut, and keep only what's load-bearing for the failure.
 
-Why bother: a minimal repro shrinks the hypothesis space in Phase 3 (fewer moving parts left to suspect) and becomes the clean regression test in Phase 5.
+A minimal repro narrows the possible causes in Phase 3 and provides the regression scenario for Phase 5.
 
 Done when **every remaining element is load-bearing**: removing any one of them makes the loop go green.
 
@@ -104,7 +100,7 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 > Format: "If <X> is the cause, then <changing Y> will make the bug disappear / <changing Z> will make it worse."
 
-If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
+If you cannot state the prediction, discard the hypothesis or make it specific enough to test.
 
 **Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it; proceed with your ranking if the user is AFK.
 
@@ -118,7 +114,7 @@ Tool preference:
 2. **Targeted logs** at the boundaries that distinguish hypotheses.
 3. Never "log everything and grep".
 
-**Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
+Tag every debug log with a unique prefix, such as `[DEBUG-a4f2]`, so you can find and remove the logs during cleanup.
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
@@ -126,11 +122,11 @@ Tool preference:
 
 ### Check for an existing fix
 
-Before writing anything, look for a fix artifact: an open PR, a merged commit, or a pushed branch that plausibly addresses this symptom. A claim without a commit or PR is not an artifact.
+Before you write a fix, look for an existing artifact that plausibly addresses the symptom: an open PR, a merged commit, or a pushed branch. A claim alone is not a fix artifact.
 
-If one exists, verify it instead of writing your own. Run the Phase 1 loop against the baseline first and watch it go red, then against the patched build with the same inputs and data. A loop that stays green on both measured nothing.
+If you find an artifact, verify it instead of writing your own fix. Run the Phase 1 loop against the baseline and observe the failure. Then run the same loop against the patched build with the same inputs and data. A loop that passes on both builds does not demonstrate that the patch fixed the bug.
 
-If a person claimed the fix but produced no artifact, say so and stop.
+If someone claims a fix, look for the referenced artifact. If you cannot find it, report the claim as unverified and continue the authorized diagnosis and repair under this skill's evidence gates. Pause for missing access or evidence only when that gap prevents further progress. State what is missing and which step it blocks.
 
 ### Then fix
 
@@ -152,24 +148,15 @@ If a correct seam exists:
 
 Give every proposed change one label:
 
-- **Direct repair.** The change is necessary for the original minimised repro
-  and Phase 1 loop to go green.
-- **Regression coverage.** The test or fixture proves the same failure chain
-  goes red before the repair and green after it.
-- **Optional hardening.** The change improves an adjacent failure path but the
-  original loop passes without it.
+- **Direct repair.** The change is necessary for the original minimised repro and Phase 1 loop to go green.
+- **Regression coverage.** The test or fixture proves the same failure chain goes red before the repair and green after it.
+- **Optional hardening.** The change improves an adjacent failure path but the original loop passes without it.
 
-Use the Phase 1 loop to decide. Remove each proposed code change in turn and
-re-run the original loop. A change is not direct repair when the loop stays
-green without it. Drop unrelated changes as out of scope.
+Use the Phase 1 loop to decide. Remove each proposed code change in turn and re-run the original loop. A change is not direct repair when the loop stays green without it. Drop unrelated changes as out of scope.
 
-Rollout prerequisites contain only direct repair and regression coverage. Put
-optional hardening in a separate commit, pull request, or issue when that keeps
-its status clear. Describe it as defense in depth, not part of the root-cause
-fix.
+Rollout prerequisites contain only direct repair and regression coverage. Put optional hardening in a separate commit, pull request, or issue when that keeps its status clear. Describe it as defense in depth, not part of the root-cause fix.
 
-Phase 5 is complete when every changed artifact has one category and the
-rollout prerequisites contain no optional hardening.
+Phase 5 is complete when every changed artifact has one category and the rollout prerequisites contain no optional hardening.
 
 ## Phase 6: Cleanup
 

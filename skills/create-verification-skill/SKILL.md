@@ -1,12 +1,12 @@
 ---
 name: create-verification-skill
-description: "Create a project-local skill that drives the real app and records proof."
+description: "Use when the user wants a reusable project-local skill for verifying the real app, or a delivery workflow needs repeatable launch, interaction, evidence capture, and cleanup instructions that the project lacks."
 disable-model-invocation: true
 ---
 
 # Create a verification skill
 
-Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This skill generates that as a project-local skill (`.agents/skills/verify-<app>/`) tailored to the repo. You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
+Create a project-local skill at `.agents/skills/verify-<app>/` that launches the real app, exercises a user path, and captures evidence. Write the instructions for an agent with no prior knowledge of the app.
 
 ## 1. Interview the repo, not the user
 
@@ -33,12 +33,28 @@ Write `.agents/skills/verify-<app>/SKILL.md` with YAML frontmatter (`name: verif
 
 ## 3. Seed the feature map
 
-Create `.agents/skills/verify-<app>/features/README.md` plus one file per user-facing feature you can identify (aim for the top 3-5 to start, from routes, commands, menus, or docs). Follow the shape in [`references/feature-map-example/`](references/feature-map-example/), with a README index and one file per feature. Each file answers, from the user's point of view: what the feature is, how to reach it, how to drive it with the harness, and what observable end state proves it works. The four H2s are `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`. The map is the repo's maintained verification source; a proof that drives one convenient entry point is incomplete when the map lists others.
+Create `.agents/skills/verify-<app>/features/README.md` and one file per identified user-facing feature. Aim for the top three to five features initially, using routes, commands, menus, or docs. Follow the [feature-map example](references/feature-map-example/).
+
+Each feature file explains what the feature does, how a user reaches it, how the verification tools drive it, and which observable end state proves it works. Use these four H2s: `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`.
+
+The map defines what later verification runs can cover. A map entry describes a check; it does not prove that the check has run. Record which feature and entry points were exercised during generation, and which remain unverified.
 
 ## 4. Prove the generated skill before handing it over
 
-Run its own instructions end to end once: launch, doctor, drive ONE mapped feature (one is enough; the map exists so later runs can cover the rest), capture evidence, clean up. After cleanup, confirm the evidence still exists at the named location — a cleanup that eats the proof fails this step. Fix what fails, and run the generated cleanup after every failed iteration too, so broken attempts don't strand processes and ports. A generated skill that was never executed is a draft, not a deliverable.
+Run the generated instructions end to end at least once:
+
+1. Launch the app.
+2. Run Doctor.
+3. Exercise one mapped feature through its documented user path.
+4. Capture the evidence.
+5. Run cleanup and confirm that the evidence survives at the named location.
+
+One mapped feature is enough to validate the generated workflow. It establishes that launch, interaction, evidence capture, and cleanup work for that path. It does not establish coverage of the whole feature map or other entry points.
+
+Fix failures and rerun the affected workflow. Run cleanup after failed attempts too, so they leave no abandoned processes or occupied ports. A skill whose instructions have not completed this live check remains a draft.
 
 ## 5. Offer the maintenance loop
 
-Offer this next step: run the **maintain-verification-skill** skill to keep the map honest as the app changes. Suggest a cadence only if they ask.
+Offer [Maintain a verification skill](../maintain-verification-skill/SKILL.md) for broader feature coverage and future map corrections. Suggest a cadence only if the user asks.
+
+**Reply:** the generated skill path, the feature and entry points exercised, the live result, surviving evidence paths, and the features or entry points that remain unverified.

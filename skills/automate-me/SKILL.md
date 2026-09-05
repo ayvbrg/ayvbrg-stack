@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Draft or revise the user's personal mode skill from their preferences."
+description: "Use when the user wants to create or update a personal mode skill from their working preferences, including changes to an existing mode. Search stored conversations only when they explicitly request recall or a history search."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
-This skill orchestrates three others: an inline mining pass (see step 1), `writing-for-agents` for authoring, and `unslop` for prose discipline. It sequences them; it doesn't replace them.
+This skill gathers preferences, then uses [Writing for agents](../writing-for-agents/SKILL.md) for authoring and [Unslop](../unslop/SKILL.md) for prose.
 
 ## Flow
 
@@ -20,15 +20,15 @@ Look recursively for `.agents/skills/**/*-mode/SKILL.md` and `~/.agents/skills/*
 - Start fresh (rare; ask why before doing it)
 
 Update mode changes the rest of the flow:
-- Step 1 mines only history since the skill was last edited (`git log -1 --format=%cI <path>`).
+- When a history search is authorized, step 1 searches only history since the skill was last edited (`git log -1 --format=%cI <path>`).
 - Step 2 asks what's changed or missing, not what to capture from zero.
 - Step 4 edits the existing file in place. Preserve sections the user hasn't contradicted; revise ones with new evidence; add new sections only for genuinely new rules.
 
-### 1. Mine their history
+### 1. Gather preferences
 
-Locate the active workspace's transcripts before fanning out. Resolve this harness's transcript store from `~/.agents/rules/transcripts.md` and scope it to the active workspace. Never sweep every workspace. That crosses workspace boundaries and reads private chats from unrelated projects.
+Start with the conversation context already available in the session. Use the signals below to identify preferences, then continue to step 2. If the user explicitly requests recall or a history search, read the [transcript rule](../../rules/transcripts.md) before retrieving stored history.
 
-Survey recent agent conversations within that scope for recurring patterns. Use the Fast miner role in `../ayvbrg-mode/references/delegates.md` once per history slice and start every miner together. Each miner reads the workspace-scoped transcripts and returns a short structured list with evidence pointers. Default signals worth hunting:
+For an authorized history search, survey recent conversations within the allowed app and project scope. Use the Fast miner role in [Delegate roles](../ayvbrg-mode/references/delegates.md) once per history slice and start every miner together. Give each miner the access boundaries. Each returns a short structured list with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)
@@ -37,15 +37,15 @@ Survey recent agent conversations within that scope for recurring patterns. Use 
 - Process conventions (worktrees, commits, PRs, review/merge tooling)
 - Meta preferences (fixing skills mid-task, proposing new ones)
 
-Cross-check across slices before elevating a signal. Patterns seen in 2+ slices are high-confidence; lone signals are weak and usually get dropped.
+When history was searched, cross-check across slices before elevating a signal. Patterns seen in 2+ slices are high-confidence; lone signals are weak and usually get dropped. With session context alone, confirm inferred preferences in step 2.
 
 ### 2. Ask the user directly
 
-Mining misses intent that hasn't come up yet. Ask with a structured multiple-choice question rather than asking the user to type from scratch. Lower cognitive load, higher hit rate.
+Ask about preferences the available context does not establish. Use the current session's structured question tool when available, following its schema and limits. Keep the choices concrete and brief.
 
-Shape: one or two questions with 4-6 options each, `allow_multiple: true` for category questions. Start broad ("Which areas matter most?"), then follow up on selected areas with specific options. After the structured rounds, one free-form chat question catches anything the options missed.
+Start with one or two broad questions, such as "Which areas matter most?", then follow up on the selected areas. Use multiple selection for category questions only when the tool supports it. Otherwise, use supported choices and let the user name additional categories in text. If no structured tool is available, ask concise questions in chat.
 
-Don't dump 20 questions. Two structured rounds plus one open question is usually enough.
+Usually, two structured rounds and one open question are enough to capture preferences the choices missed.
 
 ### 3. Cluster findings
 
@@ -60,21 +60,21 @@ Group the combined signals into sections. Common ones (use only what applies):
 - **Process**: git worktrees, commits, PRs, review/merge tooling.
 - **Skills**: skill-authoring habits, fix-the-skill-first, proposing new skills.
 
-Run the **ayvbrg-mode** skill and use its shape as a granularity reference. Don't copy its content; the user's rules are not the same as ayvbrg-mode's.
+Read [ayvbrg-mode](../ayvbrg-mode/SKILL.md) as an example of section structure and rule granularity. This is a reference read, not a skill invocation. Derive the content from the user's preferences rather than copying the example's rules.
 
 ### 4. Draft the skill
 
-Run the **writing-for-agents** skill to author the skill. Placement:
+Run [Writing for agents](../writing-for-agents/SKILL.md) to author the skill. Placement:
 
 - Path: preserve an existing mode skill's category. For a new mode, use `.agents/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle; otherwise default to `.agents/skills/<handle>-mode/SKILL.md` in the project (or `~/.agents/skills/<handle>-mode/` if the user prefers a personal skill).
 - Handle: the user's first name or chosen identifier.
 - Frontmatter `description`: trigger on their name + `/<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
-- Frontmatter formatting: follow `writing-for-agents`'s YAML rules. Keep `description` as one YAML scalar; quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.
+- Frontmatter formatting: follow [Writing for agents](../writing-for-agents/SKILL.md). Keep `description` as one YAML scalar; quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.
 - Frontmatter `disable-model-invocation: true` by default. Mode skills are heavy and opinionated; they should only apply when the user explicitly invokes them (by name or slash command), not auto-trigger on description matching. Opt out only if the user explicitly wants their mode to apply on every turn.
 
 ### 5. Iterate on prose
 
-Run the **writing-for-agents** skill. Run the **unslop** skill. Apply both to every line of agent-read prose, not only skills.
+Run [Writing for agents](../writing-for-agents/SKILL.md) and [Unslop](../unslop/SKILL.md). Apply both to every line of agent-facing prose.
 
 Show the draft to the user and take feedback. Expect multiple iterations. Cut ruthlessly; a mode skill is not a manual.
 
@@ -99,11 +99,11 @@ Run a description-optimization loop only if the skill's trigger accuracy turns o
 
 ## When not to use
 
-- User wants a task-specific skill (not working conventions): `writing-for-agents` alone, no mining required.
+- User wants a task-specific skill (not working conventions): [Writing for agents](../writing-for-agents/SKILL.md) alone, no mining required.
 - User wants to capture one narrow workflow (e.g. "how I write commit messages"): that's a regular skill, not a mode skill.
 
 ## Reference files
 
-- The **ayvbrg-mode** skill: example of the output shape.
-- The **unslop** skill: prose discipline for every line.
-- The **writing-for-agents** skill: skill authoring process and writing guidelines.
+- [ayvbrg-mode](../ayvbrg-mode/SKILL.md): example of the output shape, read as reference.
+- [Unslop](../unslop/SKILL.md): prose discipline for every line.
+- [Writing for agents](../writing-for-agents/SKILL.md): skill authoring process and writing guidelines.

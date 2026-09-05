@@ -1,4 +1,4 @@
 interface:
   display_name: "Make PR Easy to Review"
-  short_description: "Prepare a pull request for easy review"
-  default_prompt: "Use $make-pr-easy-to-review to make this pull request easier to review without changing its behavior."
+  short_description: "Prepare a branch, diff, or pull request for review"
+  default_prompt: "Use $make-pr-easy-to-review to clean up the specified change set for review without changing its behavior."

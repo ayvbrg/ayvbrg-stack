@@ -1,6 +1,7 @@
 interface:
   display_name: "Wizard"
-  short_description: "Generate an interactive setup wizard"
+  short_description: "Guide a human through setup or migration steps"
+  default_prompt: "Use $wizard to create a guided script for the steps in this procedure that require me to act personally."
 
 policy:
   allow_implicit_invocation: false

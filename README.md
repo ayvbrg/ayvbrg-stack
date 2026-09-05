@@ -1,336 +1,299 @@
-# Agent skills
+# Agent configuration
 
-This directory holds the shared rules, skills, playbooks, and harness roles.
-[`ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) is the entry point. It picks one
-playbook, then loads companion skills and principles when their conditions
-fire. Invoke any companion skill by name.
+This directory contains the repository-owned instructions, skills, playbooks, and custom agent definitions. [Ayvbrg mode](skills/ayvbrg-mode/SKILL.md) selects an engineering workflow and loads the skills that workflow needs. Each skill can also be invoked directly. Installed plugins and system skills are separate from this catalog.
 
-## Install the catalog
+Examples below use Codex's `$skill-name` notation. Ticket references, PR numbers, and source paths are examples to replace with the task's actual targets.
 
-If this Mac already ran `./bootstrap.sh --apply`, Home Manager already linked
-the catalog.
-
-On any other machine, the git checkout must already exist. Pull, then run
-[`link-agent-skills.sh`](../../link-agent-skills.sh). The script creates
-symlinks. It does not install Nix or packages.
-
-```bash
-git pull
-./link-agent-skills.sh
+```text
+$ayvbrg-mode Add resumable uploads. A cancelled upload must resume from its last confirmed chunk after restart.
+$interrogate Review the current work, including local edits. Report findings without changing files.
+$how Trace how upload cancellation reaches the storage client.
+$why Explain why the retry limit was introduced, using Git history and linked issues.
 ```
 
-To inspect the links, run `./link-agent-skills.sh check`. The script refuses to
-replace a path that exists and is not a symlink.
+## Installation and updates
 
-The skill root is a directory symlink, so `git pull` updates skill files in
-place. `AGENTS.md` is a copy at `~/.local/state/dotfiles/AGENTS.md`, so rerun
-the script after editing it or when a new target path is added.
+The standalone [link script](../../link-agent-skills.sh) installs this catalog from the checkout that contains the script. It does not install Nix, packages, or the rest of the Mac configuration.
 
-## Start a task
+From the dotfiles checkout intended to supply the active configuration:
 
-1. Link the catalog with Home Manager or `./link-agent-skills.sh`.
-2. Invoke [`ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) at the start of a task
-   that needs rigor.
+```bash
+./link-agent-skills.sh
+./link-agent-skills.sh check
+```
 
-| Client | Invocation |
-| --- | --- |
-| Cursor or Claude Code | `/ayvbrg-mode <request>` |
-| Codex | `$ayvbrg-mode <request>` or pick it from `/skills` |
+The first command updates managed copies and links. `check` inspects them without changing them and exits with an error for missing, stale, or mismatched targets. Running the script from another worktree points the managed links at that worktree.
 
-Prompts in this guide use the Cursor form.
+The full Mac setup uses [bootstrap.sh](../../bootstrap.sh) and [Home Manager](../../home/dotfiles.nix). Home Manager sources agent configuration from `$HOME/dotfiles/config/agents`. A successful full activation already installs the catalog. `./bootstrap.sh check` performs broader repository and managed-link checks; it is not an agent-only check.
 
-## Use ayvbrg-mode
-
-When you invoke `ayvbrg-mode`, the agent does this:
-
-1. Opens a todo list. The first item is reading the Principles section in
-   [`skills/ayvbrg-mode/SKILL.md`](skills/ayvbrg-mode/SKILL.md).
-2. Matches the task to a playbook and copies those steps into the list
-   verbatim. A skipped step stays in the list with `skip: <reason>`.
-3. Loads companion skills and principles as the steps fire.
-4. Names who the work is for, what changed, and the PR URL in
-   `https://github.com/<owner>/<repo>/pull/<number>` form.
-
-The mode stays on across turns. It runs when a playbook matches or the task
-needs rigor. It stays out of casual turns. To opt out, say you do not want
-`ayvbrg-mode`.
-
-Describe intent. Skill documents still say `Run the **<name>** skill`.
-[`rules/skills.md`](rules/skills.md) maps that line to the client's native
-invocation. If native dispatch is unavailable, it reads the resolved
-`SKILL.md`.
-
-Skills from pstack set `disable-model-invocation: true`. They do not start from
-description matching. `ayvbrg-mode` is the router.
-
-If `<workspace-root>/docs/agents/<playbook>.md` exists, it extends the bundled
-playbook and wins on conflicts.
-
-<details>
-<summary>The twenty-four playbooks</summary>
-
-| Playbook | For |
-| --- | --- |
-| [Investigation](skills/ayvbrg-mode/playbooks/investigation.md) | A read-only question. How does X work, why was Y built this way, are we sure. |
-| [Bug fix](skills/ayvbrg-mode/playbooks/bug-fix.md) | Reproduce a defect, find the root cause, and fix it with runtime evidence. |
-| [Perf issue](skills/ayvbrg-mode/playbooks/perf-issue.md) | Trace a measured slowness and improve it against a baseline. |
-| [Hillclimb](skills/ayvbrg-mode/playbooks/hillclimb.md) | Improve one metric in a loop. Measure before and after. One commit per accepted win. |
-| [Runtime forensics](skills/ayvbrg-mode/playbooks/runtime-forensics.md) | Diagnose a live symptom from instrumentation. Diagnosis only. |
-| [Trace forensics](skills/ayvbrg-mode/playbooks/trace-forensics.md) | Diagnose a captured profile, trace, spindump, or heap snapshot. |
-| [Feature](skills/ayvbrg-mode/playbooks/feature.md) | New or changed behavior, built from a named data shape. |
-| [Refactoring](skills/ayvbrg-mode/playbooks/refactoring.md) | A behavior-preserving change to structure or shape. |
-| [Prototype](skills/ayvbrg-mode/playbooks/prototype.md) | A throwaway sketch that settles a design by observing it. |
-| [Visual parity](skills/ayvbrg-mode/playbooks/visual-parity.md) | Pixel-exact UI match between two implementations. |
-| [Authoring a skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md) | Writing or editing a `SKILL.md`. |
-| [Eval](skills/ayvbrg-mode/playbooks/eval.md) | Test how a skill or prompt change affects agent behavior before promoting it. |
-| [Babysit](skills/ayvbrg-mode/playbooks/babysit.md) | Drive a PR or a stack to merge-ready. Conflicts, review threads, CI. Does not merge. |
-| [Shipping](skills/ayvbrg-mode/playbooks/shipping.md) | Verify a green stack independently, then land the contiguous verified run. |
-| [Work until done](skills/ayvbrg-mode/playbooks/work-until-done.md) | Implement an approved spec and ticket graph. One reviewed PR per repository. |
-| [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) | Drive one long task to a checkable predicate with no ticket graph. |
-| [Orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md) | A standing multi-day program. Many stacked PRs. Many subagents. |
-| [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) | Independent PRs to merged. One owner per PR. Root verifies each merge-ready head. |
-| [Autopilot-stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md) | Build and verify one linear stack. The operator lands it. |
-| [Session pickup](skills/ayvbrg-mode/playbooks/session-pickup.md) | Resume a prior agent's in-flight work from a transcript, URL, or branch. |
-| [Pause safely](skills/ayvbrg-mode/playbooks/pause-safely.md) | Suspend in-flight work so another agent can resume it without guessing. |
-| [Multi-phase plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) | Work that spans phases or stacked PRs. Spec and tickets first. No implementation. |
-| [Worktree cleanup](skills/ayvbrg-mode/playbooks/worktree-cleanup.md) | Prune merged or abandoned git worktrees and stale iOS simulators. |
-| [Opening a PR](skills/ayvbrg-mode/playbooks/opening-a-pr.md) | Invoked at the end of every other playbook. Shape commits and open the PR. Do not merge. |
-
-</details>
-
-### Pick a playbook when two fit
-
-| Request | Route |
-| --- | --- |
-| Diagnose and fix one performance regression. | Perf issue |
-| Keep testing measured changes until one metric reaches a target. | Hillclimb |
-| Attach to a running process and diagnose it. | Runtime forensics |
-| Analyze a profile that has already been captured. | Trace forensics |
-| Change product behavior. | Feature |
-| Change structure without changing behavior. | Refactoring |
-| Build variants to decide what should be built. | Prototype |
-| Make two interfaces look exactly the same. | Visual parity |
-| Get a PR green and merge-ready. | Babysit |
-| Address Bugbot comments only. | Babysit, threads-only |
-| Check whether a PR is green. | Babysit, check |
-| Verify and land a green PR or stack. | Shipping |
-| Finish one large task without stopping. | Autonomous run |
-| Implement an approved spec and ticket graph. | Work until done |
-| Coordinate a project that will outlive one agent session. | Orchestrate |
-| Build, verify, and merge independent PRs autonomously. | Autopilot-full |
-| Build a reviewed stack that the operator will land. | Autopilot-stack |
-
-## Examples
-
-Type `/ayvbrg-mode` at the start of a task and let it pick a playbook. Invoke a
-companion skill by name when you already want that method.
-
-| Task | Prompt |
-| --- | --- |
-| Bug fix | `/ayvbrg-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify.` |
-| Perf | `/ayvbrg-mode a big list takes a second or two to load even though we virtualize. run a cpu trace and tell me why.` |
-| Feature | `/ayvbrg-mode add resumable uploads. a cancelled upload should resume from its last confirmed chunk after restart.` |
-| Prototype | `/ayvbrg-mode build two throwaway variants of the markdown renderer so we can compare. spawn an agent for each.` |
-| Refactor | `/ayvbrg-mode replace the repeated provider switch statements with one registry. preserve behavior and prove the old and new outputs match.` |
-| Multi-phase | `/ayvbrg-mode write an execution plan for migrating authentication across eight stacked prs. start with a spec and tickets. do not implement anything.` |
-| Overnight run | `/ayvbrg-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by morning.` |
-| Work until done | `/ayvbrg-mode the approved spec and ticket graph are in docs/payments/. implement every ticket. do not stop until each repository has a reviewed pr.` |
-| Babysit | `/ayvbrg-mode check on pr 123. anything outstanding?` |
-| Babysit threads | `/ayvbrg-mode address the bugbot comments on pr 123. do not work on unrelated ci.` |
-| Shipping | `/ayvbrg-mode the stack from #412 through #416 is green. verify each pr independently and land the safe part.` |
-| Visual parity | `/ayvbrg-mode the row spacing is too tall when this flag is on. the second image is correct. repro and fix until it matches.` |
-| Figure it out | `/ayvbrg-mode i'm stepping away. migrate every caller from the synchronous store to the new async one, keeping behavior identical.` |
-| Investigation | `/ayvbrg-mode why does the sync worker save its cursor before dispatching callbacks? check the implementation and history. do not change code.` |
-| How | `/how do we cancel runs? do we have an n+1 when we look up every run to cancel?` |
-| Why | `/why is this feature flag not on yet?` |
-| Architect | `design this instrumentation to be high signal with no false positives. /architect this first.` |
-| Arena | `/arena take my prompt to the arena verbatim. i want to compare their proposals with yours.` |
-| Swarm | `/swarm check every package under packages/ against its check.sh. one worker per package. one report.` |
-| Interrogate | `/interrogate review this pr.` |
-| TDD | `/tdd implement` |
-| Unslop | `can we unslop and tighten the new changes?` |
-| Reflect | `/reflect that took too long. capture what we learned so the next run doesn't repeat it.` |
-| Show me your work | `/show-me-your-work keep a decision trail i can review when i'm back.` |
-| Recall | `/recall rebuild where we left the payments migration.` |
-| Blast radius | `/blast-radius what else could this retry-limit change break?` |
-| Teach | `/teach walk me through how cancellation actually works in this repo.` |
-| Pause | `/ayvbrg-mode pause safely. i need to restart the editor.` |
-
-## Skills
-
-[`ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) runs most of these when a step
-needs them. Use the table when you want one skill directly.
-
-<details>
-<summary>All skills</summary>
-
-| Skill | Use it when |
-| --- | --- |
-| [`ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) | Default entry point for any non-trivial task. |
-| [`how`](skills/how/SKILL.md) | You want a walkthrough of how a subsystem works. |
-| [`why`](skills/why/SKILL.md) | You want to know why something was built this way. |
-| [`zoom-out`](skills/zoom-out/SKILL.md) | You want one explanation that combines how and why. |
-| [`recall`](skills/recall/SKILL.md) | You are starting or resuming work and want current state rebuilt from chat history and the shared record. |
-| [`blast-radius`](skills/blast-radius/SKILL.md) | A small-looking change might break something else. Prove the safety claim by running code. |
-| [`architect`](skills/architect/SKILL.md) | Code will cross a function boundary and the types and module shape should be settled first. |
-| [`codebase-design`](skills/codebase-design/SKILL.md) | Architect or Arena needs the shared module, interface, seam, depth, and locality vocabulary. |
-| [`arena`](skills/arena/SKILL.md) | You want N parallel attempts at the same thing, then to graft the best parts. |
-| [`swarm`](skills/swarm/SKILL.md) | You want N parallel workers across different slices or races, then one report. |
-| [`interrogate`](skills/interrogate/SKILL.md) | You have a diff, branch, PR, or contested design and want several models to try to break it. |
-| [`figure-it-out`](skills/figure-it-out/SKILL.md) | No bundled playbook fits. The skill designs an auditable playbook for the task. |
-| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | You want a reviewable decision trail. |
-| [`handoff`](skills/handoff/SKILL.md) | Compact this conversation into a document another agent can pick up. |
-| [`reflect`](skills/reflect/SKILL.md) | A long task landed and you want the lesson captured as a skill or check. |
-| [`teach`](skills/teach/SKILL.md) | You want to understand a change or subsystem instead of a summary. |
-| [`eli5`](skills/eli5/SKILL.md) | You want a simple picture-based explanation. |
-| [`wait-what`](skills/wait-what/SKILL.md) | The last message did not land. Re-pitch it. |
-| [`tdd`](skills/tdd/SKILL.md) | Build or fix test-first. |
-| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Something is broken, throwing, failing, or slow, and you need a diagnosis loop. |
-| [`prototype`](skills/prototype/SKILL.md) | Sanity-check a state model or UI with a throwaway sketch. Distinct from the Prototype playbook, which `ayvbrg-mode` selects. |
-| [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | The project has no scripted way to drive the real app and record proof. |
-| [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | The verify skill's feature map has drifted from the app. |
-| [`playwright-cli`](skills/playwright-cli/SKILL.md) | A browser, Electron, or web UI must be driven and verified. |
-| [`unslop`](skills/unslop/SKILL.md) | Clean AI tells out of writing. Automatic in ayvbrg-mode. |
-| [`technical-writing`](skills/technical-writing/SKILL.md) | Docs, RFCs, readmes, PR descriptions, or commit messages. |
-| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | A skill, `AGENTS.md`, or agent-facing reference is changing. |
-| [`deslop`](skills/deslop/SKILL.md) | Strip machine-written code patterns before commit or review. |
-| [`no-comments`](skills/no-comments/SKILL.md) | Strip narrating comments before review. Spawns Comment Sicko. |
-| [`make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) | Prepare a pull request for review without changing behavior. |
-| [`commit-push`](skills/commit-push/SKILL.md) | Commit, or publish a branch and its pull request. |
-| [`resolving-merge-conflicts`](skills/resolving-merge-conflicts/SKILL.md) | An in-progress git merge or rebase has conflicts. |
-| [`to-spec`](skills/to-spec/SKILL.md) | Turn an established conversation into a tracker-backed spec. |
-| [`to-tickets`](skills/to-tickets/SKILL.md) | Split an approved spec into vertical-slice tickets with explicit blockers. |
-| [`init-ayvbrg-skills`](skills/init-ayvbrg-skills/SKILL.md) | A repository's agent context map is missing or stale. |
-| [`wayfinder`](skills/wayfinder/SKILL.md) | Plan work larger than one session as decision tickets on the issue tracker. |
-| [`wizard`](skills/wizard/SKILL.md) | Generate a bash wizard for steps only a human can perform. |
-| [`grill-me`](skills/grill-me/SKILL.md) | Stress-test a plan or design with a relentless interview. |
-| [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | The same interview, and write ADRs and a glossary as you go. |
-| [`grilling`](skills/grilling/SKILL.md) | Trigger phrases that start a grill interview. |
-| [`domain-modeling`](skills/domain-modeling/SKILL.md) | Sharpen terminology, a `CONTEXT.md`, or an ADR. |
-| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scan for deepening opportunities and grill through one. |
-| [`frontend-design`](skills/frontend-design/SKILL.md) | Design a visual interface that should not read as a template. |
-| [`automate-me`](skills/automate-me/SKILL.md) | Draft or revise a personal `-mode` skill from how you actually work. |
-| [`research`](skills/research/SKILL.md) | Outside-repo questions. File durable findings in the shared vault. |
-| [`exa-web-search`](skills/exa-web-search/SKILL.md) | Search current web sources through Exa. |
-| [`context7-docs`](skills/context7-docs/SKILL.md) | Retrieve current library or API docs from Context7. |
-| [`access-production-data`](skills/access-production-data/SKILL.md) | Query production data and telemetry under the repo's access rules. |
-| [`genmedia`](skills/genmedia/SKILL.md) | Operate fal.ai image, video, and audio endpoints. |
-| [`gemini-api-dev`](skills/gemini-api-dev/SKILL.md) | Build against Gemini API hosted models and current SDKs. |
-| [`delegate`](skills/delegate/SKILL.md) | Hand one bounded coding task to a named model. Native subagent when the harness serves the model, its CLI otherwise. |
-
-</details>
-
-One request can load several companion skills and still keep one primary
-playbook. A cross-module feature selects Feature, then loads `how`,
-`architect`, `arena`, Type System Discipline, and Prove It Works as their
-conditions arise.
-
-## Principles
-
-There are fifteen principle skills.
-[`ayvbrg-mode`](skills/ayvbrg-mode/SKILL.md) indexes them inline and reads that
-index at task start. Other skills reference a principle by name. The index
-points at the full rule.
-
-Read a leaf before you apply it. Name the principle that shaped a decision and
-the choice it changed. A citation with no decision behind it means the leaf
-was skipped.
-
-<details>
-<summary>All fifteen principles</summary>
-
-| Principle | Group | Rule |
+| Source | Installed form | Update behavior |
 | --- | --- | --- |
-| [Foundational Thinking](skills/principle-foundational-thinking/SKILL.md) | Core | Get the data structures right so later code is obvious. |
-| [Laziness Protocol](skills/principle-laziness-protocol/SKILL.md) | Core | Bias toward deletion and the smallest change that solves the problem. |
-| [Minimize Reader Load](skills/principle-minimize-reader-load/SKILL.md) | Core | Count layers between question and answer. Collapse one-caller wrappers. Shrink hidden state. |
-| [Redesign from First Principles](skills/principle-redesign-from-first-principles/SKILL.md) | Core | Redesign as if the new requirement had been there from day one. |
-| [Experience First](skills/principle-experience-first/SKILL.md) | Core | Choose the interaction the user will understand over implementation convenience. |
-| [Exhaust the Design Space](skills/principle-exhaust-the-design-space/SKILL.md) | Core | Try several credible designs before committing when there is no local precedent. |
-| [Type System Discipline](skills/principle-type-system-discipline/SKILL.md) | Architecture | Make illegal states unrepresentable. Name the data shape first. |
-| [Boundary Discipline](skills/principle-boundary-discipline/SKILL.md) | Architecture | Validate at CLI, config, network, and API boundaries. Keep domain logic typed and pure. |
-| [Make Operations Idempotent](skills/principle-make-operations-idempotent/SKILL.md) | Architecture | Converge to the same end state after retries and partial runs. |
-| [Separate Before Serializing Shared State](skills/principle-separate-before-serializing-shared-state/SKILL.md) | Architecture | Give concurrent writers separate files or branches before taking a lock. |
-| [Prove It Works](skills/principle-prove-it-works/SKILL.md) | Verification | Check the real artifact. A compile, a delegate summary, or "it looks right" is not proof. |
-| [Fix Root Causes](skills/principle-fix-root-causes/SKILL.md) | Verification | Trace each symptom to the mechanism. Do not patch the crash with a nil check. |
-| [Guard the Context Window](skills/principle-guard-the-context-window/SKILL.md) | Delegation | Route bulk to subagents. Keep summaries in the main thread. |
-| [Never Block on the Human](skills/principle-never-block-on-the-human/SKILL.md) | Delegation | Decide reversible work. Pause only for force-push, deploys, data deletion, or customer messages. |
-| [Encode Lessons in Structure](skills/principle-encode-lessons-in-structure/SKILL.md) | Meta | Encode a repeated instruction as a lint, type, check, or script instead of more text. |
+| [Global instruction map](AGENTS.md) | Copied to `~/.local/state/dotfiles/AGENTS.md`; client instruction paths link to that copy. | Refresh through the link script or full activation after edits. |
+| [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules` and `~/.agents/skills`. | Edits in the linked checkout are visible through the links. |
+| [Claude Code roles](agents/claude) | Individual links under `~/.claude/agents`; the skill catalog also links at `~/.claude/skills`. | Existing linked files update with the source checkout. |
+| [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
+| [Cursor roles](agents/cursor) and selected rules | Individual links under `~/.cursor/agents` and `~/.cursor/rules`. | Existing linked files update with the source checkout. |
 
-</details>
+The script refuses to replace a regular file at a symlink destination. Its managed copy destinations are refreshed as regular files. It also removes the retired `ayvbrg-agent` definitions and recognized retired Cursor rule links. The exact target list lives in the script.
 
-## Model routing
+The `opencode-go/...` model IDs in [Delegate](skills/delegate/SKILL.md#codex-subagents) are provider routes through Codex Router. They do not require an OpenCode installation.
 
-Do not put a model id in a prompt or a skill. Name a role.
-[`skills/ayvbrg-mode/references/delegates.md`](skills/ayvbrg-mode/references/delegates.md)
-is the only source for model, default parameters, and CLI runner. Skills and
-playbooks say `Use the Heavy reasoning role in
-../ayvbrg-mode/references/delegates.md`. Every role dispatches through the
-[`delegate`](skills/delegate/SKILL.md) skill. It spawns a subagent in the
-current harness when that harness serves the model. Codex serves `gpt-5.6-sol`
-and the codex-router models. Claude Code serves `claude-fable-5-1` and `opus`. A model the
-harness cannot serve runs through its CLI runner.
+Re-run installation after adding a managed target or changing a copied file. Updating the source checkout alone does not refresh the copied instruction map or Codex roles.
 
-If you name a model, it replaces that row's default for the run. If a runner is
-missing, the remaining rows run. One completed row is allowed. State that the
-result has no cross-model corroboration.
+This repository does not define a separate T3 Code installation target. T3's selected agent backend determines which installed instructions and skills it can use. The [transcript rule](rules/transcripts.md) separately documents T3's history store.
 
-| Role | Model | Parameters | CLI runner | Use |
-| --- | --- | --- | --- | --- |
-| Heavy reasoning | `gpt-5.6-sol` | effort `high` | Codex | Implementation, synthesis, and difficult judgment. |
-| Cheap explorer | `opencode-go/glm-5.3-flash` | effort `high` | Codex | Source research, broad searches, and parallel coverage. |
-| Fast miner | `opencode-go-responses/muse-spark-1.3-contributor` | effort `high` | Codex | Transcript mining, log sweeps, and one-pass summaries of many files. |
-| Prose and judgment | `claude-fable-5-1` | no effort override | Claude Code | Review and writing. |
-| Diversity panel | `gpt-5.6-sol`, `grok-4.6`, `claude-fable-5-1` | see `delegates.md` | Codex, Cursor SDK, Claude Code | Competing implementations or judges. Start every available row together. |
-| Reviewers | `gpt-5.6-sol`, `opus` | see `delegates.md` | Codex, Claude Code | Code review fan-out for `interrogate` and work-until-done. Same prompt on every row. |
+## Invocation and ownership
 
-Every brief names the goal, owned files, constraints, completion criteria, and
-exact verification commands. Pass file paths. Do not paste file contents into
-the brief. The parent reviews the diff and the runtime evidence.
+| Entry | Meaning |
+| --- | --- |
+| `$ayvbrg-mode <request>` in Codex | Configure the current agent to select and run a playbook. |
+| `$<skill-name> <request>` in Codex | Invoke the named skill directly. |
+| `/<skill-name> <request>` in Claude Code | Invoke the named installed skill. |
+| A `SKILL.md` path with a request to follow it | Use the [skill-dispatch fallback](rules/skills.md) when native invocation is unavailable. |
 
-There is no slash command for a role. The playbook or skill dispatches it.
-Type the prompt in the table. After the agent reads `delegates.md`, it must
-dispatch the role in that row.
+A description states when a skill applies. Its invocation policy still controls automatic discovery. Skills with `disable-model-invocation: true` require explicit invocation or dispatch from an active workflow. Their `agents/openai.yaml` files also set `allow_implicit_invocation: false`. The UI summary and default prompt describe the same entry point; they do not change that policy.
 
-| When | Role | Prompt |
+Ayvbrg mode stays with the current agent. It reads its principle index for a multi-step task, selects the primary playbook, and copies the resolved steps into the todo list. A skipped step remains with `skip: <reason>`. Companion skills supply specific methods without taking ownership of the whole task.
+
+A bundled playbook can have a repository extension at:
+
+```text
+<workspace-root>/docs/agents/playbook-<playbook>.md
+```
+
+For example, `docs/agents/playbook-feature.md` extends [Feature](skills/ayvbrg-mode/playbooks/feature.md). The agent reads both files in full. The repository extension wins where their instructions conflict. [The playbook resolver](skills/ayvbrg-mode/SKILL.md#playbooks) owns this convention.
+
+## Task boundaries
+
+[Authorization](rules/authorization.md) owns delivery and access boundaries. The current defaults are:
+
+- Completed repository changes are verified, committed, pushed, and published as a ready GitHub PR, or update the task's existing PR. Explicit limits such as local-only, commit-only, push-only, or draft take precedence.
+- PRs remain open for the user to review and merge. An explicit request to merge the named targets uses Shipping. Opening a PR does not start monitoring or authorize a merge.
+- Read-only requests return findings. Planning ends with the requested plan or tracker records. Neither route implies implementation or PR publication.
+- Slack and Notion access requires the user to name the service. External messages and writes require the corresponding request. Existing authorization carries forward within its target and scope.
+- Deployments and destructive actions require authorization for their targets and actions. More specific production-data restrictions live in [Access production data](skills/access-production-data/SKILL.md).
+
+[Transcripts](rules/transcripts.md) normally permits history searches only for explicit recall or history requests, in the current app and project. A worktree-cleanup request also permits relevant checks across Claude Code, Codex, and T3 Code for the selected repositories and their worktrees. Sessions are scoped by project metadata before message contents are read.
+
+The remaining rule owners are [Python](rules/python.md) for `uv` execution, [Communication](rules/communication.md) for writing to people outside the session, [GitHub](rules/github.md) for alerts and attribution, and [Skill dispatch](rules/skills.md) for skill resolution. [AGENTS.md](AGENTS.md) is the conditional map to those rules, not a second workflow manual.
+
+## Playbooks and examples
+
+Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mode/playbooks/agent-config-audit.md), including its inventory, decision record, and independent panel. For other work, the mode routes an approved tracker spec and ticket graph to Work until done. A large or cross-cutting task without that graph uses [Figure it out](skills/figure-it-out/SKILL.md), even when a narrower playbook fits part of it. Focused work uses the matching playbook below.
+
+| Playbook | Scope and completion | Example prompt |
 | --- | --- | --- |
-| Feature or refactor implementation | Heavy reasoning | `/ayvbrg-mode add resumable uploads. a cancelled upload should resume from its last confirmed chunk after restart.` |
-| How, why, or a broad search | Cheap explorer, then Heavy reasoning | `/how do we cancel runs? do we have an n+1 when we look up every run to cancel?` |
-| Design that crosses a module boundary | Diversity panel | `design this instrumentation to be high signal with no false positives. /architect this first.` |
-| Competing implementations | Diversity panel | `/arena take my prompt to the arena verbatim. i want to compare their proposals with yours.` |
-| Coverage across many packages | Cheap explorer | `/swarm check every package under packages/ against its check.sh. one worker per package. one report.` |
-| Review a diff, branch, or PR | Reviewers | `/interrogate review this pr.` |
-| Override one reviewer model | Reviewers, named model replaces that row | `/interrogate review this pr with opus.` |
-| Prose pass on a reply or doc | Prose and judgment | `can we unslop and tighten the new changes?` |
+| [Investigation](skills/ayvbrg-mode/playbooks/investigation.md) | Explain or diagnose, then return cited findings without edits. | `$ayvbrg-mode Explain why the sync worker saves its cursor before callbacks. Inspect code and Git history. Do not change files.` |
+| [Bug fix](skills/ayvbrg-mode/playbooks/bug-fix.md) | Reproduce the defect, fix its root cause, and verify the actual behavior. | `$ayvbrg-mode The scroll position drifts while idle. Reproduce it, fix it, and verify the fix in the app.` |
+| [Perf issue](skills/ayvbrg-mode/playbooks/perf-issue.md) | Fix a measured performance problem against a baseline. | `$ayvbrg-mode The virtualized list takes two seconds to open. Measure the bottleneck, fix it, and compare before and after.` |
+| [Hillclimb](skills/ayvbrg-mode/playbooks/hillclimb.md) | Improve one metric through measured experiments and accepted increments. | `$ayvbrg-mode Reduce this benchmark's p95 below 100 ms. Keep correctness checks passing and record each experiment.` |
+| [Runtime forensics](skills/ayvbrg-mode/playbooks/runtime-forensics.md) | Diagnose a live symptom through instrumentation. | `$ayvbrg-mode Diagnose why this local process uses CPU while idle. Capture runtime evidence and return a diagnosis only.` |
+| [Trace forensics](skills/ayvbrg-mode/playbooks/trace-forensics.md) | Analyze an existing trace, profile, or heap artifact. | `$ayvbrg-mode Analyze profiles/idle.cpuprofile and identify the hot path. Do not implement a fix.` |
+| [Feature](skills/ayvbrg-mode/playbooks/feature.md) | Establish or reuse the design, delegate implementation, and verify the result. A prior spec is optional. | `$ayvbrg-mode Add resumable uploads with recovery after app restart.` |
+| [Refactoring](skills/ayvbrg-mode/playbooks/refactoring.md) | Change structure while preserving behavior. | `$ayvbrg-mode Replace the repeated provider switches with one registry. Preserve behavior and verify equivalent outputs.` |
+| [Prototype](skills/ayvbrg-mode/playbooks/prototype.md) | Settle a design question with an observable experiment. | `$ayvbrg-mode Prototype two keyboard-navigation layouts so we can compare them before choosing one.` |
+| [Agent config audit](skills/ayvbrg-mode/playbooks/agent-config-audit.md) | Audit the current configuration, discuss policy changes, verify approved cleanup, and reconcile independent reviews. | `$ayvbrg-mode Audit my agent configuration. Preserve my workflows and discuss behavioral changes before applying them. Leave publication and activation pending.` |
+| [Eval](skills/ayvbrg-mode/playbooks/eval.md) | Compare instruction variants with a fixed candidate model and reasoning level. Return evidence and a recommendation. | `$ayvbrg-mode Evaluate these two skill prompts on the same tasks. Keep the model and reasoning fixed; do not adopt either yet.` |
+| [Babysit](skills/ayvbrg-mode/playbooks/babysit.md) | Check, watch, handle comments, or fix blockers according to the requested mode. Stop before merging. | `$ayvbrg-mode Get PR 123 merge-ready. Fix valid blockers and leave it open for me.` |
+| [Shipping](skills/ayvbrg-mode/playbooks/shipping.md) | Verify each PR independently and merge the authorized, verified dependency set. | `$ayvbrg-mode Verify and merge PRs 412 through 416 in this repository, in dependency order. Stop each path at an unverified PR.` |
+| [Work until done](skills/ayvbrg-mode/playbooks/work-until-done.md) | Execute an approved tracker graph through implementation, integration, two independent reviews, fixes, and publication. | `$ayvbrg-mode Use Work until done on <tracker-spec-or-parent-url>. Complete its approved tickets and publish reviewed PRs. Leave merging to me.` |
+| [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) | Pursue an explicitly requested goal with Codex's native goal lifecycle and the applicable execution workflow. | `$ayvbrg-mode Start a goal to fix the failing import tests and publish the verified changes. Leave the PR open.` |
+| [Session pickup](skills/ayvbrg-mode/playbooks/session-pickup.md) | Check a supplied handoff against current state and resume the remaining work. | `$ayvbrg-mode Resume from <handoff-path>. Verify the branch and remaining work, then continue within that scope.` |
+| [Pause safely](skills/ayvbrg-mode/playbooks/pause-safely.md) | Preserve work and save a handoff for an actual pause. | `$ayvbrg-mode Pause safely. I need to restart the editor. Save the handoff and tell me where to resume.` |
+| [Multi-phase plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) | Save an approved spec and dependency graph in the configured tracker, then stop. | `$ayvbrg-mode Plan the authentication migration in the configured tracker. Prepare the spec and tickets; do not implement them yet.` |
+| [Worktree cleanup](skills/ayvbrg-mode/playbooks/worktree-cleanup.md) | Check usage, preserve useful local files, and remove confirmed disposable worktrees within the requested scope. | `$ayvbrg-mode Clean up this repository's unused worktrees. Commit useful project work, save useful artifacts, and preserve active worktrees.` |
+| [Opening a PR](skills/ayvbrg-mode/playbooks/opening-a-pr.md) | Prepare and publish completed repository changes within the requested stopping point. | `$ayvbrg-mode Publish the completed changes as a ready PR against main. Include the verification results and leave it open.` |
 
-## Playbook layers
+### Planning and execution
 
-| Layer | Selected by | Responsibility |
+The tracker spec owns scope and design decisions. Tickets own dependencies, acceptance criteria, and verification requirements. [Multi-phase plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses [To spec](skills/to-spec/SKILL.md) and [To tickets](skills/to-tickets/SKILL.md) to prepare those records. No separate execution appendix is required.
+
+Once the graph is approved, a reference to its spec or parent item is enough to start Work until done. The main agent coordinates the graph, accepts and integrates worker results, and publishes. Implementers and fixers own code changes. Both independent reviews must complete before the work is ready for publication.
+
+Autonomous run supplies goal persistence; Work until done supplies execution from tickets. They can apply to the same task. A focused Feature request can establish its design directly without a multi-phase plan.
+
+### PR status and delivery
+
+Babysit has four modes. A status failure does not expand a read-only request into permission to fix code.
+
+| Request | Mode | Example |
 | --- | --- | --- |
-| Global instructions | Harness startup | Always-on behavior, rule map, and safety constraints |
-| `ayvbrg-mode` | Explicit user invocation | Chooses one primary playbook |
-| Primary playbook | Mode, from task intent | Owns the workflow and completion criteria |
-| Companion skill | Mode or playbook trigger | Adds a focused method without replacing the playbook |
-| Principle skill | Its condition in the mode or playbook | Applies one design or verification constraint |
-| Delegate role | The owning skill, through `references/delegates.md` | Chooses a runner and model without changing workflow ownership |
+| Inspect current status once. | `check` | `$ayvbrg-mode Check PR 123 and report what is pending. Do not change anything.` |
+| Monitor checks and report their result. | `watch` | `$ayvbrg-mode Watch CI on PR 123 and report when it finishes.` |
+| Fix blockers until merge-ready. | `drive` | `$ayvbrg-mode Babysit PR 123 until it is merge-ready. Leave merging to me.` |
+| Handle specified review comments. | `threads-only` | `$ayvbrg-mode Address the Bugbot comments on PR 123. Keep unrelated CI work out of scope.` |
 
-## Sources
+[Opening a PR](skills/ayvbrg-mode/playbooks/opening-a-pr.md) owns PR preparation and stack publication. [Babysit](skills/ayvbrg-mode/playbooks/babysit.md) owns requested monitoring and blocker fixes. [Shipping](skills/ayvbrg-mode/playbooks/shipping.md) owns an explicitly requested merge after independent verification. The playbooks use GitHub and its stack tooling; a chain of base branches alone does not establish native stack membership.
 
-- [Oh My Pi](https://github.com/can1357/oh-my-pi) defines the native and shared
-  context providers, their precedence, and the `/skill:<name>` command.
-- OpenAI [Codex skills](https://developers.openai.com/codex/skills) documents
-  `$<skill-name>` mentions and the `/skills` selector.
-- [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) is the
-  upstream for `ayvbrg-mode`, its playbooks, and the principle set. This
-  repository adds cross-harness role metadata, one `delegates.md` registry, and
-  local workflow skills.
-- [Matt Pocock's skills](https://github.com/mattpocock/skills) provide several
-  workflow skills. Local copies keep the shared-vault research contract,
-  tracker setup, and explicit invocation policy.
-- OpenAI [Harness engineering](https://openai.com/index/harness-engineering/)
-  is the source for the short instruction map, progressive disclosure, and
-  mechanically enforced invariants.
-- Anthropic [The new rules of context engineering for Claude 5 generation
-  models](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models)
-  is the source for cutting duplicate constraints that frontier models already
-  handle.
+For a narrower delivery operation:
+
+```text
+$commit-push Commit the intended changes only. Leave the branch local.
+$commit-push Push the current task branch. Do not create or update a PR.
+$commit-push Publish the verified task changes as a ready PR against main.
+```
+
+### Direct skill examples
+
+| Need | Prompt |
+| --- | --- |
+| Explain one symbol. | `$how Trace cancelUpload from the UI action to the storage request.` |
+| Recover rationale. | `$why Explain why this timeout exists. Search Git history and linked issues.` |
+| Investigate every authorized source category. | `$why Run a full source panel on this retry policy. Include Slack and Notion for this project.` |
+| Understand both mechanics and rationale. | `$zoom-out Help me understand this change: what it does, how it works, and why it exists.` |
+| Design without implementation. | `$architect Design-only: propose the module boundary for resumable uploads. Return the design package without implementation.` |
+| Compare competing designs. | `$arena Produce competing designs for this cache API, select a base, and combine compatible ideas.` |
+| Cover independent areas. | `$swarm Audit each package's cancellation handling. Give workers separate scopes and return one report.` |
+| Review current work. | `$interrogate Review the current changes, including relevant untracked files. Do not edit them.` |
+| Review an explicit committed range. | `$interrogate Review main...HEAD only.` |
+| Build test-first. | `$tdd Add retry cancellation through the approved public test boundary, one red-to-green slice at a time.` |
+| Improve this setup from the session. | `$reflect Review this session and propose skill or tooling improvements. Let me select which changes to apply.` |
+| Keep a decision trail. | `$show-me-your-work Record decisions and evidence for this migration so I can review them later.` |
+| Recall earlier work. | `$recall Catch me up on this project's recent Codex conversations about payments.` |
+| Research public material. | `$research Compare the retry guarantees in these public libraries and save reusable findings.` |
+| Edit prose. | `$unslop Tighten this explanation while preserving its meaning.` |
+| Start a learning workspace. | `$teach Help me learn distributed systems here over several sessions.` |
+| Re-explain the current point. | `$wait-what Explain that last recommendation with context and simpler terms.` |
+
+## Skill catalog
+
+The catalog contains 62 skills: 47 workflow or reference skills and 15 principles. Of the 62, 45 are explicit-only and 17 allow implicit invocation. The per-skill frontmatter and `agents/openai.yaml` are authoritative.
+
+From the repository root, these commands count all skills, principle skills, and explicit-only skills, respectively:
+
+```bash
+rg --files config/agents/skills -g SKILL.md | wc -l
+rg --files config/agents/skills -g SKILL.md | rg '/principle-' | wc -l
+rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -l
+```
+
+### Workflow and reference skills
+
+| Skill | Entry point or result |
+| --- | --- |
+| [ayvbrg-mode](skills/ayvbrg-mode/SKILL.md) | Select and run the engineering playbook for the task. |
+| [how](skills/how/SKILL.md) | Trace runtime behavior, ownership, and where changes belong. |
+| [why](skills/why/SKILL.md) | Investigate design rationale with cited evidence and explicit uncertainty. |
+| [zoom-out](skills/zoom-out/SKILL.md) | Explain what a change is, how it works, and why it exists. |
+| [recall](skills/recall/SKILL.md) | Rebuild recent working context across explicitly requested history. |
+| [blast-radius](skills/blast-radius/SKILL.md) | Investigate downstream risks and verify safety claims about a change. |
+| [architect](skills/architect/SKILL.md) | Explore module and interface designs, with a design-only entry when requested. |
+| [codebase-design](skills/codebase-design/SKILL.md) | Supply vocabulary and methods for deep modules, seams, and testable interfaces. |
+| [arena](skills/arena/SKILL.md) | Compare competing attempts, select a base, and integrate compatible ideas. |
+| [swarm](skills/swarm/SKILL.md) | Coordinate coverage slices or races and return one aggregate report. |
+| [interrogate](skills/interrogate/SKILL.md) | Obtain independent adversarial reviews of a shared, frozen target. |
+| [figure-it-out](skills/figure-it-out/SKILL.md) | Design and execute a workflow for large, cross-cutting, or unmatched work. |
+| [show-me-your-work](skills/show-me-your-work/SKILL.md) | Keep a canonical decision trail linked to evidence. |
+| [handoff](skills/handoff/SKILL.md) | Save the current context in a document a fresh agent can use. |
+| [reflect](skills/reflect/SKILL.md) | Review the session for improvements, then apply the user's selected edits. |
+| [teach](skills/teach/SKILL.md) | Establish or continue a learning mission across sessions. |
+| [wait-what](skills/wait-what/SKILL.md) | Re-pitch an unclear response with context and simpler technical language. |
+| [tdd](skills/tdd/SKILL.md) | Build through public-interface tests, one red-to-green slice at a time. |
+| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | Diagnose difficult bugs or slowness and verify the resulting fix. |
+| [prototype](skills/prototype/SKILL.md) | Test logic, state, or UI options with a throwaway experiment. |
+| [create-verification-skill](skills/create-verification-skill/SKILL.md) | Create a reusable project procedure for verifying the real app. |
+| [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Audit or repair an existing verification skill and its feature map. |
+| [playwright-cli](skills/playwright-cli/SKILL.md) | Run scripted browser checks or create and maintain Playwright tests. |
+| [unslop](skills/unslop/SKILL.md) | Edit prose to remove AI writing patterns. This skill does not itself dispatch a prose delegate. |
+| [technical-writing](skills/technical-writing/SKILL.md) | Write documentation and technical messages for readers outside the conversation. |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | Write agent instructions, trigger descriptions, and context pointers. |
+| [deslop](skills/deslop/SKILL.md) | Remove machine-written code patterns from the intended diff. |
+| [no-comments](skills/no-comments/SKILL.md) | Run Comment Sicko, investigate pending evidence, and act on accepted findings. |
+| [make-pr-easy-to-review](skills/make-pr-easy-to-review/SKILL.md) | Prepare a branch, diff, or PR for review while preserving behavior. |
+| [commit-push](skills/commit-push/SKILL.md) | Commit, push, or publish according to the requested operation. |
+| [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | Resolve an in-progress Git merge or rebase through completion. |
+| [to-spec](skills/to-spec/SKILL.md) | Turn an established conversation into a tracker-backed specification. |
+| [to-tickets](skills/to-tickets/SKILL.md) | Split an approved spec into tickets with explicit dependencies. |
+| [init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) | Set up or repair the repository's agent context map and tracker contracts. |
+| [wayfinder](skills/wayfinder/SKILL.md) | Map unresolved decisions for work too large or uncertain for one session. |
+| [wizard](skills/wizard/SKILL.md) | Build a guided script for steps only the user can perform. |
+| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interview the user about a design and record settled terms and qualifying ADRs. |
+| [grilling](skills/grilling/SKILL.md) | Interview the user to stress-test a plan, decision, or idea. |
+| [domain-modeling](skills/domain-modeling/SKILL.md) | Refine domain terms, relationships, glossaries, and architectural decisions. |
+| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Find and compare module-deepening opportunities before implementation. |
+| [automate-me](skills/automate-me/SKILL.md) | Create or update a personal mode from the user's working preferences. |
+| [research](skills/research/SKILL.md) | Investigate public sources and maintain reusable evidence in the shared research vault. |
+| [exa-web-search](skills/exa-web-search/SKILL.md) | Search current web sources and retrieve known pages through Exa. |
+| [context7-docs](skills/context7-docs/SKILL.md) | Retrieve current library, framework, SDK, or API documentation. |
+| [access-production-data](skills/access-production-data/SKILL.md) | Inspect or operate production data under bounded access rules and explicit write restrictions. |
+| [genmedia](skills/genmedia/SKILL.md) | Discover and run fal.ai media endpoints through the genmedia CLI. |
+| [delegate](skills/delegate/SKILL.md) | Dispatch a bounded assignment, select its runner, and accept its result. |
+
+Research resolves its vault through `RESEARCH_VAULT`, with the fallback defined in [Research](skills/research/SKILL.md#resolve-the-vault). The vault's own instructions govern storage. Reusable public findings are saved automatically when worth keeping; private repository material stays out of the vault.
+
+### Principles
+
+The [mode's principle index](skills/ayvbrg-mode/SKILL.md#principles) contains their triggers. Each linked skill owns the principle and its reasoning. These summaries are navigation aids.
+
+| Principle | Applies to |
+| --- | --- |
+| [Foundational thinking](skills/principle-foundational-thinking/SKILL.md) | Core data structures and the order of foundational work. |
+| [Laziness protocol](skills/principle-laziness-protocol/SKILL.md) | Deletion, simpler implementations, and unnecessary coordination. |
+| [Minimize reader load](skills/principle-minimize-reader-load/SKILL.md) | Indirection, hidden state, duplicated rules, and diff complexity. |
+| [Redesign from first principles](skills/principle-redesign-from-first-principles/SKILL.md) | A requirement that changes the design's intended shape. |
+| [Experience first](skills/principle-experience-first/SKILL.md) | User, API-consumer, and maintainer experience. |
+| [Exhaust the design space](skills/principle-exhaust-the-design-space/SKILL.md) | Novel designs without a local precedent. |
+| [Type system discipline](skills/principle-type-system-discipline/SKILL.md) | Data shapes and invariants before logic. |
+| [Boundary discipline](skills/principle-boundary-discipline/SKILL.md) | Validation and adapters at system boundaries. |
+| [Make operations idempotent](skills/principle-make-operations-idempotent/SKILL.md) | Retries, startup, cleanup, and partial execution. |
+| [Separate before serializing shared state](skills/principle-separate-before-serializing-shared-state/SKILL.md) | Concurrent writers and ownership of mutable state. |
+| [Prove it works](skills/principle-prove-it-works/SKILL.md) | Direct behavior checks and acceptance of delegated work. |
+| [Fix root causes](skills/principle-fix-root-causes/SKILL.md) | The mechanism behind a bug, regression, or workaround. |
+| [Guard the context window](skills/principle-guard-the-context-window/SKILL.md) | Bulk reads, bounded delegation, and large outputs. |
+| [Never block on the human](skills/principle-never-block-on-the-human/SKILL.md) | Reversible execution choices within established authorization. |
+| [Encode lessons in structure](skills/principle-encode-lessons-in-structure/SKILL.md) | Repeated corrections that belong in types, checks, or tools. |
+
+## Delegation and model selection
+
+[Delegate roles](skills/ayvbrg-mode/references/delegates.md) is the source of truth for model IDs, effort settings, and runners. It defines Heavy reasoning, Implementer, Cheap explorer, Fast miner, Prose and judgment, the Diversity panel, and the Reviewers pair. The configured default reviewers are GPT-6 Astra at high reasoning and Claude Fable 5.1. The Implementer role uses GPT-6 Astra at medium reasoning.
+
+| Work | Role selection |
+| --- | --- |
+| Simple How | One Heavy reasoning delegate explores and explains. |
+| Complex How | Cheap explorers cover separate angles; Heavy reasoning combines their findings. |
+| Default Why | One Heavy reasoning investigator covers its assigned source set; the parent synthesizes. |
+| Full source panel in Why | One Heavy reasoning investigator per available category, followed by a Heavy reasoning synthesizer. |
+| Feature implementation | Heavy reasoning, as specified by Feature. |
+| Work until done implementation and fixes | Implementer. |
+| Arena candidates | Diversity panel unless the caller supplies delegate specifications. |
+| Interrogate and Work until done review | Both Reviewers rows, with the same candidate and brief. |
+| Bulk transcript mining | Fast miner. |
+| New delegated research in Research | Cheap explorer. |
+
+[Delegate](skills/delegate/SKILL.md) owns native dispatch, CLI fallback, acceptance, and lifecycle cleanup. Codex delegates use `fork_turns: "none"` and self-contained briefs. Every delegate is a leaf. The main agent owns further dispatch, integration, and acceptance. Concurrent writers have separate worktrees and explicit file ownership.
+
+The [Codex subagent reference](skills/delegate/SKILL.md#codex-subagents) includes the verified GLM and DeepSeek router IDs, supported effort selection, and naming convention. Muse Spark is excluded. A model's presence in the app picker alone does not establish native subagent support.
+
+An unavailable runner is substituted automatically. A failed reviewer receives a fresh substitute so the required number of independent assessments can complete. The report names the requested and actual models, effort, reason, and any loss of model diversity. Same-family substitutes retain separate contexts. If no suitable substitute can run, the review remains incomplete. [The shared fallback policy](skills/delegate/SKILL.md#choose-the-runner) preserves controlled-comparison constraints and distinguishes review failures from candidate dropouts.
+
+CI-watcher and Comment Sicko use their own definitions under [agents](agents). Their fixed model settings are separate from the role registry. Comment Sicko returns unresolved evidence questions to the main agent, which owns How and Why dispatch. A publishing leaf receives the completed cleanup and review results with its candidate.
+
+## Configuration maintenance
+
+For a repeat review, run [Agent config audit](skills/ayvbrg-mode/playbooks/agent-config-audit.md). It covers the source and installed configuration, saved decisions, all skill and rule documents, UI metadata, model routing, and independent findings. An audit-only request leaves proposals unapplied; a cleanup request applies approved changes. The playbook reports what was inspected, tested, retained, deferred, published, and activated.
+
+A skill entrypoint lives at `skills/<name>/SKILL.md`. Its frontmatter contains the invocation name, trigger description, and any invocation restrictions. The adjacent `agents/openai.yaml` supplies the UI name, short description, default prompt, dependencies, and implicit-invocation policy when present.
+
+A playbook belongs under `skills/ayvbrg-mode/playbooks/` and needs a matching route in the mode. Supporting references belong with their skill and load when the relevant condition applies. Markdown links resolve from the file that contains them.
+
+| Change | Files to check together |
+| --- | --- |
+| Rename, add, or remove a skill. | Entrypoint, UI metadata, callers, and this catalog. |
+| Change a playbook. | Bundled file, mode route, README example, and repository-extension convention. |
+| Change a model or effort. | Delegate registry or named role definition, its callers, and any examples that name the model. |
+| Change a global boundary. | Owning rule, affected workflows, and installed copies after activation. |
+| Change installation targets. | Link script, bootstrap link and copy maps, Home Manager, and installation reference above. |
+
+[Writing for agents](skills/writing-for-agents/SKILL.md) owns instruction structure and context pointers. [Technical writing](skills/technical-writing/SKILL.md) and [Unslop](skills/unslop/SKILL.md) guide the prose. Prose paragraphs use normal lines without a fixed source-line width; code, tables, and intentional Markdown line breaks keep their structure.
+
+For a checkout review, the relevant checks include local link and anchor resolution, catalog completeness, frontmatter and UI agreement, and `git diff --check`. Installer `check` commands compare the selected checkout with the active installation; unactivated worktree changes can therefore report drift. A structural check does not establish that a model followed every workflow correctly.
+
+## Origins
+
+This is a locally adapted configuration. Upstream material informs the design; the files in this checkout define the current behavior.
+
+- [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack).
+- [Matt Pocock's skills](https://github.com/mattpocock/skills).
+- [Eric Provencher's article on GPT-6 Astra skills and prompts](https://x.com/pvncher/status/2095991462416490862).
+- [Anthropic's context-engineering article](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models).
+- [OpenAI's harness-engineering article](https://openai.com/index/harness-engineering/).

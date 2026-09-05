@@ -1,14 +1,14 @@
 # Trace forensics
 
-**You own the diagnosis from the artifact. Load it, shape it, narrow to the cause, attribute to source.** For a dropped `.cpuprofile`, `Trace-*.json.gz`, `Spindump.txt`, or `.heapsnapshot` paired with "why is this slow / unresponsive / leaking / crashing".
+Diagnose slowness, unresponsiveness, leaks, or crashes from a supplied `.cpuprofile`, `Trace-*.json.gz`, `Spindump.txt`, or `.heapsnapshot`. You own the diagnosis and its source attribution.
 
-Distinct from **Runtime forensics**, which instruments the live process. Here the capture already exists; the artifact is a fixed dataset, read it, don't re-run it. Keep tooling generic so the playbook stays portable: a DevTools or trace parser for cpuprofile and `.json.gz`, a text editor for a spindump, your heap tooling for a heapsnapshot.
+Analyze the existing capture as a fixed dataset. For live process instrumentation, use [Runtime forensics](runtime-forensics.md). Choose tools for the format: DevTools or a trace parser for CPU profiles and compressed traces, a text editor for spindumps, and heap tools for heap snapshots.
 
-1. Identify the format and load it with the right tool. Parse large artifacts in a subagent (the **principle-guard-the-context-window** skill) and keep the reduced finding in the main thread.
-2. Transform the raw artifact into a form you can query. Dump the trace or heap snapshot into sqlite, one row per sample, frame, or node. Reach the queryable shape before you read.
-3. Narrow to the cause. Query for the frames that hold the most time and walk the call tree to the hot path. For a leak, follow the retainer chain from the leaked object to a GC root. For a spindump, find the thread stuck on-CPU or blocked and its wait reason.
-4. Attribute to source. Map the hot frame to file, symbol, and line via the artifact's own symbols. A frame with no source mapping is not yet a diagnosis; resolve the symbols, or say plainly the artifact does not carry them.
-5. Confirm against a paired capture when you have one. Diff a before and after artifact so the attribution is the real regression, not background noise. Without one, mark the finding as the strongest hypothesis the artifact supports, not a confirmed cause.
-6. Hand back a cited diagnosis, no fix unless asked. Route to Bug fix or Perf issue. Use Investigation's read-only throughput checkpoint.
+1. Identify the format and load it with the appropriate tool. For large artifacts, follow [Guard the context window](../../principle-guard-the-context-window/SKILL.md): delegate parsing to a subagent and keep the reduced findings in the main thread.
+2. Convert the trace or heap snapshot into SQLite, with one row per sample, frame, or node. Make the data queryable before you analyze it.
+3. Query the frames that account for the most time and follow the call tree to the hot path. For a leak, follow the retainer chain from the leaked object to a garbage collection root. For a spindump, find the thread stuck on CPU or blocked and identify its wait reason.
+4. Map the hot frame to a file, symbol, and line using the artifact's symbols. Resolve missing source mappings or state that the artifact lacks the symbols needed for attribution.
+5. When a paired capture exists, compare the before and after artifacts to distinguish the regression from background activity. Without a paired capture, label the finding as the strongest hypothesis the artifact supports, not a confirmed cause.
+6. Return a cited diagnosis. Use [Investigation's read-only throughput checkpoint](investigation.md). If the user asks for a fix, route to [Bug fix](bug-fix.md) or [Perf issue](perf-issue.md).
 
-**Reply:** the artifact and format, the reduced finding, the source location, the artifact paths, and whether a paired capture confirmed it.
+**Reply:** the artifact paths and format, the reduced findings, the source location or missing symbols, and whether a paired capture confirmed the diagnosis.

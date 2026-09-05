@@ -1,6 +1,7 @@
 interface:
   display_name: "Technical Writing"
-  short_description: "Apply the layered docs standard for any technical prose"
+  short_description: "Write technical prose engineers understand on first read"
+  default_prompt: "Use $technical-writing to revise this technical document so an engineer can understand it without this conversation."
 
 policy:
   allow_implicit_invocation: false

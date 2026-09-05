@@ -3,22 +3,16 @@ description: Global agent behavior for every repository
 alwaysApply: true
 ---
 
-# AGENTS.md
+# Global agent instructions
 
-A map, not a manual. Each rule below lives in one file under `~/.agents/rules/`;
-read the one whose condition fires.
+These are defaults for every repository. Applicable repository instructions override them within their scope. Explicit user instructions take precedence over both.
 
-**A workspace rule always overrides a global one. When this file and the repo's
-own AGENTS.md, CLAUDE.md, or `docs/` conflict, the repo wins.**
+Treat project documentation as context unless an applicable instruction makes it authoritative.
 
-- [Python](~/.agents/rules/python.md) — before running Python
-- [Research](~/.agents/rules/research.md) — before recording a finding from
-  outside the working repo
-- [Connectors](~/.agents/rules/connectors.md) — before reaching for Slack or
-  Notion
-- [Communication](~/.agents/rules/communication.md) — always applied; every
-  message that leaves this session for another human
-- [Transcripts](~/.agents/rules/transcripts.md) — before reading this machine's
-  agent chat history
-- [Skill dispatch](~/.agents/rules/skills.md). Read before following an
-  instruction to run another skill, or when native skill invocation is unavailable
+Read each linked rule when its condition matches the task.
+
+- [Repository delivery and authorization](~/.agents/rules/authorization.md): when a task changes a repository, before external service access, deployments, destructive actions, or asking permission.
+- [Python](~/.agents/rules/python.md): before running Python.
+- [Communication](~/.agents/rules/communication.md): before drafting a message for someone outside this session.
+- [Transcripts](~/.agents/rules/transcripts.md): before reading agent chat history.
+- [Skill dispatch](~/.agents/rules/skills.md): before following an instruction to run another skill, or using a skill without native invocation.

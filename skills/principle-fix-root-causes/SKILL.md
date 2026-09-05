@@ -1,23 +1,23 @@
 ---
 name: principle-fix-root-causes
-description: "Apply when debugging a bug or performance regression."
+description: "Use when diagnosing or repairing a bug or performance regression, replacing a symptom guard or documented workaround, or investigating failure after a restart."
 disable-model-invocation: true
 ---
 
-# Fix Root Causes
+# Fix root causes
 
-When debugging, do not paper over symptoms. Trace every problem to its root cause and fix it there.
+Trace the observed failure to its cause and repair that cause.
 
-**Why:** Symptom fixes accumulate. Each workaround makes the system harder to reason about, and the real bug remains. Root-cause fixes are slower upfront but reduce total debugging time.
+Workarounds can leave the bug in place and make later diagnosis harder. Use reproduction and runtime evidence to establish the repair.
 
 **Pattern:**
-- Reproduce first (if you can't reproduce it, you can't verify your fix)
-- Ask "why" until you hit the root cause
-- Resist the urge to add guards (adding a nil check to silence a crash is a symptom fix)
-- If a workaround needs a paragraph-long comment to justify it, the code is wrong (fix the code, not the comment)
-- Check for the pattern, not just the instance (grep for the same pattern, fix all instances)
-- When stuck, instrument. Don't guess (add logging, read the actual error)
+- Reproduce the failure first so you can verify the fix.
+- Ask why the failure occurs until you identify the cause.
+- Resist adding a guard merely to silence the failure. A nil check that hides a crash does not repair its cause.
+- If a workaround needs a paragraph-long justification, fix the underlying code instead of adding the comment.
+- Search for other instances of the failure pattern. Repair instances that share the confirmed cause and fall within the [authorized task scope](../../rules/authorization.md). Report out-of-scope instances and unconfirmed matches separately, with locations and evidence.
+- When stuck, instrument the relevant path and inspect the actual error.
 
 **Restart bugs: suspect state before code**
 
-Code doesn't change between runs. State does. When something "fails after restart," suspect stale persistent state first: config files, caches, lock files, serialized state. If clearing a state file restores behavior, prioritize state validation as the fix.
+When something "fails after restart," investigate stale persistent state first: config files, caches, lock files, and serialized state. If clearing a state file restores behavior, prioritize state validation as the fix.

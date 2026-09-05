@@ -8,8 +8,7 @@ Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspender
 2. Continue through the Phase 5 regression gate. If it finds an existing fix artifact, verify it and stop after reporting that result. Otherwise, run the **tdd** skill when the bug has a cheap local test path. Follow `diagnosing-bugs` at the highest correct seam and document when no correct seam exists.
 3. Plan the repair. If it crosses a function boundary, run the **architect** skill first. Use the Heavy reasoning role in `../references/delegates.md` with the confirmed mechanism, minimized repro, and exact scope. Review the diff.
 4. Resume `diagnosing-bugs` Phase 5 classification and Phase 6 cleanup. Verify on the same surface with the original loop. "Inconclusive" or wrong-surface is not a pass; flag it. Unit tests show branch behavior, not bug absence.
-5. Stage the commits so the failing repro lands before the fix in git history; the diff tells the story.
-   Apply **principle-prove-it-works**. Land the failing test first and the fix on top.
+5. Stage the commits so the failing repro lands before the fix in git history; the diff tells the story. Apply **principle-prove-it-works**. Land the failing test first and the fix on top.
 6. Run **Opening a PR**.
 
 **Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.

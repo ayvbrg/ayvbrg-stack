@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Write or review docs, RFCs, readmes, pull requests, or commit messages."
+description: "Use when writing or reviewing documentation, RFCs, readmes, pull request descriptions, or commit messages, including when a workflow calls for technical prose that engineers can read without the conversation."
 disable-model-invocation: true
 ---
 

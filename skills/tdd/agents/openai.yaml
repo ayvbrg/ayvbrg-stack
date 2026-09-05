@@ -1,6 +1,7 @@
 interface:
   display_name: "TDD"
-  short_description: "Test-driven red-green-refactor"
+  short_description: "Build behavior through failing-test-first cycles"
+  default_prompt: "Use $tdd to implement this behavior through failing-test-first cycles at the agreed public interfaces."
 
 policy:
   allow_implicit_invocation: false

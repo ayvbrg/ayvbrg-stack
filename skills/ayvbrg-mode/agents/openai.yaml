@@ -1,6 +1,7 @@
 interface:
   display_name: "Ayvbrg Mode"
-  short_description: "Work in ayvbrg's style: deliberate, unslopped, verified"
+  short_description: "Apply ayvbrg's engineering playbooks to this task"
+  default_prompt: "Use $ayvbrg-mode to complete this task in ayvbrg's working style within the scope I have specified."
 
 policy:
   allow_implicit_invocation: false

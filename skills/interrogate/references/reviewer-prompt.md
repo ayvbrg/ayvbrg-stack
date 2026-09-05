@@ -26,6 +26,8 @@ Where a spec exists, map each requirement to the code. Report requirements that 
 
 {DIFF_OR_FILES}
 
+Review the supplied snapshot and its context. Use its file versions for findings; later edits in the live checkout are outside this review. If the snapshot lacks necessary context, report what is missing to the parent.
+
 ## Review Rubric
 
 {RUBRIC_CONTENTS}

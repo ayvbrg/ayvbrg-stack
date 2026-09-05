@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "Fan out parallel workers for coverage, races, gauntlets, or exploration."
+description: "Use when the user or a workflow asks for parallel coverage slices, exploration partitions, model races, or gauntlets that need one aggregate report. Use arena when the task requires selecting a base and grafting candidate work."
 disable-model-invocation: true
 ---
 
@@ -27,8 +27,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Dispatch all N workers in one batch using their direct delegate specifications.
-Give each worker its exact slice or race arm and its output path.
+Dispatch all N workers in one batch using their direct delegate specifications. Give each worker its exact slice or race arm and its output path.
 
 When a worker must start from a non-default branch, give it a prepared worktree and name that path in its brief.
 

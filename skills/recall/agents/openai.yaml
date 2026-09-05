@@ -1,6 +1,7 @@
 interface:
   display_name: "Recall"
-  short_description: "Rebuild recent working context from history and live state"
+  short_description: "Recover recent work context across prior conversations"
+  default_prompt: "Use $recall to recover where I left off across prior chats on the topic and within the time range specified in this request."
 
 policy:
   allow_implicit_invocation: false

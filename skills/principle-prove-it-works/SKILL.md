@@ -1,10 +1,10 @@
 ---
 name: principle-prove-it-works
-description: "Apply before declaring work done, or when sequencing multi-step delivery."
+description: "Use when verifying a changed path, accepting delegated work, preparing to declare completion, or sequencing a multi-step change into units with direct checks."
 disable-model-invocation: true
 ---
 
-# Prove It Works
+# Prove it works
 
 Check the real artifact. A build, cached output, delegate summary, or indirect signal is not proof of behavior.
 
@@ -21,9 +21,9 @@ Break multi-step work into the smallest units that end in a check:
 3. Run its real check.
 4. Advance only when green.
 
-Order commits and pull requests so the sequence proves the change. Useful shapes include a failing reproduction before its fix, a captured baseline before treatment, or subtraction before a reshape.
+Order commits and pull requests so the sequence proves the change. Useful shapes include a failing reproduction before its fix, a captured baseline before an intervention, or deletion before a redesign.
 
-## Build the lever
+## Build a deterministic tool
 
 For non-trivial edits, migrations, analyses, or checks, build a deterministic tool that does or proves the work. Use a codemod, script, generator, query, or shared delegate brief. Prove it on one unit, make it safe to rerun, then use it for the rest.
 

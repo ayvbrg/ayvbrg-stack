@@ -1,18 +1,14 @@
 # Simplification brief
 
-<!-- Additional placeholders: BASE, CANDIDATE, DIFF_PATH. -->
-Scratch: `{{SCRATCH}}`
+Fill the repository, worktree, task-rules path, base, candidate, diff path, and scratch path. Use `none` for an absent diff file or scratch directory. Scratch: `{{SCRATCH}}`
 
 Review the integrated branch in `{{WORKTREE_PATH}}` and propose simplifications that preserve behavior and scope. Read `{{RULES}}` first.
 
-Your only job: find what to delete. Correctness, security, and performance
-belong to the adversarial reviewers. A single smoke test or assert-based
-self-check is the minimum, never a cut. List the cuts; the fixer applies them.
+Keep the worktree read-only. Confirm it is clean and HEAD is `{{CANDIDATE}}`, then inspect the diff from `{{BASE}}`. Return `REVIEW_BLOCKED <reason>` if the candidate is unavailable or changes during review.
 
-Repository: `{{REPO}}`
-Base: `{{BASE}}`
-Candidate: `{{CANDIDATE}}`
-Diff under review: `{{DIFF_PATH}}`
+Your only job: find what to delete. Correctness, security, and performance belong to the adversarial reviewers. A single smoke test or assert-based self-check is the minimum, never a cut. List the cuts; the fixer applies them.
+
+Repository: `{{REPO}}` Base: `{{BASE}}` Candidate: `{{CANDIDATE}}` Diff under review: `{{DIFF_PATH}}`
 
 ## Review
 
@@ -20,8 +16,7 @@ Diff under review: `{{DIFF_PATH}}`
 
 ## Format
 
-One line per finding: `<file>:L<start>-<end>: <tag>: <what to cut>. <what
-replaces it>.` Use `L<start>-<end>:` alone when the diff is single-file.
+One line per finding: `<file>:L<start>-<end>: <tag>: <what to cut>. <what replaces it>.` Use `L<start>-<end>:` alone when the diff is single-file.
 
 Tags:
 

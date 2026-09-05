@@ -1,6 +1,7 @@
 interface:
   display_name: "Domain Modeling"
-  short_description: "Build and sharpen a domain model"
+  short_description: "Clarify domain terms and record design decisions"
+  default_prompt: "Use $domain-modeling to sharpen the domain terms in this discussion and record resolved terminology and qualifying architectural decisions."
 
 policy:
   allow_implicit_invocation: false

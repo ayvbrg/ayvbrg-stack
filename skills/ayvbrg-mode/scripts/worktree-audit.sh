@@ -2,17 +2,21 @@
 # Read-only worktree prune audit. Classifies every git worktree by size, merge
 # state, uncommitted work, remote/PR state, and the most recent chat that
 # operated in it. Emits a table sorted by size with a suggested bucket. Never
-# deletes anything; deletion stays a human-gated step in the playbook.
+# deletes anything; preservation and deletion decisions stay in the playbook.
 #
-# Usage: worktree-audit.sh [repo-path]   (defaults to the current repo)
+# Usage: worktree-audit.sh [--history] [repo-path]
+# --history uses the cleanup grant in rules/transcripts.md.
 set -u
 
+history=false
+if [ "${1:-}" = --history ]; then history=true; shift; fi
 repo="${1:-$(git rev-parse --show-toplevel 2>/dev/null)}"
 [ -z "$repo" ] && { echo "not in a git repo; pass a repo path" >&2; exit 1; }
 cd "$repo" || exit 1
 
 # Main worktree is the first entry; everything else is a candidate.
-main_wt=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')
+worktrees=$(git worktree list --porcelain | sed -n 's/^worktree //p')
+main_wt=$(printf '%s\n' "$worktrees" | head -1)
 
 # origin/main drives the merge check. Best-effort; stale is fine for a first pass.
 git fetch origin main --quiet 2>/dev/null || echo "warn: could not fetch origin/main; merged column may be stale" >&2
@@ -24,52 +28,55 @@ gh pr list --author "@me" --state all --limit 1000 \
 
 claude_sessions="$HOME/.claude/projects"
 codex_sessions="$HOME/.codex/sessions"
-cursor_sessions="$HOME/.cursor/acp-sessions"
-cursor_workspaces="$HOME/Library/Application Support/Cursor/User/workspaceStorage"
-opencode_db="$HOME/.local/share/opencode/opencode.db"
 now=$(date +%s)
+sessions=$(mktemp)
+trap 'rm -f "$prs" "$sessions"' EXIT
 
-latest_text_session() {
-	root=$1
-	worktree=$2
-	[ -d "$root" ] || return
-	rg -l -0 -F -e "${worktree}/" -e "${worktree}\"" "$root" 2>/dev/null \
-		| while IFS= read -r -d '' path; do stat -f '%m' "$path" 2>/dev/null; done \
-		| sort -rn | head -1
+project_matches() {
+	local cwd="$1" project
+	while IFS= read -r project; do
+		case "$cwd" in "$project"|"$project"/*) return 0 ;; esac
+	done <<< "$worktrees"
+	return 1
 }
 
-latest_cursor_session() {
-	worktree=$1
-	{
-		if [ -d "$cursor_sessions" ]; then
-			find "$cursor_sessions" -name meta.json -print0 2>/dev/null \
-				| while IFS= read -r -d '' meta; do
-					jq -e --arg wt "$worktree" '(.cwd // "") == $wt or ((.cwd // "") | startswith($wt + "/"))' "$meta" >/dev/null 2>&1 \
-						&& stat -f '%m' "$meta" 2>/dev/null
-				done
+index_history() {
+	local project slug directory session cwd
+	if [ -d "$claude_sessions" ]; then
+		while IFS= read -r project; do
+			slug=${project//\//-}
+			directory="$claude_sessions/$slug"
+			[ -d "$directory" ] || continue
+			while IFS= read -r -d '' session; do
+				printf 'claude\t%s\n' "$session"
+			done < <(find "$directory" -type f -name '*.jsonl' -print0)
+		done <<< "$worktrees"
+	fi
+	if [ -d "$codex_sessions" ]; then
+		while IFS= read -r -d '' session; do
+			cwd=$(head -1 "$session" | jq -er 'select(.type == "session_meta") | .payload.cwd | select(type == "string")' 2>/dev/null) || continue
+			project_matches "$cwd" && printf 'codex\t%s\n' "$session"
+		done < <(find "$codex_sessions" -type f -name '*.jsonl' -print0)
+	fi
+}
+
+latest_project_session() {
+	local worktree="$1" source session
+	while IFS=$'\t' read -r source session; do
+		if rg -q -F -e "${worktree}/" -e "${worktree}\"" "$session" 2>/dev/null; then
+			printf '%s\t%s\n' "$(stat -f '%m' "$session" 2>/dev/null)" "$source"
 		fi
-		if [ -d "$cursor_workspaces" ]; then
-			find "$cursor_workspaces" -name workspace.json -print0 2>/dev/null \
-				| while IFS= read -r -d '' workspace; do
-					jq -e --arg uri "file://${worktree}" '.folder == $uri' "$workspace" >/dev/null 2>&1 \
-						&& stat -f '%m' "$(dirname "$workspace")/state.vscdb" 2>/dev/null
-				done
-		fi
-	} | sort -rn | head -1
+	done < "$sessions" | sort -t$'\t' -k1,1nr | head -1
 }
 
-latest_opencode_session() {
-	worktree=$1
-	[ -f "$opencode_db" ] && command -v sqlite3 >/dev/null 2>&1 || return
-	sql_worktree=${worktree//\'/\'\'}
-	sqlite3 -readonly "$opencode_db" \
-		"SELECT COALESCE(MAX(time_updated / 1000), 0) FROM session WHERE directory = '$sql_worktree' OR directory LIKE '$sql_worktree/%';" \
-		2>/dev/null
-}
+if [ "$history" = true ]; then
+	index_history | sort -u > "$sessions"
+	echo "History covers exact Claude project folders and Codex session metadata; check T3 Code, other session locations, and current task state separately." >&2
+fi
 
 printf "SIZE\tAGE\tMERGED\tDIRTY\tREMOTE\tPR\tLAST_CHAT\tBUCKET\tWORKTREE\n"
 
-git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt; do
+printf '%s\n' "$worktrees" | while IFS= read -r wt; do
 	[ "$wt" = "$main_wt" ] && continue
 
 	size=$(du -sh "$wt" 2>/dev/null | awk '{print $1}')
@@ -81,12 +88,11 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	# real signal; merge-base only catches fast-forward/rebase merges.
 	git merge-base --is-ancestor "$head" origin/main 2>/dev/null && merged=YES || merged=no
 
-	# Distinguish real WIP (tracked edits) from disposable untracked scratch.
-	porcelain=$(git -C "$wt" status --porcelain 2>/dev/null)
-	if [ -z "$porcelain" ]; then dirty=clean
+	if ! porcelain=$(git -C "$wt" status --porcelain --untracked-files=all 2>/dev/null); then dirty=unknown
+	elif [ -z "$porcelain" ]; then dirty=clean
 	elif printf '%s\n' "$porcelain" | grep -qv '^??'; then
 		dirty="wip:$(printf '%s\n' "$porcelain" | grep -cv '^??')"
-	else dirty="scratch:$(printf '%s\n' "$porcelain" | grep -c '^??')"; fi
+	else dirty="untracked:$(printf '%s\n' "$porcelain" | grep -c '^??')"; fi
 
 	branch=$(git -C "$wt" symbolic-ref --quiet --short HEAD 2>/dev/null || echo "")
 	if [ -z "$branch" ]; then remote=detached
@@ -100,17 +106,8 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 		'.[] | select(.headRefName==$b) | "#\(.number)/\(.state)"' "$prs" 2>/dev/null | head -1)
 	[ -z "$pr" ] && pr="-"
 
-	chat_activity=$(
-		for source in claude codex cursor opencode; do
-			case "$source" in
-				claude) ts=$(latest_text_session "$claude_sessions" "$wt") ;;
-				codex) ts=$(latest_text_session "$codex_sessions" "$wt") ;;
-				cursor) ts=$(latest_cursor_session "$wt") ;;
-				opencode) ts=$(latest_opencode_session "$wt") ;;
-			esac
-			[ "${ts:-0}" -gt 0 ] 2>/dev/null && printf '%s\t%s\n' "$ts" "$source"
-		done | sort -t$'\t' -k1,1nr | head -1
-	)
+	chat_activity=""
+	if [ "$history" = true ]; then chat_activity=$(latest_project_session "$wt"); fi
 	last="-"; last_ts=0
 	if [ -n "$chat_activity" ]; then
 		last_ts=${chat_activity%%$'\t'*}
@@ -119,7 +116,7 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	fi
 	recent=$([ "$last_ts" -gt 0 ] 2>/dev/null && [ $(( (now - last_ts) / 86400 )) -le 4 ] && echo yes || echo no)
 
-	case "$dirty" in wip:*) bucket=hold-wip ;; *)
+	case "$dirty" in wip:*) bucket=hold-wip ;; untracked:*|unknown) bucket=review-local-work ;; *)
 		case "$pr" in *OPEN*) bucket=hold-open-pr ;; *)
 			if [ "$recent" = yes ]; then bucket=verify-recent-chat
 			elif [ "$merged" = YES ] || [ "$pr" != "-" ]; then bucket=safe
@@ -130,5 +127,3 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" \
 		"$size" "$age" "$merged" "$dirty" "$remote" "$pr" "$last" "$bucket" "$wt"
 done | sort -t$'\t' -k1,1 -rh
-
-rm -f "$prs"
