@@ -16,6 +16,18 @@ Use this reference during [Agent config audit](../playbooks/agent-config-audit.m
 | Verification | Evidence identifies the tested candidate and relevant base, inputs, and environment. Reuse depends on unchanged assumptions. Actual CLI or UI behavior supports runtime claims. |
 | Integration | Every active skill and playbook is reachable. Renames and removals update callers, aliases, examples, copies, symlinks, and cross-app mappings. Environment-derived settings retain their configuration source. |
 
+## GPT-6 Astra prompting checks
+
+Source: [OpenAI's GPT-6 Astra guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra), retrieved 2026-09-05, prompting best practices. Re-fetch when auditing Astra instructions. These checks adapt that guidance to the local workflow:
+
+- Trace a routine request through clarification and approval gates. Preserve existing authorization and identify instructions that stop work over an inferable detail.
+- Check user-versus-skill precedence. When a file causes a pause or diversion, require its exact path, relevant instruction, and explanation distinguishing an explicit requirement from the agent's interpretation.
+- Compare response-format requirements with the user's preferred detail and prose style.
+- Check delegation triggers against the user's chosen policy and available tools. The guide's parallelism example is optional, not authorization to change that policy.
+- Check that verification matches the change's risk and stops after required checks pass, unless new evidence warrants more testing.
+
+For each suspected defect, use a concrete request and trace the responsible instruction. Evaluate disputed behavior through the existing [Eval](../playbooks/eval.md) route before claiming improvement.
+
 ## Verification
 
 Resolve available validators and project commands from the checkout. Useful inventory commands from the repository root include:
