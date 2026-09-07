@@ -198,7 +198,7 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [technical-writing](skills/technical-writing/SKILL.md) | Write documentation and technical messages for readers outside the conversation. |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Write agent instructions, trigger descriptions, and context pointers. |
 | [deslop](skills/deslop/SKILL.md) | Remove machine-written code patterns from the intended diff. |
-| [no-comments](skills/no-comments/SKILL.md) | Run Comment Sicko, investigate pending evidence, and act on accepted findings. |
+| [no-comments](skills/no-comments/SKILL.md) | Clean comments in task changes before review, investigate pending evidence, and act on accepted findings. Skip review-only requests. |
 | [make-pr-easy-to-review](skills/make-pr-easy-to-review/SKILL.md) | Prepare a branch, diff, or PR for review while preserving behavior. |
 | [commit-push](skills/commit-push/SKILL.md) | Commit, push, or publish according to the requested operation. |
 | [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | Resolve an in-progress Git merge or rebase through completion. |
@@ -219,7 +219,7 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [genmedia](skills/genmedia/SKILL.md) | Discover and run fal.ai media endpoints through the genmedia CLI. |
 | [delegate](skills/delegate/SKILL.md) | Dispatch a bounded assignment, select its runner, and accept its result. |
 
-Research resolves its vault through `RESEARCH_VAULT`, with the fallback defined in [Research](skills/research/SKILL.md#resolve-the-vault). The vault's own instructions govern storage. Reusable public findings are saved automatically when worth keeping; private repository material stays out of the vault.
+Research handles routine lookups directly from primary sources. For saved research, it resolves its vault through `RESEARCH_VAULT`, with the fallback defined in [Research](skills/research/SKILL.md#resolve-the-vault). The vault's own instructions govern storage. Reusable public findings are saved automatically when worth keeping; private repository material stays out of the vault.
 
 ### Principles
 
@@ -266,7 +266,7 @@ The [Codex subagent reference](skills/delegate/SKILL.md#codex-subagents) include
 
 An unavailable runner is substituted automatically. A failed reviewer receives a fresh substitute so the required number of independent assessments can complete. The report names the requested and actual models, effort, reason, and any loss of model diversity. Same-family substitutes retain separate contexts. If no suitable substitute can run, the review remains incomplete. [The shared fallback policy](skills/delegate/SKILL.md#choose-the-runner) preserves controlled-comparison constraints and distinguishes review failures from candidate dropouts.
 
-CI-watcher and Comment Sicko use their own definitions under [agents](agents). Their fixed model settings are separate from the role registry. Comment Sicko returns unresolved evidence questions to the main agent, which owns How and Why dispatch. A publishing leaf receives the completed cleanup and review results with its candidate.
+CI-watcher and Comment Sicko use their own definitions under [agents](agents). Their fixed model settings are separate from the role registry. Comment Sicko cleans task changes before review, including in Work until done and for documentation or configuration changes. Review-only tasks do not invoke it. It returns unresolved evidence questions to the main agent, which owns How and Why dispatch. A publishing leaf receives the completed cleanup and review results with its candidate.
 
 ## Configuration maintenance
 

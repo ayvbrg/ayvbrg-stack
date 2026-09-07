@@ -5,6 +5,11 @@ description: "Use when investigating outside-repo questions, understanding a pub
 
 # Research
 
+## Choose the path
+
+- For a routine lookup that needs neither saved evidence nor a saved note, investigate primary sources directly. Answer with source links and distinguish sourced facts from inference. Vault setup, vault search, and delegation are not required. If the lookup produces a reusable finding worth saving, use the vault workflow below to preserve it.
+- For source ingestion, vault queries, refreshing saved findings, or saving reusable findings, follow the vault workflow below.
+
 ## Save reusable findings
 
 Save findings automatically when you judge them worth keeping for future work. Routine lookups need no saved note unless they produce a reusable finding.
@@ -17,13 +22,13 @@ Keep sensitive and private material out of the vault. Never research a private r
 
 Use `${RESEARCH_VAULT:-$HOME/codes/notes}`. If that directory is absent, stop and report that the research vault is not available at the configured path. Do not fall back to another vault.
 
-Before acting, read the vault's `AGENTS.md`, `README.md`, `.docs/research.md`, `.docs/security.md`, and `research/SCHEMA.md`. Run any applicable repository-local Obsidian skill under `.agents/skills/` before editing Markdown, Bases, or Obsidian configuration.
+Before vault work, read the vault's `AGENTS.md`, `README.md`, `.docs/research.md`, `.docs/security.md`, and `research/SCHEMA.md`. Run any applicable repository-local Obsidian skill under `.agents/skills/` before editing Markdown, Bases, or Obsidian configuration.
 
 Those files own filing, OKF metadata, source capture, repository pins, security, and maintenance commands. Do not duplicate their rules here.
 
-When new source investigation is required, start a background agent with the Cheap explorer role in `../ayvbrg-mode/references/delegates.md`. Keep working while it reads. Require primary sources and give it the vault contract needed to return filing-ready evidence.
+When the vault workflow requires new source investigation, start a background agent with the Cheap explorer role in `../ayvbrg-mode/references/delegates.md`. Keep working while it reads. Require primary sources and give it the vault contract needed to return filing-ready evidence.
 
-## Work
+## Vault work
 
 1. Search the vault before researching or creating a document.
 2. Answer from existing vault evidence when it is sufficient.

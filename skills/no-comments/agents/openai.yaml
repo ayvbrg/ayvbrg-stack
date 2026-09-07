@@ -1,4 +1,4 @@
 interface:
   display_name: "No Comments"
-  short_description: "Audit comments, suppressions, and documented workarounds"
-  default_prompt: "Use $no-comments to audit comments and suppressions in the specified diff and address accepted findings within its scope."
+  short_description: "Clean task comments before review; skip review-only tasks"
+  default_prompt: "Use $no-comments to clean comments and suppressions in our task's changes before review and address accepted findings within scope. Include documentation and configuration changes, but do not treat ordinary prose as code comments. Do not invoke it for a review-only request."

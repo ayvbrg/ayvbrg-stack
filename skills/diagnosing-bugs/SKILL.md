@@ -56,8 +56,8 @@ Phase 1 is done when the loop is **tight** and **red-capable**: you can name **o
 
 - [ ] **Red-capable**: it drives the actual bug code path and asserts the **user's exact symptom**, so it can go red on this bug and green once fixed. Not "runs without erroring"; it must be able to _catch this specific bug_.
 - [ ] **Deterministic**: same verdict every run (flaky bugs: a pinned, high reproduction rate, per above).
-- [ ] **Fast**: seconds, not minutes.
-- [ ] **Agent-runnable**: you can run it unattended. Use the [human-in-the-loop template](scripts/hitl-loop.template.sh) when human actions are required.
+- [ ] **Fast**: use the shortest faithful reproduction available. A slower loop is acceptable when shortening it would lose the failure.
+- [ ] **Agent-runnable**: run it unattended when possible. When human actions are required, use the [human-in-the-loop template](scripts/hitl-loop.template.sh) and identify those actions.
 
 If you catch yourself reading code to build a theory before this command exists, **stop: jumping straight to a hypothesis is the exact failure this skill prevents.** No red-capable command, no Phase 2.
 
@@ -152,7 +152,7 @@ Give every proposed change one label:
 - **Regression coverage.** The test or fixture proves the same failure chain goes red before the repair and green after it.
 - **Optional hardening.** The change improves an adjacent failure path but the original loop passes without it.
 
-Use the Phase 1 loop to decide. Remove each proposed code change in turn and re-run the original loop. A change is not direct repair when the loop stays green without it. Drop unrelated changes as out of scope.
+Use the Phase 1 loop to decide. Remove each proposed code change in turn and re-run the original loop. Test dependent edits as one coherent group when removing them individually would prevent the loop from reaching the original symptom; state why the edits must stay together. A build or setup failure alone does not establish necessity: the loop must reproduce the original failure without the change or group and pass with it. A change or group is not direct repair when the loop stays green without it. Drop unrelated changes as out of scope.
 
 Rollout prerequisites contain only direct repair and regression coverage. Put optional hardening in a separate commit, pull request, or issue when that keeps its status clear. Describe it as defense in depth, not part of the root-cause fix.
 

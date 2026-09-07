@@ -12,7 +12,7 @@ Route focused tasks to an existing playbook when one fits: [Bug fix](../ayvbrg-m
 
 ## Start
 
-Open a todolist whose first item is "Run [ayvbrg-mode](../ayvbrg-mode/SKILL.md), then read its [Principles section](../ayvbrg-mode/SKILL.md#principles)." Add the phases below as the remaining todos.
+Open a todolist whose first item is "Load the shared guidance and [Principles section](../ayvbrg-mode/SKILL.md#principles) from [ayvbrg-mode](../ayvbrg-mode/SKILL.md) once, reusing them when already active. Keep Figure it out as the selected workflow and continue here without rerunning workflow selection." Add the phases below as the remaining todos.
 
 ## Phase A: Frame
 
@@ -22,7 +22,7 @@ Before starting the run, establish:
 - The scope, estimated units and effort, and known blockers. Report blockers before committing to the run.
 - The rigor level, biased high. Require more checks and evidence for irreversible decisions or changes with broad effects. Scale them down for reversible, low-impact steps.
 
-Present the framing and tradeoffs before committing to a long run. Proceed with reversible work. Keep one user checkpoint before a multi-hour run.
+Present the framing and tradeoffs before committing to a long run. Proceed with reversible work. Keep one user checkpoint before a multi-hour run. Existing approval of the scope, outcome, and tradeoffs satisfies this checkpoint. Ask again only when those decisions are unresolved or materially change.
 
 ## Phase B: Design the workflow
 

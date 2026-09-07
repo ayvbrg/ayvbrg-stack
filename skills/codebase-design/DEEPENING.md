@@ -31,7 +31,7 @@ Third-party services you do not control, such as Stripe or Twilio. The deepened 
 
 ## Testing strategy: replace, don't layer
 
-- Once tests at the deepened module's interface exist, delete the old unit tests on the shallow modules.
+- Before deleting old tests on the shallow modules, ensure replacement tests at the deepened module's interface cover the behavior that must remain. Remove tests that only check obsolete implementation details.
 - Write new tests at the deepened module's interface. The **interface is the test surface**.
 - Tests assert on observable outcomes through the interface, not internal state.
 - Tests should survive internal refactors, since they describe behaviour, not implementation. If a test has to change when the implementation changes, it's testing past the interface.
