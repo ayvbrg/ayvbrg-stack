@@ -26,7 +26,7 @@ Read [authorization.md](authorization.md) before access. A handoff states the ou
 End each agent-authored Slack message with the acting model's actual identifier:
 
 ```markdown
-- _Posted by `<model-slug>`_
+> _Posted by `<model-slug>`_
 ```
 
 ## Issue and review comments
