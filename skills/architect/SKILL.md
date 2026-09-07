@@ -22,7 +22,7 @@ Track Ground and Sketch for `design-only`. For the default invocation, also trac
 
 Run [codebase-design](../codebase-design/SKILL.md). Use its module, interface, seam, adapter, depth, leverage, and locality vocabulary throughout the design. When the task reshapes existing modules, read [Deepening](../codebase-design/DEEPENING.md). Pass the resulting seam and dependency constraints to every Phase B candidate.
 
-Use the supplied findings to trace each affected subsystem. Run [how](../how/SKILL.md) only for missing or stale parts; a completed trace from the caller does not need another explanation pass. When existing structure is the constraint or the design must push back on it, run [interrogate](../interrogate/SKILL.md) and add the [critique rubric](../how/references/critique-rubric.md) as a review lens.
+Use the supplied findings to trace each affected subsystem. Run [how](../how/SKILL.md) only for missing or stale parts; a completed trace from the caller does not need another explanation pass. When existing structure is the constraint or the design must push back on it, assess the structure using the [critique rubric](../how/references/critique-rubric.md). The owning agent performs this assessment.
 
 Grounding must trace the relevant behavior, not just name files. If the design redefines ownership or layering and the supplied context does not explain the existing rationale, run [why](../why/SKILL.md) so that rationale becomes a constraint.
 
@@ -52,7 +52,7 @@ Default: proceed directly to implementation with the synthesized design. No huma
 
 Opt in to a checkpoint when the invoker adds "stop for a checkpoint" while invoking `architect`, says "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
 
-The synthesis may ship as its own scaffold commit. For adversarial pressure before implementation, run [interrogate](../interrogate/SKILL.md) on the synthesized sketch.
+The synthesis may ship as its own scaffold commit. The owning agent checks the synthesized sketch against the requirements before implementation. Use [Interrogate](../interrogate/SKILL.md#activation-boundary) only when its activation boundary applies.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 

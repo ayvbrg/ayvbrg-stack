@@ -1,12 +1,16 @@
 ---
 name: interrogate
-description: "Use when the user asks to review a diff, branch, pull request, design, or in-progress work, asks \"are we sure?\" about that work, or a workflow calls for an adversarial review against intent, specs, and coding standards."
+description: "Use for an explicit user request to review a diff, branch, pull request, design, or in-progress work, including a PR-review workflow carrying that request, or when Work until done requires adversarial review."
 disable-model-invocation: true
 ---
 
 # Interrogate
 
 Use model diversity to review the same target against the same intent and lenses. Return one verdict. Do not apply changes.
+
+## Activation boundary
+
+Run the two-reviewer adversarial review only when Work until done requires it or the user explicitly requests a review through Interrogate or the PR-review workflow. A natural-language request to review a named target counts as an explicit request. Routine implementation, design, testing, cleanup, commits, and publication use the owning agent's inspection and appropriate verification. A workflow reference or a general confidence question alone does not activate this skill. If neither trigger applies, return control to the caller without dispatching reviewers.
 
 ## Step 1. Scope
 

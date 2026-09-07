@@ -34,4 +34,4 @@ When module depth, seam placement, or the public interface is unresolved, consul
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring belongs to review.** Follow [Interrogate](../interrogate/SKILL.md) at the review stage. Keep refactoring outside the red → green implementation cycle.
+- **Refactoring belongs to review.** Inspect the completed behavior and tests before refactoring. Keep refactoring outside the red → green implementation cycle. Use [Interrogate](../interrogate/SKILL.md#activation-boundary) only when its activation boundary applies.
