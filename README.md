@@ -145,6 +145,7 @@ $commit-push Publish the verified task changes as a ready PR against main.
 | Compare competing designs. | `$arena Produce competing designs for this cache API, select a base, and combine compatible ideas.` |
 | Cover independent areas. | `$swarm Audit each package's cancellation handling. Give workers separate scopes and return one report.` |
 | Review current work. | `$interrogate Review the current changes, including relevant untracked files. Do not edit them.` |
+| Request an adversarial review. | `$interrogate mode=adversarial Review the current changes.` |
 | Review an explicit committed range. | `$interrogate Review main...HEAD only.` |
 | Build test-first. | `$tdd Add retry cancellation through the approved public test boundary, one red-to-green slice at a time.` |
 | Improve this setup from the session. | `$reflect Review this session and propose skill or tooling improvements. Let me select which changes to apply.` |
@@ -181,7 +182,7 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [codebase-design](skills/codebase-design/SKILL.md) | Supply vocabulary and methods for deep modules, seams, and testable interfaces. |
 | [arena](skills/arena/SKILL.md) | Compare competing attempts, select a base, and integrate compatible ideas. |
 | [swarm](skills/swarm/SKILL.md) | Coordinate coverage slices or races and return one aggregate report. |
-| [interrogate](skills/interrogate/SKILL.md) | Obtain independent adversarial reviews of a shared, frozen target. |
+| [interrogate](skills/interrogate/SKILL.md) | Review code, requirements, and repository standards together; select adversarial mode at workflow checkpoints. |
 | [figure-it-out](skills/figure-it-out/SKILL.md) | Design and execute a workflow for large, cross-cutting, or unmatched work. |
 | [show-me-your-work](skills/show-me-your-work/SKILL.md) | Keep a canonical decision trail linked to evidence. |
 | [handoff](skills/handoff/SKILL.md) | Save the current context in a document a fresh agent can use. |
@@ -256,7 +257,8 @@ The [mode's principle index](skills/ayvbrg-mode/SKILL.md#principles) contains th
 | Feature implementation | Heavy reasoning, as specified by Feature. |
 | Work until done implementation and fixes | Implementer. |
 | Arena candidates | Diversity panel unless the caller supplies delegate specifications. |
-| Interrogate and Work until done review | Both Reviewers rows, with the same candidate and brief. |
+| Interrogate ordinary review | The current agent reviews the whole target and returns one combined verdict. |
+| Interrogate adversarial review and Work until done review | Both Reviewers rows, with the same candidate and brief. |
 | Bulk transcript mining | Fast miner. |
 | New delegated research in Research | Cheap explorer. |
 

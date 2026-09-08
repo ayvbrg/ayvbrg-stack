@@ -7,7 +7,7 @@ description: "Use when preparing implementation work for review or when the user
 
 Prepare a branch, diff, or PR so a reviewer can understand its intent, important files, and risk. Preserve behavior throughout cleanup.
 
-Follow [Repository delivery and authorization](../../rules/authorization.md) for Git operations and external writes. Keep review-only requests read-only and narrow cleanup requests within their named target. Completed repository cleanup follows the default PR delivery workflow unless the user sets an earlier stopping point.
+Follow [Repository delivery and authorization](../../rules/authorization.md) for Git operations and external writes. Keep review-only requests read-only and narrow cleanup requests within their named target. Completed repository cleanup follows the authorized delivery operation. Create a PR only when the developer explicitly requested one.
 
 ## Workflow
 

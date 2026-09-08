@@ -26,7 +26,7 @@ Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) for 
 
 ## Reviewers
 
-[Interrogate](../../interrogate/SKILL.md) and [Work until done](../playbooks/work-until-done.md) require both rows to complete independent reviews with the same filled prompt. A model the user names explicitly replaces that row's default for the run. Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) to fill unavailable or failed review assignments. Substitution preserves the required review count and independent contexts.
+[Interrogate's adversarial route](../../interrogate/references/adversarial.md) and [Work until done](../playbooks/work-until-done.md) require both rows to complete independent reviews with the same filled prompt. A model the user names explicitly replaces that row's default for the run. Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) to fill unavailable or failed review assignments. Substitution preserves the required review count and independent contexts.
 
 | Row | Model              | Parameters         | CLI runner  |
 | --- | ------------------ | ------------------ | ----------- |

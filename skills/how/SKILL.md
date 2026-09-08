@@ -43,4 +43,4 @@ Cite files and symbols. Include code only when it shortens the explanation.
 
 ## Architectural critique
 
-When the user asks for problems or improvements, finish the explanation first. The owning agent then assesses the relevant behavior using the [architectural critique rubric](references/critique-rubric.md). For an explicit review request that meets [Interrogate's activation boundary](../interrogate/SKILL.md#activation-boundary), run it with this rubric as an extra lens. Present the explanation before the assessment or review verdict.
+When the user asks for problems or improvements, finish the explanation first. For this architectural critique, run [Interrogate](../interrogate/SKILL.md#route) with `mode=adversarial` and the [architectural critique rubric](references/critique-rubric.md) as an extra lens. Present the explanation before the selected review output.

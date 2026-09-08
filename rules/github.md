@@ -7,6 +7,10 @@ alwaysApply: true
 
 Use [communication.md](communication.md) for writing guidance and [authorization.md](authorization.md) for permission requirements. Pull request titles, descriptions, and readiness use the [PR preparation reference](../skills/ayvbrg-mode/playbooks/opening-a-pr.md).
 
+## Pull requests
+
+Create a PR only on the developer's explicit request under [Authorization](authorization.md#local-work-and-git). Posting a review on an existing PR does not create a PR. Before creating or updating a PR, follow [PR preparation](../skills/ayvbrg-mode/playbooks/opening-a-pr.md) for conventional titles, plain-language bodies, model and harness attribution, one-concern scope, and GitHub-hosted visual evidence.
+
 ## Alerts
 
 Use a GitHub alert only for a bounded status, risk, or required action:
@@ -85,4 +89,4 @@ Before declaring the feedback handled:
 
 If a check still fails after its bot acknowledges the suppression, report the workflow defect with log evidence. Do not change correct application code only to silence a stale finding. Feedback is complete when every latest-head thread has a disposition, every handled thread is resolved, and relevant checks pass or have an evidenced external failure. Call out any human re-review still required to clear the pull request's review state.
 
-When monitoring a pull request, verify automated findings against the source, separate real CI failures from evidenced infrastructure flakes, and stay quiet when nothing changed.
+When babysitting, track the latest pushed SHA and push time. Poll checks for that SHA and comments added or updated since the last push, while retaining unresolved older findings. Verify each bot finding against the source, fix real problems, and dismiss false positives with a written reason. Stay quiet when nothing is new. Finish only after the relevant bots and checks are green on the latest commit and no actionable finding remains, subject to the selected [Babysit mode](../skills/ayvbrg-mode/playbooks/babysit.md) and its blocker stop conditions.

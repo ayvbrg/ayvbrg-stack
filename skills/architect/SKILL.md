@@ -52,7 +52,7 @@ Default: proceed directly to implementation with the synthesized design. No huma
 
 Opt in to a checkpoint when the invoker adds "stop for a checkpoint" while invoking `architect`, says "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
 
-The synthesis may ship as its own scaffold commit. The owning agent checks the synthesized sketch against the requirements before implementation. Use [Interrogate](../interrogate/SKILL.md#activation-boundary) only when its activation boundary applies.
+The synthesis may ship as its own scaffold commit. Run [Interrogate](../interrogate/SKILL.md#route) with `mode=adversarial` on the synthesized sketch before implementation.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 

@@ -1,5 +1,5 @@
 ---
-description: Default repository delivery through GitHub pull requests, task scope, and authorization for external services, deployments, and destructive actions.
+description: Repository delivery, explicit pull request creation, task scope, and authorization for external services, deployments, and destructive actions.
 alwaysApply: true
 ---
 
@@ -11,7 +11,7 @@ Authorization applies within the user's requested task scope. Preserve unrelated
 
 Before submitting task changes for review, run [No comments](../skills/no-comments/SKILL.md). Its scope and completed-pass rules apply even when delivery stops locally. Review-only tasks do not invoke cleanup.
 
-- Complete repository changes by verifying, committing, pushing, and creating or updating a ready GitHub pull request. Use [Opening a PR](../skills/ayvbrg-mode/playbooks/opening-a-pr.md) and return the published URL and verified head. Update an existing PR for the work instead of creating a duplicate. No separate Git approval is needed.
+- Complete repository changes by verifying, committing, and pushing within the task scope. Create a pull request only when the developer explicitly asks for one. A workflow calling for publication does not supply that permission. Without it, return the branch and verified head. An existing explicit request remains valid for the same work; update its PR instead of creating a duplicate. For authorized PR publication, use [Opening a PR](../skills/ayvbrg-mode/playbooks/opening-a-pr.md) and return the published URL and verified head.
 - Manage the task-owned branches and PRs directly, including rebases, PR base updates, and stack maintenance. Use `--force-with-lease` for necessary history rewrites and inspect remote changes after a failed lease before retrying. Preserve unrelated branches and work.
 - Leave PRs open for the user to review and merge. Merge or enable auto-merge only when the user requests it for the target PRs.
 - A request to address pull request feedback includes replies to comments and resolution of handled threads. Status-only requests remain read-only.
