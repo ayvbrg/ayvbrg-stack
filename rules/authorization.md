@@ -22,14 +22,6 @@ Honor explicit limits such as commit-only, push-only, local-only, draft, or prep
 
 Before executing database or telemetry queries, changing production flags, or running migrations, run [Access production data](../skills/access-production-data/SKILL.md) unless it is already active for that operation. Its classification and restrictions apply before backend commands. Preparing migration code alone does not authorize executing it.
 
-## External services
-
-Slack and Notion access requires the user to name the service in the task. Access stays within the task scope. Naming a service permits relevant access. Writes require an explicit request.
-
-If an unsearched connector materially limits the answer, explain what was not searched and what access would resolve.
-
-Carry out an explicit request to send a message or update external content directly, without a second confirmation.
-
 ## Deployments and destructive actions
 
 Each deployment or destructive action requires explicit user authorization for its target and action. Permission for one target or action does not cover another. This requirement also applies when another operation triggers the deployment or destructive action.

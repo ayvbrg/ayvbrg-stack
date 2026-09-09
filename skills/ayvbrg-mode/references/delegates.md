@@ -2,13 +2,13 @@
 
 Use these roles unless the caller supplies a delegate specification. Each role supplies its model and CLI runner. Dispatch every row through the [delegate skill](../../delegate/SKILL.md). Honor an explicit effort in the role; otherwise the parent selects it according to [Codex subagents](../../delegate/SKILL.md#codex-subagents). The delegate skill owns native spawning and CLI fallback.
 
-| Role               | Model                                | Parameters         | CLI runner  |
-| ------------------ | ------------------------------------ | ------------------ | ----------- |
-| Heavy reasoning    | `gpt-6-astra`                        | Parent-selected    | Codex       |
-| Implementer        | `gpt-6-astra`                        | effort `medium`    | Codex       |
-| Cheap explorer     | `opencode-go/glm-5.3-flash`          | Parent-selected    | Codex       |
-| Fast miner         | Parent-selected eligible Codex model | Parent-selected    | Codex       |
-| Prose and judgment | `claude-fable-5-1`                   | no effort override | Claude Code |
+| Role               | Model                       | Parameters         | CLI runner  |
+| ------------------ | --------------------------- | ------------------ | ----------- |
+| Heavy reasoning    | `gpt-6-astra`               | Parent-selected    | Codex       |
+| Implementer        | `gpt-6-astra`               | effort `medium`    | Codex       |
+| Cheap explorer     | `opencode-go/glm-5.3-flash` | effort `high`      | Codex       |
+| Fast miner         | `opencode-go/glm-5.3-flash` | effort `high`      | Codex       |
+| Prose and judgment | `claude-fable-5-1`          | no effort override | Claude Code |
 
 Fast miner is for bulk reads where volume beats judgment: transcript mining, log sweeps, and one-pass summaries of many files. Code exploration stays on Cheap explorer.
 
