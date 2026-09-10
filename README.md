@@ -228,7 +228,7 @@ The [mode's principle index](skills/ayvbrg-mode/SKILL.md#principles) contains th
 
 | Principle | Applies to |
 | --- | --- |
-| [Foundational thinking](skills/principle-foundational-thinking/SKILL.md) | Core data structures and the order of foundational work. |
+| [Foundational thinking](skills/principle-foundational-thinking/SKILL.md) | Shared foundations before dependent work and coherent increments. |
 | [Laziness protocol](skills/principle-laziness-protocol/SKILL.md) | Deletion, simpler implementations, and unnecessary coordination. |
 | [Minimize reader load](skills/principle-minimize-reader-load/SKILL.md) | Indirection, hidden state, duplicated rules, and diff complexity. |
 | [Redesign from first principles](skills/principle-redesign-from-first-principles/SKILL.md) | A requirement that changes the design's intended shape. |

@@ -44,7 +44,7 @@ Read a leaf before applying it. Each pointer carries one trigger clause.
 
 **Core**
 
-- [Foundational Thinking](../principle-foundational-thinking/SKILL.md). Core structures determine later work.
+- [Foundational Thinking](../principle-foundational-thinking/SKILL.md). Shared foundations determine the order of dependent work.
 - [Laziness Protocol](../principle-laziness-protocol/SKILL.md). A change may carry avoidable code or coordination.
 - [Minimize Reader Load](../principle-minimize-reader-load/SKILL.md). Code or a diff carries avoidable complexity.
 - [Redesign from First Principles](../principle-redesign-from-first-principles/SKILL.md). A new requirement, migration, or internal API replacement changes the target shape.
