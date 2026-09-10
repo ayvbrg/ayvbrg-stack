@@ -162,7 +162,7 @@ Phase 5 is complete when every changed artifact has one category and the rollout
 
 Required before declaring done:
 
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
+- [ ] Original repro no longer reproduces. Reuse a recorded passing Phase 1 run only when the code, inputs, environment, and verification method remain unchanged. Otherwise re-run the loop after cleanup, including instrumentation removal.
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)

@@ -9,17 +9,17 @@ Design deep modules that provide substantial behaviour through a small interface
 
 ## Glossary
 
-Use these terms consistently. Do not substitute "component," "service," "API," or "boundary" for the defined terms.
+Use these terms for the concepts defined here. Preserve established project terminology when it describes a different or more specific concept.
 
-**Module**: anything with an interface and an implementation, at any scale. Examples include a function, class, package, or slice that spans tiers. _Avoid_: unit, component, service.
+**Module**: anything with an interface and an implementation, at any scale. Examples include a function, class, package, or slice that spans tiers.
 
-**Interface**: everything a caller must know to use the module correctly. This includes the type signature, invariants, ordering constraints, error modes, required configuration, and performance characteristics. _Avoid_: API, signature. These terms are too narrow here because they refer only to type-level details.
+**Interface**: everything a caller must know to use the module correctly. This includes the type signature, invariants, ordering constraints, error modes, required configuration, and performance characteristics.
 
 **Implementation**: the body of code inside a module. A small adapter can have a large implementation, such as a Postgres repository. A large adapter can have a small implementation, such as an in-memory fake. Use "adapter" when discussing the seam and "implementation" otherwise.
 
 **Depth**: leverage at the interface. The amount of behaviour a caller or test can exercise per unit of interface it must learn. A module is **deep** when substantial behaviour sits behind a small interface. It is **shallow** when the interface is nearly as complex as the implementation.
 
-**Seam**, following Michael Feathers: a place where you can alter behaviour without editing that place. It is the location of a module's interface. Choose where to put the seam separately from what goes behind it. _Avoid_: boundary, which is overloaded with DDD's bounded context.
+**Seam**, following Michael Feathers: a place where you can alter behaviour without editing that place. It is the location of a module's interface. Choose where to put the seam separately from what goes behind it.
 
 **Adapter**: something concrete that satisfies an interface at a seam. The term describes its role at the seam, not its internal code.
 
@@ -106,7 +106,6 @@ Good interfaces make testing natural:
 
 - **Depth as a ratio of implementation lines to interface lines**, attributed to Ousterhout, rewards padding the implementation. Measure depth by leverage instead.
 - **"Interface" as the TypeScript `interface` keyword or a class's public methods** is too narrow. The interface includes every fact a caller must know.
-- **"Boundary"**: overloaded with DDD's bounded context. Say **seam** or **interface**.
 
 ## Going deeper
 

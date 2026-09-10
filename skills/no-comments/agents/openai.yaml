@@ -1,4 +1,4 @@
 interface:
   display_name: "No Comments"
   short_description: "Clean task comments before review; skip review-only tasks"
-  default_prompt: "Use $no-comments to clean comments and suppressions in our task's changes before review and address accepted findings within scope. Include documentation and configuration changes, but do not treat ordinary prose as code comments. Do not invoke it for a review-only request."
+  default_prompt: "Use $no-comments to check our task's changes for eligible content before dispatching Comment Sicko, then clean comments and suppressions and address accepted findings within scope. Follow its empty-scope skip rule. Do not invoke it for a review-only request."

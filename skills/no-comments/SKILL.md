@@ -5,7 +5,7 @@ description: "Use to clean comments, suppressions, and documented workarounds fr
 
 # No comments
 
-Spawn Comment Sicko. Act on accepted findings.
+Check eligibility before spawning Comment Sicko. Act on accepted findings.
 
 Run on the task's changes before submitting them for review, including documentation and configuration changes. A review-only request, including reviewing an existing PR, does not invoke this skill or Comment Sicko. Ordinary document prose and agent instructions are not code comments.
 
@@ -23,7 +23,7 @@ A completed pass covers its resulting diff. Reuse it only while the scope, base,
 
 ## Steps
 
-1. Dispatch the registered `comment-sicko` subagent for implementation cleanup or explicitly requested comment cleanup. Pass that purpose, the frozen merge-base SHA, and file list. Do not restate its rules.
+1. Inspect the scoped changes. If the changes contain no eligible code, comments, or suppressions, skip Comment Sicko, record the empty eligible scope, and finish this pass. Determine eligibility from content, including code examples and configuration comments, not file extensions alone. Otherwise dispatch the registered `comment-sicko` subagent for implementation cleanup or explicitly requested comment cleanup. Pass that purpose, the frozen merge-base SHA, and eligible file list. Do not restate its rules.
 2. Inspect its report and diff. Compare the edited paths and working-tree state with the fence. Restore only subagent-introduced scope escapes; preserve every pre-existing user change.
 3. Reject application-code edits, scope escapes, exception-protected deletions, misstated `MUST KILL` reasons, and flags that treat kept intentional code as guilty. Reshape flags on our-code surprises stay actionable. Do not restore those comments. A keep survives when evidence supports one of Comment Sicko's exceptions, including useful usage documentation for internal functions. External constraints are required for workaround explanations, not for usage documentation. Audit missed scoped lint and TypeScript suppressions. Correctness or safety suppressions stay actionable `MUST KILL`s. Restore deletions only with exact exceptions and scoped proof. Resolve Comment Sicko's pending evidence questions and investigate thin `IMPORTANT` or `do not remove` claims through [how](../how/SKILL.md) or [why](../why/SKILL.md) before accepting the affected kills or keeps. The parent dispatches these investigations and decides from their evidence. If a kill is ambiguous, do not restore. If a keep is refuted or still ambiguous, delete it. Revert and rerun one rejected report with the exact rejection and remaining scope. A second invalid report disables the subagent for this pass; finish the comment audit directly.
 4. Resolve trivial accepted flags by deleting a dead path, dropping a parameter, or using the real API, following the caller's edit ownership. If any fix needs a shape, run the [architect](../architect/SKILL.md) skill once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 5 implements.
