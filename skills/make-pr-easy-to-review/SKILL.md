@@ -7,7 +7,7 @@ description: "Use when preparing implementation work for review or when the user
 
 Prepare a branch, diff, or PR so a reviewer can understand its intent, important files, and risk. Preserve behavior throughout cleanup.
 
-Follow [Repository delivery and authorization](../../rules/authorization.md) for Git operations and external writes. Keep review-only requests read-only and narrow cleanup requests within their named target. Completed repository cleanup follows the authorized delivery operation. Create a PR only when the developer explicitly requested one.
+Keep review-only requests read-only and narrow cleanup requests within their named target. Completed repository cleanup follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md), including explicit operation limits.
 
 ## Workflow
 
@@ -20,7 +20,7 @@ Follow [Repository delivery and authorization](../../rules/authorization.md) for
 
 ## History cleanup
 
-Reorganize task-owned commits when it improves reviewability, following [Repository delivery](../../rules/authorization.md#local-work-and-git). Preserve unrelated work before any rewrite and use `--force-with-lease` when the remote history needs updating.
+Reorganize task-owned commits when it improves reviewability. Preserve unrelated work before any rewrite and use `--force-with-lease` when the remote history needs updating. After a failed lease, inspect the remote changes before retrying.
 
 In the checkout for the target branch, record the local head and tree after content cleanup and before changing commit history. This works for both published and unpublished branches:
 

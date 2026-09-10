@@ -52,7 +52,6 @@ $ROOT/config/agents/agents/claude/comment-sicko.md|$HOME/.claude/agents/comment-
 $AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.cursor/rules/agents.mdc
 $ROOT/config/agents/rules/python.md|$HOME/.cursor/rules/python.mdc
-$ROOT/config/agents/rules/authorization.md|$HOME/.cursor/rules/authorization.mdc
 $ROOT/config/agents/rules/communication.md|$HOME/.cursor/rules/communication.mdc
 $ROOT/config/agents/rules/github.md|$HOME/.cursor/rules/github.mdc
 $ROOT/config/agents/agents/cursor/ci-watcher.md|$HOME/.cursor/agents/ci-watcher.md
@@ -136,7 +135,7 @@ apply_links() {
   while IFS='|' read -r source target; do
     link_path "$source" "$target"
   done < <(agent_skill_links)
-  for rule in connectors research genmedia; do
+  for rule in connectors research genmedia authorization; do
     remove_retired_rule_link "$HOME/.cursor/rules/$rule.mdc" "$rule"
   done
   remove_legacy_agents
@@ -178,7 +177,7 @@ inspect_links() {
       drift=1
     fi
   done < <(legacy_agent_paths)
-  for rule in connectors research genmedia; do
+  for rule in connectors research genmedia authorization; do
     target="$HOME/.cursor/rules/$rule.mdc"
     if is_retired_rule_link "$target" "$rule"; then
       printf '%b  %s (retired rule, should be removed)\n' "${YELLOW}legacy${RESET}" "$target"

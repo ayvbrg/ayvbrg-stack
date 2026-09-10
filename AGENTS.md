@@ -11,7 +11,9 @@ Treat project documentation as context unless an applicable instruction makes it
 
 Read each linked rule when its condition matches the task.
 
-- [Repository delivery and authorization](~/.agents/rules/authorization.md): when a task changes a repository, before database or telemetry operations, external service access, deployments, destructive actions, or asking permission.
+- [Opening a PR](~/.agents/skills/ayvbrg-mode/playbooks/opening-a-pr.md): when completing repository implementation work.
+- [Browser tools](~/.agents/skills/ayvbrg-mode/references/browser-tools.md): before browser automation or browser-based verification.
+- [Access production data](~/.agents/skills/access-production-data/SKILL.md): before database or telemetry queries, production flag changes, or migrations.
 - [Python](~/.agents/rules/python.md): before running Python.
 - [Communication](~/.agents/rules/communication.md): before drafting a message for someone outside this session.
 - [Transcripts](~/.agents/rules/transcripts.md): before reading agent chat history.

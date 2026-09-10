@@ -13,7 +13,7 @@ Write for a reader who did not see this conversation. State the problem, the res
 
 Use verified links, paths, and revisions that the recipient can access. Explain local decisions when their source files are inaccessible instead of citing a local path or ADR number.
 
-Use [unslop](../skills/unslop/SKILL.md) for prose style. Before sending or publishing, follow [authorization.md](authorization.md).
+Use [unslop](../skills/unslop/SKILL.md) for prose style.
 
 ## GitHub
 
@@ -21,7 +21,7 @@ Read [github.md](github.md) when drafting a GitHub description, review, comment,
 
 ## Slack
 
-Read [authorization.md](authorization.md) before access. A handoff states the outcome, links the source of truth, and names any action the recipient needs to take. Post in the existing thread when the work already has one.
+A handoff states the outcome, links the source of truth, and names any action the recipient needs to take. Post in the existing thread when the work already has one.
 
 End each agent-authored Slack message with the acting model's actual identifier:
 

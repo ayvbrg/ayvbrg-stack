@@ -1,6 +1,6 @@
 # Push
 
-Update the intended remote branch. Follow [Authorization](../../../rules/authorization.md), including any deployment triggered by the push.
+Update the intended remote branch.
 
 1. Identify the current branch, destination repository, and remote branch from the task, repository instructions, and configured upstream. For an existing PR, verify that the destination is its writable head repository and branch. For a new branch without an upstream, use the repository's publication remote, or `origin` when none is specified. Resolve an ambiguous destination before writing, especially across forks.
 2. When intended changes remain uncommitted, run [Commit](commit.md). Preserve unrelated working-tree and staged changes. Inspect the commits that would reach the destination and exclude unrelated work.

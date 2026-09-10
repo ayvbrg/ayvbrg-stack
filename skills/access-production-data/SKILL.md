@@ -35,7 +35,7 @@ Treat every database and telemetry store as production unless the user proves ot
 
 3. Inspect the live tool schema. Bound every query, add a time window when relevant, and aggregate before reading raw rows.
 
-   Before a permitted write, show the resolved target, operation, expected effect, and affected rows or objects. Follow [Authorization](../../rules/authorization.md). Reuse explicit authorization when it covers that target, action, scope, and expected effect. Proceed without another confirmation when they match. If authorization is missing or the resolved operation exceeds it, obtain explicit approval for the uncovered target, action, or scope before writing. The destructive-operation prohibitions in step 1 still apply.
+   Before a permitted write, show the resolved target, operation, expected effect, and affected rows or objects. Reuse explicit authorization when it covers that target, action, scope, and expected effect. Proceed without another confirmation when they match. If authorization is missing or the resolved operation exceeds it, obtain explicit approval for the uncovered target, action, or scope before writing. The destructive-operation prohibitions in step 1 still apply.
 
    Run migrations against development first. A production migration requires a merged pull request and a separate explicit request. Verify flags both on and off.
 

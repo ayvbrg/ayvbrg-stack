@@ -21,7 +21,7 @@ Read [Delegate roles](../ayvbrg-mode/references/delegates.md). Start these read-
 - Prose and judgment role with the [judgment reviewer brief](references/judgment-reviewer.md).
 - Heavy reasoning role with the [tooling reviewer brief](references/tooling-reviewer.md).
 
-Give both reviewers the same access scope: authorized sources, services, apps, projects, and read-only actions under [Authorization](../../rules/authorization.md) and the [transcript rule](../../rules/transcripts.md). Include relevant local instruction files. Tool availability or a citation does not expand that scope. Reviewers return leads outside it to the parent. The parent applies edits.
+Give both reviewers the same sources, projects, and read-only scope. Follow the [transcript rule](../../rules/transcripts.md) for stored history. Include relevant local instruction files. Reviewers return leads outside the task scope to the parent. The parent applies edits.
 
 ### 3. Synthesize
 
@@ -29,7 +29,7 @@ Dispatch one read-only Heavy reasoning synthesizer with the [synthesizer brief](
 
 ### 4. Get approval and apply
 
-Present the complete synthesis, including proposed edits and backlog tickets, before acting. Accepted means recommended by the review, not approved by the user. The user selects which edits to apply and which backlog tickets to file. Reuse explicit authorization that already covers the specific items and actions under [Authorization](../../rules/authorization.md).
+Present the complete synthesis, including proposed edits and backlog tickets, before acting. Accepted means recommended by the review, not approved by the user. The user selects which edits to apply and which backlog tickets to file. Apply any selection already made in the current request.
 
 Move a finding to Backlog when a lint, script, metadata flag, or runtime check would enforce it better than prose. File only selected or explicitly authorized items in the team's devex tracker. Leave the rest as proposals in the synthesis.
 

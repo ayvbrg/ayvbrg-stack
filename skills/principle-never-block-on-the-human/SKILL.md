@@ -20,6 +20,6 @@ The human supervises asynchronously. Make reasonable decisions, proceed, and let
 
 **Boundaries:**
 
-- Follow [Authorization](../../rules/authorization.md) for Git delivery, external messages, deployments, and destructive actions. Carry out existing grants directly; ask only for a target or action they do not cover.
+- Complete repository delivery through [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md).
 - **Reversible actions** (write code, edit notes, split tasks) should proceed without blocking.
 - **Product direction** comes from the human; *execution* should not block.

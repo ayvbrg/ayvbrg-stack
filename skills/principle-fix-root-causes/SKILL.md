@@ -15,7 +15,7 @@ Workarounds can leave the bug in place and make later diagnosis harder. Use repr
 - Ask why the failure occurs until you identify the cause.
 - Resist adding a guard merely to silence the failure. A nil check that hides a crash does not repair its cause.
 - If a workaround needs a paragraph-long justification, fix the underlying code instead of adding the comment.
-- Search for other instances of the failure pattern. Repair instances that share the confirmed cause and fall within the [authorized task scope](../../rules/authorization.md). Report out-of-scope instances and unconfirmed matches separately, with locations and evidence.
+- Search for other instances of the failure pattern. Repair instances that share the confirmed cause and fall within the task scope. Report out-of-scope instances and unconfirmed matches separately, with locations and evidence.
 - When stuck, instrument the relevant path and inspect the actual error.
 
 **Restart bugs: suspect state before code**

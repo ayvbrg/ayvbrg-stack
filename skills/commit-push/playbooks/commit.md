@@ -2,7 +2,7 @@
 
 Create one commit containing only the intended changes.
 
-Follow [Authorization](../../../rules/authorization.md) for task scope and [Communication](../../../rules/communication.md) for the commit message.
+Follow [Communication](../../../rules/communication.md) for the commit message.
 
 1. Use the conversation context already available to recover the change's scope, intent, and rationale. Read stored history only for an explicit recall request, under [Transcripts](../../../rules/transcripts.md). Inspect `git status`, `git diff`, and `git diff --staged`.
 2. Separate intended changes from pre-existing or unrelated work. Run [deslop](../../deslop/SKILL.md) over the intended code diff before staging. Pass its file scope and comparison base. Reuse a completed pass when that scope and diff are unchanged. Then stage additions, modifications, and deletions with `git add -A`. When the tree contains unrelated work, limit the command to intended paths with `git add -A -- <path>...`. Never disturb unrelated work.

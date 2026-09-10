@@ -65,13 +65,13 @@ For example, `docs/agents/playbook-feature.md` extends [Feature](skills/ayvbrg-m
 
 ## Task boundaries
 
-[Authorization](rules/authorization.md) owns delivery and access boundaries. The current defaults are:
+[Opening a PR](skills/ayvbrg-mode/playbooks/opening-a-pr.md) owns repository delivery. The current defaults are:
 
 - Completed repository changes are verified, committed, pushed, and published as a ready GitHub PR, or update the task's existing PR. Explicit limits such as local-only, commit-only, push-only, or draft take precedence.
 - PRs remain open for the user to review and merge. An explicit request to merge the named targets uses Shipping. Opening a PR does not start monitoring or authorize a merge.
 - Read-only requests return findings. Planning ends with the requested plan or tracker records. Neither route implies implementation or PR publication.
-- Slack and Notion access requires the user to name the service. External messages and writes require the corresponding request. Existing authorization carries forward within its target and scope.
-- Deployments and destructive actions require authorization for their targets and actions. More specific production-data restrictions live in [Access production data](skills/access-production-data/SKILL.md).
+- Use relevant available connectors for the task. Slack and Notion do not require the user to name the service first.
+- Production-data procedures live in [Access production data](skills/access-production-data/SKILL.md).
 
 [Transcripts](rules/transcripts.md) normally permits history searches only for explicit recall or history requests, in the current app and project. A worktree-cleanup request also permits relevant checks across Claude Code, Codex, and T3 Code for the selected repositories and their worktrees. Sessions are scoped by project metadata before message contents are read.
 
@@ -194,7 +194,7 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [prototype](skills/prototype/SKILL.md) | Test logic, state, or UI options with a throwaway experiment. |
 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | Create a reusable project procedure for verifying the real app. |
 | [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Audit or repair an existing verification skill and its feature map. |
-| [playwright-cli](skills/playwright-cli/SKILL.md) | Run scripted browser checks or create and maintain Playwright tests. |
+| [agent-browser](skills/agent-browser/SKILL.md) | Browser CLI fallback after checking T3 Code or Codex in-app browser tools. |
 | [unslop](skills/unslop/SKILL.md) | Edit prose to remove AI writing patterns. This skill does not itself dispatch a prose delegate. |
 | [technical-writing](skills/technical-writing/SKILL.md) | Write documentation and technical messages for readers outside the conversation. |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Write agent instructions, trigger descriptions, and context pointers. |

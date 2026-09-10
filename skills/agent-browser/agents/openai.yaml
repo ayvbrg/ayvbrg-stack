@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent browser"
+  short_description: "Browser CLI fallback for app automation"
+  default_prompt: "Use $agent-browser to automate this page after checking the app's integrated browser tools."
+policy:
+  allow_implicit_invocation: true

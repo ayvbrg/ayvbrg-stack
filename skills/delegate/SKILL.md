@@ -59,7 +59,7 @@ Include the task, model, and effort in the agent name. With this tool's lowercas
 
 - Each file has one writer, and each concurrent writer gets its own worktree.
 - Delegates are leaves. Each one finishes its brief itself. The parent integrates every result.
-- Follow [Repository delivery and authorization](../../rules/authorization.md). State the target branches, PRs, or services, any user-reserved boundaries, and whether the delegate or parent owns publication. The publication owner commits, pushes, and creates or updates the task's PR without another approval. Carry existing scoped authorization into the brief. An edits-only or read-only delegate returns its result to the parent within that limit.
+- State the target branches, PRs, or services, any user-reserved boundaries, and whether the delegate or parent owns publication. The publication owner follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md). An edits-only or read-only delegate returns its result to the parent within that limit.
 - Carry out already-authorized operations without another confirmation. Delegation does not expand the grant. When an action exceeds it, return the exact target and action to the parent for resolution while completing independent authorized work.
 
 ## Accept

@@ -2,7 +2,7 @@
 
 Publish the intended branch and leave an accurate open pull request.
 
-Follow [Repository delivery](../../../rules/authorization.md#local-work-and-git) for the task scope. Read [GitHub communication](../../../rules/github.md) before drafting the PR. Confirm that the developer explicitly requested a PR for this work before creating one. A workflow call alone does not authorize creation. Without that request, complete the authorized commit or push operation and return its result. Honor an explicit local-only or preparation-only limit by returning the prepared work and verification at that boundary.
+Follow [Opening a PR](../../ayvbrg-mode/playbooks/opening-a-pr.md) for delivery scope and explicit operation limits. Read [GitHub communication](../../../rules/github.md) before drafting the PR.
 
 1. Confirm `gh auth status`, the remote repository, target base, and a non-default current branch. Inspect the full branch diff and commit list against the base.
 2. Inspect any existing PR and preserve the intended base and stack relationships. Prepare the change according to [Opening a PR](../../ayvbrg-mode/playbooks/opening-a-pr.md), including cleanup, commit organization, and repository readiness requirements.
