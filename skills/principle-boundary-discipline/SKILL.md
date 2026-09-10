@@ -6,14 +6,14 @@ disable-model-invocation: true
 
 # Boundary discipline
 
-Place validation, type narrowing, and error handling at system boundaries. Trust internal code unconditionally. Keep business logic in pure functions and the shell thin and mechanical.
+Validate external input at entry boundaries. Internal code trusts invariants already established by types or prior validation while their assumptions remain valid. Keep business logic in pure functions and the shell thin and mechanical.
 
-**Why:** Scattered validation is noisy, redundant, and gives a false sense of safety. Validate data once at the boundary. Keep logic out of framework wiring so it can be tested without the framework.
+**Why:** Repeating established checks adds noise without new proof. Keep logic out of framework wiring so it can be tested without the framework.
 
 **The pattern:**
 
 - **At boundaries** (CLI args, config files, external APIs, network protocols): validate, return errors, handle defensively.
-- **Inside the system:** typed data, error propagation, no re-validation. Trust the types.
+- **Inside the system:** use typed data and propagate errors. Check changing state and business-operation preconditions where those invariants are owned.
 - **Across the boundary.** Expose domain concepts, not the boundary's private representation. Keep general-purpose mechanism inside and special-purpose policy at the edge.
 
 **Applications:**
@@ -32,5 +32,5 @@ Code organization:
 
 **The tests:**
 
-- "Is this data crossing a system boundary right now?" If not, validation is redundant.
+- "Does this check repeat an established invariant under unchanged assumptions?" If yes, it is redundant.
 - "Can this be a pure function that the shell just calls?" If yes, extract it.

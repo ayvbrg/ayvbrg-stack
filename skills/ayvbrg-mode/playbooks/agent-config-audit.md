@@ -4,7 +4,7 @@ Audit or consolidate agent instructions, rules, skills, playbooks, model routing
 
 ## 1. Establish scope and preserve decisions
 
-Resolve the source checkout, active installation, target apps, and any named files or upstream guides. Distinguish an audit-only request from a cleanup request. An audit returns findings; cleanup applies changes within the agreed scope. Follow [Authorization](../../../rules/authorization.md) for delivery and activation boundaries.
+Resolve the source checkout, active installation, target apps, and any named files or upstream guides. Distinguish an audit-only request from a cleanup request. An audit returns findings; cleanup applies changes within the agreed scope. Complete repository delivery through [Opening a PR](opening-a-pr.md). Activate the changes when the task includes updating the active installation.
 
 Record the user's current workflow choices, protected behavior, approved edits, and unresolved decisions. Reuse those decisions throughout the run. If the user requests history recovery, follow [Transcripts](../../../rules/transcripts.md), select the requested session by metadata, and recover decisions from its messages and resulting artifacts. Keep raw transcripts private; persist only the derived decisions needed for the audit. Missing history does not prevent a fresh audit of the current files.
 

@@ -80,7 +80,7 @@ A UI loop is the weakest kind: slow, flaky, and easy to fake. If Phase 1 left yo
 - **Drive it like a user.** Arrange preconditions freely: fixtures, flags, permissions, a seeded account. Reach the symptom itself only through actions a user could take. Setting internal state, calling a hidden method, writing to storage, or patching the DOM gives you a symptom you manufactured, not the one reported. Inspection stays read-only; a query that changes state is a UI action and must earn that name.
 - **Prove the capture.** Have a second read-only reader answer one question about the screenshot or recording: does it visibly show the state that separates broken from correct? If the answer is no or unsure, capture better evidence or report that you could not reproduce.
 
-Run [playwright-cli](../playwright-cli/SKILL.md) to drive the browser, record video, or capture a trace.
+Follow [Browser tools](../ayvbrg-mode/references/browser-tools.md) to select the app's integrated browser first, then Agent browser when unavailable. Drive the browser and capture video or traces with the selected tool's supported commands.
 
 ### Minimise
 
@@ -162,7 +162,7 @@ Phase 5 is complete when every changed artifact has one category and the rollout
 
 Required before declaring done:
 
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
+- [ ] Original repro no longer reproduces. Reuse a recorded passing Phase 1 run only when the code, inputs, environment, and verification method remain unchanged. Otherwise re-run the loop after cleanup, including instrumentation removal.
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)

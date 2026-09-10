@@ -18,7 +18,7 @@ If native goals are unavailable, continue within the current session and state t
 
 ## Make progress
 
-Choose the next action from the current evidence, execute through the selected workflow, and check its result against the objective. Fix blockers within scope; record unrelated discoveries for later. Follow [Authorization](../../../rules/authorization.md) for operations and delivery.
+Choose the next action from the current evidence, execute through the selected workflow, and check its result against the objective. Fix blockers within scope; record unrelated discoveries for later. Complete repository delivery through [Opening a PR](opening-a-pr.md).
 
 Keep working while useful progress is possible. Wait on an available event or status tool only when progress depends on external work. Change approach when evidence rules out the current one; repeated identical failures are not progress.
 

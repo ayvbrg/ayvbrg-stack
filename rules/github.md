@@ -5,11 +5,11 @@ alwaysApply: true
 
 # GitHub communication
 
-Use [communication.md](communication.md) for writing guidance and [authorization.md](authorization.md) for permission requirements. Pull request titles, descriptions, and readiness use the [PR preparation reference](../skills/ayvbrg-mode/playbooks/opening-a-pr.md).
+Use [communication.md](communication.md) for writing guidance. Pull request delivery, titles, descriptions, and readiness use the [PR preparation reference](../skills/ayvbrg-mode/playbooks/opening-a-pr.md).
 
 ## Pull requests
 
-Create a PR only on the developer's explicit request under [Authorization](authorization.md#local-work-and-git). Posting a review on an existing PR does not create a PR. Before creating or updating a PR, follow [PR preparation](../skills/ayvbrg-mode/playbooks/opening-a-pr.md) for conventional titles, plain-language bodies, model and harness attribution, one-concern scope, and GitHub-hosted visual evidence.
+Before creating or updating a PR, follow [PR preparation](../skills/ayvbrg-mode/playbooks/opening-a-pr.md) for conventional titles, plain-language bodies, model and harness attribution, one-concern scope, and GitHub-hosted visual evidence.
 
 ## Alerts
 
@@ -77,7 +77,7 @@ Refuted on <sha>. <evidence that breaks the failure chain>.
 
 ### Closing review threads
 
-Use [authorization.md](authorization.md) to establish whether the task covers feedback handling. A status-only request ends with inspection and a report.
+A request to address pull request feedback includes replies to comments and resolution of handled threads. A status-only request ends with inspection and a report.
 
 Before declaring the feedback handled:
 

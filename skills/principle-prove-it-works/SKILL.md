@@ -23,9 +23,9 @@ Break multi-step work into the smallest units that end in a check:
 
 Order commits and pull requests so the sequence proves the change. Useful shapes include a failing reproduction before its fix, a captured baseline before an intervention, or deletion before a redesign.
 
-## Build a deterministic tool
+## Use deterministic tools
 
-For non-trivial edits, migrations, analyses, or checks, build a deterministic tool that does or proves the work. Use a codemod, script, generator, query, or shared delegate brief. Prove it on one unit, make it safe to rerun, then use it for the rest.
+Use an existing deterministic check when it provides adequate proof. Build a tool when proof is missing or repeated manual work warrants one. Use a codemod, script, generator, query, or shared delegate brief as appropriate. Prove a new tool on one unit, make it safe to rerun, then use it for the rest.
 
 A deterministic tool beats hand repetition and agent fan-out. Commit it when the work or proof must outlive the session. Keep it as small as the task allows.
 

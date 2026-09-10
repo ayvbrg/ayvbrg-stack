@@ -23,7 +23,7 @@ Remaining triggers:
 - An unfamiliar subsystem, unclear runtime flow, uncertain ownership, or a user request such as "how does this work?", "walk me through this", or "are we sure?" → run the [how](../how/SKILL.md) skill. Without an explicit explanation or confidence-check request, implementation can proceed directly when verified context already resolves those understanding gaps.
 - About to ask the user on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the [Prototype playbook](playbooks/prototype.md) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle. The ask is the slow path. A throwaway probe usually answers faster, and it hands the human a result to react to instead of a decision to make.
 - Any code → name the data shape first per [principle-type-system-discipline](../principle-type-system-discipline/SKILL.md).
-- A change to module boundaries, public interfaces, or ownership, or a choice between competing designs → run the [architect](../architect/SKILL.md) skill for parallel design exploration before implementing.
+- An unresolved decision about module boundaries, public interfaces, ownership, or competing designs → run the [architect](../architect/SKILL.md) skill for parallel design exploration before implementing. Mechanical changes with an established target proceed without a design panel.
 - Parallel fan-out → run the [swarm](../swarm/SKILL.md) skill for coverage matrices, races, gauntlets, and exploration partitions. Run the [arena](../arena/SKILL.md) skill for design or code bakeoffs with base selection and grafting.
 - An explicit user request to review a diff, branch, PR, design, or in-progress work → run the [interrogate](../interrogate/SKILL.md) skill through its review router. Ordinary reviews return one combined verdict. Workflow review checkpoints select `mode=adversarial` explicitly. Review-only requests inspect and report findings without editing. General confidence questions use evidence from the investigation workflow.
 - Nontrivial multi-step code changes → write the four-item throughput checkpoint from [Feature step 3](playbooks/feature.md), including justified `n/a` entries. For read-only investigations, use the one-line checkpoint from [Investigation step 2](playbooks/investigation.md).
@@ -31,11 +31,11 @@ Remaining triggers:
 - Docs, RFCs, readmes, PR descriptions, or commit messages → run the [technical-writing](../technical-writing/SKILL.md) skill.
 - Before commit → run the [deslop](../deslop/SKILL.md) skill, or reuse a completed pass for the same scope and unchanged diff.
 - Preparing our task's changes for review, including documentation and configuration changes, or "clean this up" referring to a branch, diff, or PR → run [make-pr-easy-to-review](../make-pr-easy-to-review/SKILL.md). It owns reviewability cleanup and calls [no-comments](../no-comments/SKILL.md). Keep narrower cleanup requests within their named target. A review-only request does not trigger cleanup or Comment Sicko.
-- Shipping UI / IDE / CLI → verify through real interaction with the affected app or command and check the resulting behavior. Honor the user's explicit browser or tool choice. For browser, Electron, and web UIs, use the current session's browser or computer-control tools when they fit the task. Use the project's test tools for existing regression tests. Use [playwright-cli](../playwright-cli/SKILL.md) for scripted checks or when it provides the control the task needs. Follow the skill or tool instructions for the selected method. For CLIs and TUIs, use the repo's verification skill when one exists. Otherwise, run the command or drive the TUI directly. Run [create-verification-skill](../create-verification-skill/SKILL.md) when a reusable workflow would help future work or the user requests one. For bug fixes, reproduce first on the same surface yourself; hand to the user only under the narrow [Bug fix step 1](playbooks/bug-fix.md) exception.
+- Shipping UI / IDE / CLI → verify through real interaction with the affected app or command and check the resulting behavior. For browser work, follow [Browser tools](references/browser-tools.md). Check T3 Code's `mcp__t3_code.preview_*` tools or Codex's integrated `iab` browser first; use Agent browser when unavailable. Use the project's test runner for existing regression tests. For CLIs and TUIs, use the repo's verification skill when one exists. Otherwise, run the command or drive the TUI directly. Run [create-verification-skill](../create-verification-skill/SKILL.md) when a reusable workflow would help future work or the user requests one. For bug fixes, reproduce first on the same surface yourself; hand to the user only under the narrow [Bug fix step 1](playbooks/bug-fix.md) exception.
 - Any PR-status request → the [Babysit playbook](playbooks/babysit.md). That includes "babysit this", "get it green", "address the bugbot comments", and the commonest phrasing, "check on PR X" / "anything outstanding on X". Never triggered by merely opening a PR. Declare its mode before polling; the playbook's step 1 owns the request-to-mode mapping. Reaching for `drive` inside a phase agent stops that agent finishing its turn.
 - Asked to land or ship a green stack → the [Shipping playbook](playbooks/shipping.md). Green is not safe. Nothing gets armed before an independent per-PR verdict, and only the contiguous verified run from the root lands.
 - Bugbot or the agentic security review commented → skeptical posture. They catch real bugs and also file non-issues and nitpicks, so assess each on its merits and dismiss noise with a concrete reason instead of churning code. Triage fix / dismiss / ask per [Bugbot triage](references/bugbot-triage.md).
-- Broken skill mid-task → fix it within the authorized task scope and report the repair. Follow [Authorization](../../rules/authorization.md) for publishing a PR or expanding the scope.
+- Broken skill mid-task → fix it within the task scope and report the repair.
 - Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "/loop until X") → run the [show-me-your-work](../show-me-your-work/SKILL.md) skill. Commit the decision trail when stakes need an auditable record; keep it local otherwise.
 
 ## Principles
@@ -44,7 +44,7 @@ Read a leaf before applying it. Each pointer carries one trigger clause.
 
 **Core**
 
-- [Foundational Thinking](../principle-foundational-thinking/SKILL.md). Core structures determine later work.
+- [Foundational Thinking](../principle-foundational-thinking/SKILL.md). Shared foundations determine the order of dependent work.
 - [Laziness Protocol](../principle-laziness-protocol/SKILL.md). A change may carry avoidable code or coordination.
 - [Minimize Reader Load](../principle-minimize-reader-load/SKILL.md). Code or a diff carries avoidable complexity.
 - [Redesign from First Principles](../principle-redesign-from-first-principles/SKILL.md). A new requirement, migration, or internal API replacement changes the target shape.
@@ -74,7 +74,7 @@ Read a leaf before applying it. Each pointer carries one trigger clause.
 
 ## Autonomy
 
-Follow [Authorization](../../rules/authorization.md) for task scope, Git operations, external service access, deployments, and destructive actions. Apply it throughout this skill and every playbook or companion skill it invokes.
+Complete repository changes through [Opening a PR](playbooks/opening-a-pr.md), unless the user specifies a narrower stopping point. Read-only tasks end with their requested answer.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going within the authorized scope.
 
@@ -102,7 +102,7 @@ Every playbook ends with a reply written this way, PR link as `https://github.co
 
 ## Comments
 
-Comments follow the same rule as the reply. Write them clean as you go; a flat "no narrating comments" ban doesn't catch them, you have to not write them in the first place. The case we keep catching is a verify or test script that narrates its phases, a `// Phase 1: add cards` line above the block. Delete it; the assertion or log string is the only doc you need. Write `assert(ok, 'persisted across restart')`, not a `// move the card` comment plus the code. This applies to every file you produce, including the delegate's diff and the verify script. Keep a comment only for a non-obvious _why_ the code can't show.
+When drafting or reviewing comments, follow the policy in [No comments](../no-comments/SKILL.md) and its designated exception owner, Comment Sicko. Avoid narrating what the code already says. Consulting the policy does not invoke cleanup; the review-preparation trigger above owns that workflow.
 
 ## Playbooks
 
@@ -131,4 +131,4 @@ An agent-configuration audit or consolidation routes to [Agent config audit](pla
 - [Pause safely](playbooks/pause-safely.md). Save a handoff and suspend work when the user asks to pause.
 - [Multi-phase or multi-PR plan](playbooks/multi-phase-plan.md). Plan work that spans phases or PRs; hand the approved spec and ticket graph to Work until done on the user's go.
 - [Worktree and simulator cleanup](playbooks/worktree-cleanup.md). Reclaiming local disk by pruning merged or abandoned git worktrees and stale iOS simulators ("what's using my disk", "clean up worktrees", "prune safe-to-prune worktrees", "free up space", "delete old simulators").
-- [Opening a PR](playbooks/opening-a-pr.md). Prepare and publish a ready GitHub PR when the developer explicitly requests one. Otherwise finish the authorized commit or push operation.
+- [Opening a PR](playbooks/opening-a-pr.md). Verify, commit, push, and publish completed repository changes as a ready GitHub PR. Honor explicit local-only, commit-only, push-only, or draft requests.

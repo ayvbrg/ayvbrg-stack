@@ -12,7 +12,7 @@ Prepare an approved spec and ticket graph in the configured tracker for work tha
 
 Put requirements on the affected tickets so the executor can read them without loading this planning playbook. Choose checks from the changed behavior, uncertainty, and repository requirements. Each check names the command or interaction, pass predicate, and evidence to retain. A missing check is a gap to report, not a pass.
 
-Exercise behavior changes on the real CLI, UI, or other affected system. Run CLI commands directly and check their results. Reuse a relevant repository verification skill when available. For browser, Electron, and web UIs, use [playwright-cli](../../playwright-cli/SKILL.md); native mobile uses the repository's simulator tooling. Use [create-verification-skill](../../create-verification-skill/SKILL.md) only when a reusable procedure would help future work or the user requests it. Record missing tooling and what would unblock the affected check on the ticket.
+Exercise behavior changes on the real CLI, UI, or other affected system. Run CLI commands directly and check their results. Reuse a relevant repository verification skill when available. For browser work, follow [Browser tools](../references/browser-tools.md); native mobile uses the repository's simulator tooling. Use [create-verification-skill](../../create-verification-skill/SKILL.md) only when a reusable procedure would help future work or the user requests it. Record missing tooling and what would unblock the affected check on the ticket.
 
 Add regression tests and performance probes where they address a relevant failure risk. Use independent verification where it adds judgment or the execution playbook requires it, with no fixed agent count. Screenshots or video belong where they demonstrate the result or the user requests them. Link supporting artifacts from the tracker record that needs them.
 
@@ -20,7 +20,7 @@ Require verification receipts to identify the head, base, commands, inputs, and 
 
 ## Handoff
 
-The tracker records own task-specific requirements; the execution playbook owns reviewer responsibilities and the lifecycle. Follow [Authorization](../../../rules/authorization.md) for publication and merge permission, [Opening a PR](opening-a-pr.md) for PR and stack guidance, and [Bugbot triage](../references/bugbot-triage.md) for bot feedback. Link relevant shared guidance instead of copying it into each ticket.
+The tracker records own task-specific requirements; the execution playbook owns reviewer responsibilities and the lifecycle. Follow [Opening a PR](opening-a-pr.md) for delivery and stack guidance, [Shipping](shipping.md) for requested merges, and [Bugbot triage](../references/bugbot-triage.md) for bot feedback. Link relevant shared guidance instead of copying it into each ticket.
 
 Complete when the approved spec and ticket graph are saved in the configured tracker and can be reached from the returned references. Report any save or access failure as a blocker. No separate plan file or appendices are required.
 
