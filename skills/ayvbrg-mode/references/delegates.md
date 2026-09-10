@@ -4,8 +4,8 @@ Use these roles unless the caller supplies a delegate specification. Each role s
 
 | Role               | Model                       | Parameters         | CLI runner  |
 | ------------------ | --------------------------- | ------------------ | ----------- |
-| Heavy reasoning    | `gpt-6-astra`               | Parent-selected    | Codex       |
-| Implementer        | `gpt-6-astra`               | effort `medium`    | Codex       |
+| Heavy reasoning    | `gpt-6-astra`               | effort `high`      | Codex       |
+| Implementer        | `gpt-5.6-sol`               | effort `medium`    | Codex       |
 | Cheap explorer     | `opencode-go/glm-5.3-flash` | effort `high`      | Codex       |
 | Fast miner         | `opencode-go/glm-5.3-flash` | effort `high`      | Codex       |
 | Prose and judgment | `claude-fable-5-1`          | no effort override | Claude Code |
@@ -18,7 +18,7 @@ Dispatch every requested row together. The default models provide different fami
 
 | Row | Model              | Parameters                  | CLI runner  |
 | --- | ------------------ | --------------------------- | ----------- |
-| A   | `gpt-6-astra`      | effort `high`               | Codex       |
+| A   | `gpt-6-astra`      | effort `medium`             | Codex       |
 | B   | `grok-4.6`         | effort `xhigh`, fast `true` | Cursor SDK  |
 | C   | `claude-fable-5-1` | no effort override          | Claude Code |
 
@@ -30,5 +30,5 @@ Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) for 
 
 | Row | Model              | Parameters         | CLI runner  |
 | --- | ------------------ | ------------------ | ----------- |
-| A   | `gpt-6-astra`      | effort `high`      | Codex       |
+| A   | `gpt-6-astra`      | effort `medium`    | Codex       |
 | C   | `claude-fable-5-1` | no effort override | Claude Code |
