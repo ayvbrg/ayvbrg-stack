@@ -6,9 +6,9 @@ Completed repository implementation defaults to verifying, committing, pushing, 
 
 **Commits.** Commit liberally; rebase into small, ordered commits before opening PRs. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit; new commit when separable. The [commit workflow](../../commit-push/playbooks/commit.md) owns cleanup and commit-message preparation.
 
-**PRs.** Run [make-pr-easy-to-review](../../make-pr-easy-to-review/SKILL.md) on the task's changes before submitting them for review, or reuse its completed pass for an unchanged target. It owns cleanup and calls [no-comments](../../no-comments/SKILL.md), including for documentation and configuration changes. Run [technical-writing](../../technical-writing/SKILL.md) for every PR title and description. Then run [unslop](../../unslop/SKILL.md). Apply every technical-writing layer except Diátaxis. GitHub alerts, comment attribution, and review threads stay in [GitHub](../../../rules/github.md).
+**PRs.** Run [make-pr-easy-to-review](../../make-pr-easy-to-review/SKILL.md) on the task's changes before submitting them for review, or reuse its completed pass for an unchanged target. It owns cleanup and calls [no-comments](../../no-comments/SKILL.md), including for documentation and configuration changes. Run [technical-writing](../../technical-writing/SKILL.md) for every PR title and description. Then run [deslop](../../deslop/SKILL.md). Apply every technical-writing layer except Diátaxis. GitHub alerts, comment attribution, and review threads stay in [GitHub](../../../rules/github.md).
 
-**Titles.** Use Conventional Commits in the form `type(scope): subject`, with plain words such as `fix(web): new threads no longer spike CPU`. Follow applicable repository instructions for the scope. Use `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf`. Keep the title short and at most 72 characters. Name a real symbol when one carries the change. Do not add a trailing period.
+**Titles.** Use Conventional Commits in the form `type(scope): subject`, with plain words such as `fix(web): prevent CPU spikes when opening threads`. Use the changed area as the scope, following applicable repository instructions. Use `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf`. Keep the subject imperative and the full title at most 72 characters. Name a real symbol when one carries the change. Do not add a trailing period.
 
 Prefer the outcome over the mechanism:
 
@@ -26,7 +26,17 @@ BAD  Removed contextual option builders from every new-thread entry point.
 GOOD The new-worktree preference was ignored on existing worktrees. New threads now honor it.
 ```
 
-Use the repository template when it exists. Otherwise state the problem in one or two sentences, then explain how you fixed it. Include relevant verification and material risks without forcing section headings. Keep detail proportional to the change. A commit body does not restate its subject.
+The PR body is a reviewer briefing, not a session log. Write it so it can also serve as a squash-commit body. Aim for no more than about 40 lines of prose; link supporting detail rather than removing material risks or required evidence.
+
+Use the repository template when it exists. Otherwise use these sections in order, omitting sections that have nothing relevant to say:
+
+- `## Why`. State the problem, intent, and approach in one or two short paragraphs.
+- `## Scope`. List the relevant symbols and paths. Name both sides of a rename or retarget. Explain exclusions when they matter, without a file-by-file essay.
+- `## Tradeoffs`. Explain rejected alternatives only when a reviewer would reasonably ask about them.
+- `## Blast Radius`. In one to three sentences, state who or what is affected and the material risks. When the change repairs a broken main branch, state the impact of leaving it unfixed.
+- `## Verification`. Name the actual checks and their outcomes. For performance changes, report the primary measurement with its unit as `before -> after`. Link supporting evidence in an artifact accessible to reviewers.
+
+Keep commit genealogy, full SHAs, per-agent reports, exhaustive checklists, and detailed measurement methodology in linked evidence when needed. Avoid generic `## Summary` and `## Test plan` sections unless the repository template requires them. A commit body does not restate its subject.
 
 Include only implementation detail a reviewer needs. Link governing issues, related pull requests, deployment dependencies, migrations, environment changes, flags, and required ordering. Review threads and commits hold finding-level history. Put a real risk near the top in the matching GitHub alert.
 
