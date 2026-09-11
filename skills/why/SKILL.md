@@ -31,7 +31,7 @@ Pass this code anchor to the investigators so they can reuse it.
 
 ### Default
 
-Dispatch one read-only investigator using the Heavy reasoning role in [Delegate roles](../ayvbrg-mode/references/delegates.md).
+Dispatch one read-only investigator using the **Why Synthesizer** role in [Delegate roles](../ayvbrg-mode/references/delegates.md).
 
 Give it:
 
@@ -57,11 +57,11 @@ Map available tools to these categories:
 6. error or exception tracking
 7. product analytics
 
-Start one Heavy reasoning investigator per available category in one batch. Each receives the shared investigator prompt in `full-panel` mode, its assigned category and access scope, its category playbook, the code anchor, and the question. Each searches its own category and returns cross-category leads to the parent. Record unavailable categories as gaps. Null results from searched categories are evidence.
+Start one **Why Investigators** per available category in one batch. Each receives the shared investigator prompt in `full-panel` mode, its assigned category and access scope, its category playbook, the code anchor, and the question. Each searches its own category and returns cross-category leads to the parent. Record unavailable categories as gaps. Null results from searched categories are evidence.
 
 ## Step 3. Synthesize
 
-For the default path, synthesize the investigator's findings directly. For a full panel, dispatch one read-only Heavy reasoning synthesizer with:
+For the default path, synthesize the investigator's findings directly. For a full panel, dispatch one read-only **Why Synthesizer** with:
 
 1. every finding and null result
 2. the code anchor

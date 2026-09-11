@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Use when the user asks \"how does this work?\", \"walk me through this\", or \"are we sure?\", or a workflow needs to trace unfamiliar code, runtime flow, ownership, or change placement. Use why for design rationale."
+description: 'Use when the user asks "how does this work?", "walk me through this", or "are we sure?", or a workflow needs to trace unfamiliar code, runtime flow, ownership, or change placement. Use why for design rationale.'
 disable-model-invocation: true
 ---
 
@@ -23,9 +23,9 @@ Prefer the simple path. Add explorers only when that path cannot cover the syste
 
 Read the delegate specifications in [Delegate roles](../ayvbrg-mode/references/delegates.md).
 
-For a simple question, dispatch one read-only Heavy reasoning delegate with the [explainer prompt](references/explainer-prompt.md) in `direct` mode. Supply the question, scope, and known source pointers; set prior explorer findings to `none`. The delegate explores and explains in one pass.
+For a simple question, dispatch one read-only **How explainer** delegate with the [explainer prompt](references/explainer-prompt.md) in `direct` mode. Supply the question, scope, and known source pointers; set prior explorer findings to `none`. The delegate explores and explains in one pass.
 
-For a complex question, split the system into two to four distinct angles. Start one read-only Cheap explorer per angle with the [explorer prompt](references/explorer-prompt.md). Each explorer returns components, traced flow, files read, and non-obvious behavior. Then dispatch one read-only Heavy reasoning delegate with the [explainer prompt](references/explainer-prompt.md) in `synthesis` mode. Supply the question, scope, source pointers, and every explorer finding.
+For a complex question, split the system into two to four distinct angles. Start one read-only **How explorer** per angle with the [explorer prompt](references/explorer-prompt.md). Each explorer returns components, traced flow, files read, and non-obvious behavior. Then dispatch one read-only **How explainer** delegate with the [explainer prompt](references/explainer-prompt.md) in `synthesis` mode. Supply the question, scope, source pointers, and every explorer finding.
 
 Exploration is complete when the delegate can trace the path from input or trigger to output or effect without a missing hop.
 

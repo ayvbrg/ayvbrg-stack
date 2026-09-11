@@ -18,14 +18,14 @@ Prepare a compact digest from the conversation context already available in the 
 
 Read [Delegate roles](../ayvbrg-mode/references/delegates.md). Start these read-only reviewers together:
 
-- Prose and judgment role with the [judgment reviewer brief](references/judgment-reviewer.md).
-- Heavy reasoning role with the [tooling reviewer brief](references/tooling-reviewer.md).
+- **Prose and judgment** role with the [judgment reviewer brief](references/judgment-reviewer.md).
+- **Reflect Tooling** role with the [tooling reviewer brief](references/tooling-reviewer.md).
 
 Give both reviewers the same sources, projects, and read-only scope. Follow the [transcript rule](../../rules/transcripts.md) for stored history. Include relevant local instruction files. Reviewers return leads outside the task scope to the parent. The parent applies edits.
 
 ### 3. Synthesize
 
-Dispatch one read-only Heavy reasoning synthesizer with the [synthesizer brief](references/synthesizer.md), both complete reviews, and the same access scope. It returns severity-ordered Accepted and Backlog lists, a Rejected list with reasons, and spot-checked citations.
+Dispatch one read-only **Reflect Tooling** synthesizer with the [synthesizer brief](references/synthesizer.md), both complete reviews, and the same access scope. It returns severity-ordered Accepted and Backlog lists, a Rejected list with reasons, and spot-checked citations.
 
 ### 4. Get approval and apply
 

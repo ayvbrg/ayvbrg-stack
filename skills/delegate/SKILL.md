@@ -43,7 +43,7 @@ jq -r '.models[] | select(.slug == "<slug>") | .supported_reasoning_levels[].eff
 
 The parent selects `reasoning_effort` for each assignment unless the user specifies it. Choose from the model's supported levels:
 
-- For `gpt-6-astra`, use `medium` for routine implementation, monitoring, and bounded checks. Use `high` for heavy reasoning, difficult implementation, synthesis, and code review. These are effort settings on the same model ID.
+- For `gpt-6-astra`, use `medium`. These are effort settings on the same model ID.
 - For other models, use `low` for narrow, read-only scouts, `medium` where supported for routine implementation, and `high` for difficult work. Reserve higher levels for assignments that justify the added effort. For models without `medium`, choose `low` or `high` according to the task.
 
 Respect fixed model and effort settings imposed by a named agent definition. Report an unsupported user-specified effort instead of silently changing it.
