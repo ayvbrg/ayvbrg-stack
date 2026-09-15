@@ -39,14 +39,14 @@ End every agent-authored comment or reply with:
 
 ```markdown
 > [!NOTE]
-> Posted by `<model-id>` via `<harness>`
+> MODEL: `<model-id>` via `<harness>`
 ```
 
 End every review body or inline finding with:
 
 ```markdown
 > [!NOTE]
-> Reviewed by `<model-id>` via `<harness>`
+> MODEL: `<model-id>` via `<harness>`
 ```
 
 For pull request description attribution, see the [PR preparation reference](../skills/ayvbrg-mode/playbooks/opening-a-pr.md).

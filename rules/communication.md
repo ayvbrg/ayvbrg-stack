@@ -23,12 +23,6 @@ Read [github.md](github.md) when drafting a GitHub description, review, comment,
 
 A handoff states the outcome, links the source of truth, and names any action the recipient needs to take. Post in the existing thread when the work already has one.
 
-End each agent-authored Slack message with the acting model's actual identifier:
-
-```markdown
-> _Posted by `<model-slug>`_
-```
-
 ## Issue and review comments
 
 Consolidate related findings and follow up in the original thread. After a fix, state what changed and how you verified it. For a refutation, give the evidence that disproves the finding.
