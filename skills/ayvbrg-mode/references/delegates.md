@@ -16,6 +16,7 @@ Use these roles unless the caller supplies a delegate specification. Each role s
 | Reflect Tooling    | `gpt-5.6-sol`                     | effort `medium`             | Codex       |
 | Why Investigators  | `grok-4.6`                        | effort `high`, fast `true`  | Cursor SDK  |
 | Why Synthesizer    | `gpt-6-astra`                     | effort `medium`             | Codex       |
+| Bug fix Model      | `grok-4.6`                        | effort `xhigh`, fast `true` | Cursor SDK  |
 
 Fast miner is for bulk reads where volume beats judgment: transcript mining, log sweeps, and one-pass summaries of many files. Code exploration stays on Cheap explorer.
 
