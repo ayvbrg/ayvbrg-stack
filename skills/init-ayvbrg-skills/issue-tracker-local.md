@@ -14,31 +14,16 @@ Plans live in `docs/plans/<state>/<id>/` at this tracker's workspace root. Read 
 - **Spec.** Write `plan.md` with `to-spec`'s template. Preserve metadata and capture evidence in Further Notes. `plan-write` owns promotion to `next/`.
 - **Tickets.** Publish the approved `to-tickets` breakdown as one file per ticket in `$PLAN/tickets/<NN>-<slug>.md`, numbered from `01` in dependency order, blockers first. Use the template below and link blocking tickets. On reruns, reuse IDs and preserve status and evidence.
 - **Parent.** Add ticket links and breakdown approval to the spec's Further Notes. Preserve the rest of the spec and its lifecycle.
-- **Status.** Tickets use `ready-for-agent`, `running`, `blocked`, or `done`. Work the frontier whose blockers are all done. Writing specs or tickets does not start execution.
-
-```markdown
-# <NN>: <Ticket title>
-
-**Parent:** [<Plan title>](../plan.md)
-
-**What to build:** The end-to-end behaviour from the user's perspective.
-
-**Blocked by:** Linked ticket numbers and titles, or "None (can start immediately)".
-
-**Status:** ready-for-agent
-
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
-```
-
-Avoid implementation file paths or code snippets in tickets, except decision-rich prototype snippets allowed by `to-tickets`.
+- **Status.** Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
+- Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
 ## Wayfinding operations
 
-The coordinator owns the shared map and new decision records. Other decision sessions edit only their assigned record and send resolutions, new questions, and proposed map changes to the coordinator's inbox. The coordinator applies those map updates after checking the evidence.
+Used by [wayfinder](../wayfinder/SKILL.md). The **map** is a file with one **child** file per ticket.
 
-- **Map.** Reuse the selected draft, or create one with `plan-add`. Save Wayfinder's map body in `$PLAN/map/map.md` and link it from `plan.md`.
-- **Child.** Save Wayfinder's Question body in `map/decisions/d01-<question>.md` with Kind, Depends on, and Decision state.
-- **Frontier.** Select the first `open`, unclaimed decision in filename order whose prerequisites are `resolved`. Missing or duplicate IDs, cycles, and `excluded` prerequisites block it. Decision IDs are local to the map.
-- **Claim.** The coordinator assigns the decision, records owner and claim time, and sets `claimed`.
-- **Resolve.** Record Answer and Sources; set `resolved`, or `excluded` for an exclusion. The coordinator links resolved answers from Decisions so far and exclusions from Out of scope. The plan stays in drafts.
+- **Map** (the Notes / Decisions-so-far / Fog body); Reuse the selected draft, or create one with `plan-add`. Save Wayfinder's map body in `$PLAN/map/map.md` and link it from `plan.md`.
+- **Child Ticket** `$PLAN/map/issues/d01-<question>.md` numbered from `01`, with the question in the body. A `Type:` line records the ticket type (`research`/`prototype`/`grilling`/`task`); a `Status:` line records `claimed`/`resolved`.
+- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
+- **Frontier**: scan `$PLAN/map/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
+- **Claim**: set `Status: claimed` and save before any work.
+- **Resolve.** append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `$PLAN/map/map.md`.

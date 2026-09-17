@@ -1,13 +1,12 @@
 ---
 name: to-spec
-description: "Use when the user or a planning workflow wants to turn an established conversation and codebase understanding into a specification on the project's issue tracker."
+description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+disable-model-invocation: true
 ---
-
-# To spec
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Read the applicable `AGENTS.md` tracker pointer, otherwise `docs/agents/issue-tracker.md` in the working repository. If missing, run [init-ayvbrg-skills](../init-ayvbrg-skills/SKILL.md). Read triage-labels only for a workflow that uses issue labels.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/init-ayvbrg-skills`.
 
 ## Process
 
@@ -15,9 +14,9 @@ Read the applicable `AGENTS.md` tracker pointer, otherwise `docs/agents/issue-tr
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-Reuse agreed test boundaries. Check with the user only when a boundary is unresolved or needs to change.
+Check with the user that these seams match their expectations.
 
-3. Follow the tracker's spec format, storage, and readiness rules. Use the template below where the tracker leaves the format unspecified. Apply its `ready-for-agent` mapping only where labels are used. Preserve the user's draft and publication limits. Writing a spec does not start implementation.
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 

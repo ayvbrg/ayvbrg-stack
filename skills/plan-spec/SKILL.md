@@ -35,13 +35,13 @@ docs/plans/<state>/<id>/
 
 `docs/plans/` also holds `README.md` and `retros/`. Session files use `docs/agents/internal/`, `inbox/`, and `handoffs/`; shared assets use root `media/<plan-id>/`. Each idea owns one folder, default `<project>-<area>-<outcome>`. Start with `plan.md`. Move its whole folder with the same ID:
 
-| Folder | Meaning |
-| --- | --- |
-| `drafts` | Ideas, open questions, and investigations, including investigations that conclude with no change. |
-| `next` | Settled decisions written as an approved spec by `plan-write`. Tickets or dependencies may still delay dispatch. |
-| `open` | Reserved for dispatch or assigned, including launching, running, paused, blocked, or awaiting delivery. |
-| `done` | The declared delivery gates have verified evidence. |
-| `discarded` | Explicitly abandoned with a reason. Never satisfies a dependency. |
+| Folder      | Meaning                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `drafts`    | Ideas, open questions, and investigations, including investigations that conclude with no change.                |
+| `next`      | Settled decisions written as an approved spec by `plan-write`. Tickets or dependencies may still delay dispatch. |
+| `open`      | Reserved for dispatch or assigned, including launching, running, paused, blocked, or awaiting delivery.          |
+| `done`      | The declared delivery gates have verified evidence.                                                              |
+| `discarded` | Explicitly abandoned with a reason. Never satisfies a dependency.                                                |
 
 Only `<state>/<id>/plan.md` is a plan record and requires `type: Plan`. Maps and tickets are not additional plans. Decision and ticket states are separate from plan lifecycle.
 
@@ -57,7 +57,7 @@ type: Plan
 title: Recover failed media downloads
 id: example-chat-download-recovery
 project: example
-created: '2026-09-16'
+created: "2026-09-16"
 coordinator: <session-id>
 blocked-by: []
 operations: []
