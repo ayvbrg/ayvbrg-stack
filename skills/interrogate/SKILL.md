@@ -11,7 +11,7 @@ Review the requested target without editing it. Select the mode before loading i
 ## Route
 
 - **`mode=ordinary` is the default.** Plain `$interrogate`, "review this PR", "review since main", and requests for thorough reviews use [Ordinary review](references/ordinary.md). The current agent checks correctness, requirements, and repository standards together.
-- **`mode=adversarial` is explicit.** Use [Adversarial review](references/adversarial.md) when the user asks for it or the calling workflow selects it. Work until done's required adversarial review selects this mode. Naming `$interrogate` alone selects ordinary review.
+- **`mode=adversarial` is explicit.** Use [Adversarial review](references/adversarial.md) when the user asks for it or the calling workflow selects it. Plan-dispatch's required adversarial review selects this mode. Naming `$interrogate` alone selects ordinary review.
 
 ## Prepare context in every mode
 

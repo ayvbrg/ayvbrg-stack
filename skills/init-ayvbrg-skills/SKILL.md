@@ -22,7 +22,7 @@ agreements, and evidence. Read only the entries that match the task.
 Keep this map current. When you add a source that belongs in this map, or move,
 rename, or remove a mapped source, update its pointer in the same change.
 
-- Capture, wayfinding, specs, tickets, execution, or status. Read `docs/agents/issue-tracker.md`.
+- Capture, wayfinding, specs, tickets, execution, status, or session coordination. Read `docs/agents/issue-tracker.md`.
 - Domain terms, ADRs, or architecture changes. Read `docs/agents/domain.md`.
 - Issue triage or label changes. Read `docs/agents/triage-labels.md`.
 <!-- ayvbrg-context:end -->
@@ -42,7 +42,7 @@ Branch-specific facts live in:
 
 1. **Inspect the real repository.** Read root and nested `AGENTS.md` and `CLAUDE.md` files, `docs/agents/`, domain docs, ADR directories, remotes, workspace manifests, tracker configuration, and declared build or test commands. Check whether label-consuming skills and a repository verification skill exist. Treat the directory layout, config, and command help as authoritative.
 
-2. **Resolve observable choices.** Follow an explicit tracker choice first, then the applicable existing tracker contract, including an enclosing workspace pointer. Otherwise a GitHub remote selects GitHub Issues, a GitLab remote selects GitLab Issues, and no tracker evidence selects the local tracker. Local tracking uses `provider: plans` with `root: .scratch`. Setup does not migrate existing records. Preserve existing domain layout and label mappings. Choose multiple domain contexts only when the code establishes distinct contexts. Ask only when conflicting evidence leaves a real preference unresolved.
+2. **Resolve observable choices.** Follow an explicit tracker choice first, then the applicable existing tracker contract, including an enclosing workspace pointer. Otherwise a GitHub remote selects GitHub Issues, a GitLab remote selects GitLab Issues, and no tracker evidence selects the local tracker. Local tracking uses `provider: plans` with `root: docs/plans`. If existing records use another layout, report the mismatch and request a scoped migration before changing its root. Preserve existing domain layout and label mappings. Choose multiple domain contexts only when the code establishes distinct contexts. Ask only when conflicting evidence leaves a real preference unresolved.
 
    Before choosing a default or writing files, inspect enclosing `AGENTS.md` and `CLAUDE.md` maps when the working repository lacks a tracker. Initialize an enclosing workspace's tracker at its owning root, not in the product repository. Ask for that root if ownership remains unclear. A separate repository tracker requires an explicit request.
 
@@ -60,13 +60,14 @@ Branch-specific facts live in:
 
    Substitute repository facts for seed values. Keep provider commands out of these files when `gh --help`, `glab --help`, or repository config already exposes them. Retain workflow-specific schemas, permissions, and gotchas. For another tracker, write the same small contract from the observed config or the user's description.
 
-4. **Initialize selected storage.** For the local tracker, read [plan-spec](../plan-spec/SKILL.md) and resolve `ROOT` from the selected tracker. Inspect with `ls -ld "$ROOT/.scratch"` and `rg --files --hidden --no-ignore "$ROOT/.scratch" -g '*.md'`; absence is expected on first setup. Create missing directories with:
+4. **Initialize selected storage.** For the local tracker, read [plan-spec](../plan-spec/SKILL.md) and its session-ownership reference. Resolve `ROOT` from the selected tracker. Inspect with `ls -ld "$ROOT/docs/plans"` and `rg --files --hidden --no-ignore "$ROOT/docs/plans" -g '*.md'`; absence is expected on first setup. Create missing directories with:
 
    ```sh
-   mkdir -p "$ROOT/.scratch"/{drafts,next,open,done,discarded,handoffs,retros}
+   mkdir -p "$ROOT/docs/plans"/{drafts,next,open,done,discarded,retros}
+   mkdir -p "$ROOT/docs/agents"/{internal,inbox,handoffs} "$ROOT/media"
    ```
 
-   Create missing README and notes through the file-edit tool. The README groups plan folders by lifecycle; notes record coordinator, observation time, blockers, and next action. Maps and tickets belong inside their plan folder and are created on demand. Preserve existing content and assignments. Reconcile pointers without replacing project-specific conventions. Run plan-spec's after-write checks. This step creates neither a plan nor a Git repository and does not install skills or change user-level links.
+   Create a missing `docs/plans/README.md` through the file-edit tool with the layout and links to the tracker and existing project docs. Queue state comes from folders. Session notes, inbox messages, handoffs, maps, and tickets are created on demand. Reuse existing docs and media; preserve their content and assignments. Run plan-spec's after-write checks. This step creates neither a plan nor a Git repository and does not install skills, change Git tracking, or alter user-level links.
 
 5. **Validate the graph.** Read the map as a fresh index. Confirm it has one marked block or equivalent user-authored pointers, every pointer resolves, `CLAUDE.md` imports `AGENTS.md` exactly once or symlinks to it, and each branch doc has the expected frontmatter. Apply setup again and confirm no further edit is needed.
 

@@ -12,7 +12,7 @@ reminder: New task? Playbook match or rigor needed -> apply ayvbrg-mode. Casual 
 
 ## Ownership
 
-This skill configures the current agent in place. The current agent selects the playbook, runs its steps, and owns the result.
+This skill configures the current agent in place. The current agent selects the playbook and owns its result. For a requested plan-worker launch, it remains the coordinator and runs [Plan-dispatch's launch procedure](../plan-dispatch/references/launch.md); the new worker owns execution.
 
 ## Non-negotiables
 
@@ -110,7 +110,7 @@ Resolve the active workspace root from the current task. Use the Git top-level d
 
 Your first todolist actions are the resolved playbook steps, before any task-specific todos and before you reason about the task. Preserve each step's wording from its authoritative source. The failure mode is reading a playbook then writing a bespoke plan that drops its named steps (`architect`, the throughput checkpoint). A step you choose not to do stays in the list with a one-line `skip: <reason>`; skipping silently is not allowed. Match the task to a playbook below, resolve both files as described above, and copy the resulting steps into the todolist.
 
-An agent-configuration audit or consolidation routes to [Agent config audit](playbooks/agent-config-audit.md), which owns its inventory, decisions, and review cycle even for a large cleanup. For other tasks, an approved spec and ticket graph routes to [Work until done](playbooks/work-until-done.md). Otherwise, for a large or cross-cutting effort, run [figure-it-out](../figure-it-out/SKILL.md) even when a narrower playbook like Feature fits. This includes migrations across many call sites, ambitious multi-part changes, and work the user reviews after stepping away. Run [figure-it-out](../figure-it-out/SKILL.md) whenever no bundled playbook fits.
+An agent-configuration audit or consolidation routes to [Agent config audit](playbooks/agent-config-audit.md), which owns its inventory, decisions, and review cycle even for a large cleanup. For other tasks, an approved spec and ticket graph routes to [Plan-dispatch](../plan-dispatch/SKILL.md). It owns the coordinator versus worker route and reads `docs/agents/playbook-plan-dispatch.md` for a workspace extension. Otherwise, for a large or cross-cutting effort, run [figure-it-out](../figure-it-out/SKILL.md) even when a narrower playbook like Feature fits. This includes migrations across many call sites, ambitious multi-part changes, and work the user reviews after stepping away. Run [figure-it-out](../figure-it-out/SKILL.md) whenever no bundled playbook fits.
 
 - [Investigation](playbooks/investigation.md). Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y.
 - [Bug fix](playbooks/bug-fix.md). A reported defect to reproduce, root-cause, and fix with runtime evidence.
@@ -125,10 +125,10 @@ An agent-configuration audit or consolidation routes to [Agent config audit](pla
 - [Eval](playbooks/eval.md). Compare how skill, instruction, or prompt variants affect agent behavior before adopting a change.
 - [Babysit](playbooks/babysit.md). Driving a PR or a stack to merge-ready: conflicts, review threads, CI.
 - [Shipping](playbooks/shipping.md). The half after Babysit. Independently verify green PRs, order them by dependency, then land them through each repository's merge path.
-- [Work until done](playbooks/work-until-done.md). Implement an approved tracker spec and ticket graph across repositories, ending with verified PRs and two independent adversarial reviews. This is the specific route for "ralph", "run until done", or "going to bed" when tickets already define the work.
-- [Autonomous run](playbooks/autonomous-run.md). Pursue a stated objective to verified completion. Use Codex's native lifecycle for an explicitly requested goal; Work until done supplies execution when approved tickets exist.
+- [Plan-dispatch](../plan-dispatch/SKILL.md). Launch an approved local plan in a separate worker session when authorized. The worker executes its tickets through verification and two independent reviews. "Work until done" and "run until done" on an approved graph select this skill, without granting a new app task by themselves.
+- [Autonomous run](playbooks/autonomous-run.md). Pursue a stated objective to verified completion. Use Codex's native lifecycle for an explicitly requested goal; Plan-dispatch supplies execution when approved tickets exist.
 - [Session pickup](playbooks/session-pickup.md). Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch.
 - [Pause safely](playbooks/pause-safely.md). Save a handoff and suspend work when the user asks to pause.
-- [Multi-phase or multi-PR plan](playbooks/multi-phase-plan.md). Plan work that spans phases or PRs; hand the approved spec and ticket graph to Work until done on the user's go.
+- [Multi-phase or multi-PR plan](playbooks/multi-phase-plan.md). Plan work that spans phases or PRs; hand the approved spec and ticket graph to Plan-dispatch on the user's go.
 - [Worktree and simulator cleanup](playbooks/worktree-cleanup.md). Reclaiming local disk by pruning merged or abandoned git worktrees and stale iOS simulators ("what's using my disk", "clean up worktrees", "prune safe-to-prune worktrees", "free up space", "delete old simulators").
 - [Opening a PR](playbooks/opening-a-pr.md). Verify, commit, push, and publish completed repository changes as a ready GitHub PR. Honor explicit local-only, commit-only, push-only, or draft requests.

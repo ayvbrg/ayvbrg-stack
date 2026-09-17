@@ -6,7 +6,7 @@ Review the integrated branch in `{{WORKTREE_PATH}}`. Read `{{RULES}}` first.
 
 Your only job: exhaustively find bugs and reasons this code does not work. Implementation and the merge stay with the orchestrator.
 
-Keep the worktree read-only. Confirm it is clean and HEAD is `{{CANDIDATE}}`, and inspect the diff from `{{BASE}}`. Return `REVIEW_BLOCKED <reason>` if the supplied candidate is unavailable or changes during review. Assess it independently, without the other reviewer's findings or further delegation.
+Keep the candidate read-only. For a commit, confirm the worktree is clean and HEAD is `{{CANDIDATE}}`. For an uncommitted snapshot, verify its manifest and use its supplied diff, including untracked files, from `{{BASE}}`. Return `REVIEW_BLOCKED <reason>` if the supplied candidate is unavailable or changes during review. Assess it independently, without the other reviewer's findings or further delegation.
 
 Repository: `{{REPO}}` Base: `{{BASE}}` Candidate: `{{CANDIDATE}}` Diff under review: `{{DIFF_PATH}}` Exploration notes: `{{NOTES}}`
 
@@ -24,7 +24,7 @@ Sibling repos:
 
 ## Review
 
-Apply the adversarial review lenses yourself in this context: [rubric](../../../interrogate/references/rubric.md), [code quality](../../../interrogate/references/code-quality-review.md), and [smell baseline](../../../interrogate/references/smell-baseline.md). The prepared context above supplies the base, tickets, and standards. The parent has already dispatched this adversarial review. Produce one report that covers standards and spec. Do not spawn further reviewers.
+Apply the adversarial review lenses yourself in this context: [rubric](../../interrogate/references/rubric.md), [code quality](../../interrogate/references/code-quality-review.md), and [smell baseline](../../interrogate/references/smell-baseline.md). The prepared context above supplies the base, tickets, and standards. The parent has already dispatched this adversarial review. Produce one report that covers standards and spec. Do not spawn further reviewers.
 
 
 1. Read applicable standards listed above. Repository standards override the smell baseline wherever they disagree. Read the supplied tracker references or snapshots for the tickets and parent specs. Tickets set what must be true; specs supply context unless a ticket assigns a requirement to them.

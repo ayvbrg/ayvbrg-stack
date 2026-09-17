@@ -4,7 +4,7 @@ Fill the repository, worktree, task-rules path, base, candidate, diff path, and 
 
 Review the integrated branch in `{{WORKTREE_PATH}}` and propose simplifications that preserve behavior and scope. Read `{{RULES}}` first.
 
-Keep the worktree read-only. Confirm it is clean and HEAD is `{{CANDIDATE}}`, then inspect the diff from `{{BASE}}`. Return `REVIEW_BLOCKED <reason>` if the candidate is unavailable or changes during review.
+Keep the candidate read-only. Verify its commit and clean worktree, or its frozen snapshot manifest, then inspect the supplied diff from `{{BASE}}`. Return `REVIEW_BLOCKED <reason>` if the candidate is unavailable or changes during review.
 
 Your only job: find what to delete. Correctness, security, and performance belong to the adversarial reviewers. A single smoke test or assert-based self-check is the minimum, never a cut. List the cuts; the fixer applies them.
 

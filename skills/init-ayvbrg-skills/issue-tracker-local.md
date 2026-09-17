@@ -1,12 +1,12 @@
 ---
 provider: plans
 project: <project-slug>
-root: .scratch
+root: docs/plans
 ---
 
 # Issue tracker
 
-Plans live in `.scratch/<state>/<id>/` at this tracker's project root. Read global `plan-spec` for naming, lifecycle, and grants. Set `PLAN` to the selected plan directory.
+Plans live in `docs/plans/<state>/<id>/` at this tracker's workspace root. Read global `plan-spec` for layout, lifecycle, and session ownership. Set `PLAN` to the selected plan directory.
 
 ## Workflow contract
 
@@ -35,8 +35,10 @@ Avoid implementation file paths or code snippets in tickets, except decision-ric
 
 ## Wayfinding operations
 
+The coordinator owns the shared map and new decision records. Other decision sessions edit only their assigned record and send resolutions, new questions, and proposed map changes to the coordinator's inbox. The coordinator applies those map updates after checking the evidence.
+
 - **Map.** Reuse the selected draft, or create one with `plan-add`. Save Wayfinder's map body in `$PLAN/map/map.md` and link it from `plan.md`.
 - **Child.** Save Wayfinder's Question body in `map/decisions/d01-<question>.md` with Kind, Depends on, and Decision state.
 - **Frontier.** Select the first `open`, unclaimed decision in filename order whose prerequisites are `resolved`. Missing or duplicate IDs, cycles, and `excluded` prerequisites block it. Decision IDs are local to the map.
-- **Claim.** Record owner and claim time; set the decision to `claimed`.
-- **Resolve.** Record Answer and Sources, set `resolved`, and link its gist from Decisions so far. Set exclusions to `excluded` and list them in Out of scope. The plan stays in drafts.
+- **Claim.** The coordinator assigns the decision, records owner and claim time, and sets `claimed`.
+- **Resolve.** Record Answer and Sources; set `resolved`, or `excluded` for an exclusion. The coordinator links resolved answers from Decisions so far and exclusions from Out of scope. The plan stays in drafts.

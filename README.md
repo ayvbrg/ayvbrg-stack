@@ -79,7 +79,7 @@ The remaining rule owners are [Python](rules/python.md) for `uv` execution, [Com
 
 ## Playbooks and examples
 
-Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mode/playbooks/agent-config-audit.md), including its inventory, decision record, and independent panel. For other work, the mode routes an approved tracker spec and ticket graph to Work until done. A large or cross-cutting task without that graph uses [Figure it out](skills/figure-it-out/SKILL.md), even when a narrower playbook fits part of it. Focused work uses the matching playbook below.
+Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mode/playbooks/agent-config-audit.md), including its inventory, decision record, and independent panel. For other work, the mode routes an approved tracker spec and ticket graph to Plan-dispatch. A large or cross-cutting task without that graph uses [Figure it out](skills/figure-it-out/SKILL.md), even when a narrower playbook fits part of it. Focused work uses the matching playbook below.
 
 | Playbook | Scope and completion | Example prompt |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mod
 | [Eval](skills/ayvbrg-mode/playbooks/eval.md) | Compare instruction variants with a fixed candidate model and reasoning level. Return evidence and a recommendation. | `$ayvbrg-mode Evaluate these two skill prompts on the same tasks. Keep the model and reasoning fixed; do not adopt either yet.` |
 | [Babysit](skills/ayvbrg-mode/playbooks/babysit.md) | Check, watch, handle comments, or fix blockers according to the requested mode. Stop before merging. | `$ayvbrg-mode Get PR 123 merge-ready. Fix valid blockers and leave it open for me.` |
 | [Shipping](skills/ayvbrg-mode/playbooks/shipping.md) | Verify each PR independently and merge the authorized, verified dependency set. | `$ayvbrg-mode Verify and merge PRs 412 through 416 in this repository, in dependency order. Stop each path at an unverified PR.` |
-| [Work until done](skills/ayvbrg-mode/playbooks/work-until-done.md) | Execute an approved tracker graph through implementation, integration, two independent reviews, fixes, and publication. | `$ayvbrg-mode Use Work until done on <tracker-spec-or-parent-url>. Complete its approved tickets and publish reviewed PRs. Leave merging to me.` |
+| [Plan-dispatch](skills/plan-dispatch/SKILL.md) | Launch a worker for an approved plan, or run its ticket graph through implementation and two independent reviews. | `$ayvbrg-mode Dispatch this approved plan in a new worker task. Complete its tickets and publish reviewed PRs. Leave merging to me.` |
 | [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) | Pursue an explicitly requested goal with Codex's native goal lifecycle and the applicable execution workflow. | `$ayvbrg-mode Start a goal to fix the failing import tests and publish the verified changes. Leave the PR open.` |
 | [Session pickup](skills/ayvbrg-mode/playbooks/session-pickup.md) | Check a supplied handoff against current state and resume the remaining work. | `$ayvbrg-mode Resume from <handoff-path>. Verify the branch and remaining work, then continue within that scope.` |
 | [Pause safely](skills/ayvbrg-mode/playbooks/pause-safely.md) | Preserve work and save a handoff for an actual pause. | `$ayvbrg-mode Pause safely. I need to restart the editor. Save the handoff and tell me where to resume.` |
@@ -108,11 +108,13 @@ Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mod
 
 The tracker spec owns scope and design decisions. Tickets own dependencies, acceptance criteria, and verification requirements. [Multi-phase plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses [To spec](skills/to-spec/SKILL.md) and [To tickets](skills/to-tickets/SKILL.md) to prepare those records. No separate execution appendix is required.
 
-The local tracker uses `.scratch/`. [Init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) sets it up from [issue-tracker-local.md](skills/init-ayvbrg-skills/issue-tracker-local.md). `plan-add` captures an idea and its surroundings in `drafts/<id>/plan.md`. The human chooses Wayfinder or grilling and settles the decisions; maps live inside the draft's `map/` folder. Investigations with no change stay in drafts. [Plan-write](skills/plan-write/SKILL.md) calls `to-spec` and moves the settled folder to `next/`. `to-tickets` creates approved vertical slices under its `tickets/`, each linked to the parent spec. [Work until done](skills/ayvbrg-mode/playbooks/work-until-done.md) executes approved tickets within recorded grants; `plan-sync` closes verified delivery. The whole folder moves together. `plan-status` reports without edits; `plan-retro` proposes lessons. [Plan-spec](skills/plan-spec/SKILL.md) owns layout and lifecycle; the source skills retain their formats. Global installation does not migrate project records or move them into dotfiles.
+The local tracker uses `docs/plans/`. [Init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) sets it up from [issue-tracker-local.md](skills/init-ayvbrg-skills/issue-tracker-local.md). `plan-add` captures an idea and its surroundings in `drafts/<id>/plan.md`. The human chooses Wayfinder or grilling and settles the decisions; maps live inside the draft's `map/` folder. Investigations with no change stay in drafts. [Plan-write](skills/plan-write/SKILL.md) calls `to-spec` and moves the settled folder to `next/`. `to-tickets` creates approved vertical slices under its `tickets/`, each linked to the parent spec. [Plan-dispatch](skills/plan-dispatch/SKILL.md) executes approved tickets within recorded grants; `plan-sync` closes verified delivery. The whole folder moves together. `plan-status` reports without edits; `plan-retro` proposes lessons. [Plan-spec](skills/plan-spec/SKILL.md) owns layout and lifecycle; the source skills retain their formats. Global installation does not migrate project records or move them into dotfiles.
 
-Ask Work until done to execute the approved graph by its spec or parent reference. The main agent coordinates the graph, accepts and integrates worker results, and publishes within the authorized operations. Implementers and fixers own code changes. Both independent reviews must complete before the work is ready for publication.
+The current session is the coordinator. When asked to dispatch a plan in a new task, it launches a fresh worker session using the Plan dispatcher role. That worker runs the ticket graph, accepts and integrates leaf results, and publishes within the recorded operations. Implementers and fixers own code changes. Both independent reviews must complete before publication. The coordinator's launch step ends after its launch receipt; the worker continues independently.
 
-Autonomous run supplies goal persistence; Work until done supplies execution from tickets. They can apply to the same task. A focused Feature request can establish its design directly without a multi-phase plan.
+Session-owned notes live in `docs/agents/internal/<session-id>/`. Coordinators exchange durable messages through `docs/agents/inbox/<coordinator-id>/`, not peer chats or private context reads. Handoffs live in `docs/agents/handoffs/`. Existing workspace `docs/` and root `media/<plan-id>/` hold shared findings and assets. [Session ownership](skills/plan-spec/references/sessions.md) defines readers, writers, inbox acknowledgment, and recovery. Files do not wake sessions or commit themselves; there is no global preferences file.
+
+Autonomous run supplies goal persistence; Plan-dispatch supplies execution from tickets. A goal alone does not create a new app task. A focused Feature request can establish its design directly without a multi-phase plan.
 
 ### PR status and delivery
 
@@ -160,7 +162,7 @@ $commit-push Publish the verified task changes as a ready PR against main.
 
 ## Skill catalog
 
-The catalog contains 68 skills: 53 workflow or reference skills and 15 principles. Of the 68, 45 are explicit-only and 23 allow implicit invocation. The per-skill frontmatter and `agents/openai.yaml` are authoritative.
+The catalog contains 69 skills: 54 workflow or reference skills and 15 principles. Of the 69, 46 are explicit-only and 23 allow implicit invocation. The per-skill frontmatter and `agents/openai.yaml` are authoritative.
 
 From the repository root, these commands count all skills, principle skills, and explicit-only skills, respectively:
 
@@ -210,6 +212,7 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [plan-spec](skills/plan-spec/SKILL.md) | Shared local plan format, lifecycle, and grants. |
 | [plan-add](skills/plan-add/SKILL.md) | Capture a request as a project-local draft. |
 | [plan-write](skills/plan-write/SKILL.md) | Call to-spec on settled decisions and move the draft folder to next. |
+| [plan-dispatch](skills/plan-dispatch/SKILL.md) | Launch a separate plan worker or execute its approved ticket graph. |
 | [plan-status](skills/plan-status/SKILL.md) | Read plan, worker, and PR status without writes. |
 | [plan-sync](skills/plan-sync/SKILL.md) | Reconcile delivery evidence and close verified outcomes. |
 | [plan-retro](skills/plan-retro/SKILL.md) | Propose lessons from selected outcomes and authorized history. |
@@ -254,7 +257,7 @@ The [mode's principle index](skills/ayvbrg-mode/SKILL.md#principles) contains th
 
 ## Delegation and model selection
 
-[Delegate roles](skills/ayvbrg-mode/references/delegates.md) is the source of truth for model IDs, effort settings, and runners. It defines Heavy reasoning, Implementer, Cheap explorer, Fast miner, Prose and judgment, the Diversity panel, and the Reviewers pair. The configured default reviewers are GPT-6 Astra at high reasoning and Claude Fable 5.1. The Implementer role uses GPT-6 Astra at medium reasoning.
+[Delegate roles](skills/ayvbrg-mode/references/delegates.md) is the source of truth for model IDs, effort settings, and runners. Plan dispatcher starts a separate session. The other roles supply bounded delegates, including the Implementer and two independent Reviewers.
 
 | Work | Role selection |
 | --- | --- |
@@ -263,10 +266,11 @@ The [mode's principle index](skills/ayvbrg-mode/SKILL.md#principles) contains th
 | Default Why | One Heavy reasoning investigator covers its assigned source set; the parent synthesizes. |
 | Full source panel in Why | One Heavy reasoning investigator per available category, followed by a Heavy reasoning synthesizer. |
 | Feature implementation | Heavy reasoning, as specified by Feature. |
-| Work until done implementation and fixes | Implementer. |
+| Plan-dispatch worker session | Plan dispatcher. |
+| Plan-dispatch implementation and fixes | Implementer. |
 | Arena candidates | Diversity panel unless the caller supplies delegate specifications. |
 | Interrogate ordinary review | The current agent reviews the whole target and returns one combined verdict. |
-| Interrogate adversarial review and Work until done review | Both Reviewers rows, with the same candidate and brief. |
+| Interrogate adversarial review and Plan-dispatch review | Both Reviewers rows, with the same candidate and brief. |
 | Bulk transcript mining | Fast miner. |
 | New delegated research in Research | Cheap explorer. |
 
@@ -276,7 +280,7 @@ The [Codex subagent reference](skills/delegate/SKILL.md#codex-subagents) include
 
 An unavailable runner is substituted automatically. A failed reviewer receives a fresh substitute so the required number of independent assessments can complete. The report names the requested and actual models, effort, reason, and any loss of model diversity. Same-family substitutes retain separate contexts. If no suitable substitute can run, the review remains incomplete. [The shared fallback policy](skills/delegate/SKILL.md#choose-the-runner) preserves controlled-comparison constraints and distinguishes review failures from candidate dropouts.
 
-CI-watcher and Comment Sicko use their own definitions under [agents](agents). Their fixed model settings are separate from the role registry. Comment Sicko cleans task changes before review, including in Work until done and for documentation or configuration changes. Review-only tasks do not invoke it. It returns unresolved evidence questions to the main agent, which owns How and Why dispatch. A publishing leaf receives the completed cleanup and review results with its candidate.
+CI-watcher and Comment Sicko use their own definitions under [agents](agents). Their fixed model settings are separate from the role registry. Comment Sicko cleans task changes before review, including in Plan-dispatch and for documentation or configuration changes. Review-only tasks do not invoke it. It returns unresolved evidence questions to the main agent, which owns How and Why dispatch. A publishing leaf receives the completed cleanup and review results with its candidate.
 
 ## Configuration maintenance
 

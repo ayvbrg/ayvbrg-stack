@@ -5,12 +5,12 @@ description: Review selected completed or discarded plans and authorized history
 
 # Learn from completed work
 
-Read [plan-spec](../plan-spec/SKILL.md), selected plan folders, their maps, tickets, `progress.md`, and notes. Read `~/.agents/rules/transcripts.md` before stored agent history. A retro grants no unrestricted transcript or Slack search.
+Read [plan-spec](../plan-spec/SKILL.md), its session-ownership reference, selected plan folders, their maps, tickets, `progress.md`, published handoffs, and your own notes. Read `~/.agents/rules/transcripts.md` before stored agent history. A retro grants no unrestricted transcript, private-note, or Slack search.
 
 1. Find selected outcomes:
 
    ```sh
-   rg --files --hidden --no-ignore .scratch/done .scratch/discarded -g '*.md' | sort
+   rg --files --hidden --no-ignore docs/plans/done docs/plans/discarded -g '*.md' | sort
    gh pr view "$PR_URL" --comments
    gh issue view "$NUMBER" -R "$REPO" --comments
    ```
@@ -23,7 +23,7 @@ Read [plan-spec](../plan-spec/SKILL.md), selected plan folders, their maps, tick
 
 4. Prefer a contract test or existing check for a mechanical mistake. For judgment, propose the smallest change at its actual owner. Include old behavior, exact proposed edit, scope, and a scenario that could demonstrate improvement.
 
-5. Write `.scratch/retros/YYYY-MM-DD-<topic>.md` with Sources, Observations, Proposed changes, Validation, and Disposition. Preserve existing retros; choose a distinct suffix on collision. Mark proposals proposed, accepted, rejected, or applied. Wording changes alone do not prove behavioral improvement.
+5. Write `docs/plans/retros/YYYY-MM-DD-<topic>.md` with Sources, Observations, Proposed changes, Validation, and Disposition. Preserve existing retros; choose a distinct suffix on collision. Mark proposals proposed, accepted, rejected, or applied. Send cross-plan lessons to the relevant coordinator's inbox. Wording changes alone do not prove behavioral improvement.
 
 6. Apply only authorized changes. Global skills, product code, and policy changes need grants covering those targets. Rerun relevant checks after accepted edits and preserve limitations.
 

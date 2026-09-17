@@ -15,6 +15,6 @@ Read [plan-spec](../plan-spec/SKILL.md) and the selected project tracker first. 
 
 4. Read the result against the agreed decisions. Require the full spec, valid plan dependencies, observable testing decisions, and recorded approval with real author, time, and source. Reuse explicit approval of the settled decisions when it covers the result. A materially changed spec requires renewed approval.
 
-5. Move the entire draft directory to `.scratch/next/<id>/` using plan-spec's collision-checked move procedure. Refresh the index and outside links. An already matching `next/` plan is a no-op; this skill does not pull active or completed plans backwards.
+5. As the plan's owning coordinator, move the entire draft directory to `docs/plans/next/<id>/` using plan-spec's collision-checked move procedure. Refresh your notes and outside links. An already matching `next/` plan is a no-op; this skill does not pull active or completed plans backwards.
 
 Return the spec path and any remaining ticket-breakdown work, then stop. [To-tickets](../to-tickets/SKILL.md) separately proposes vertical slices, obtains approval, and saves linked ticket files. Neither writing nor approving the spec starts tickets, implementation, publication, or monitoring.
