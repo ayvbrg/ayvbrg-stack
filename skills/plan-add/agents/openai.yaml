@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Add"
+  short_description: "Capture a request as a local plan draft"
+  default_prompt: "Use $plan-add to capture this request in the project's local plan tracker without starting implementation."

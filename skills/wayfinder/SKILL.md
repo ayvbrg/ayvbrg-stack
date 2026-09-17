@@ -24,7 +24,7 @@ The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
-**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** Read the working repository's `docs/agents/issue-tracker.md`. If it is missing, run [init-ayvbrg-skills](../init-ayvbrg-skills/SKILL.md), then read the generated tracker's "Wayfinding operations" section.
+**Storage and tracker operations are tracker-specific.** Follow the applicable `AGENTS.md` tracker pointer, otherwise read the working repository's `docs/agents/issue-tracker.md`. If missing, run [init-ayvbrg-skills](../init-ayvbrg-skills/SKILL.md). Its "Wayfinding operations" define maps, decision records, claims, blocking, and resolution in place of the issue-specific defaults below.
 
 ### The map body
 

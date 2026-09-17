@@ -7,7 +7,7 @@ description: "Use when the user or a planning workflow wants to turn an establis
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`. If either is missing, run the **init-ayvbrg-skills** skill, then resume with the generated contracts.
+Read the applicable `AGENTS.md` tracker pointer, otherwise `docs/agents/issue-tracker.md` in the working repository. If missing, run [init-ayvbrg-skills](../init-ayvbrg-skills/SKILL.md). Read triage-labels only for a workflow that uses issue labels.
 
 ## Process
 
@@ -17,7 +17,7 @@ Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`. If eithe
 
 Reuse agreed test boundaries. Check with the user only when a boundary is unresolved or needs to change.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Follow the tracker's spec format, storage, and readiness rules. Use the template below where the tracker leaves the format unspecified. Apply its `ready-for-agent` mapping only where labels are used. Preserve the user's draft and publication limits. Writing a spec does not start implementation.
 
 <spec-template>
 
