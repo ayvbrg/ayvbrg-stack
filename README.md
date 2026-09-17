@@ -108,9 +108,9 @@ Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mod
 
 The tracker spec owns scope and design decisions. Tickets own dependencies, acceptance criteria, and verification requirements. [Multi-phase plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses [To spec](skills/to-spec/SKILL.md) and [To tickets](skills/to-tickets/SKILL.md) to prepare those records. No separate execution appendix is required.
 
-The local tracker uses `.scratch/`. [Init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) sets it up from [issue-tracker-local.md](skills/init-ayvbrg-skills/issue-tracker-local.md). `plan-add` captures an idea and its surroundings in `drafts/<id>/plan.md`. The human chooses Wayfinder or grilling and settles the decisions; maps live inside the draft's `map/` folder. Investigations with no change stay in drafts. [Plan-write](skills/plan-write/SKILL.md) calls `to-spec` and moves the settled folder to `next/`. `to-tickets` creates approved vertical slices under its `tickets/`, each linked to the parent spec. `plan-dispatch` starts approved tickets; `plan-sync` closes verified delivery. The whole folder moves together. `plan-status` reports without edits; `plan-retro` proposes lessons. [Plan-spec](skills/plan-spec/SKILL.md) owns layout and lifecycle; the source skills retain their formats. Global installation does not migrate project records or move them into dotfiles.
+The local tracker uses `.scratch/`. [Init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) sets it up from [issue-tracker-local.md](skills/init-ayvbrg-skills/issue-tracker-local.md). `plan-add` captures an idea and its surroundings in `drafts/<id>/plan.md`. The human chooses Wayfinder or grilling and settles the decisions; maps live inside the draft's `map/` folder. Investigations with no change stay in drafts. [Plan-write](skills/plan-write/SKILL.md) calls `to-spec` and moves the settled folder to `next/`. `to-tickets` creates approved vertical slices under its `tickets/`, each linked to the parent spec. [Work until done](skills/ayvbrg-mode/playbooks/work-until-done.md) executes approved tickets within recorded grants; `plan-sync` closes verified delivery. The whole folder moves together. `plan-status` reports without edits; `plan-retro` proposes lessons. [Plan-spec](skills/plan-spec/SKILL.md) owns layout and lifecycle; the source skills retain their formats. Global installation does not migrate project records or move them into dotfiles.
 
-Once the graph is approved, a reference to its spec or parent item is enough to start Work until done. The main agent coordinates the graph, accepts and integrates worker results, and publishes. Implementers and fixers own code changes. Both independent reviews must complete before the work is ready for publication.
+Ask Work until done to execute the approved graph by its spec or parent reference. The main agent coordinates the graph, accepts and integrates worker results, and publishes within the authorized operations. Implementers and fixers own code changes. Both independent reviews must complete before the work is ready for publication.
 
 Autonomous run supplies goal persistence; Work until done supplies execution from tickets. They can apply to the same task. A focused Feature request can establish its design directly without a multi-phase plan.
 
@@ -160,7 +160,7 @@ $commit-push Publish the verified task changes as a ready PR against main.
 
 ## Skill catalog
 
-The catalog contains 69 skills: 54 workflow or reference skills and 15 principles. Of the 69, 45 are explicit-only and 24 allow implicit invocation. The per-skill frontmatter and `agents/openai.yaml` are authoritative.
+The catalog contains 68 skills: 53 workflow or reference skills and 15 principles. Of the 68, 45 are explicit-only and 23 allow implicit invocation. The per-skill frontmatter and `agents/openai.yaml` are authoritative.
 
 From the repository root, these commands count all skills, principle skills, and explicit-only skills, respectively:
 
@@ -210,7 +210,6 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [plan-spec](skills/plan-spec/SKILL.md) | Shared local plan format, lifecycle, and grants. |
 | [plan-add](skills/plan-add/SKILL.md) | Capture a request as a project-local draft. |
 | [plan-write](skills/plan-write/SKILL.md) | Call to-spec on settled decisions and move the draft folder to next. |
-| [plan-dispatch](skills/plan-dispatch/SKILL.md) | Start or resume approved implementation within recorded grants. |
 | [plan-status](skills/plan-status/SKILL.md) | Read plan, worker, and PR status without writes. |
 | [plan-sync](skills/plan-sync/SKILL.md) | Reconcile delivery evidence and close verified outcomes. |
 | [plan-retro](skills/plan-retro/SKILL.md) | Propose lessons from selected outcomes and authorized history. |

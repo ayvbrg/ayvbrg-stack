@@ -25,25 +25,16 @@ Plans are retained local files in that project's `.scratch`, not the global skil
 ## Files and state
 
 ```text
-.scratch/
-  README.md
-  notes.md
-  drafts/<id>/
-    plan.md
-    map/
-      map.md
-      decisions/
-    tickets/
-    progress.md
-  next/
-  open/
-  done/
-  discarded/
-  handoffs/
-  retros/
+.scratch/<state>/<id>/
+  plan.md
+  map/
+    map.md
+    decisions/
+  tickets/
+  progress.md
 ```
 
-Each idea owns one folder, default `<project>-<area>-<outcome>`. Start with `plan.md` only; create the other files when needed. Move the whole folder, keeping its ID and internal relative links unchanged. The parent folder owns lifecycle:
+The `.scratch` root also holds `README.md`, `notes.md`, `handoffs/`, and `retros/`. Each idea owns one folder, default `<project>-<area>-<outcome>`. Start with `plan.md` only; create other files when needed. Move the whole folder, preserving its ID and internal links. The parent folder owns lifecycle:
 
 | Folder | Meaning |
 | --- | --- |
@@ -80,11 +71,15 @@ The human chooses Wayfinder or grilling and makes the design decisions. Agents g
 
 [Plan-write](../plan-write/SKILL.md) calls [to-spec](../to-spec/SKILL.md), whose template owns the spec body. Keep capture evidence and map links in Further Notes. Require settled decisions, agreed test boundaries, valid dependencies, and `approval: {by: ..., at: ..., source: ...}` with real values before `next`. Spec approval grants no execution.
 
-[To-tickets](../to-tickets/SKILL.md) owns the approved vertical-slice breakdown. The tracker defines one file per ticket and its states. Link tickets from Further Notes. Dispatch requires the approved ticket graph, acceptance checks, exact commands with working directories and pass conditions, and satisfied blockers.
+[To-tickets](../to-tickets/SKILL.md) owns the approved vertical-slice breakdown. The tracker defines one file per ticket and its states. Link tickets from Further Notes.
 
-`operations` records grants from `implement`, `commit`, `push`, `pr`, `merge`, `deploy`, `monitor`, and `notify`. Empty means planning only. `blocked-by` contains other plan IDs; `prs` contains canonical URLs.
+`operations` records grants from `implement`, `commit`, `push`, `pr`, `merge`, `deploy`, `monitor`, and `notify`. Empty means planning only; each operation needs a recorded user grant. `blocked-by` contains other plan IDs; `prs` contains canonical URLs.
 
-Before `open`, add `assignment: {id: ..., coordinator: ..., started: ...}` to plan metadata. Create `progress.md` for Delivery gates, Progress, and Resolution. Record actual workers, commands, evidence, blockers, and next action; include Git facts only when relevant to implementation. Failed launches are not running. `done` requires the declared local or published outcome; merge never proves rollout.
+[Work until done](../ayvbrg-mode/playbooks/work-until-done.md) executes approved specs and ticket graphs in `next/` or `open/` within those grants. Require `implement` and satisfied plan dependencies. Missing tickets return to `to-tickets`. Reconcile existing assignments against live worker state before resuming.
+
+Before starting a `next/` plan, add `assignment: {id: ..., coordinator: ..., started: ...}` and record Delivery gates in `progress.md`. Move the whole folder to `open/` using the procedure below. Reuse open assignments. Record Progress with actual workers, verification commands and results, blockers, and next action; failed launches are blocked, not running.
+
+[Plan-sync](../plan-sync/SKILL.md) reconciles delivery evidence and writes Resolution before closure. Reviewed PRs remain `open` until the declared local or published outcome is verified; merge never proves rollout.
 
 ## After writing
 

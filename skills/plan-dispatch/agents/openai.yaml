@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan Dispatch"
-  short_description: "Start approved work within recorded plan grants"
-  default_prompt: "Use $plan-dispatch to start or resume this approved plan within its recorded grants."
