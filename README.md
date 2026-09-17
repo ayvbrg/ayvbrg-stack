@@ -162,7 +162,7 @@ $commit-push Publish the verified task changes as a ready PR against main.
 
 ## Skill catalog
 
-The catalog contains 69 skills: 54 workflow or reference skills and 15 principles. Of the 69, 46 are explicit-only and 23 allow implicit invocation. The per-skill frontmatter and `agents/openai.yaml` are authoritative.
+The catalog contains 72 skills: 57 workflow or reference skills and 15 principles. The per-skill frontmatter and `agents/openai.yaml` are authoritative for invocation policy.
 
 From the repository root, these commands count all skills, principle skills, and explicit-only skills, respectively:
 
@@ -180,6 +180,9 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [how](skills/how/SKILL.md) | Trace runtime behavior, ownership, and where changes belong. |
 | [why](skills/why/SKILL.md) | Investigate design rationale with cited evidence and explicit uncertainty. |
 | [zoom-out](skills/zoom-out/SKILL.md) | Explain what a change is, how it works, and why it exists. |
+| [show-me](skills/show-me/SKILL.md) | Explain the current topic with diagrams, code sketches, or HTML visuals. |
+| [visual-pr](skills/visual-pr/SKILL.md) | Create or update a PR with a concise visual outline. |
+| [design-control-loop](skills/design-control-loop/SKILL.md) | Design an agentic control loop with the user, then build local commands and a scheduled workflow. |
 | [recall](skills/recall/SKILL.md) | Rebuild recent working context across explicitly requested history. |
 | [blast-radius](skills/blast-radius/SKILL.md) | Investigate downstream risks and verify safety claims about a change. |
 | [architect](skills/architect/SKILL.md) | Explore module and interface designs, with a design-only entry when requested. |
@@ -305,6 +308,8 @@ For a checkout review, the relevant checks include local link and anchor resolut
 ## Origins
 
 This is a locally adapted configuration. Upstream material informs the design; the files in this checkout define the current behavior.
+
+`show-me`, `visual-pr`, and `design-control-loop` are imported from [HumanLayer skills](https://github.com/humanlayer/skills). Each directory includes the upstream MIT license and supporting files.
 
 - [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack).
 - [Matt Pocock's skills](https://github.com/mattpocock/skills).
