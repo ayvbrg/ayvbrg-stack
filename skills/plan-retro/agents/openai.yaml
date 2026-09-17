@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Retro"
+  short_description: "Propose lessons from selected completed plans"
+  default_prompt: "Use $plan-retro to review these outcomes and propose evidence-backed improvements without applying them."

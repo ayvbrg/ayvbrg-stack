@@ -57,9 +57,20 @@ Put the final callout directly after the body with one blank line before it. Pos
 
 Read every existing thread and its replies before posting. Keep one failure chain in one thread:
 
+`````text
+BAD  R-001: Preserve the current marker in the model-visible result
+GOOD Preserve the current marker in the model-visible result
+```
+
+
+````text
+BAD  R-002: Link candidate verification from the PR description
+GOOD Link candidate verification from the PR description
+```
+
 ```text
 changed cause -> triggering input or state -> wrong outcome
-```
+`````
 
 Name the wrong outcome. Include the trigger, impact, evidence, and smallest credible fix. Reuse the original thread when a finding remains open or reopens. Create a new thread only for a new failure chain.
 

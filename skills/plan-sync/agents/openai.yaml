@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Sync"
+  short_description: "Reconcile plans with verified delivery evidence"
+  default_prompt: "Use $plan-sync to reconcile these plans with current evidence and close only verified outcomes."
