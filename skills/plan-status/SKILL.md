@@ -5,7 +5,7 @@ description: Report local plan lifecycle, decision blockers, workers, and record
 
 # Report current work
 
-Read [plan-spec](../plan-spec/SKILL.md), notes, and requested plans. This operation is read-only, including setup.
+Read [plan-spec](../plan-spec/SKILL.md), notes, and requested plan folders. This operation is read-only, including setup.
 
 1. Discover actual files:
 
@@ -15,7 +15,7 @@ Read [plan-spec](../plan-spec/SKILL.md), notes, and requested plans. This operat
 
    A missing tracker or layout is missing setup, not an empty healthy queue.
 
-2. Read selected plans in full. Report duplicate IDs, missing dependencies, cycles, and index drift. Do not repair them during status.
+2. Read each selected `plan.md`, its `progress.md` when present, tickets, and map through the tracker contract. Report decision frontiers, ticket states, and plan lifecycle separately. Report duplicate IDs, missing dependencies, cycles, broken links, and index drift. Do not repair them during status.
 
 3. Inspect recorded PRs in scope:
 
@@ -28,6 +28,6 @@ Read [plan-spec](../plan-spec/SKILL.md), notes, and requested plans. This operat
 
 4. Check live worker state through the available runner. For recorded worktrees, run `git -C "$WORKTREE" status --short --branch` and `git -C "$WORKTREE" rev-parse HEAD`. Unavailable workers, GitHub access, or environments are unknown, not green.
 
-5. Group results by awaiting a decision, ready next, running, blocked, review or merge, and delivery follow-up. Each item names the plan, observation time, evidence, blocker owner, and next action. Identify drafts ready for spec synthesis without promoting them.
+5. Group results by drafts, next, open, done, and discarded. Distinguish investigations with no change, unanswered decisions, missing ticket breakdowns, running tickets, blockers, and delivery waits. Each item names the plan, observation time, evidence, blocker owner, and next action. Mention settled drafts as candidates for human-invoked `plan-write`, without promoting them.
 
 Keep source-channel replies separate. Do not move files, update notes, fix CI, dispatch workers, notify people, or schedule another check. Watching and fixing need their own grant and workflow.

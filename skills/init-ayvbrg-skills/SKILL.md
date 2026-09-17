@@ -66,7 +66,7 @@ Branch-specific facts live in:
    mkdir -p "$ROOT/.scratch"/{drafts,next,open,done,discarded,handoffs,retros}
    ```
 
-   Create missing README and notes through the file-edit tool. The README groups existing plan links by lifecycle; notes record coordinator, observation time, blockers, and next action. Preserve all existing content and assignments. Reconcile pointers without replacing project-specific conventions. Run plan-spec's after-write checks. This step creates neither a plan nor a Git repository and does not install skills or change user-level links.
+   Create missing README and notes through the file-edit tool. The README groups plan folders by lifecycle; notes record coordinator, observation time, blockers, and next action. Maps and tickets belong inside their plan folder and are created on demand. Preserve existing content and assignments. Reconcile pointers without replacing project-specific conventions. Run plan-spec's after-write checks. This step creates neither a plan nor a Git repository and does not install skills or change user-level links.
 
 5. **Validate the graph.** Read the map as a fresh index. Confirm it has one marked block or equivalent user-authored pointers, every pointer resolves, `CLAUDE.md` imports `AGENTS.md` exactly once or symlinks to it, and each branch doc has the expected frontmatter. Apply setup again and confirm no further edit is needed.
 

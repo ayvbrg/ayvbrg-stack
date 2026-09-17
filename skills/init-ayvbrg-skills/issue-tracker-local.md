@@ -6,20 +6,30 @@ root: .scratch
 
 # Issue tracker
 
-Plans live under `.scratch/` at the project root owning this tracker. Use `<project-slug>-<area>-<outcome>.md`. Read global `plan-spec` first for the format, lifecycle, grants, and after-write checks.
+Plans live in `.scratch/<state>/<project-slug>-<area>-<outcome>/plan.md` at the project root owning this tracker. Read global `plan-spec` first for layout, lifecycle, grants, and after-write checks. Set `PLAN` to the selected plan directory.
 
 ## Workflow contract
 
-- **Fetch.** Find the immutable plan ID across lifecycle folders and read the full file.
-- **Spec.** `to-spec` writes settled decisions into the selected plan using plan-spec's format. Use `plan-add` when no plan is selected. Move a draft to `next` when the readiness gate holds and approval is recorded; otherwise report what is missing. Preserve decisions and execution history; material scope changes pause execution until renewed approval.
-- **Tickets.** `to-tickets` saves approved slices under Execution steps in the same plan, replacing separate tickets. Each step has a stable ID, outcome, checks with commands and working directories, dependencies, state, owner, and evidence. States are pending, running, blocked, or done. Separate plans require approval of the split.
-- **State.** Lifecycle folders replace triage labels. Spec and ticket writes stop before dispatch.
+- **Capture.** `plan-add` saves the request and a bounded context snapshot in `drafts/`. Search prior plans and relevant service messages. The human chooses Wayfinder or grilling; agents do not choose or resolve design decisions for them. Investigations with no change stay in drafts.
+- **Fetch.** Find the immutable ID across lifecycle folders and read `plan.md`.
+- **Spec.** `to-spec` uses its own template in `plan.md`, preserving metadata and capture evidence in Further Notes. `plan-write` calls it after decisions are settled, then moves the whole folder to `next/` when approval holds. A direct `to-spec` call writes only; it does not promote or dispatch.
+- **Tickets.** After the human approves `to-tickets`' breakdown, run `mkdir -p "$PLAN/tickets"` and save one file per slice as `tickets/<NN>-<slug>.md`, blockers first. Use the template below. Record approval and ticket links in the spec's Further Notes. Link blockers and record verification commands, working directories, and pass conditions with acceptance criteria. On reruns, reuse stable IDs and preserve status and evidence; changed scope needs renewed approval.
+- **State.** Plan folders own lifecycle. Ticket Status is `ready-for-agent`, `running`, `blocked`, or `done`; a ready ticket can still wait on blockers. Dispatch needs the approved graph. Spec and ticket writes stop before execution.
+
+```markdown
+# <NN>: <Ticket title>
+
+**Parent:** [<Plan title>](../plan.md)
+**What to build:** <end-to-end behaviour>
+**Blocked by:** <linked ticket numbers and titles, or None>
+**Status:** ready-for-agent
+
+- [ ] <Acceptance criterion>
+```
 
 ## Wayfinding operations
 
-- **Map.** Use the selected draft with Wayfinder's map sections. Run `plan-add` first when none is selected.
-- **Child.** A heading such as `### d01: Retry policy` holds Kind, Question, Depends on, and Decision state. States are open, claimed, resolved, or excluded.
-- **Blocking.** Depend on decision IDs within the draft. Every prerequisite must be resolved; missing IDs and cycles block work. `blocked-by` remains reserved for dependencies between plans.
-- **Frontier.** The first open, unclaimed, unblocked decision in document order.
-- **Claim.** The coordinator records owner and claim time before work. Workers return findings to that writer.
-- **Resolve.** Save Answer and Sources under the decision, mark it resolved, and link it from Decisions so far. Excluded decisions go in Out of scope. A resolved map is ready for `to-spec`, not implementation completion.
+- **Map.** Reuse the selected draft; use `plan-add` when absent. Run `mkdir -p "$PLAN/map/decisions"`. Write `map/map.md` using Wayfinder's map body and link it from `plan.md`. Maps travel with their plan folder.
+- **Child.** `map/decisions/d01-<question>.md` uses Wayfinder's Question body, with title, Kind, Depends on, and Decision state. States are `open`, `claimed`, `resolved`, or `excluded`.
+- **Frontier.** List decision files in filename order. Select the first open, unclaimed question whose prerequisites are resolved. Missing or duplicate IDs, cycles, and excluded prerequisites block it. Decision IDs are local to the map; plan `blocked-by` uses plan IDs.
+- **Claim and resolve.** The coordinator records owner and claim time; workers return findings. Record Answer and Sources in the decision, then link its gist from Decisions so far. Exclusions go in Out of scope. Follow Wayfinder's session limits and grilling's rounds; the human supplies design decisions. Resolved research is evidence, not approval. Keep the draft until `plan-write`; retain its map after delivery.

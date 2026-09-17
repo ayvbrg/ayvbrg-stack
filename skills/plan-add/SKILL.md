@@ -1,33 +1,33 @@
 ---
 name: plan-add
-description: Capture a request or source link as a local plan draft without designing or dispatching the work.
+description: Save an idea as a local draft with prior work, relevant service messages, and a bounded snapshot of its surroundings.
 ---
 
 # Capture a request
 
 Read [plan-spec](../plan-spec/SKILL.md) first, then the selected tracker, `.scratch/notes.md`, and the supplied source. If the layout is missing, run [init-ayvbrg-skills](../init-ayvbrg-skills/SKILL.md) for that project.
 
-1. Search all lifecycle folders before creating a file. Set `TERM` to a literal ticket ID, URL, or distinctive phrase:
+1. Search existing plans, including `done/` and `discarded/`, before creating a folder. Set `TERM` to a literal service name, ticket ID, URL, or distinctive phrase:
 
    ```sh
    rg -n -F --hidden --no-ignore -- "$TERM" .scratch
    rg --files --hidden --no-ignore .scratch/done .scratch/discarded
    ```
 
-   No match is valid. Add evidence to an existing plan for the same outcome while preserving its lifecycle. Link distinct requests instead of merging them.
+   Read matching parent plans, not just snippets. Maps and tickets are context, not duplicate plans. Reuse the same unresolved draft; link completed precedents or a distinct new outcome instead of reopening old work.
 
-2. Preserve the user's task shape. Record the concrete symptom or outcome, source, environment, entry point, and uncertainties. A request to debug or investigate is not permission to implement or deploy. Use project terminology.
+2. Take a bounded snapshot of the relevant service: current behaviour, entry points, tests, configuration names, related work, known dependencies, and unanswered questions. Use the repository map, `rg --files "$SERVICE_PATH"`, and `rg -n -F -- "$TERM" "$SERVICE_PATH"` with observed paths. For a Git repository, inspect relevant recent changes with `git -C "$REPO_PATH" log -n 10 --oneline -- "$SERVICE_PATH"`. Capture dated observations and source paths, not a source-tree dump or secret values. Separate facts from hypotheses.
 
-3. Write the lightweight draft from plan-spec to `.scratch/drafts/<id>.md` using the project's naming convention. Retain useful original phrasing. Do not invent implementation decisions, owners, deadlines, approvals, or results.
-
-4. Read linked sources only as needed. For a GitHub issue:
+3. Search the user's relevant service messages through the installed connector. For Slack, resolve their identity and use `slack_search_public` with author, service, and known project channel filters, then `slack_read_thread` for matches. Ask before private-channel or DM search when the connector requires consent. For linked GitHub issues:
 
    ```sh
    gh issue view "$NUMBER" -R "$REPO" --comments
    ```
 
-   Resolve both values from the actual URL. Read a supplied Slack thread or tracker item through the installed connector. Record unavailable access. Capture does not require a broad history search.
+   Resolve both values from the actual URL. Follow the transcript rule for stored agent chats; this skill does not grant unrestricted history access. Record the search scope, unavailable sources, and useful links. Save a short factual synthesis, not raw messages.
+
+4. For a new draft, choose an unused project ID and run `mkdir ".scratch/drafts/$ID"`. Write `plan.md` with plan-spec's metadata, Request, Surroundings, Sources, and Open questions. For a reused draft, add new evidence without replacing existing content. Retain the original idea, even when vague. Do not invent decisions, approvals, deadlines, or owners.
 
 5. Run plan-spec's after-write checks. Add the draft to the index and its next question to coordinator notes.
 
-Return the draft path and unresolved question. Stop before product edits, team-facing publication, or notifications. Wayfinder or grilling establishes decisions; [to-spec](../to-spec/SKILL.md) later synthesizes them into this same file.
+Return the draft path and useful observations, then stop. The human chooses whether and when to use Wayfinder or grilling. Capture does not launch either, choose a design, write a spec, or dispatch work.

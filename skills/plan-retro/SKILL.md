@@ -5,7 +5,7 @@ description: Review selected completed or discarded plans and authorized history
 
 # Learn from completed work
 
-Read [plan-spec](../plan-spec/SKILL.md), selected plans, their evidence, and notes. Read `~/.agents/rules/transcripts.md` before stored agent history. A retro grants no unrestricted transcript or Slack search.
+Read [plan-spec](../plan-spec/SKILL.md), selected plan folders, their maps, tickets, `progress.md`, and notes. Read `~/.agents/rules/transcripts.md` before stored agent history. A retro grants no unrestricted transcript or Slack search.
 
 1. Find selected outcomes:
 

@@ -1,11 +1,11 @@
 ---
 name: plan-spec
-description: Read the shared local plan layout, format, and lifecycle before capturing, specifying, dispatching, or reconciling a plan.
+description: Read the shared local plan folder layout, format, and lifecycle before capturing, writing, dispatching, or reconciling a plan.
 ---
 
 # Plan contract
 
-Every `plan-*` skill reads this file first. It owns the portable format. The selected project's `docs/agents/issue-tracker.md` owns naming, checks, and tracker operations. Current user instructions override saved approvals.
+Every `plan-*` skill reads this file first. The project's `docs/agents/issue-tracker.md` owns naming, checks, and tracker operations. Current user instructions override saved approvals.
 
 ## Resolve the tracker
 
@@ -28,7 +28,13 @@ Plans are retained local files in that project's `.scratch`, not the global skil
 .scratch/
   README.md
   notes.md
-  drafts/
+  drafts/<id>/
+    plan.md
+    map/
+      map.md
+      decisions/
+    tickets/
+    progress.md
   next/
   open/
   done/
@@ -37,11 +43,19 @@ Plans are retained local files in that project's `.scratch`, not the global skil
   retros/
 ```
 
-Use the tracker's filename convention, default `<project>-<area>-<outcome>.md`. Keep filename and ID unchanged across moves. The folder owns lifecycle. `drafts` holds unresolved work; `next` holds approved executable plans; `open` includes assigned, paused, blocked, and review-waiting work. `done` requires the declared delivery gates. `discarded` requires explicit abandonment and a reason, and never satisfies a dependency.
+Each idea owns one folder, default `<project>-<area>-<outcome>`. Start with `plan.md` only; create the other files when needed. Move the whole folder, keeping its ID and internal relative links unchanged. The parent folder owns lifecycle:
 
-Only files in those five lifecycle folders are plan records. Validate their `type: Plan` metadata. Exclude other scratch files from plan ID, dependency, and index checks.
+| Folder | Meaning |
+| --- | --- |
+| `drafts` | Ideas, open questions, and investigations, including investigations that conclude with no change. |
+| `next` | Settled decisions written as an approved spec by `plan-write`. Tickets or dependencies may still delay dispatch. |
+| `open` | Assigned work, including running, paused, blocked, or awaiting review and delivery. |
+| `done` | The declared delivery gates have verified evidence. |
+| `discarded` | Explicitly abandoned with a reason. Never satisfies a dependency. |
 
-One coordinator writes plans, the README index, and notes. Workers return evidence. Notes record coordinator, observation time, blockers, and next action, not a second lifecycle. Handoffs record From, To, Date, Why, grants, workers, dirty worktrees, evidence, and first resume action.
+Only `<state>/<id>/plan.md` is a plan record and requires `type: Plan`. Maps, decisions, tickets, and unrelated scratch files are not additional plans. A decision's `open` state is separate from the plan's `open/` lifecycle.
+
+One coordinator writes tracker files; workers return evidence. README indexes plans by lifecycle. Notes record the coordinator, observation time, blockers, and next action. Handoffs record the next coordinator, grants, active workers, evidence, and resume action.
 
 ## Plan format
 
@@ -60,16 +74,20 @@ prs: []
 ---
 ```
 
-An executable plan has Problem statement, Solution, Acceptance criteria, Implementation decisions, Testing decisions, Out of scope, Sources and open questions, Execution steps, Delivery, Progress, and Resolution headings. Preserve Wayfinder's map and decision headings in the same file.
+A draft records Request, Surroundings, Sources, and Open questions. Preserve the user's wording and distinguish observed facts from hypotheses. It contains no invented decisions.
 
-[To spec](../to-spec/SKILL.md) fills that plan after Wayfinder or grilling settles the decisions. Before moving a draft to `next`, require concrete acceptance checks, exact commands with working directories and pass conditions, valid dependencies, no blocking product questions, and `approval: {by: ..., at: ..., source: ...}` with real values. Approval of a spec alone grants no execution.
+The human chooses Wayfinder or grilling and makes the design decisions. Agents gather facts and recommend answers, then wait. Investigation results alone never promote a draft.
 
-`operations` records granted actions from `implement`, `commit`, `push`, `pr`, `merge`, `deploy`, `monitor`, and `notify`. Empty means planning only. Delivery records targets, environments, limits, and stopping point. `blocked-by` contains other plan IDs. `prs` contains canonical URLs.
+[Plan-write](../plan-write/SKILL.md) calls [to-spec](../to-spec/SKILL.md), whose template owns the spec body. Keep capture evidence and map links in Further Notes. Require settled decisions, agreed test boundaries, valid dependencies, and `approval: {by: ..., at: ..., source: ...}` with real values before `next`. Spec approval grants no execution.
 
-Before `open`, add `assignment: {id: ..., coordinator: ..., started: ...}`. Progress records actual workers, worktrees, base/head SHAs, commands, results, blocker owner, last check, and next action. Failed launches are not running. Local-only outcomes may finish without PRs; publication outcomes require their declared merges. Merge never proves rollout.
+[To-tickets](../to-tickets/SKILL.md) owns the approved vertical-slice breakdown. The tracker defines one file per ticket and its states. Link tickets from Further Notes. Dispatch requires the approved ticket graph, acceptance checks, exact commands with working directories and pass conditions, and satisfied blockers.
+
+`operations` records grants from `implement`, `commit`, `push`, `pr`, `merge`, `deploy`, `monitor`, and `notify`. Empty means planning only. `blocked-by` contains other plan IDs; `prs` contains canonical URLs.
+
+Before `open`, add `assignment: {id: ..., coordinator: ..., started: ...}` to plan metadata. Create `progress.md` for Delivery gates, Progress, and Resolution. Record actual workers, commands, evidence, blockers, and next action; include Git facts only when relevant to implementation. Failed launches are not running. `done` requires the declared local or published outcome; merge never proves rollout.
 
 ## After writing
 
-Run `rg --files --hidden --no-ignore .scratch -g '*.md' | sort`. Parse changed YAML, preserve unknown metadata, check one lifecycle file per ID, reconcile index links and notes, and validate missing or cyclic dependencies before readiness or dispatch.
+Run `rg --files --hidden --no-ignore .scratch -g '*.md' | sort`. Parse changed YAML, preserve unknown metadata, check one plan folder per ID, and reconcile index links and notes. Validate decision and ticket references separately from plan dependencies. Missing IDs, duplicates, or cycles block readiness or dispatch. Recheck source decisions; material changes need renewed approval and invalidate affected tickets.
 
-For moves, set `SOURCE` and `DEST` to observed absolute paths. Require an absent destination, run `mv -n "$SOURCE" "$DEST"`, then verify the source disappeared and destination exists. Stop on a collision. Use the file-edit tool for Markdown. Store evidence under the project's artifact contract; keep secrets and raw customer records out of plans. No automatic commit, publication, or monitoring occurs.
+Set `SOURCE` and `DEST` to observed absolute plan-directory paths. An existing directory can cause nesting, so run `test ! -e "$DEST" && test ! -L "$DEST" && mv -n "$SOURCE" "$DEST"`. Stop on failure. Verify the source disappeared and `DEST/plan.md` exists. Refresh outside links after moves. Use the file-edit tool for Markdown. Keep secrets and raw customer records out. No automatic commit, publication, or monitoring occurs.
