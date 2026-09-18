@@ -1,7 +1,0 @@
-interface:
-  display_name: "Exhaust the Design Space"
-  short_description: "Compare distinct approaches to a novel design"
-  default_prompt: "Use $principle-exhaust-the-design-space to compare structurally different approaches before choosing this design."
-
-policy:
-  allow_implicit_invocation: false

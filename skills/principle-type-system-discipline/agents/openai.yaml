@@ -1,7 +1,0 @@
-interface:
-  display_name: "Type System Discipline"
-  short_description: "Model data and encode invariants before writing logic"
-  default_prompt: "Use $principle-type-system-discipline to choose a data model for this change and encode its invariants in types where practical."
-
-policy:
-  allow_implicit_invocation: false

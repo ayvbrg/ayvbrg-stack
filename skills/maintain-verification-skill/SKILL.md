@@ -33,7 +33,7 @@ Edit only the verification skill's directory: its `SKILL.md`, `features/`, and o
 
 1. **Check the index.** Read the feature map README and list its sibling files. Correct missing, extra, duplicate, or dead entries within the selected scope. Keep the check lightweight, without a generated inventory.
 
-2. **Inspect source.** Start one read-only Cheap explorer from [Delegate roles](../ayvbrg-mode/references/delegates.md) per feature file in scope. Each returns a feature summary, source entry points, suspected documentation drift or none, and one concise live-verification recipe. Source readers neither drive the app nor edit files. Include changed shared helpers and their affected behavior in the assignments.
+2. **Inspect source.** Start one read-only Verification source reader from [Delegate roles](../ayvbrg-mode/references/delegates.md) per feature file in scope. Each returns a feature summary, source entry points, suspected documentation drift or none, and one concise live-verification recipe. Source readers neither drive the app nor edit files. Include changed shared helpers and their affected behavior in the assignments.
 
 3. **Reconcile.** Collect a summary for every feature file in scope. Combine overlapping recipes into as few app states as practical. Spot-check cited drift without repeating clean source checks. For a full audit, inspect recent changes for features missing from the map. For a targeted repair, inspect changes relevant to the correction. Require a concrete source path before reporting a missing feature.
 

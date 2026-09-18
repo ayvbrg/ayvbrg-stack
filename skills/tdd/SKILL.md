@@ -20,7 +20,7 @@ See [test examples](tests.md) and [mocking guidelines](mocking.md).
 
 A **seam** is the public boundary where a test observes behavior. Test at that interface without accessing internals.
 
-**Test only at agreed seams.** Before writing tests, record the seams under test. Reuse a boundary already approved in the spec, design decisions, or conversation when it covers the current work. Ask the user only when the boundary is unresolved or needs to change. Confirm that choice before writing tests at a new or changed boundary. Choose seams that cover critical paths and complex logic.
+**Test at the best supported seam.** Before writing tests, record the seams under test. Reuse a boundary from the spec, design decisions, conversation, or existing public interface when it covers the current work. When a seam is new or must change, choose the highest appropriate public boundary from codebase evidence and record why. Ask only when the desired behavior itself is unresolved. Choose seams that cover critical paths and complex logic.
 
 When module depth, seam placement, or the public interface is unresolved, consult [Codebase design](../codebase-design/SKILL.md). It owns the shared vocabulary for modules, interfaces, depth, seams, adapters, leverage, and locality. Use it as a reference, not a separate design session.
 

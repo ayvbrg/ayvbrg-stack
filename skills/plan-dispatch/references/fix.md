@@ -1,6 +1,6 @@
 # Fix brief
 
-Fill the repository, branch, worktree, task-rules path, candidate, governing tickets, confirmed findings or integration failure, applicable standards, verification commands, and scratch path. Use `none` for optional inputs. Supply accessible tracker references or snapshots with source references and retrieval times. Dispatch with the Implementer role from [Delegate roles](../../ayvbrg-mode/references/delegates.md).
+Fill the repository, branch, worktree, task-rules path, candidate, governing tickets, confirmed findings or integration failure, applicable standards, verification commands, and scratch path. Use `none` for optional inputs. Supply accessible tracker references or snapshots with source references and retrieval times. Dispatch with the Plan fixer role from [Delegate roles](../../ayvbrg-mode/references/delegates.md).
 
 Fix the assigned defects in `{{WORKTREE_PATH}}`.
 
@@ -30,6 +30,6 @@ Applicable standards:
    {{VERIFY_COMMANDS}}
 
    Fix failures caused by the assignment and report unrelated failures.
-5. Commit the correction only when granted through the task rules. Otherwise return a frozen uncommitted candidate with its diff and file hashes. Return each finding marked fixed, refuted, or deferred, check results, and any remaining blocker. Leave integration and publication to the parent.
+5. Commit the correction when the task rules assign that operation as part of the requested outcome. Otherwise return a frozen uncommitted candidate with its diff and file hashes. Return each finding marked fixed, refuted, or deferred, check results, and any remaining blocker. Leave integration and publication to the parent unless the task assigns them.
 
 End with `CANDIDATE <full-sha>` for a commit or `SNAPSHOT <absolute-path> <manifest-sha256>` for a frozen uncommitted candidate. Use `NO_CANDIDATE <reason>` when no correction was produced. A candidate is not an acceptance verdict; report failed or incomplete checks.

@@ -11,7 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Domain docs**: where `CONTEXT.md` and ADRs live, and the consumer rules for reading them
 - **Triage labels**: the strings used for the five canonical triage roles
 
-This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
+Explore first, infer routine choices from repository evidence, then write the requested setup. Report the evidence and choices with the result. Ask only when a consequential choice remains unresolved.
 
 ## Process
 
@@ -29,53 +29,47 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/plans/`: a sign that a local-markdown issue tracker convention is already in use
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
 
-### 2. Present findings and ask
+### 2. Resolve the configuration
 
-Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
-
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo).
+Summarize what is present and missing. Resolve the sections below from the request, repository evidence, and established conventions. When multiple choices remain consequential and evidence cannot distinguish them, ask one focused question while continuing independent setup work.
 
 **Section A: Issue tracker.**
 
 > Explainer: The "issue tracker" is where issues live for this repo. Skills like `to-tickets`, `triage`, and `to-spec` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `docs/plans/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
-Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
+Use the tracker named in the request or established by project instructions and existing records. When none is established, use GitHub for a GitHub remote, GitLab for a GitLab remote, or local markdown when there is no issue service. Ask only when conflicting evidence leaves the actual tracker unknown. Supported choices include:
 
 - **GitHub**: issues live in the repo's GitHub Issues (uses the `gh` CLI)
 - **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
 - **Local markdown**: issues live as files under `docs/plans/` in this repo (good for solo projects or repos without a remote)
-- **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
+- **Other** (Jira, Linear, and similar): record the workflow from the request or ask for the missing tracker details
 
 Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
 
 **Section B: Triage label vocabulary.**
 
-> Do you want to keep the default triage labels? (recommended: **yes**)
+When `triage` is installed, reuse existing label mappings. Otherwise use the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Ask only when existing repository labels conflict with both choices.
 
-The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.
+**Section C: Domain docs.** Use **single-context** (one `CONTEXT.md` plus `docs/adr/` at the repo root) unless exploration finds genuine monorepo signals or an existing multi-context map. For a monorepo, preserve an existing layout; otherwise choose multi-context and record the package boundaries found during inspection.
 
-**Section C: Domain docs.** Default to **single-context** (one `CONTEXT.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
+### 3. Preview and edit
 
-Offer **multi-context** (a root `CONTEXT-MAP.md` pointing to per-context `CONTEXT.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
-
-### 3. Confirm and edit
-
-Show the user a draft of:
+Prepare a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
 - The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
 
-Let them edit before writing.
+For an explicit setup or repair request, write the draft after checking it against existing custom content. A preview-only request returns the draft without writing.
 
 ### 4. Write
 
 **Pick the file to edit:**
 
-- if `AGENTS.md` exists, edit it.
-- Create `CLAUDE.md` with `@AGENTS.md` when absent. When it is a regular file, add the import once and preserve Claude-specific content. Remove a legacy generated setup block from `CLAUDE.md` after the canonical map exists.
-- If neither exists, ask the user which one to create; don't pick for them.
+- If `AGENTS.md` exists, update it. Ensure `CLAUDE.md` imports `@AGENTS.md`; when `CLAUDE.md` is a regular file, add the import once and preserve its Claude-specific content.
+- If only `CLAUDE.md` exists, update its existing Agent skills block and preserve all custom content. Do not create a second instruction owner during a repair.
+- If neither exists, create canonical `AGENTS.md` and a `CLAUDE.md` containing `@AGENTS.md`.
 
-Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
+Remove a legacy generated setup block only after the canonical map exists. Never overwrite custom instructions or duplicate an Agent skills block.
 
 If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
 

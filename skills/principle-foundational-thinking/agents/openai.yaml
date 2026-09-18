@@ -1,7 +1,0 @@
-interface:
-  display_name: "Foundational Thinking"
-  short_description: "Sequence shared foundations before dependent work"
-  default_prompt: "Use $principle-foundational-thinking to put shared foundations before dependent work and keep each increment coherent."
-
-policy:
-  allow_implicit_invocation: false

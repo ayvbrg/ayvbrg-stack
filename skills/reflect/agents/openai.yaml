@@ -1,7 +1,7 @@
 interface:
   display_name: "Reflect"
   short_description: "Find durable improvements from the current session"
-  default_prompt: "Use $reflect to review this conversation for improvements to skills and tooling, then present the proposed changes for my selection."
+  default_prompt: "Use $reflect to review this conversation and apply validated improvements to the named skills or tooling within my requested scope."
 
 policy:
   allow_implicit_invocation: false

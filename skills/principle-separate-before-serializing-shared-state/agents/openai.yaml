@@ -1,7 +1,0 @@
-interface:
-  display_name: "Separate Before Serializing Shared State"
-  short_description: "Remove shared writes before adding concurrency controls"
-  default_prompt: "Use $principle-separate-before-serializing-shared-state to examine this concurrent work and separate mutable state wherever sharing is unnecessary."
-
-policy:
-  allow_implicit_invocation: false

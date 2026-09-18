@@ -44,7 +44,7 @@ Fix the log when it diverges from the evidence. Mark claims you cannot verify as
 
 ## Optional cross-model review
 
-Run this only when the user asks or when a committed trail records high-stakes work. Pick one available row from the Diversity panel in `../ayvbrg-mode/references/delegates.md`, from a different model family than the worker when possible.
+Run this only when the user asks or when a committed trail records high-stakes work. Pick one available row from [Decision trail reviewers](../ayvbrg-mode/references/delegates.md#decision-trail-reviewers), from a different model family than the worker when possible.
 
 Give the reviewer the trail, available session context, linked artifacts, and any authorized transcript with its access boundaries. The reviewer flags unsupported decisions, skipped verification, risky choices, and missing events. End the handoff with an Attention section naming the reviewer and its flags. `No flags` is valid.
 

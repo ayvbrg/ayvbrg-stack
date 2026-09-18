@@ -1,7 +1,0 @@
-interface:
-  display_name: "Prove It Works"
-  short_description: "Verify changed behavior through the real artifact"
-  default_prompt: "Use $principle-prove-it-works to verify this change directly and divide remaining work into independently checkable units."
-
-policy:
-  allow_implicit_invocation: false

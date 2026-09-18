@@ -1,7 +1,0 @@
-interface:
-  display_name: "Make Operations Idempotent"
-  short_description: "Make state changes survive retries and partial runs"
-  default_prompt: "Use $principle-make-operations-idempotent to make this operation safe to replay after retries or partial execution while preserving externally owned fields."
-
-policy:
-  allow_implicit_invocation: false

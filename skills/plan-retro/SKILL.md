@@ -25,6 +25,6 @@ Read [plan-spec](../plan-spec/SKILL.md), its session-ownership reference, select
 
 5. Write `docs/plans/retros/YYYY-MM-DD-<topic>.md` with Sources, Observations, Proposed changes, Validation, and Disposition. Preserve existing retros; choose a distinct suffix on collision. Mark proposals proposed, accepted, rejected, or applied. Send cross-plan lessons to the relevant coordinator's inbox. Wording changes alone do not prove behavioral improvement.
 
-6. Apply only authorized changes. Global skills, product code, and policy changes need grants covering those targets. Rerun relevant checks after accepted edits and preserve limitations.
+6. If the request is proposal-only, leave every change proposed. If the request asks to improve or fix the named targets, apply validated in-scope changes without another selection round. Rerun relevant checks after edits and preserve limitations. Do not expand into global skills, product code, policy, or team tickets outside the requested targets.
 
-Run plan-spec's after-write checks for the retro link. Return supported proposals and stop. Do not reopen plans, weaken verification, or dispatch fixes automatically.
+Run plan-spec's after-write checks for the retro link. Return supported proposals and any requested applied changes. Do not reopen plans, weaken verification, or dispatch fixes outside the requested outcome.

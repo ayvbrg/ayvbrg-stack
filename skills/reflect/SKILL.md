@@ -18,22 +18,22 @@ Prepare a compact digest from the conversation context already available in the 
 
 Read [Delegate roles](../ayvbrg-mode/references/delegates.md). Start these read-only reviewers together:
 
-- **Prose and judgment** role with the [judgment reviewer brief](references/judgment-reviewer.md).
-- **Reflect Tooling** role with the [tooling reviewer brief](references/tooling-reviewer.md).
+- **Reflect judgment reviewer** role with the [judgment reviewer brief](references/judgment-reviewer.md).
+- **Reflect tooling reviewer** role with the [tooling reviewer brief](references/tooling-reviewer.md).
 
 Give both reviewers the same sources, projects, and read-only scope. Follow the [transcript rule](../../rules/transcripts.md) for stored history. Include relevant local instruction files. Reviewers return leads outside the task scope to the parent. The parent applies edits.
 
 ### 3. Synthesize
 
-Dispatch one read-only **Reflect Tooling** synthesizer with the [synthesizer brief](references/synthesizer.md), both complete reviews, and the same access scope. It returns severity-ordered Accepted and Backlog lists, a Rejected list with reasons, and spot-checked citations.
+Dispatch one read-only **Reflect synthesizer** with the [synthesizer brief](references/synthesizer.md), both complete reviews, and the same access scope. It returns severity-ordered Accepted and Backlog lists, a Rejected list with reasons, and spot-checked citations.
 
-### 4. Get approval and apply
+### 4. Apply the requested scope
 
-Present the complete synthesis, including proposed edits and backlog tickets, before acting. Accepted means recommended by the review, not approved by the user. The user selects which edits to apply and which backlog tickets to file. Apply any selection already made in the current request.
+Present the complete synthesis, including proposed edits and backlog tickets. Accepted means recommended by the review. For a review or proposal-only request, leave every item proposed. For a request to improve or fix the named skills or agent environment, apply validated in-scope edits without another selection round. Preserve the actual request as the source; do not describe reviewer acceptance as user approval.
 
-Move a finding to Backlog when a lint, script, metadata flag, or runtime check would enforce it better than prose. File only selected or explicitly authorized items in the team's devex tracker. Leave the rest as proposals in the synthesis.
+Move a finding to Backlog when a lint, script, metadata flag, or runtime check would enforce it better than prose. File backlog items only when the request includes the team's devex tracker. Leave the rest as proposals in the synthesis.
 
-Route approved edits:
+Route in-scope edits:
 
 - Make a trivial existing-file edit directly.
 - For substantive agent instructions, new skills, or description tuning, run [Writing for agents](../writing-for-agents/SKILL.md).

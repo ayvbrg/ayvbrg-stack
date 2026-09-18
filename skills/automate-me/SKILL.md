@@ -10,14 +10,13 @@ A guided flow for turning the user's working conventions into a skill agents wil
 
 This skill gathers preferences, then uses [Writing for agents](../writing-for-agents/SKILL.md) for authoring and [Unslop](../unslop/SKILL.md) for prose.
 
+For a request that also consolidates multiple skills, use [Agent config audit](../ayvbrg-mode/playbooks/agent-config-audit.md) as the primary workflow. This skill supplies preference gathering and the mode draft. The audit owns inventory, cross-file changes, verification, and independent review.
+
 ## Flow
 
 ### 0. Check for an existing skill
 
-Look recursively for `.agents/skills/**/*-mode/SKILL.md` and `~/.agents/skills/*-mode/SKILL.md` matching the user's handle. Mode skills can live in a personal category directory (`.agents/skills/<handle>/`), not only at the top level. If one exists, confirm intent with a structured question (unless they already said "update my skill" or similar):
-
-- Update the existing skill (default for repeat runs)
-- Start fresh (rare; ask why before doing it)
+Look recursively for `.agents/skills/**/*-mode/SKILL.md` and `~/.agents/skills/**/*-mode/SKILL.md` matching the user's handle. Mode skills can live in a personal category directory such as `.agents/skills/<handle>/`. Update the existing skill by default. Start fresh when the user requests replacement.
 
 Update mode changes the rest of the flow:
 - When a history search is authorized, step 1 searches only history since the skill was last edited (`git log -1 --format=%cI <path>`).
@@ -28,7 +27,7 @@ Update mode changes the rest of the flow:
 
 Start with the conversation context already available in the session. Use the signals below to identify preferences, then continue to step 2. If the user explicitly requests recall or a history search, read the [transcript rule](../../rules/transcripts.md) before retrieving stored history.
 
-For an authorized history search, survey recent conversations within the allowed app and project scope. Use the Fast miner role in [Delegate roles](../ayvbrg-mode/references/delegates.md) once per history slice and start every miner together. Give each miner the access boundaries. Each returns a short structured list with evidence pointers. Default signals worth hunting:
+For an authorized history search, survey recent conversations within the allowed app and project scope. Use the Automation history miner role in [Delegate roles](../ayvbrg-mode/references/delegates.md) once per history slice and start every miner together. Give each miner the access boundaries. Each returns a short structured list with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)
@@ -45,7 +44,7 @@ Ask about preferences the available context does not establish. Use the current 
 
 Start with one or two broad questions, such as "Which areas matter most?", then follow up on the selected areas. Use multiple selection for category questions only when the tool supports it. Otherwise, use supported choices and let the user name additional categories in text. If no structured tool is available, ask concise questions in chat.
 
-Usually, two structured rounds and one open question are enough to capture preferences the choices missed.
+Reuse preferences and approvals already stated in the session. Ask only about material gaps. Stop interviewing when the available answers establish the requested changes.
 
 ### 3. Cluster findings
 
@@ -76,7 +75,7 @@ Run [Writing for agents](../writing-for-agents/SKILL.md) to author the skill. Pl
 
 Run [Writing for agents](../writing-for-agents/SKILL.md) and [Unslop](../unslop/SKILL.md). Apply both to every line of agent-facing prose.
 
-Show the draft to the user and take feedback. Expect multiple iterations. Cut ruthlessly; a mode skill is not a manual.
+Show the draft to the user and incorporate feedback. Continue verification and delivery within the requested update while feedback is pending. Infer routine authoring choices from the stated preferences; ask only about a material preference that remains unknown. Cut ruthlessly; a mode skill is not a manual.
 
 ### 6. Land it
 
@@ -84,7 +83,7 @@ Work in a worktree off main. Commit and open a PR so the user can review it. Don
 
 ## Guardrails
 
-- **Don't overfit to one conversation.** A preference stated once and contradicted another time is noise. Require multiple instances before codifying it.
+- **Separate stated preferences from inferred patterns.** Apply an explicit current preference without requiring repeated examples. Require multiple instances before codifying an inferred habit, and resolve contradictions with the user.
 - **Don't be clever.** Restating other skills' contents, inventing metaphors, or writing "poetic" prose for an agent reader is cost without benefit. Keep it operational.
 - **Reference, don't inline.** Other skills the user relies on should appear as path references, not pasted excerpts. Same for any principle docs they maintain elsewhere.
 - **Keep sections minimal.** Only add a section if the user has a specific, non-default rule there. "Communicate clearly" is not a section. "Short paragraphs. Tables when comparing options. Bullets only when items are genuinely parallel." is.
@@ -93,7 +92,7 @@ Work in a worktree off main. Commit and open a PR so the user can review it. Don
 
 ## Evaluation
 
-A `-mode` skill is subjective output. A `writing-for-agents`-style test/iterate benchmark loop isn't useful here. Vibe-check with the user: does it read like them? Did it miss anything? Then ship.
+A `-mode` skill is subjective output. A benchmark loop is not required for a preference update. Show how the draft reflects the user's choices and accept corrections without making a feedback round a prerequisite for delivery.
 
 Run a description-optimization loop only if the skill's trigger accuracy turns out to be a problem in practice.
 

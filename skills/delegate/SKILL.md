@@ -41,7 +41,7 @@ Exclude Muse Spark from model selection. Verify current reasoning support agains
 jq -r '.models[] | select(.slug == "<slug>") | .supported_reasoning_levels[].effort' ~/.codex/codex-router/merged-models.json
 ```
 
-The parent selects `reasoning_effort` for each assignment unless the user specifies it. Choose from the model's supported levels:
+Use the caller's effort override or the job's explicit registry setting. When neither specifies an effort, the parent selects `reasoning_effort` from the model's supported levels:
 
 - For `gpt-6-astra`, use `medium`. These are effort settings on the same model ID.
 - For other models, use `low` for narrow, read-only scouts, `medium` where supported for routine implementation, and `high` for difficult work. Reserve higher levels for assignments that justify the added effort. For models without `medium`, choose `low` or `high` according to the task.
@@ -60,7 +60,7 @@ Include the task, model, and effort in the agent name. With this tool's lowercas
 - Each file has one writer, and each concurrent writer gets its own worktree.
 - Delegates are leaves. Each one finishes its brief itself. The parent integrates every result.
 - State the target branches, PRs, or services, any user-reserved boundaries, and whether the delegate or parent owns publication. The publication owner follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md). An edits-only or read-only delegate returns its result to the parent within that limit.
-- Carry out already-authorized operations without another confirmation. Delegation does not expand the grant. When an action exceeds it, return the exact target and action to the parent for resolution while completing independent authorized work.
+- Carry the requested task and its limits into the brief under [Never block on the human](../principles/references/never-block-on-the-human.md). Execute assigned steps without new permission checkpoints. A leaf returns work outside its assignment to the parent while completing independent assigned work.
 
 ## Accept
 

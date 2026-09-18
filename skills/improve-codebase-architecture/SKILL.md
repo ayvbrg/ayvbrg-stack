@@ -24,7 +24,7 @@ Use the project's domain model and the shared architecture vocabulary:
 
 Read the project's domain glossary (`CONTEXT.md`) and any ADRs in the area you're touching first.
 
-Dispatch one Cheap explorer through [Delegate roles](../ayvbrg-mode/references/delegates.md) to explore the selected scope. Give it the relevant domain context, ADRs, and Codebase design vocabulary and principles. Use these questions to guide exploration without treating them as a rigid checklist:
+Dispatch one Architecture explorer through [Delegate roles](../ayvbrg-mode/references/delegates.md) to explore the selected scope. Give it the relevant domain context, ADRs, and Codebase design vocabulary and principles. Use these questions to guide exploration without treating them as a rigid checklist:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, with an interface nearly as complex as the implementation?
@@ -53,15 +53,15 @@ End the report with a **Top recommendation** section: which candidate you'd tack
 
 If a candidate contradicts an ADR, include it only when the observed friction warrants revisiting that decision. Mark the conflict in the card and explain why the ADR deserves another look.
 
-Defer interface proposals until the user selects a candidate. After writing the report, ask: "Which of these would you like to explore?"
+When the request is to compare or choose opportunities, defer interface proposals and ask which candidate the user wants to explore. When the request already asks to implement the best improvement, choose the top supported candidate, record why, and continue to design without another selection checkpoint.
 
 ### 3. Grilling loop
 
-Once the user selects a candidate, run [Grilling](../grilling/SKILL.md) to discuss constraints, dependencies, the deepened module, what sits behind its seam, and which tests survive.
+After the candidate is selected by the user or by the broader implementation request, run [Grilling](../grilling/SKILL.md) when unresolved product or architecture intent needs a live interview. Otherwise record the resolved constraints, dependencies, deepened module, seam, and surviving tests directly.
 
 Run [Domain modeling](../domain-modeling/SKILL.md) to record resolved terms and decisions during the discussion:
 
 - **Naming a deepened module after a concept not in `CONTEXT.md`?** Add the term to `CONTEXT.md`. Create the file lazily if it doesn't exist.
 - **Sharpening a fuzzy term during the conversation?** Update `CONTEXT.md` right there.
-- **User rejects the candidate for a lasting reason?** Offer an ADR when a future explorer needs that reason to avoid repeating the suggestion. Ask: "Want me to record this as an ADR so future architecture reviews don't suggest it again?" Skip temporary reasons such as "not worth it right now" and self-evident ones.
+- **User rejects the candidate for a lasting reason?** Record an ADR when the request includes documenting the architecture decision and a future explorer needs the reason. Otherwise include the ADR proposal in the report. Skip temporary reasons such as "not worth it right now" and self-evident ones.
 - **Want to explore alternative interfaces for the deepened module?** Use Codebase design's [Design it twice](../codebase-design/DESIGN-IT-TWICE.md) parallel subagent pattern.

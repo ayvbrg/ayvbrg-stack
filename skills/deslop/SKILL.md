@@ -20,7 +20,7 @@ The companion to **unslop**, which owns prose a human reads. This one owns the c
 ## Guardrails
 
 - Behavior stays unchanged unless you are fixing a clear bug. Say so when you do.
-- Minimal focused edits rather than a broad rewrite, per **principle-laziness-protocol**.
+- Minimal focused edits rather than a broad rewrite, per [Laziness protocol](../principles/references/laziness-protocol.md).
 - Only lines this branch introduced. Pre-existing slop gets mentioned and left, so the diff stays reviewable.
 - Run the repository gate after any cleanup edit. If cleanup makes no changes, reuse a recorded passing result only when the code, inputs, environment, and verification method remain unchanged; otherwise run the gate. A cleanup that changes behavior is a bug you just wrote.
 

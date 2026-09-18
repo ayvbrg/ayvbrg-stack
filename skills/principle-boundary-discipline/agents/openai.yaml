@@ -1,7 +1,0 @@
-interface:
-  display_name: "Boundary Discipline"
-  short_description: "Place validation and error handling at boundaries"
-  default_prompt: "Use $principle-boundary-discipline to review where this change validates data, handles errors, and separates business logic from framework wiring."
-
-policy:
-  allow_implicit_invocation: false

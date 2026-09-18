@@ -1,0 +1,7 @@
+interface:
+  display_name: "Principles"
+  short_description: "Apply engineering principles through one shared index"
+  default_prompt: "Use $principles to apply the relevant engineering principles to this task."
+
+policy:
+  allow_implicit_invocation: false

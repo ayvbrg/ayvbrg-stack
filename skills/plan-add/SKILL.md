@@ -30,4 +30,4 @@ Read [plan-spec](../plan-spec/SKILL.md) and its session-ownership reference firs
 
 5. Run plan-spec's after-write checks. Record the draft and its next question in your own coordinator notes.
 
-Return the draft path and useful observations, then stop. The human chooses whether and when to use Wayfinder or grilling. Capture does not launch either, choose a design, write a spec, or dispatch work.
+For a capture-only request, return the draft path and useful observations, then stop. Capture does not itself launch Wayfinder or grilling, choose a design, write a spec, or dispatch work. When a broader workflow called this skill, return the draft to that caller so it can continue the requested outcome.

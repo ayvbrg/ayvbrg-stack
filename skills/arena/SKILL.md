@@ -13,7 +13,7 @@ Fan out attempts at the same task, select one base, graft useful parts from the 
 1. State the artifact each candidate must produce.
 2. For module or interface work, load [Codebase design](../codebase-design/SKILL.md) and pass its grounding to every candidate and judge.
 3. Write three to six criteria that distinguish a good result for this task.
-4. Use caller-supplied delegate specifications when present. Otherwise use the [Diversity panel](../ayvbrg-mode/references/delegates.md#diversity-panel).
+4. Use caller-supplied delegate specifications when present. Otherwise use [Arena candidates](../ayvbrg-mode/references/delegates.md#arena-candidates).
 5. Give each candidate an isolated output path.
 6. Set the minimum completed candidate count. Default to two.
 
@@ -27,7 +27,7 @@ Follow [Delegate's fallback policy](../delegate/SKILL.md#choose-the-runner) for 
 
 ## Select
 
-After candidates finish, dispatch one Diversity panel row as a read-only judge under the same fallback policy. At the same time, read every candidate in full and score it against each criterion.
+After candidates finish, dispatch one row from the [Arena judge pool](../ayvbrg-mode/references/delegates.md#arena-judge-pool) as a read-only judge under the same fallback policy. At the same time, read every candidate in full and score it against each criterion.
 
 The judge scores the same rubric and recommends a base. When the two picks agree, record the shared reason. When they disagree, compare the rationales and identify either a missed fact or an ambiguous criterion before choosing.
 

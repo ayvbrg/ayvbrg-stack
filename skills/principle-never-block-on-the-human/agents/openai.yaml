@@ -1,7 +1,0 @@
-interface:
-  display_name: "Never Block on the Human"
-  short_description: "Continue reversible work within existing authorization"
-  default_prompt: "Use $principle-never-block-on-the-human to continue this reversible work using available facts and the task's existing authorization."
-
-policy:
-  allow_implicit_invocation: false

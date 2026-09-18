@@ -15,7 +15,7 @@ Read [plan-spec](../plan-spec/SKILL.md), its session-ownership reference, your o
 
    A missing tracker or layout is missing setup, not an empty healthy queue.
 
-2. Read each selected `plan.md`, its `progress.md` when present, tickets, and map through the tracker contract. Report decision frontiers, ticket states, and plan lifecycle separately. Report duplicate IDs, missing dependencies, cycles, and broken links. Do not repair them during status.
+2. Read each selected `plan.md`, its `progress.md` when present, tickets, and map through the tracker contract. Report decision frontiers, ticket states, and plan lifecycle separately. Use the recorded execution route: a direct record does not require a spec or tickets, so report their absence as a blocker only when the requested planning or dispatch route requires them. Report duplicate IDs, missing dependencies, cycles, and broken links. Do not repair them during status.
 
 3. Inspect recorded PRs in scope:
 
@@ -30,4 +30,4 @@ Read [plan-spec](../plan-spec/SKILL.md), its session-ownership reference, your o
 
 5. Group results by drafts, next, open, done, and discarded. Distinguish investigations with no change, unanswered decisions, missing ticket breakdowns, running tickets, blockers, and delivery waits. Each item names the plan, observation time, evidence, blocker owner, and next action. Mention settled drafts as candidates for human-invoked `plan-write`, without promoting them.
 
-Keep source-channel replies separate. Do not move files, update notes, fix CI, dispatch workers, notify people, or schedule another check. Watching and fixing need their own grant and workflow.
+Keep source-channel replies separate. Do not move files, update notes, fix CI, dispatch workers, notify people, or schedule another check. A status request is read-only; watching and fixing require a request whose outcome includes that work.

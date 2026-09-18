@@ -12,8 +12,8 @@ Plans live in `docs/plans/<state>/<id>/` at this tracker's workspace root. Read 
 
 - **Fetch.** Find the plan by ID across lifecycle folders. Read `plan.md` and its linked records.
 - **Spec.** Write `plan.md` with `to-spec`'s template. Preserve metadata and capture evidence in Further Notes. `plan-write` owns promotion to `next/`.
-- **Tickets.** Publish the approved `to-tickets` breakdown as one file per ticket in `$PLAN/tickets/<NN>-<slug>.md`, numbered from `01` in dependency order, blockers first. Use the template below and link blocking tickets. On reruns, reuse IDs and preserve status and evidence.
-- **Parent.** Add ticket links and breakdown approval to the spec's Further Notes. Preserve the rest of the spec and its lifecycle.
+- **Tickets.** Publish the validated `to-tickets` breakdown as one file per ticket in `$PLAN/tickets/<NN>-<slug>.md`, numbered from `01` in dependency order, blockers first. Use the template below and link blocking tickets. On reruns, reuse IDs and preserve status and evidence.
+- **Parent.** Add ticket links and the breakdown's request source to the spec's Further Notes. Preserve the rest of the spec and its lifecycle.
 - **Status.** Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 

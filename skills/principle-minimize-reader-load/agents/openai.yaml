@@ -1,7 +1,0 @@
-interface:
-  display_name: "Minimize Reader Load"
-  short_description: "Reduce indirection, hidden state, and duplicated rules"
-  default_prompt: "Use $principle-minimize-reader-load to simplify this code or diff so a maintainer can trace values and invariants with less effort."
-
-policy:
-  allow_implicit_invocation: false

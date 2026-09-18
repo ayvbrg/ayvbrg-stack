@@ -4,7 +4,7 @@ Use two independent reviewers to assess the same target with the same lenses.
 
 ## Dispatch
 
-Dispatch both rows in the [Reviewers table](../../ayvbrg-mode/references/delegates.md#reviewers). Apply [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) to preserve the required count through automatic substitution. A complete verdict requires both independent assessments. If a working substitute is unavailable, report the review as incomplete and identify the missing assessment.
+Use the caller-supplied review panel when present. Otherwise dispatch both [Interrogate reviewers](../../ayvbrg-mode/references/delegates.md#interrogate-reviewers). Apply [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) to preserve the required count through automatic substitution. A complete verdict requires both independent assessments. If a working substitute is unavailable, report the review as incomplete and identify the missing assessment.
 
 Each reviewer is read-only and receives the [reviewer prompt](reviewer-prompt.md) filled with:
 

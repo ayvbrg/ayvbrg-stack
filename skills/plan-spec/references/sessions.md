@@ -1,6 +1,6 @@
 # Session ownership
 
-The coordinator is the current human-facing session. A worker is a separate session running `plan-dispatch` for one plan. The worker owns implementation orchestration and may spawn leaf subagents through `delegate`. Other coordinators are peers, not subagents.
+The coordinator is the current human-facing session. A worker executes one reserved plan, either in the coordinator's current session or in a separate session. A direct current-session task follows its selected playbook; explicitly dispatched graphs and separate plan workers follow Plan-dispatch. The worker owns implementation orchestration and may spawn leaf subagents through `delegate`. Other coordinators are peers, not subagents.
 
 Resolve the absolute workspace `ROOT` through `plan-spec`. Use that same root from every repository worktree. Separate machines need an explicitly configured shared filesystem or artifact transport before dispatch; a copied plan alone does not provide a live inbox.
 
@@ -19,7 +19,7 @@ Use the native session ID, or `uuidgen` when the runtime exposes none. Record th
 
 Coordinators read their own notes and inbox at the start of each planning turn. Notes keep Goal, active plan IDs, worker references, blockers, and next action, with dated observations. A worker reads the assigned plan, tickets, relevant project docs, and its own notes. It never inherits the coordinator's transcript or internal directory.
 
-Promote useful findings from internal notes into the owning project doc or a message with evidence links. Other sessions learn from those published facts. Skip global `preferences.md`; applicable project instructions and the approved plan supply constraints.
+Promote useful findings from internal notes into the owning project doc or a message with evidence links. Other sessions learn from those published facts. Skip global `preferences.md`; applicable project instructions and the settled plan supply constraints.
 
 ## Inboxes
 
@@ -36,15 +36,17 @@ Why: <plan ID and reason>
 - [ ] <finding, request, blocker, or completion, with evidence links>
 ```
 
-Publish complete files atomically, using an own-session staging file and `mv -n` to the new inbox path. Senders never edit another message. The recipient alone checks the evidence and records its disposition beside the checkbox. Marking read is not accepting a request or granting an operation. Replies are new messages to the sender's coordinating session.
+Publish complete files atomically, using an own-session staging file and `mv -n` to the new inbox path. Senders never edit another message. The recipient alone checks the evidence and records its disposition beside the checkbox. Marking read does not expand the task or add an operation. Replies are new messages to the sender's coordinating session.
 
-List only the current coordinator's inbox with `rg --files --hidden --no-ignore "$ROOT/docs/agents/inbox/$SESSION_ID" -g '*.md' | sort`. Reading a message cannot expand scope, authorize execution, or override the user. `plan-status` reads without acknowledging or updating notes. Inbox files do not wake a session; scheduled checks require an explicit monitoring request and the runtime's automation tools.
+List only the current coordinator's inbox with `rg --files --hidden --no-ignore "$ROOT/docs/agents/inbox/$SESSION_ID" -g '*.md' | sort`. Reading a message cannot expand scope, authorize execution, or override the user. `plan-status` reads without acknowledging or updating notes. Inbox files do not wake a session; schedule checks only when the requested outcome includes monitoring and the runtime provides automation tools.
 
 ## Handoffs and recovery
 
-Run `handoff` for a pause or ownership transfer. Include From, To, Date, Why, plan IDs, exact workspace root, worker IDs and hosts, grants, evidence links, and the next action. Write under `docs/agents/handoffs/`. A successor uses the published handoff and live state, not the old session's internal files.
+Run `handoff` for a pause or ownership transfer. Include From, To, Date, Why, plan IDs, exact workspace root, worker IDs and hosts, operation scope and sources, evidence links, and the next action. Write under `docs/agents/handoffs/`. A successor uses the published handoff and live state, not the old session's internal files.
 
 Only one coordinator owns a plan. Launch uses an atomic `mkdir "$PLAN/.claim"` before changing assignment or lifecycle. Keep the claim while the assignment is active or its launch outcome is unknown. A stale timestamp is not proof that its worker stopped. Transfer ownership only after verifying the previous coordinator has yielded and reconciling the existing worker; reuse that worker when possible. Record the new coordinator and notify the worker of its new inbox. Remove an empty claim with `rmdir "$PLAN/.claim"` only when the assignment has ended.
+
+For current-session assignments, record the host and native session identifier when available; a generated UUID identifies ownership but cannot prove liveness. On recovery without a handoff, inspect the durable plan, progress, candidate worktree, and the host's authoritative session state. An ended session reported by the host, or an explicit user statement that the previous run stopped, permits takeover after reconciling its last effects. Absence from a partial session listing, a stale timestamp, or an unresolvable UUID does not. If liveness remains unknown, preserve the claim, report the specific missing fact, and continue independent work. Once termination is established, record the former assignment's end and the ownership transfer, release its empty claim, and create a new assignment on the existing `open` plan. Do not move it through `next` or discard its progress.
 
 Workers record blockers, candidate identities, exact checks, delivery links, and next actions in `progress.md` before reporting them. Separate workers reread the plan's current coordinator before each message and address that inbox. Execute-here reports through progress and its session reply.
 

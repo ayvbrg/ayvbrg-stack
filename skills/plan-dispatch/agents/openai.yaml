@@ -1,7 +1,7 @@
 interface:
   display_name: "Plan Dispatch"
-  short_description: "Launch or run an approved plan worker"
-  default_prompt: "Use $plan-dispatch to launch this approved plan in a new worker session within its recorded grants."
+  short_description: "Execute a ready plan here or in a requested worker"
+  default_prompt: "Use $plan-dispatch to execute this plan in the session placement I requested, defaulting to the current session."
 
 policy:
   allow_implicit_invocation: false

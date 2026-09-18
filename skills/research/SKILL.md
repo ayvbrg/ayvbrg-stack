@@ -26,7 +26,7 @@ Before vault work, read the vault's `AGENTS.md`, `README.md`, `.docs/research.md
 
 Those files own filing, OKF metadata, source capture, repository pins, security, and maintenance commands. Do not duplicate their rules here.
 
-When the vault workflow requires new source investigation, start a background agent with the Cheap explorer role in `../ayvbrg-mode/references/delegates.md`. Keep working while it reads. Require primary sources and give it the vault contract needed to return filing-ready evidence.
+When the vault workflow requires new source investigation, start a background agent with the Research investigator role in `../ayvbrg-mode/references/delegates.md`. Keep working while it reads. Require primary sources and give it the vault contract needed to return filing-ready evidence.
 
 ## Vault work
 

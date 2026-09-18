@@ -1,45 +1,111 @@
 # Delegate roles
 
-Use these roles unless the caller supplies a delegate specification. Each role supplies its model and runner. Dispatch leaf roles through the [delegate skill](../../delegate/SKILL.md); Plan dispatcher uses its session launch procedure below. Honor an explicit effort in the role; otherwise the parent selects it according to [Codex subagents](../../delegate/SKILL.md#codex-subagents). The delegate skill owns native subagent spawning and external fallback.
+Choose the row for the job being dispatched. Each row is independently configurable even when several jobs start with the same model. Caller-supplied specifications override that job's default. A role name selects settings; it does not create a delegation trigger.
 
-| Role               | Model                             | Parameters                  | Runner      |
-| ------------------ | --------------------------------- | --------------------------- | ----------- |
-| Heavy reasoning    | `gpt-6-astra`                     | effort `high`               | Codex       |
-| Plan dispatcher    | `gpt-6-astra`                     | effort `medium`             | Codex session |
-| Implementer        | `gpt-5.6-sol`                     | effort `medium`             | Codex       |
-| Cheap explorer     | `opencode-go/deepseek-v4.1-flash` | effort `high`               | Codex       |
-| Fast miner         | `opencode-go/deepseek-v4.1-flash` | effort `high`               | Codex       |
-| Prose and judgment | `claude-fable-5-1`                | effort `high`               | Claude Agent SDK |
-| Refactoring Model  | `grok-4.6`                        | effort `xhigh`, fast `true` | Cursor SDK  |
-| Feature Model      | `gpt-5.6-sol`                     | effort `medium`             | Codex       |
-| How explorer       | `opencode-go/deepseek-v4.1-flash` | effort `high`               | Codex       |
-| How explainer      | `gpt-6-astra`                     | effort `medium`             | Codex       |
-| Reflect Tooling    | `gpt-5.6-sol`                     | effort `medium`             | Codex       |
-| Why Investigators  | `grok-4.6`                        | effort `high`, fast `true`  | Cursor SDK  |
-| Why Synthesizer    | `gpt-6-astra`                     | effort `medium`             | Codex       |
-| Bug fix Model      | `grok-4.6`                        | effort `xhigh`, fast `true` | Cursor SDK  |
+[Delegate](../../delegate/SKILL.md) owns runners, effort validation, fallback, briefs, file ownership, acceptance, and lifecycle cleanup. Honor explicit effort in this registry. Validate exact IDs and parameters against the current runner before dispatch. For a job absent from this registry, record a task-specific model and effort instead of assigning an unrelated role.
 
-Fast miner is for bulk reads where volume beats judgment: transcript mining, log sweeps, and one-pass summaries of many files. Code exploration stays on Cheap explorer.
+A candidate panel dispatches every row. A judge or decision-trail pool selects one row. Reviewer panels require both independent assessments. The calling workflow owns when each applies and its completion criteria.
 
-Plan dispatcher is a separate worker session, launched through [Plan-dispatch](../../plan-dispatch/references/launch.md), not a Delegate leaf. Its leaf agents use the remaining registry rows and Delegate normally.
+Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) for unavailable or failed assignments. Preserve required counts and report actual models, effort, substitutions, and reduced family diversity.
 
-## Diversity panel
+## Implementation
 
-Dispatch every requested row together. The default models provide different family perspectives.
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Feature implementer | `gpt-5.6-sol` | effort `medium` | Codex |
+| Refactoring implementer | `grok-4.6` | effort `xhigh`, fast `true` | Cursor SDK |
+| Bug-fix implementer | `grok-4.6` | effort `xhigh`, fast `true` | Cursor SDK |
+| Performance implementer | `gpt-6-astra` | effort `high` | Codex |
+| Hillclimb implementer | `gpt-6-astra` | effort `high` | Codex |
+| Plan dispatcher | `gpt-6-astra` | effort `medium` | Codex session |
+| Plan implementer | `gpt-5.6-sol` | effort `medium` | Codex |
+| Plan fixer | `gpt-5.6-sol` | effort `medium` | Codex |
+| Figure-it-out worker | `gpt-5.6-sol` | effort `medium` | Codex |
 
-| Row | Model              | Parameters                  | Runner      |
-| --- | ------------------ | --------------------------- | ----------- |
-| A   | `gpt-6-astra`      | effort `medium`             | Codex       |
-| B   | `grok-4.6`         | effort `xhigh`, fast `true` | Cursor SDK  |
-| C   | `claude-fable-5-1` | effort `medium`             | Claude Agent SDK |
+Plan dispatcher starts a separate worker session through [Plan-dispatch](../../plan-dispatch/references/launch.md). Its bounded delegates use the remaining rows. A Figure-it-out unit may supply the matching specialized implementation role.
 
-Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) for unavailable runners. Substitute automatically, preserve the requested row count, and disclose each substitution and any loss of model diversity. The calling workflow still owns its completion criteria and minimum completed candidate count.
+## Exploration
 
-## Reviewers
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| How explorer | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
+| How explainer | `gpt-6-astra` | effort `medium` | Codex |
+| Why investigator | `gpt-6-astra` | effort `medium` | Codex |
+| Why category investigator | `grok-4.6` | effort `high`, fast `true` | Cursor SDK |
+| Why synthesizer | `gpt-6-astra` | effort `medium` | Codex |
+| Swarm worker | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
+| Architecture explorer | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
+| Research investigator | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
+| Verification source reader | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
+| Plan explorer | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
+| Automation history miner | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
+| Recall history miner | `opencode-go/deepseek-v4.1-flash` | effort `high` | Codex |
 
-[Interrogate's adversarial route](../../interrogate/references/adversarial.md) and [Plan-dispatch](../../plan-dispatch/SKILL.md) require both rows to complete independent reviews with the same filled prompt. A model the user names explicitly replaces that row's default for the run. Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) to fill unavailable or failed review assignments. Substitution preserves the required review count and independent contexts.
+Why investigator handles the default source set. Why category investigator handles one category in the explicit full-source panel. History miners receive only sources permitted by the applicable history rule.
 
-| Row | Model              | Parameters         | Runner      |
-| --- | ------------------ | ------------------ | ----------- |
-| A   | `gpt-6-astra`      | effort `medium`    | Codex       |
-| C   | `claude-fable-5-1` | no effort override | Claude Agent SDK |
+## Reflection and assessment
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Reflect judgment reviewer | `claude-fable-5-1` | effort `high` | Claude Agent SDK |
+| Reflect tooling reviewer | `gpt-5.6-sol` | effort `medium` | Codex |
+| Reflect synthesizer | `gpt-5.6-sol` | effort `medium` | Codex |
+| Figure-it-out judge | `gpt-6-astra` | effort `medium` | Codex |
+| Plan simplification reviewer | `gpt-6-astra` | effort `medium` | Codex |
+
+Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer establish defaults for jobs whose model selection was previously unspecified. Existing workflow counts and sequences stay unchanged.
+
+## Arena candidates
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Arena candidate A | `gpt-6-astra` | effort `medium` | Codex |
+| Arena candidate B | `grok-4.6` | effort `xhigh`, fast `true` | Cursor SDK |
+| Arena candidate C | `claude-fable-5-1` | effort `medium` | Claude Agent SDK |
+
+## Architect candidates
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Architect candidate A | `gpt-6-astra` | effort `medium` | Codex |
+| Architect candidate B | `grok-4.6` | effort `xhigh`, fast `true` | Cursor SDK |
+| Architect candidate C | `claude-fable-5-1` | effort `medium` | Claude Agent SDK |
+
+## Arena judge pool
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Arena judge A | `gpt-6-astra` | effort `medium` | Codex |
+| Arena judge B | `grok-4.6` | effort `xhigh`, fast `true` | Cursor SDK |
+| Arena judge C | `claude-fable-5-1` | effort `medium` | Claude Agent SDK |
+
+## Decision trail reviewers
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Decision trail reviewer A | `gpt-6-astra` | effort `medium` | Codex |
+| Decision trail reviewer B | `grok-4.6` | effort `xhigh`, fast `true` | Cursor SDK |
+| Decision trail reviewer C | `claude-fable-5-1` | effort `medium` | Claude Agent SDK |
+
+## Interrogate reviewers
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Interrogate reviewer A | `gpt-6-astra` | effort `medium` | Codex |
+| Interrogate reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
+
+## Plan reviewers
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Plan reviewer A | `gpt-6-astra` | effort `medium` | Codex |
+| Plan reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
+
+## Agent configuration reviewers
+
+| Role | Model | Parameters | Runner |
+| --- | --- | --- | --- |
+| Agent configuration reviewer A | `gpt-6-astra` | effort `medium` | Codex |
+| Agent configuration reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
+
+CI-watcher and Comment Sicko retain the fixed settings in their named agent definitions. Their workflows select them directly.
