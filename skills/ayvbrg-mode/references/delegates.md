@@ -50,8 +50,8 @@ Why investigator handles the default source set. Why category investigator handl
 | Reflect judgment reviewer    | `claude-fable-5-1` | effort `high`   | Claude Agent SDK |
 | Reflect tooling reviewer     | `gpt-5.6-sol`      | effort `medium` | Codex            |
 | Reflect synthesizer          | `gpt-5.6-sol`      | effort `medium` | Codex            |
-| Figure-it-out judge          | `gpt-6-astra`      | effort `medium` | Codex            |
-| Plan simplification reviewer | `gpt-6-astra`      | effort `medium` | Codex            |
+| Figure-it-out judge          | `gpt-5.6-sol`      | effort `medium` | Codex            |
+| Plan simplification reviewer | `claude-fable-5-1` | effort `medium` | Claude Agent SDK |
 
 Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer establish defaults for jobs whose model selection was previously unspecified. Existing workflow counts and sequences stay unchanged.
 
@@ -59,7 +59,7 @@ Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer esta
 
 | Role              | Model              | Parameters                  | Runner           |
 | ----------------- | ------------------ | --------------------------- | ---------------- |
-| Arena candidate A | `gpt-6-astra`      | effort `medium`             | Codex            |
+| Arena candidate A | `gpt-5.6-sol`      | effort `medium`             | Codex            |
 | Arena candidate B | `grok-4.6`         | effort `xhigh`, fast `true` | Cursor SDK       |
 | Arena candidate C | `claude-fable-5-1` | effort `medium`             | Claude Agent SDK |
 
@@ -67,7 +67,7 @@ Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer esta
 
 | Role                  | Model              | Parameters                  | Runner           |
 | --------------------- | ------------------ | --------------------------- | ---------------- |
-| Architect candidate A | `gpt-6-astra`      | effort `medium`             | Codex            |
+| Architect candidate A | `gpt-5.6-sol`      | effort `medium`             | Codex            |
 | Architect candidate B | `grok-4.6`         | effort `xhigh`, fast `true` | Cursor SDK       |
 | Architect candidate C | `claude-fable-5-1` | effort `medium`             | Claude Agent SDK |
 
@@ -75,7 +75,7 @@ Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer esta
 
 | Role          | Model              | Parameters                  | Runner           |
 | ------------- | ------------------ | --------------------------- | ---------------- |
-| Arena judge A | `gpt-6-astra`      | effort `medium`             | Codex            |
+| Arena judge A | `gpt-5.6-sol`      | effort `high`               | Codex            |
 | Arena judge B | `grok-4.6`         | effort `xhigh`, fast `true` | Cursor SDK       |
 | Arena judge C | `claude-fable-5-1` | effort `medium`             | Claude Agent SDK |
 
@@ -83,7 +83,7 @@ Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer esta
 
 | Role                      | Model              | Parameters                  | Runner           |
 | ------------------------- | ------------------ | --------------------------- | ---------------- |
-| Decision trail reviewer A | `gpt-6-astra`      | effort `medium`             | Codex            |
+| Decision trail reviewer A | `gpt-5.6-sol`      | effort `medium`             | Codex            |
 | Decision trail reviewer B | `grok-4.6`         | effort `xhigh`, fast `true` | Cursor SDK       |
 | Decision trail reviewer C | `claude-fable-5-1` | effort `medium`             | Claude Agent SDK |
 
@@ -91,21 +91,21 @@ Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer esta
 
 | Role                   | Model              | Parameters         | Runner           |
 | ---------------------- | ------------------ | ------------------ | ---------------- |
-| Interrogate reviewer A | `gpt-6-astra`      | effort `medium`    | Codex            |
+| Interrogate reviewer A | `gpt-5.6-sol`      | effort `medium`    | Codex            |
 | Interrogate reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
 
 ## Plan reviewers
 
 | Role            | Model              | Parameters         | Runner           |
 | --------------- | ------------------ | ------------------ | ---------------- |
-| Plan reviewer A | `gpt-6-astra`      | effort `medium`    | Codex            |
+| Plan reviewer A | `gpt-5.6-sol`      | effort `medium`    | Codex            |
 | Plan reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
 
 ## Agent configuration reviewers
 
 | Role                           | Model              | Parameters         | Runner           |
 | ------------------------------ | ------------------ | ------------------ | ---------------- |
-| Agent configuration reviewer A | `gpt-6-astra`      | effort `medium`    | Codex            |
+| Agent configuration reviewer A | `gpt-5.6-sol`      | effort `medium`    | Codex            |
 | Agent configuration reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
 
 CI-watcher and Comment Sicko retain the fixed settings in their named agent definitions. Their workflows select them directly.
