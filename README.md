@@ -1,6 +1,6 @@
 # Use your agent skills
 
-Start an engineering task with `$ayvbrg-mode` and describe the outcome you want. The mode selects a playbook, maintains the plan records, calls the relevant skills, assigns delegates, and verifies the result.
+Start an engineering task with `$ayvbrg-mode` and describe the outcome you want. The mode selects a playbook, calls the relevant skills, assigns delegates, and verifies the result.
 
 ```text
 $ayvbrg-mode Add resumable uploads. After an app restart, an interrupted
@@ -123,64 +123,17 @@ The agent selects the relevant implementation and review roles. You do not need 
 
 ## Plan work across sessions or PRs
 
-Ayvbrg mode maintains a durable plan for requested project changes automatically. You describe the outcome; it records the request, decisions, progress, verification, and delivery. Focused work follows its matching playbook with a concise record. A full spec and tickets are used when requested or needed for phased planning. Plan-dispatch runs explicitly selected ticket graphs and separate plan workers, with both independent reviews required on that route. You do not need to request a plan or invoke each stage.
-
-```text
-$ayvbrg-mode Fix upload recovery after restart. Work through the full
-workflow autonomously, keep the plan current, and open a verified PR.
-```
-
-Expect the final reply to include the plan reference and delivery evidence. Read-only questions remain read-only. Existing tracker records are reused, including when you return in a later session.
-
-For manual control, use idea → Wayfinder → spec → tickets → implementation. Each stage stops at the output you requested. The examples below show those deliberate stopping points.
-
-For a large idea with unresolved decisions, use `$wayfinder` to map the questions. Wayfinder is an interactive decision workflow; it is not the default route for unattended implementation.
-
-For a settled design, request a spec and ticket graph:
+Use the matching task playbook for implementation. For work that needs a written spec and dependency-linked tickets, request planning explicitly:
 
 ```text
 $ayvbrg-mode Turn this upload recovery design into a multi-PR plan in our
-configured tracker. Create a spec and dependency-linked tickets. Give
-each ticket acceptance criteria and real verification steps. Stop after
-planning.
+configured tracker. Create a spec and dependency-linked tickets with
+acceptance criteria and verification steps. Stop after planning.
 ```
 
-Expect a spec reference, linked tickets, dependencies, and any remaining blockers. Then execute it:
+Use `$to-spec` and `$to-tickets` directly for individual stages. Use `$wayfinder` when you want an interactive discussion of unresolved decisions. Each stage stops at the requested output.
 
-```text
-$ayvbrg-mode Execute plan <plan-id> here through verified PR delivery.
-Keep going until the requested work is complete. Leave the PRs open.
-```
-
-Execution uses the current session by default. To keep a coordinator separate from implementation, request a worker:
-
-```text
-$ayvbrg-mode Execute plan <plan-id> in a new worker session. Coordinate it
-through verified PR delivery and report the outcome here.
-```
-
-Say `launch only` if you want the current session to return after confirming the worker started. That does not mean the worker has finished.
-
-You can request the whole sequence at once:
-
-```text
-$ayvbrg-mode Plan and implement the upload recovery migration. Reuse our
-configured tracker. Resolve engineering decisions from evidence, create
-verifiable tickets, execute them, and open ready PRs. Keep a decision trail.
-```
-
-For a configured local tracker, each plan keeps its spec, optional decision map, tickets, and progress together under `docs/plans/`. Formal plans move through `drafts`, `next`, `open`, and `done`. A concise record for focused work moves from `drafts` directly to `open`, then to `done` after verified delivery. Explicitly abandoned plans move to `discarded`. A plan in `next` has a settled spec but may still need tickets or completed prerequisites.
-
-Use these commands when you want one part of that lifecycle:
-
-- `$plan-add <idea>` captures a draft and stops without designing or implementing it.
-- `$plan-write <plan-id>` turns settled context into a spec and moves the local draft to `next`.
-- `$to-tickets <spec-reference>` creates the implementation graph in the configured tracker.
-- `$plan-status` reports plans, workers, blockers, and recorded PR status without changing anything.
-- `$plan-sync` reconciles delivery evidence and closes verified outcomes. It does not execute unfinished tickets.
-- `$plan-retro <plans>` records evidence-backed workflow lessons from completed or discarded work.
-
-The local `plan-*` record lifecycle requires a local plans tracker. For an external tracker, use `$to-spec` and `$to-tickets` for its native records; Plan-dispatch can execute that graph without creating a second local tracker. See the [plan contract](skills/plan-spec/SKILL.md) for storage and ownership.
+To implement the result, give Ayvbrg mode the spec and ticket references. It selects the matching task playbook, or Figure it out for large or cross-cutting work. Existing tracker records remain useful context.
 
 ## Leave work running and resume it
 
@@ -192,7 +145,7 @@ old callers remain and recovery works after restart. Keep a decision
 trail, verify each unit, and open ready PRs with the evidence.
 ```
 
-To execute a settled ticket graph, ask `$ayvbrg-mode` to execute its plan reference; the mode uses Plan-dispatch internally. A record supplied only as context does not change the execution route. For large work without that graph, the mode uses Figure it out to organize the run and maintains the same durable plan lifecycle.
+For large work, the mode uses Figure it out to organize execution and retain a decision trail. Supply any existing spec and ticket references with the request.
 
 To pause and resume across sessions:
 
@@ -232,7 +185,7 @@ and leave merging to me.
 $ayvbrg-mode Verify and merge PR 123.
 ```
 
-Opening a PR ends the default delivery workflow. Monitoring and merging are separate requested outcomes. Plan closure follows the plan's declared delivery conditions; an open PR does not prove a required merge or rollout happened.
+Opening a PR ends the default delivery workflow. Monitoring and merging are separate requested outcomes. Completion follows the requested delivery conditions; an open PR does not prove a required merge or rollout happened.
 
 ## Adapt examples from pstack
 
@@ -242,7 +195,7 @@ Keep these local differences in mind:
 
 - Your plan records persist for handoffs, delivery reconciliation, and retrospectives.
 - Your `$teach` creates a learning workspace. Use `$how`, `$why`, `$zoom-out`, or `$wait-what` for explanations in the current conversation.
-- Your single `$principles` skill replaces the old individual principle commands. The mode loads the applicable references.
+- Each principle has its own `$principle-<topic>` skill, such as `$principle-fix-root-causes`. The mode invokes the applicable skills.
 - Your delegate registry separates jobs and panels so each can be configured independently, even when roles use the same model.
 - Your agents proceed through requested work without routine confirmation rounds. Explicit stopping points and unresolved product intent still matter.
 

@@ -11,7 +11,7 @@ Treat project documentation as context unless an applicable instruction makes it
 
 Read each linked rule when its condition matches the task.
 
-- [Autonomous execution](~/.agents/skills/principles/references/never-block-on-the-human.md): when carrying out a requested task or interpreting a workflow's approval and grant records.
+- [Autonomous execution](~/.agents/skills/principle-never-block-on-the-human/SKILL.md): when carrying out a requested task or interpreting a workflow's approval and grant records.
 - [Opening a PR](~/.agents/skills/ayvbrg-mode/playbooks/opening-a-pr.md): when completing repository implementation work.
 - [Browser tools](~/.agents/skills/ayvbrg-mode/references/browser-tools.md): before browser automation or browser-based verification.
 - [Access production data](~/.agents/skills/access-production-data/SKILL.md): before database or telemetry queries, production flag changes, or migrations.

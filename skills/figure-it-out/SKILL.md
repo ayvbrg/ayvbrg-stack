@@ -29,7 +29,7 @@ Present the framing and tradeoffs before a long run, then continue the requested
 Split the work into units that can land independently. Put verification and shared setup before features.
 
 - Build the verification tool and capture the baseline before the change, so the check compares old and new behavior.
-- For irreversible design decisions, run [architect](../architect/SKILL.md). Skip it for mechanical work with a concrete shape. Per [Laziness protocol](../principles/references/laziness-protocol.md), do not run a second [arena](../arena/SKILL.md) over a settled design.
+- For irreversible design decisions, run [architect](../architect/SKILL.md). Skip it for mechanical work with a concrete shape. Per [Laziness protocol](../principle-laziness-protocol/SKILL.md), do not run a second [arena](../arena/SKILL.md) over a settled design.
 - Parallelize independent work and give each worker isolated writes. Use the Figure-it-out worker role from [Delegate roles](../ayvbrg-mode/references/delegates.md#implementation), or the unit's matching implementation role.
 - Record the phases for the human to review.
 
@@ -37,7 +37,7 @@ Add the designed steps to the todolist after the Phase C entry and before Phase 
 
 ## Phase C: Run the loop
 
-For each unit, state the hypothesis and make the smallest change. Measure the real artifact against the completion condition. Keep the change if it advances the work. Otherwise, revert it. Apply [Prove it works](../principles/references/prove-it-works.md) to each unit before the next.
+For each unit, state the hypothesis and make the smallest change. Measure the real artifact against the completion condition. Keep the change if it advances the work. Otherwise, revert it. Apply [Prove it works](../principle-prove-it-works/SKILL.md) to each unit before the next.
 
 - Inspect the artifact to verify the result. When a check passes unexpectedly, inspect the observation method first. A blank screenshot can pass a check that does not inspect its content.
 - Pair delegated work with the Figure-it-out judge from [Delegate roles](../ayvbrg-mode/references/delegates.md#reflection-and-assessment) and inspect the delegates' artifacts yourself. If a worker satisfies the check without meeting the requirement, reset the attempt and strengthen the contract. If the check is wrong, fix it in a separate change.

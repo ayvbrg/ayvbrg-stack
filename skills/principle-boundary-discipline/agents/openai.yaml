@@ -1,0 +1,4 @@
+interface:
+  display_name: "Boundary Discipline"
+  short_description: "Apply boundary discipline guidance"
+  default_prompt: "Use $principle-boundary-discipline to apply boundary discipline to this task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fix Root Causes"
+  short_description: "Apply fix root causes guidance"
+  default_prompt: "Use $principle-fix-root-causes to apply fix root causes to this task."

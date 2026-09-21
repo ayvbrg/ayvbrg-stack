@@ -1,0 +1,4 @@
+interface:
+  display_name: "Attack the premise"
+  short_description: "Apply attack the premise guidance"
+  default_prompt: "Use $principle-attack-the-premise to apply attack the premise to this task."

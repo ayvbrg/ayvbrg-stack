@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan Write"
-  short_description: "Write a settled draft as a spec through to-spec"
-  default_prompt: "Use $plan-write to turn this settled draft into a spec and move its folder to next."

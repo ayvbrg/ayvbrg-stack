@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subtract before you add"
+  short_description: "Apply subtract before you add guidance"
+  default_prompt: "Use $principle-subtract-before-you-add to apply subtract before you add to this task."

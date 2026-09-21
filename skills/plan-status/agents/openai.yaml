@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan Status"
-  short_description: "Report plan and delivery state without writes"
-  default_prompt: "Use $plan-status to report this project's plans, blockers, workers, and PRs without changing anything."

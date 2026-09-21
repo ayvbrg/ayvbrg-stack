@@ -6,7 +6,7 @@ Pursue one objective until its completion condition is verified. Use for an expl
 
 State the outcome, scope, constraints, and observable proof of completion. Preserve user-specified budgets and stopping points. A request to explain or plan a goal ends with that output; it does not start execution.
 
-When the request selects execution of a ticket graph or a separate plan worker, use [Plan-dispatch](../../plan-dispatch/SKILL.md) as the execution process. Otherwise select the relevant task workflow from [Playbooks](../SKILL.md#playbooks). The goal supplies persistence without replacing that workflow's implementation or review requirements. A goal request alone does not authorize a separate app task; Plan-dispatch's launch boundary still applies.
+Select the relevant task workflow from [Playbooks](../SKILL.md#playbooks). Use supplied specs and tickets as context. The goal supplies persistence without replacing the workflow's implementation or review requirements. Create a separate app task only when the user requests one.
 
 ## Use the native lifecycle
 

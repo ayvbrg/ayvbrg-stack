@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sequence verifiable units"
+  short_description: "Apply sequence verifiable units guidance"
+  default_prompt: "Use $principle-sequence-verifiable-units to apply sequence verifiable units to this task."

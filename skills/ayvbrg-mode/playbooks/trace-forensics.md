@@ -4,7 +4,7 @@ Diagnose slowness, unresponsiveness, leaks, or crashes from a supplied `.cpuprof
 
 Analyze the existing capture as a fixed dataset. For live process instrumentation, use [Runtime forensics](runtime-forensics.md). Choose tools for the format: DevTools or a trace parser for CPU profiles and compressed traces, a text editor for spindumps, and heap tools for heap snapshots.
 
-1. Identify the format and load it with the appropriate tool. For large artifacts, follow [Guard the context window](../../principles/references/guard-the-context-window.md): delegate parsing to a subagent and keep the reduced findings in the main thread.
+1. Identify the format and load it with the appropriate tool. For large artifacts, follow [Guard the context window](../../principle-guard-the-context-window/SKILL.md): delegate parsing to a subagent and keep the reduced findings in the main thread.
 2. Convert the trace or heap snapshot into SQLite, with one row per sample, frame, or node. Make the data queryable before you analyze it.
 3. Query the frames that account for the most time and follow the call tree to the hot path. For a leak, follow the retainer chain from the leaked object to a garbage collection root. For a spindump, find the thread stuck on CPU or blocked and identify its wait reason.
 4. Map the hot frame to a file, symbol, and line using the artifact's symbols. Resolve missing source mappings or state that the artifact lacks the symbols needed for attribution.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Foundational Thinking"
+  short_description: "Apply foundational thinking guidance"
+  default_prompt: "Use $principle-foundational-thinking to apply foundational thinking to this task."

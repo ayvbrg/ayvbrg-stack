@@ -12,17 +12,17 @@ reminder: New task? Playbook match or rigor needed -> apply ayvbrg-mode. Casual 
 
 ## Ownership
 
-This skill configures the current agent in place. The current agent selects the playbook and owns its result. For a requested plan-worker launch, it remains the coordinator and runs [Plan-dispatch's launch procedure](../plan-dispatch/references/launch.md); the new worker owns execution.
+This skill configures the current agent in place. The current agent selects the playbook and owns its result.
 
 ## Non-negotiables
 
-**Start every multi-step task with a todolist whose first item is to read [Principles](#principles) in full.** The principles ground every trigger here. In your reply, name each principle that shaped a decision and the specific choice it changed. Each citation must trace to a choice driven by the matching principle reference.
+**Start every multi-step task with a todolist whose first item is to read [Principles](#principles) in full.** The principles ground every trigger here. In your reply, name each principle that shaped a decision and the specific choice it changed. Each citation must trace to a choice driven by the matching principle skill.
 
 ### Understand and design
 
 - An unfamiliar subsystem, unclear runtime flow, uncertain ownership, or a user request such as "how does this work?", "walk me through this", or "are we sure?" → run the [how](../how/SKILL.md) skill. Without an explicit explanation or confidence-check request, implementation can proceed directly when verified context already resolves those understanding gaps.
 - About to ask the user on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the [Prototype playbook](playbooks/prototype.md) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle. The ask is the slow path. A throwaway probe usually answers faster, and it hands the human a result to react to instead of a decision to make.
-- Any code → name the data shape first per [Type system discipline](../principles/references/type-system-discipline.md).
+- Any code → name the data shape first per [Type system discipline](../principle-type-system-discipline/SKILL.md).
 - An unresolved decision about module boundaries, public interfaces, ownership, or competing designs → run the [architect](../architect/SKILL.md) skill for parallel design exploration before implementing. Mechanical changes with an established target proceed without a design panel.
 
 ### Coordinate and review
@@ -52,17 +52,55 @@ This skill configures the current agent in place. The current agent selects the 
 
 ## Principles
 
-Read [Principles](../principles/SKILL.md) in full as the first todo item. Its index owns the triggers. Read each matching reference before applying it and retain the principle-to-decision explanation required above.
+Read this list as the first todo item. Run each matching principle skill through the [skill-dispatch rule](../../rules/skills.md), reusing skills already active. Retain the principle-to-decision explanation required above.
+
+**Core**
+
+- [Foundational Thinking](../principle-foundational-thinking/SKILL.md). Shared foundations determine the order of dependent work.
+- [Laziness Protocol](../principle-laziness-protocol/SKILL.md). A change may carry avoidable code or coordination.
+- [Subtract before you add](../principle-subtract-before-you-add/SKILL.md). An addition or rewrite can start from a simpler base.
+- [Minimize Reader Load](../principle-minimize-reader-load/SKILL.md). Code or a diff carries avoidable complexity.
+- [Redesign from First Principles](../principle-redesign-from-first-principles/SKILL.md). A new requirement, migration, or internal API replacement changes the target shape.
+- [Experience First](../principle-experience-first/SKILL.md). Product or UX tradeoffs affect the user.
+- [Exhaust the Design Space](../principle-exhaust-the-design-space/SKILL.md). A novel interaction or architecture has no precedent.
+
+**Architecture**
+
+- [Type System Discipline](../principle-type-system-discipline/SKILL.md). Data shape or types should encode invariants.
+- [Model the domain](../principle-model-the-domain/SKILL.md). Stateful logic or repeated branching exposes a missing domain structure.
+- [Migrate callers then delete legacy APIs](../principle-migrate-callers-then-delete-legacy-apis/SKILL.md). An internal API replacement permits a coordinated caller migration.
+- [Outcome-oriented execution](../principle-outcome-oriented-execution/SKILL.md). A planned rewrite needs explicit verification boundaries for temporary breakage.
+- [Boundary Discipline](../principle-boundary-discipline/SKILL.md). Validation, errors, or adapters cross a system boundary.
+- [Make Operations Idempotent](../principle-make-operations-idempotent/SKILL.md). Commands or loops face retries and partial runs.
+- [Separate Before Serializing Shared State](../principle-separate-before-serializing-shared-state/SKILL.md). Concurrent actors may write the same state.
+
+**Verification**
+
+- [Prove It Works](../principle-prove-it-works/SKILL.md). Work is nearing completion or needs staged delivery.
+- [Sequence verifiable units](../principle-sequence-verifiable-units/SKILL.md). Multi-step changes or stacked delivery need checks between units.
+- [Test behavior, not implementation](../principle-test-behavior-not-implementation/SKILL.md). A test is being written, changed, or retained.
+- [Fix Root Causes](../principle-fix-root-causes/SKILL.md). A bug or regression needs diagnosis.
+- [Attack the premise](../principle-attack-the-premise/SKILL.md). Two fixes sharing one premise fail the same gate.
+
+**Delegation**
+
+- [Guard the Context Window](../principle-guard-the-context-window/SKILL.md). Large outputs, long files, repeated reads, or broad exploration threaten context.
+- [Build the lever](../principle-build-the-lever/SKILL.md). Nontrivial edits, analysis, or checks need a reproducible tool or shared delegate recipe.
+- [Never Block on the Human](../principle-never-block-on-the-human/SKILL.md). A reversible decision can be made from available facts.
+
+**Meta**
+
+- [Encode Lessons in Structure](../principle-encode-lessons-in-structure/SKILL.md). A repeated instruction needs mechanical enforcement.
 
 ## Durable workflow
 
-For every request to change a project, follow [Plan lifecycle](references/plan-lifecycle.md) alongside the selected task playbook. The mode owns capture, decisions, progress, and verified closure without requiring the user to invoke each skill. Add a spec and tickets when requested or needed by the selected planning workflow; focused work uses a concise record. Reuse the same plan across turns. Read-only, capture-only, planning-only, and explicitly bounded requests keep their stopping points.
+Follow the selected task playbook through its requested outcome. Use a spec and tickets when the user requests them or the planning workflow needs them. Reuse relevant existing records. Read-only and planning-only requests keep their stopping points.
 
 ## Autonomy
 
 Complete repository changes through [Opening a PR](playbooks/opening-a-pr.md), unless the user specifies a narrower stopping point. Read-only tasks end with their requested answer.
 
-Apply [Never block on the human](../principles/references/never-block-on-the-human.md). It owns permission behavior for this mode and its companion workflows. Treat the task request as the instruction to execute its required steps without confirmation rounds. Preserve explicit task limits and mandatory engineering steps.
+Apply [Never block on the human](../principle-never-block-on-the-human/SKILL.md). It owns permission behavior for this mode and its companion workflows. Treat the task request as the instruction to execute its required steps without confirmation rounds. Preserve explicit task limits and mandatory engineering steps.
 
 "Don't stop", "going to bed", "run until done", and "be fully autonomous" reinforce persistence through the task's completion criteria.
 
@@ -94,7 +132,7 @@ Resolve the active workspace root from the current task. Use the Git top-level d
 
 Your first todolist actions are the resolved playbook steps, before any task-specific todos and before you reason about the task. Preserve each step's wording from its authoritative source. The failure mode is reading a playbook then writing a bespoke plan that drops its named steps (`architect`, the throughput checkpoint). A step you choose not to do stays in the list with a one-line `skip: <reason>`; skipping silently is not allowed. Match the task to a playbook below, resolve both files as described above, and copy the resulting steps into the todolist.
 
-An agent-configuration audit or consolidation routes to [Agent config audit](playbooks/agent-config-audit.md), which owns its inventory, decisions, and review cycle even for a large cleanup. For other implementation requests, an explicit request to execute a named ticket graph, dispatch a plan, or use a separate plan worker routes to [Plan-dispatch](../plan-dispatch/SKILL.md). A request to plan and execute the resulting graph also selects it. Existing records alone do not change the selected playbook; resume their recorded execution route. Plan-dispatch owns the coordinator versus worker route and reads `docs/agents/playbook-plan-dispatch.md` for a workspace extension. Otherwise, for a large or cross-cutting effort, run [figure-it-out](../figure-it-out/SKILL.md) even when a narrower playbook like Feature fits. This includes migrations across many call sites, ambitious multi-part changes, and work the user reviews after stepping away. Run [figure-it-out](../figure-it-out/SKILL.md) whenever no bundled playbook fits.
+An agent-configuration audit or consolidation routes to [Agent config audit](playbooks/agent-config-audit.md), which owns its inventory, decisions, and review cycle. For large or cross-cutting implementation, run [figure-it-out](../figure-it-out/SKILL.md), using any supplied spec and tickets as context. Focused work uses the matching playbook. Run Figure it out whenever no bundled playbook fits.
 
 - [Investigation](playbooks/investigation.md). Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y.
 - [Bug fix](playbooks/bug-fix.md). A reported defect to reproduce, root-cause, and fix with runtime evidence.
@@ -109,10 +147,9 @@ An agent-configuration audit or consolidation routes to [Agent config audit](pla
 - [Eval](playbooks/eval.md). Compare how skill, instruction, or prompt variants affect agent behavior before adopting a change.
 - [Babysit](playbooks/babysit.md). Driving a PR or a stack to merge-ready: conflicts, review threads, CI.
 - [Shipping](playbooks/shipping.md). The half after Babysit. Independently verify green PRs, order them by dependency, then land them through each repository's merge path.
-- [Plan-dispatch](../plan-dispatch/SKILL.md). Execute a settled ticket graph through verification and two independent reviews. Use the current session unless the user requests a separate worker. "Work until done" preserves the recorded route; it selects this skill only when graph execution is explicitly requested or already active.
-- [Autonomous run](playbooks/autonomous-run.md). Pursue a stated objective to verified completion. Use Codex's native lifecycle for an explicitly requested goal; Plan-dispatch supplies execution when the request selects a ticket graph.
+- [Autonomous run](playbooks/autonomous-run.md). Pursue a stated objective to verified completion. Use Codex's native lifecycle for an explicitly requested goal.
 - [Session pickup](playbooks/session-pickup.md). Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch.
 - [Pause safely](playbooks/pause-safely.md). Save a handoff and suspend work when the user asks to pause.
-- [Multi-phase or multi-PR plan](playbooks/multi-phase-plan.md). Plan work that spans phases or PRs; hand the approved spec and ticket graph to Plan-dispatch on the user's go.
+- [Multi-phase or multi-PR plan](playbooks/multi-phase-plan.md). Plan work that spans phases or PRs; use the spec and tickets with the matching implementation playbook when execution is requested.
 - [Worktree and simulator cleanup](playbooks/worktree-cleanup.md). Reclaiming local disk by pruning merged or abandoned git worktrees and stale iOS simulators ("what's using my disk", "clean up worktrees", "prune safe-to-prune worktrees", "free up space", "delete old simulators").
 - [Opening a PR](playbooks/opening-a-pr.md). Verify, commit, push, and publish completed repository changes as a ready GitHub PR. Honor explicit local-only, commit-only, push-only, or draft requests.

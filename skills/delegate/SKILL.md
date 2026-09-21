@@ -60,7 +60,7 @@ Include the task, model, and effort in the agent name. With this tool's lowercas
 - Each file has one writer, and each concurrent writer gets its own worktree.
 - Delegates are leaves. Each one finishes its brief itself. The parent integrates every result.
 - State the target branches, PRs, or services, any user-reserved boundaries, and whether the delegate or parent owns publication. The publication owner follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md). An edits-only or read-only delegate returns its result to the parent within that limit.
-- Carry the requested task and its limits into the brief under [Never block on the human](../principles/references/never-block-on-the-human.md). Execute assigned steps without new permission checkpoints. A leaf returns work outside its assignment to the parent while completing independent assigned work.
+- Carry the requested task and its limits into the brief under [Never block on the human](../principle-never-block-on-the-human/SKILL.md). Execute assigned steps without new permission checkpoints. A leaf returns work outside its assignment to the parent while completing independent assigned work.
 
 ## Accept
 

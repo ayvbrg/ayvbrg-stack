@@ -1,0 +1,4 @@
+interface:
+  display_name: "Never Block on the Human"
+  short_description: "Apply never block on the human guidance"
+  default_prompt: "Use $principle-never-block-on-the-human to apply never block on the human to this task."

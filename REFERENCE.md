@@ -55,7 +55,7 @@ This repository does not define a separate T3 Code installation target. T3's sel
 
 A description states when a skill applies. Its invocation policy still controls automatic discovery. Skills with `disable-model-invocation: true` require explicit invocation or dispatch from an active workflow. Their `agents/openai.yaml` files also set `allow_implicit_invocation: false`. The UI summary and default prompt describe the same entry point; they do not change that policy.
 
-Ayvbrg mode stays with the current agent. It reads its principle index for a multi-step task, selects the primary playbook, and copies the resolved steps into the todo list. A skipped step remains with `skip: <reason>`. Companion skills supply specific methods without taking ownership of the whole task.
+Ayvbrg mode stays with the current agent. For a multi-step task, it reads the principle selection list and runs the matching skills. It selects the primary playbook and copies the resolved steps into the todo list. A skipped step remains with `skip: <reason>`. Companion skills supply specific methods without taking ownership of the whole task.
 
 A bundled playbook can have a repository extension at:
 
@@ -67,7 +67,7 @@ For example, `docs/agents/playbook-feature.md` extends [Feature](skills/ayvbrg-m
 
 ## Task boundaries
 
-[Autonomous execution](skills/principles/references/never-block-on-the-human.md) owns permission behavior. A request to do work includes the steps needed to complete it. Agents choose execution details and continue without per-operation confirmation. Explicit task limits, mandatory engineering steps, and platform restrictions still apply.
+[Autonomous execution](skills/principle-never-block-on-the-human/SKILL.md) owns permission behavior. A request to do work includes the steps needed to complete it. Agents choose execution details and continue without per-operation confirmation. Explicit task limits, mandatory engineering steps, and platform restrictions still apply.
 
 [Opening a PR](skills/ayvbrg-mode/playbooks/opening-a-pr.md) owns repository delivery. The current defaults are:
 
@@ -83,7 +83,7 @@ The remaining rule owners are [Python](rules/python.md) for `uv` execution, [Com
 
 ## Playbooks and examples
 
-Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mode/playbooks/agent-config-audit.md), including its inventory, decision record, and independent panel. For other work, explicit graph execution or a separate plan worker routes to Plan-dispatch. Existing records alone do not select it. A large or cross-cutting task without that graph uses [Figure it out](skills/figure-it-out/SKILL.md), even when a narrower playbook fits part of it. Focused work uses the matching playbook below.
+Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mode/playbooks/agent-config-audit.md), including its inventory, decision record, and independent panel. Large or cross-cutting work uses [Figure it out](skills/figure-it-out/SKILL.md). Focused work uses the matching playbook below.
 
 | Playbook | Scope and completion | Example prompt |
 | --- | --- | --- |
@@ -100,7 +100,6 @@ Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mod
 | [Eval](skills/ayvbrg-mode/playbooks/eval.md) | Compare instruction variants with a fixed candidate model and reasoning level. Return evidence and a recommendation. | `$ayvbrg-mode Evaluate these two skill prompts on the same tasks. Keep the model and reasoning fixed; do not adopt either yet.` |
 | [Babysit](skills/ayvbrg-mode/playbooks/babysit.md) | Check, watch, handle comments, or fix blockers according to the requested mode. Stop before merging. | `$ayvbrg-mode Get PR 123 merge-ready. Fix valid blockers and leave it open for me.` |
 | [Shipping](skills/ayvbrg-mode/playbooks/shipping.md) | Verify each PR independently and merge the authorized, verified dependency set. | `$ayvbrg-mode Verify and merge PRs 412 through 416 in this repository, in dependency order. Stop each path at an unverified PR.` |
-| [Plan-dispatch](skills/plan-dispatch/SKILL.md) | Launch a worker for a ready plan, or run its ticket graph through implementation and two independent reviews. | `$ayvbrg-mode Dispatch this approved plan in a new worker task. Complete its tickets and publish reviewed PRs. Leave merging to me.` |
 | [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) | Pursue an explicitly requested goal with Codex's native goal lifecycle and the applicable execution workflow. | `$ayvbrg-mode Start a goal to fix the failing import tests and publish the verified changes. Leave the PR open.` |
 | [Session pickup](skills/ayvbrg-mode/playbooks/session-pickup.md) | Check a supplied handoff against current state and resume the remaining work. | `$ayvbrg-mode Resume from <handoff-path>. Verify the branch and remaining work, then continue within that scope.` |
 | [Pause safely](skills/ayvbrg-mode/playbooks/pause-safely.md) | Preserve work and save a handoff for an actual pause. | `$ayvbrg-mode Pause safely. I need to restart the editor. Save the handoff and tell me where to resume.` |
@@ -110,15 +109,11 @@ Configuration-wide audits and cleanup use [Agent config audit](skills/ayvbrg-mod
 
 ### Planning and execution
 
-Ayvbrg mode maintains the [plan lifecycle](skills/ayvbrg-mode/references/plan-lifecycle.md) automatically for requested project changes. Focused work uses a concise record alongside its task playbook. When a spec and tickets are needed, the tracker spec owns scope and design decisions. Tickets own dependencies, acceptance criteria, and verification requirements. [Multi-phase plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses [To spec](skills/to-spec/SKILL.md) and [To tickets](skills/to-tickets/SKILL.md) to prepare those records. No separate execution appendix is required.
+[Multi-phase plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses [To spec](skills/to-spec/SKILL.md) and [To tickets](skills/to-tickets/SKILL.md) when planning is requested. The spec owns scope and design decisions. Tickets own dependencies, acceptance criteria, and verification requirements. Implementation follows the matching task playbook, using those records as context.
 
-The local tracker uses `docs/plans/`. [Init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) sets it up from [issue-tracker-local.md](skills/init-ayvbrg-skills/issue-tracker-local.md). `plan-add` captures an idea in `drafts/<id>/plan.md`. Requested interviews use Wayfinder or grilling; agents settle routine engineering decisions from the request and evidence. Maps live inside the draft's `map/` folder. Investigations with no change stay in drafts. [Plan-write](skills/plan-write/SKILL.md) writes the settled spec and moves its folder to `next/`. `to-tickets` creates vertical slices under its `tickets/`. [Plan-dispatch](skills/plan-dispatch/SKILL.md) executes the graph through verified delivery. `plan-sync` verifies closure. The whole folder moves together. [Plan-spec](skills/plan-spec/SKILL.md) owns layout, provenance, operation records, and lifecycle. Global installation does not migrate project records.
+[Init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) configures the selected issue tracker. Its [local-markdown template](skills/init-ayvbrg-skills/issue-tracker-local.md) stores records under `docs/plans/` without lifecycle folders or worker assignments. Preserve existing project records and conventions.
 
-Execution defaults to the current session. A requested separate worker uses the Plan dispatcher role. The worker runs the ticket graph, integrates leaf results, and completes the requested delivery. On the Plan-dispatch route, both independent reviews must complete before publication. Other task playbooks retain their own required reviews. A launch-only request ends with the launch receipt. A request to finish the plan continues coordination through delivery and closure.
-
-Session-owned notes live in `docs/agents/internal/<session-id>/`. Coordinators exchange durable messages through `docs/agents/inbox/<coordinator-id>/`, not peer chats or private context reads. Handoffs live in `docs/agents/handoffs/`. Existing workspace `docs/` and root `media/<plan-id>/` hold shared findings and assets. [Session ownership](skills/plan-spec/references/sessions.md) defines readers, writers, inbox acknowledgment, and recovery. Files do not wake sessions or commit themselves; there is no global preferences file.
-
-Autonomous run supplies goal persistence; Plan-dispatch supplies execution from tickets. A goal alone does not create a new app task. A focused Feature request establishes its design through its playbook while the mode maintains a concise progress record through the [plan lifecycle](skills/ayvbrg-mode/references/plan-lifecycle.md).
+Use [Handoff](skills/handoff/SKILL.md) and [Session pickup](skills/ayvbrg-mode/playbooks/session-pickup.md) to continue across sessions. [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) supplies goal persistence while the selected task playbook owns execution and verification.
 
 ### PR status and delivery
 
@@ -166,13 +161,13 @@ $commit-push Publish the verified task changes as a ready PR against main.
 
 ## Skill catalog
 
-The catalog contains 58 skills. One Principles skill owns 23 reference topics. The per-skill frontmatter and `agents/openai.yaml` are authoritative for invocation policy.
+The catalog includes 23 separate `principle-*` skills. The per-skill frontmatter and `agents/openai.yaml` are authoritative for invocation policy.
 
-From the repository root, these commands count all skills, principle references, and explicit-only skills, respectively:
+From the repository root, these commands count all skills, principle skills, and explicit-only skills, respectively:
 
 ```bash
 rg --files config/agents/skills -g SKILL.md | wc -l
-rg --files config/agents/skills/principles/references -g '*.md' | wc -l
+rg --files config/agents/skills -g SKILL.md | rg '/principle-[^/]+/SKILL.md$' | wc -l
 rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -l
 ```
 
@@ -216,13 +211,6 @@ rg -l '^disable-model-invocation: true$' config/agents/skills -g SKILL.md | wc -
 | [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | Resolve an in-progress Git merge or rebase through completion. |
 | [to-spec](skills/to-spec/SKILL.md) | Turn an established conversation into a tracker-backed specification. |
 | [to-tickets](skills/to-tickets/SKILL.md) | Split a settled spec into tickets with explicit dependencies. |
-| [plan-spec](skills/plan-spec/SKILL.md) | Shared local plan format, lifecycle, and operation scope. |
-| [plan-add](skills/plan-add/SKILL.md) | Capture a request as a project-local draft. |
-| [plan-write](skills/plan-write/SKILL.md) | Call to-spec on settled decisions and move the draft folder to next. |
-| [plan-dispatch](skills/plan-dispatch/SKILL.md) | Launch a separate plan worker or execute its ready ticket graph. |
-| [plan-status](skills/plan-status/SKILL.md) | Read plan, worker, and PR status without writes. |
-| [plan-sync](skills/plan-sync/SKILL.md) | Reconcile delivery evidence and close verified outcomes. |
-| [plan-retro](skills/plan-retro/SKILL.md) | Propose lessons from selected outcomes and authorized history. |
 | [init-ayvbrg-skills](skills/init-ayvbrg-skills/SKILL.md) | Set up or repair the repository's agent context map and tracker contracts. |
 | [wayfinder](skills/wayfinder/SKILL.md) | Map unresolved decisions for work too large or uncertain for one session. |
 | [wizard](skills/wizard/SKILL.md) | Build a guided script for steps only the user can perform. |
@@ -242,19 +230,19 @@ Research handles routine lookups directly from primary sources. For saved resear
 
 ### Principles
 
-[Principles](skills/principles/SKILL.md) is the single entry point for engineering principles. Its index owns the triggers and links to 23 reference topics. Ayvbrg mode still reads the index first and reads every matching reference before applying it. The former fifteen principle commands are replaced by `$principles`.
+Each principle is a separate, discoverable skill named `principle-<topic>`. Invoke one directly, such as `$principle-fix-root-causes`, or let [Ayvbrg mode](skills/ayvbrg-mode/SKILL.md#principles) select the matching skills. Workflows link directly to the principle they need.
 
-The references preserve local refinements and include the additional pstack principles. [Provenance and license](skills/principles/SKILL.md#provenance) identify the pinned source. Shared topics have one owner, including domain modeling, verification sequencing, migration, and autonomous execution.
+The 23 skills preserve local refinements of [Cursor pstack](https://github.com/cursor/plugins/tree/e31650eea443aaea1e84cc15d88c13f40080b275/pstack/skills), retrieved 2026-09-18. The user's autonomy preference replaces upstream confirmation checkpoints with execution inside the requested scope. The [MIT license](PSTACK-LICENSE) covers the upstream material.
 
 ## Delegation and model selection
 
 [Delegate roles](skills/ayvbrg-mode/references/delegates.md) owns independently configurable settings for each job. It separates implementation, exploration, history mining, reflection, synthesis, judging, and review. Equal model defaults do not couple the roles.
 
-Architect and Arena have separate candidate panels. Arena selects one judge from its judge pool. Interrogate, plan execution, and configuration audits have separate two-reviewer panels. Caller-supplied panels pass through nested workflows. Required counts and independence remain unchanged.
+Architect and Arena have separate candidate panels. Arena selects one judge from its judge pool. Interrogate and configuration audits have separate two-reviewer panels. Caller-supplied panels pass through nested workflows. Required counts and independence remain unchanged.
 
-[Delegate](skills/delegate/SKILL.md) owns runner selection, native dispatch, external fallback, acceptance, and lifecycle cleanup. Delegates are leaves. The parent owns integration and acceptance. Concurrent writers have separate worktrees and explicit file ownership. Plan dispatcher starts a separate worker session; its bounded agents use the other roles.
+[Delegate](skills/delegate/SKILL.md) owns runner selection, native dispatch, external fallback, acceptance, and lifecycle cleanup. Delegates are leaves. The parent owns integration and acceptance. Concurrent writers have separate worktrees and explicit file ownership.
 
-The registry retains existing requested model settings and supplies new defaults for previously unspecified Figure-it-out workers, judges, and plan simplification reviewers. Runtime availability is checked before dispatch. Unavailable or failed reviewers receive independent substitutes under Delegate's fallback policy, with the actual models and any loss of diversity reported.
+The registry retains existing requested model settings and supplies new defaults for previously unspecified Figure-it-out workers and judges. Runtime availability is checked before dispatch. Unavailable or failed reviewers receive independent substitutes under Delegate's fallback policy, with the actual models and any loss of diversity reported.
 
 CI-watcher and Comment Sicko retain their named definitions under [agents](agents). Review-only tasks do not invoke Comment Sicko. Review preparation checks eligible content before dispatch and reuses completed cleanup only for an unchanged candidate.
 

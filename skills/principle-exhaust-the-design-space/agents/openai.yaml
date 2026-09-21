@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exhaust the Design Space"
+  short_description: "Apply exhaust the design space guidance"
+  default_prompt: "Use $principle-exhaust-the-design-space to apply exhaust the design space to this task."

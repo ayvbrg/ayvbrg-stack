@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guard the Context Window"
+  short_description: "Apply guard the context window guidance"
+  default_prompt: "Use $principle-guard-the-context-window to apply guard the context window to this task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redesign from First Principles"
+  short_description: "Apply redesign from first principles guidance"
+  default_prompt: "Use $principle-redesign-from-first-principles to apply redesign from first principles to this task."

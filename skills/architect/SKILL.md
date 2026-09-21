@@ -36,7 +36,7 @@ Run [arena](../arena/SKILL.md) using the design-sketch task, Phase A grounding, 
 
 Pass the [runner prompt](references/runner-prompt.md) as each runner's prompt. Each candidate produces a design package shaped per the [rationale template](references/rationale-template.md): the caller's usage written first, then the type sketch, function signatures, module map, and prose rationale derived from it.
 
-Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This applies [Exhaust the design space](../principles/references/exhaust-the-design-space.md). Explore distinct shapes for the unresolved design while honoring the caller's settled constraints.
+Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This applies [Exhaust the design space](../principle-exhaust-the-design-space/SKILL.md). Explore distinct shapes for the unresolved design while honoring the caller's settled constraints.
 
 Screen every candidate against [`references/design-red-flags.md`](references/design-red-flags.md) before synthesis. Reject or revise shallow modules, information leakage, temporal decomposition, and pass-through methods.
 
@@ -64,7 +64,7 @@ Deviations from the sketch are signal worth surfacing, not friction to absorb si
 
 ## Phase E: Scrap when the architecture is wrong
 
-If implementation keeps producing friction the sketch cannot absorb, throw it out and apply [Redesign from first principles](../principles/references/redesign-from-first-principles.md) with [Fix root causes](../principles/references/fix-root-causes.md).
+If implementation keeps producing friction the sketch cannot absorb, throw it out and apply [Redesign from first principles](../principle-redesign-from-first-principles/SKILL.md) with [Fix root causes](../principle-fix-root-causes/SKILL.md).
 
 The signal is a _pattern_, not single instances. Tells:
 
@@ -80,8 +80,8 @@ Repeated friction across independent paths triggers a redesign. A lone hard case
 When you scrap:
 
 1. Reuse the implementation findings and run [how](../how/SKILL.md) for any missing trace. The implementation lessons become inputs to the new design.
-2. Apply [Redesign from first principles](../principles/references/redesign-from-first-principles.md) with the new constraints.
-3. Apply [Minimize reader load](../principles/references/minimize-reader-load.md); the new sketch starts smaller.
+2. Apply [Redesign from first principles](../principle-redesign-from-first-principles/SKILL.md) with the new constraints.
+3. Apply [Minimize reader load](../principle-minimize-reader-load/SKILL.md); the new sketch starts smaller.
 4. Return to Phase B and re-run [arena](../arena/SKILL.md).
 
 ## Outputs

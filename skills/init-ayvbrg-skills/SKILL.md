@@ -97,14 +97,7 @@ For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch us
 
 ### 5. Initialize selected storage
 
-For the local tracker, read [plan-spec](../plan-spec/SKILL.md) and its session-ownership reference. Resolve `ROOT` from the selected tracker. Inspect with `ls -ld "$ROOT/docs/plans"` and `rg --files --hidden --no-ignore "$ROOT/docs/plans" -g '*.md'`; absence is expected on first setup. Create missing directories with:
-
-```sh
-mkdir -p "$ROOT/docs/plans"/{drafts,next,open,done,discarded,retros}
-mkdir -p "$ROOT/docs/agents"/{internal,inbox,handoffs} "$ROOT/media"
-```
-
-Create a missing `docs/plans/README.md` through the file-edit tool with the layout and links to the tracker and existing project docs. Queue state comes from folders. Session notes, inbox messages, handoffs, maps, and tickets are created on demand. Reuse existing docs and media; preserve their content and assignments. Run plan-spec's after-write checks. This step creates neither a plan nor a Git repository and does not install skills, change Git tracking, or alter user-level links.
+For the local tracker, resolve its root from `docs/agents/issue-tracker.md` and create that directory if missing. Preserve existing records and folder conventions. Create specs, tickets, and decision maps on demand under the tracker contract. Verify that the configured root exists and its record links resolve. This step does not create a plan, initialize Git, or change user-level links.
 
 ### 6. Done
 

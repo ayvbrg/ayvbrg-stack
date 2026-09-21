@@ -1,0 +1,4 @@
+interface:
+  display_name: "Outcome-oriented execution"
+  short_description: "Apply outcome-oriented execution guidance"
+  default_prompt: "Use $principle-outcome-oriented-execution to apply outcome-oriented execution to this task."

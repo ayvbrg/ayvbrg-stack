@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan Spec"
-  short_description: "Read the shared local plan format and lifecycle"
-  default_prompt: "Use $plan-spec to resolve this project's local plan contract before changing its plans."

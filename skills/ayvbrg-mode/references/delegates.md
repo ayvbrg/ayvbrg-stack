@@ -17,12 +17,9 @@ Use [Delegate's fallback policy](../../delegate/SKILL.md#choose-the-runner) for 
 | Bug-fix implementer     | `grok-4.6`    | effort `xhigh`, fast `true` | Cursor SDK    |
 | Performance implementer | `gpt-5.6-sol` | effort `high`               | Codex         |
 | Hillclimb implementer   | `gpt-5.6-sol` | effort `high`               | Codex         |
-| Plan dispatcher         | `gpt-6-astra` | effort `low`                | Codex session |
-| Plan implementer        | `gpt-5.6-sol` | effort `medium`             | Codex         |
-| Plan fixer              | `gpt-5.6-sol` | effort `medium`             | Codex         |
 | Figure-it-out worker    | `gpt-5.6-sol` | effort `medium`             | Codex         |
 
-Plan dispatcher starts a separate worker session through [Plan-dispatch](../../plan-dispatch/references/launch.md). Its bounded delegates use the remaining rows. A Figure-it-out unit may supply the matching specialized implementation role.
+A Figure-it-out unit may supply the matching specialized implementation role.
 
 ## Exploration
 
@@ -51,9 +48,8 @@ Why investigator handles the default source set. Why category investigator handl
 | Reflect tooling reviewer     | `gpt-5.6-sol`      | effort `medium` | Codex            |
 | Reflect synthesizer          | `gpt-5.6-sol`      | effort `medium` | Codex            |
 | Figure-it-out judge          | `gpt-5.6-sol`      | effort `medium` | Codex            |
-| Plan simplification reviewer | `claude-fable-5-1` | effort `medium` | Claude Agent SDK |
 
-Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer establish defaults for jobs whose model selection was previously unspecified. Existing workflow counts and sequences stay unchanged.
+Figure-it-out worker and Figure-it-out judge establish defaults for jobs whose model selection was previously unspecified. Existing workflow counts and sequences stay unchanged.
 
 ## Arena candidates
 
@@ -93,13 +89,6 @@ Figure-it-out worker, Figure-it-out judge, and Plan simplification reviewer esta
 | ---------------------- | ------------------ | ------------------ | ---------------- |
 | Interrogate reviewer A | `gpt-5.6-sol`      | effort `medium`    | Codex            |
 | Interrogate reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
-
-## Plan reviewers
-
-| Role            | Model              | Parameters         | Runner           |
-| --------------- | ------------------ | ------------------ | ---------------- |
-| Plan reviewer A | `gpt-5.6-sol`      | effort `medium`    | Codex            |
-| Plan reviewer C | `claude-fable-5-1` | no effort override | Claude Agent SDK |
 
 ## Agent configuration reviewers
 
