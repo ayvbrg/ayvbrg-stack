@@ -42,7 +42,7 @@ Log decision points and checkpoints, not every action: a fork chosen, a unit com
 
 ## Where it lives
 
-By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
+By default the log is local and uncommitted. When the workspace has a tracker, read `docs/agents/issue-tracker.md` and use its session-owned task decision path. A log explaining one verification or audit run stays with that run's evidence under the workspace's artifact policy. Without either policy, use one `<timestamp>-<session-id>-<slug>.tsv` in a local `.audit/` directory, with a UTC creation timestamp and the host session ID. Keep one file per session and task, and reuse it on resume.
 
 Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
 

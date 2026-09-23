@@ -1,6 +1,6 @@
 # Local issue tracker
 
-This repository uses `.plans/` as its local issue tracker. This document supplies the tracker-specific operations called for by `wayfinder`, `to-spec`, and `to-tickets`. Their generic GitHub labels and `.scratch/` example paths map to the local files and statuses below. GitHub issues are source links when supplied; GitHub PRs deliver code. Run `git rev-parse --show-toplevel` to locate the repository, then read the installed `plan-spec` skill for the lifecycle contract.
+This workspace uses `.plans/` as its local issue tracker. This document supplies the tracker-specific operations called for by `wayfinder`, `to-spec`, and `to-tickets`. Their generic GitHub labels and `.scratch/` example paths map to the local files and statuses below. GitHub issues are source links when supplied; GitHub PRs deliver code. Resolve the workspace root from its instructions or explicit tracker path, falling back to `git rev-parse --show-toplevel` for a standalone repository. Read the installed `plan-spec` skill for the lifecycle contract. Pass the absolute root and tracker path to workers, including from product worktrees.
 
 ## Plan folder and lifecycle
 
@@ -16,7 +16,45 @@ Each plan is one `.plans/<state>/<slug-id>/` folder. The states are `drafts`, `n
   tickets/<NN>-<slug>.md
 ```
 
-`plan.md` is the work record. It holds the original request, links to `spec.md`, map, and tickets, a current owner/blocker/next action, dated Journal entries, PRs, delivery evidence, and resolution. `spec.md` is the settled build contract and exists only after `to-spec` runs. Use `rg --files --hidden .plans -g 'plan.md' | sort` to find plans and `rg --files --hidden "$PLAN_DIR" -g '*.md' | sort` to inspect one. For a state transition set `SOURCE` and `DEST` to observed absolute plan folders; run `test ! -e "$DEST" && test ! -L "$DEST" && mv -n "$SOURCE" "$DEST"`, then require `test ! -e "$SOURCE" && test -f "$DEST/plan.md"`. Refresh `.plans/README.md` and coordinator notes.
+`plan.md` is the work record. It holds the original request, links to `spec.md`, map, and tickets, a current owner/blocker/next action, dated Journal entries, PRs, delivery evidence, and resolution. `spec.md` is the settled build contract and exists only after `to-spec` runs. Use `rg --files --hidden .plans -g 'plan.md' | sort` to find plans and `rg --files --hidden "$PLAN_DIR" -g '*.md' | sort` to inspect one. For a state transition set `SOURCE` and `DEST` to observed absolute plan folders; run `test ! -e "$DEST" && test ! -L "$DEST" && mv -n "$SOURCE" "$DEST"`, then require `test ! -e "$SOURCE" && test -f "$DEST/plan.md"`. Repair incoming links under [coordinator ownership](#coordinators-and-inbox) and [index maintenance](#indexes).
+
+## Record filenames
+
+Name session-owned records `<timestamp>-<session-id>-<slug>.<ext>`. Use the UTC creation timestamp from `date -u +%Y%m%dT%H%M%SZ`, the full host session or thread ID, and a lowercase hyphenated subject. Normalize filename-unsafe ID characters to hyphens and retain the original ID inside the record. When the host has no ID, create one local UUID for that session and reuse it.
+
+Create the name once. Resume the same record for the same session and subject. Use a new timestamp for a distinct record or revised brief. If the destination exists, wait for a new second before creating it. Another session writes its own record and links its predecessor.
+
+Apply this convention to coordinator records, notes, progress, briefs, task decision trails, inbox messages, and handoffs. Plan folder IDs, `plan.md`, `spec.md`, maps, and ticket IDs remain stable and keep their assigned writer. Artifact runs retain the workspace's evidence naming.
+
+## Indexes
+
+`.plans/coordinators/workspace.md` is a TOC of coordinator records. `.plans/inbox/workspace.md` indexes messages. Record directories use `README.md` as their TOC once they contain records, including `.plans/handoffs/`. Keep these indexes link-only with short subject labels. Current state, owner, and next action belong in the linked records.
+
+Before editing shared TOCs or `.plans/README.md`, acquire the workspace-local index lock with `mkdir .plans/.index-write-lock` from the canonical root. Only exit 0 grants the write interval. Re-read the indexes, merge the links, and release with `rmdir .plans/.index-write-lock`, including on failure. Release only a lock this session acquired. If occupied, leave the required link changes in your own record and retry later. Confirm the holder has stopped before removing an abandoned lock.
+
+Records remain discoverable with `rg --files --hidden .plans -g '*.md' | sort` while an index update waits. An index entry grants no ownership and proves no completion.
+
+## Working records
+
+Keep retained working records with their plan. Reuse the plan for the same intent. If authorized work needs persistent notes but has no plan, create a minimal `plan.md` in `drafts` for unstarted work or `open` for work already underway. This creates no spec, tickets, worker session, or new authorization.
+
+Create only the files needed, relative to the selected plan directory:
+
+| Record | Path and owner |
+| --- | --- |
+| Accepted decisions, assignments, current position, and delivery | `plan.md`, maintained by the coordinator |
+| Checklist, executed checks, and evidence links | `progress/<timestamp>-<session-id>-<slug>.md`, written by that session |
+| Worker or delegate assignment | `briefs/<timestamp>-<session-id>-<slug>.md`, written by the sender before dispatch and unchanged afterward |
+| Session or worker notes | `notes/<timestamp>-<session-id>-<slug>.md`, written by that session |
+| Detailed task decision trail, when required | `decisions/<timestamp>-<session-id>-<slug>.tsv`, written by that session |
+
+Link records from their directory TOCs and link those TOCs from `plan.md`. Workers return results to the coordinator, who accepts them into `plan.md`. A changed assignment gets a new brief linked to its predecessor. Private notes become review or handoff context only when explicitly selected. A TOC enables discovery, not permission to share its contents.
+
+Include the stable plan ID alongside plan links in briefs, messages, and handoffs. After a lifecycle move, preserve immutable records and their captured paths as history. Resolve their plan ID across state folders to find its current location. Repair mutable incoming links and TOCs; historical paths in immutable records are exempt from link repair.
+
+Retain screenshots, recordings, test results, source snapshots, and audit reports under the workspace's evidence policy. A run-specific decision log stays with the evidence it explains. Link evidence from working records instead of copying it. Disposable scratch can use a temporary directory.
+
+When resuming records in legacy locations, migrate active records and repair incoming links. Preserve immutable brief contents. If the original creation time or writer is unknown, use the migration timestamp and migrating session, and record that provenance in `plan.md`. Preserve completed historical evidence runs.
 
 ## Status vocabulary
 
@@ -38,10 +76,22 @@ Resolve a child by adding `## Answer` with evidence, setting `Status: resolved`,
 
 ## Coordinators and inbox
 
-The workspace coordinator owns plan state, `.plans/README.md`, `.plans/coordinators/workspace.md`, and `.plans/inbox/workspace.md`. The note tracks Goal, PRs, Open, Next, Drafts, Done, Links, Research, Last checked, and Next action. Create `.plans/coordinators/<name>.md` and `.plans/inbox/<name>.md` for an area coordinator only when that role is assigned. At the start of each coordinator turn, read that coordinator's note and inbox.
+Each coordinator writes `.plans/coordinators/<timestamp>-<session-id>-<slug>.md` under the [filename convention](#record-filenames). Record `Coordinator` as the filename stem, `Owner session`, `Created`, and `Scope`. Keep the goal, active plan links, accepted messages, last check, and next action there. Link the record from the coordinator TOC and the plan's `Owner` field. Creating a record launches no worker.
 
-The sender writes one dated line in the recipient's inbox as `- [ ] YYYY-MM-DD | <sender> | <plan link> | <decision or action>`. The recipient records the outcome in the plan, changes the line to `- [x]`, and replies in the sender's inbox when needed. Workers report through their task result; the coordinator records accepted evidence. Update the plan, `.plans/README.md`, and coordinator note in the same turn as each state transition. The filesystem inbox reaches only coordinators sharing this workspace. Record cross-repository waits in the plan with the real owner and source link; use the real work channel only when the user authorizes a message.
+At the start of a coordinator turn, read the plan's owner record and messages addressed to it. Resume your own record. A new session creates its own record and needs an accepted [handoff](#session-handoffs) before taking an owned plan. Preserve the prior session's record. An old timestamp does not release ownership.
+
+Each plan names one responsible coordinator. That coordinator writes `plan.md`, the shared map, and lifecycle changes and accepts worker results. Independent coordinators own disjoint plans or explicitly assigned files. Workers keep session-private records and return task results.
+
+For persistent delivery, the sender writes one immutable `.plans/inbox/<timestamp>-<sender-session-id>-<slug>.md` with `From`, `To`, `Date`, a plan link, and the requested action. `To` links the recipient's exact coordinator record. Index the message in the inbox TOC. The recipient records acceptance and outcome in its own record and the affected plan, then sends a new linked reply when needed. Sender-owned messages remain unchanged.
+
+On a state transition, update the plan, your coordinator record, and mutable incoming links you own in the same turn. Update TOCs under the index lock. Send exact link changes to owners of other mutable records. Preserve immutable records under the [historical-link rule](#working-records). Folder state remains authoritative while an index update waits.
+
+Filesystem inbox delivery requires a shared workspace. Record remote or cross-repository waits in the plan with the real owner, source link, and unblock action. External messages require the user's authorization.
 
 ## Session handoffs
 
-When a session hands work to a successor, write `.plans/handoffs/YYYY-MM-DD-<name>.md`. Put `From`, `To`, `Date`, and `Why` at the top, followed by active plan links, worker or task IDs, grants, dirty worktrees, evidence, and the first resume action. The successor reads the handoff, coordinator note, inbox, and active plans before changing state. Setup creates the handoffs directory; create a handoff file only for an actual transfer.
+For an actual transfer, the outgoing session writes `.plans/handoffs/<timestamp>-<session-id>-<slug>.md`. Record `From`, `To`, `Date`, and `Why`, then active plans, worker or task IDs, grants, dirty worktrees, evidence, and the first resume action. Link both coordinator records when the successor is known; otherwise leave `To` pending. Index it in `.plans/handoffs/README.md`.
+
+The successor reads the handoff, predecessor record, unhandled messages, and active plans. It records acceptance and a predecessor link in its own coordinator record, then updates the plan's `Owner` link. The outgoing session stops shared-plan writes before the successor begins. Preserve predecessor records and sender-owned messages. The successor may process messages addressed to its predecessor when the handoff covers that scope.
+
+Setup creates the handoffs directory but no transfer record. A copied workspace alone neither transfers ownership nor establishes live inbox delivery. Preserve authorization boundaries across handoffs.

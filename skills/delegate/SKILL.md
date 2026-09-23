@@ -5,7 +5,9 @@ description: "Use when the user or an applicable workflow explicitly assigns a b
 
 # Delegate
 
-The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Prepare the brief according to [Subagents](../ayvbrg-mode/SKILL.md#subagents). Include the goal, owned files, constraints, completion criteria, and exact verification commands. Include the authorized operations, their targets, and any user-reserved boundaries under [Ownership](#ownership). Write it to a file and pass the path. A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer.
+The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Prepare the brief according to [Subagents](../ayvbrg-mode/SKILL.md#subagents). Include the goal, owned files, constraints, completion criteria, and exact verification commands. Include the authorized operations, their targets, and any user-reserved boundaries under [Ownership](#ownership).
+
+When the workspace has a local tracker, read its `docs/agents/issue-tracker.md` before writing the brief. Use its working-record path and naming rules. Pass the absolute tracker and plan paths to the delegate so its notes use the same store. Keep the dispatched brief unchanged; write a linked successor brief for a revised assignment. Write the brief to a file and pass its path. A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer.
 
 ## Upstream call fields
 
