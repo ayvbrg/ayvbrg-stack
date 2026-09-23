@@ -1,28 +1,21 @@
-# Hillclimb
+### Hillclimb
 
-Improve one metric through repeated experiments against a target. Use for "hillclimb on X", "make startup 50% faster", "systematically drive down <metric>", or "keep trying until <metric> improves by N%". You own the metric, supervision, and review. Delegate the attempts. For a one-off fix, use [Bug fix](bug-fix.md) or [Perf issue](perf-issue.md).
+**You own the metric and the experiment's integrity. Supervise and review. Delegate the attempts.** For sustained, iterative improvement of one measurable thing against a target. A one-off fix is Bug fix or Perf issue. This is the loop.
 
-Make one change, measure it, then keep or revert it before the next change. Require measured evidence for every improvement per [Prove it works](../../principle-prove-it-works/SKILL.md).
+Core discipline: one change, one measurement, keep or revert. Never stack untested changes, and never claim a win from code inspection (the **prove-it-works** principle skill).
 
-1. Run [How](../../how/SKILL.md) over the target before choosing the metric. Name workload dimensions that can affect the result, such as data size, history, state, and concurrency. Select a realistic case that reproduces the user's complaint. If none does, establish the repro before starting attempts. Fix one metric, its improvement direction, and a completion target. Use the user's target when supplied; otherwise agree on it before starting. Include a minimum attempt count only when the user explicitly requests or agrees to one for sustained exploration. Preserve agreed budgets and stopping limits.
-2. Build the measurement tool, prove its sensitivity, then freeze it per [Prove it works](../../principle-prove-it-works/SKILL.md). Run contrasting realistic workloads and confirm that the target case reproduces the symptom while easier cases produce distinct measurements. Once frozen, one repeatable command emits the metric with enough samples to distinguish improvement from noise. Record the baseline and a passing regression check before any change.
-3. Run [show-me-your-work](../../show-me-your-work/SKILL.md) to open the decision log. Use one `decision.tsv` row per attempt: id, hypothesis, change, before, after, delta, tests, verdict, and note. Record the verdict as kept or reverted. Read the log before each attempt to build on prior results. Keep it outside version control or gitignored so it survives reverts.
-4. Ground each hypothesis in the architecture findings from step 1. Name a specific mechanism, such as "defer X off the boot path because it blocks first paint."
+1. Ground the workload and architecture before choosing the metric. Run the **how** skill over the target, name the realistic workload dimensions that can move the result (data size, history, state, concurrency), and select a case that reproduces the user's complaint. If no case reproduces it, fix the repro instead of hillclimbing. Then fix one metric, the direction that counts as better, and a checkable stop predicate that pairs a target with a floor on attempts so a lucky early win can't end the run (the example "at least 50% better than baseline and at least 10 iterations" is this shape). Use the user's numbers when given, otherwise agree them.
+2. Build the measurement harness, prove its sensitivity, then freeze it (the **build-the-lever** principle skill). Run contrasting realistic workloads and confirm the target case reproduces the symptom while easier cases separate as expected. If the harness cannot distinguish them, revise the workload or metric. Once frozen, one repeatable command emits the metric, sampled enough to clear the noise (median of N, not a single run). Record the baseline metric and a green run of the regression gate (the tests that must keep passing) before any change.
+3. Open the decision log via the **show-me-your-work** skill. A `decision.tsv`, one row per attempt: id, hypothesis, change, before, after, delta, tests, verdict (kept or reverted), note. Read it before each attempt. Keep it out of the tree (gitignored).
+4. Ground each hypothesis in the architecture model from step 1, so it names a specific mechanism ("defer X off the boot path because it blocks first paint"), not "try memoizing something".
 5. Loop, one hypothesis per iteration:
-   - Delegate to the Hillclimb implementer role in [Delegate roles](../references/delegates.md) with one hypothesis and a narrow scope. When several independent hypotheses are ready, start one call per hypothesis in isolated worktrees.
-   - Measure before and after with the frozen measurement tool, and run the regression check.
-   - Accept only when the improvement exceeds noise and the regression check passes. Otherwise revert the change in full.
-   - Make one commit per accepted fix. Stage only the files you changed with `git add <files>`. Log every attempt, kept or reverted.
+   - Hand the change to a subagent using the `hillclimb` model from the [shared table](../references/delegates.md), dispatched through [Delegate](../../delegate/SKILL.md) with a tight scope. Supervise and review the diff rather than typing it (the **guard-the-context-window** principle skill). When several independent hypotheses are live, fan them to parallel subagents, each in its own worktree (the **separate-before-serializing-shared-state** principle skill).
+   - Measure before and after with the frozen harness, and run the regression gate.
+   - Accept only when the metric moves past noise and the gate stays green. Otherwise revert the change in full. A tweak that "might help" is not kept.
+   - One commit per accepted fix, staging only the files you changed (`git add <files>`, never `-A`). Log the row either way, kept or reverted.
+   Each iteration ends in a check before the next begins (the **sequence-verifiable-units** principle skill). If the run is unattended, borrow only the wake mechanism from the Autonomous run playbook (`playbooks/autonomous-run.md`), not its stop rule.
+6. Push past the first plateau. On a stall, several rejects in a row, pivot category, combine near-misses, re-read the source, or try something more radical before concluding the hill is climbed. Correctness and simplicity outrank the number. Revert a win that breaks behavior, and keep a simplification that holds the number (the **laziness-protocol** principle skill).
+7. Stop when the predicate is met, or when the remaining ideas are marginal and not worth their cost. Don't relax the predicate to meet it, and don't quit while cheap untried hypotheses remain. If you are stuck, surface it instead of spinning.
+8. Run **Opening a PR** with the accepted commits stacked in the order they landed.
 
-   Verify each iteration before the next per [Prove it works](../../principle-prove-it-works/SKILL.md). For unattended continuation, follow [Autonomous run's native lifecycle](autonomous-run.md#use-the-native-lifecycle). Hillclimb owns the experiment loop. Autonomous run owns continuation and goal status under the available tools' rules.
-
-6. While the completion condition remains unmet and the agreed limits allow further work, continue past the first plateau. Try another strategy, combine promising attempts into a new hypothesis, reread the source, or test a larger change. Revert an improvement that breaks behavior. Keep a simplification that preserves the metric per [Laziness protocol](../../principle-laziness-protocol/SKILL.md).
-7. Distinguish target completion from an early stop:
-   - **Target achieved.** The verified result meets the original target and any explicitly requested or agreed minimum attempt count is satisfied.
-   - **Stopped short.** The remaining ideas offer too little improvement for their cost, or a blocker prevents further progress. Report the measured result, unmet conditions, and why you stopped.
-
-   Keep the original completion condition. Once it is satisfied, finish the experiment loop and proceed to delivery. Otherwise, continue while cheap, untried hypotheses remain within the agreed limits. When blocked, state the blocker and the next useful action. A plateau or blocker does not satisfy the target or justify marking a native goal complete.
-
-8. Run [Opening a PR](opening-a-pr.md) with the accepted commits stacked in acceptance order so the reviewer can follow each measured improvement.
-
-**Reply:** target achieved or stopped short, the metric and target, baseline and final values with the percent delta, attempts kept and reverted, each accepted fix, the `decision.tsv` path, and the best next idea or blocker.
+**Reply:** the metric and target, baseline to final with the percent delta, iterations run (kept vs reverted), each accepted fix on one line, the `decision.tsv` path, and the best idea you would try next if pushed further.

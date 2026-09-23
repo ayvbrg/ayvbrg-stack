@@ -1,37 +1,43 @@
 ---
 name: tdd
-description: "Use when the user or a workflow wants test-first feature development or bug repair, asks for \"red-green-refactor\", or needs integration tests that verify behavior through agreed public interfaces."
-disable-model-invocation: true
+description: "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
 ---
 
-# Test-driven development
+# TDD Bug Fix
 
-Use the red → green loop to test behavior through public interfaces. Every section applies on every cycle. Consult them before and during the loop.
+When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.
 
-When you explore the codebase, read its `CONTEXT.md` if one exists. Use the project's domain language for test names and interfaces, and follow the ADRs for the affected area.
+Do not force a test when it would be impractical. If the available test would require broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
 
-## What a good test is
+## Workflow
 
-Verify behavior through public interfaces. Tests should survive changes to internal structure when behavior stays the same. A test such as "user can check out with a valid cart" states the capability it verifies.
+1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
+2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
+3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
+4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
+5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
+6. **Rerun the regression test.** Confirm the test now passes.
+7. **Run nearby validation.** Run relevant adjacent tests, type checks, lint, or scenario checks when the change has broader risk.
 
-See [test examples](tests.md) and [mocking guidelines](mocking.md).
+## If a Failing Test Is Impractical
 
-## Seams: where tests go
+Do not silently skip the regression step. Before fixing, explicitly explain why a failing test is impossible or not worth the cost, then choose the closest executable regression check available. Examples include a targeted script, manual reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
 
-A **seam** is the public boundary where a test observes behavior. Test at that interface without accessing internals.
+Prefer no new test over a bad test. A bad test is one that mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after proving the fix.
 
-**Test at the best supported seam.** Before writing tests, record the seams under test. Reuse a boundary from the spec, design decisions, conversation, or existing public interface when it covers the current work. When a seam is new or must change, choose the highest appropriate public boundary from codebase evidence and record why. Ask only when the desired behavior itself is unresolved. Choose seams that cover critical paths and complex logic.
+## Guardrails
 
-When module depth, seam placement, or the public interface is unresolved, consult [Codebase design](../codebase-design/SKILL.md). It owns the shared vocabulary for modules, interfaces, depth, seams, adapters, leverage, and locality. Use it as a reference, not a separate design session.
+- Do not change tests merely to match a wrong implementation.
+- Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
+- Keep the regression test focused on the bug. Avoid broad fixture churn or unrelated coverage expansion.
+- Do not add tests when the practical signal is weak. Use manual or scripted verification and say why.
+- If the bug is flaky, make the test deterministic where possible and document the signal being locked down.
+- If the bug exposes a broader class of failures, first land the focused regression path, then consider additional sibling coverage.
 
-## Anti-patterns
+## Final Response
 
-- **Implementation coupling.** A test mocks internal collaborators, calls private methods, or checks a side channel such as the database instead of the public interface. It breaks after a refactor even though behavior has not changed.
-- **Tautological assertions.** A test derives the expected value the same way as the implementation, such as `expect(add(a, b)).toBe(a + b)`. Other examples include a snapshot derived by repeating the implementation or a constant asserted equal to itself. Derive expected values independently from a known-good literal, a worked example, or the spec.
-- **Horizontal slicing.** Writing all tests before all implementation commits to test structure before the earlier cycles can inform it. Work in **vertical slices**: one test → one implementation → repeat. Use each cycle's result to choose the next test.
+Report the evidence, not just the outcome:
 
-## Rules of the loop
-
-- **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
-- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring belongs to review.** Run [Interrogate](../interrogate/SKILL.md#route) with `mode=adversarial` on the completed behavior and tests at the review stage. Keep refactoring outside the red → green implementation cycle.
+- Name the failing-before test or executable check and the failure it produced.
+- Name the passing-after test run and any nearby validation performed.
+- If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.

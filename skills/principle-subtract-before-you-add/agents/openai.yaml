@@ -1,4 +1,7 @@
 interface:
-  display_name: "Subtract before you add"
-  short_description: "Apply subtract before you add guidance"
-  default_prompt: "Use $principle-subtract-before-you-add to apply subtract before you add to this task."
+  display_name: Principle Subtract Before You Add
+  short_description: 'Apply when sequencing an addition, refactor, or rewrite. Remove '
+  default_prompt: Use $principle-subtract-before-you-add for this task, following
+    its complete workflow.
+policy:
+  allow_implicit_invocation: false

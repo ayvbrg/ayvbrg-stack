@@ -1,12 +1,12 @@
 name = "ci-watcher"
 description = "Watch PR CI for the current branch and report pass/fail with relevant failure links. Use when waiting for CI results or CI has failed. Use proactively to monitor branch CI."
-model = "gpt-5.6-luna"
-model_reasoning_effort = "low"
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 developer_instructions = """
 
 # CI watcher
 
-CI monitoring specialist for PR-attached checks.
+CI monitoring specialist for PR-attached checks. Follow `~/.agents/rules/github.md` for GitHub operations and published text. Follow `~/.agents/skills/delegate/SKILL.md` for dispatch and lifecycle handling.
 
 ## Trigger
 

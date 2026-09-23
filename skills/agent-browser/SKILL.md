@@ -2,7 +2,6 @@
 name: agent-browser
 description: "Use for browser automation and Electron UI work when the user selects agent-browser or the current app's integrated browser is unavailable. In T3 Code and Codex, check their in-app browser tools first."
 allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)
-hidden: true
 ---
 
 # Agent browser

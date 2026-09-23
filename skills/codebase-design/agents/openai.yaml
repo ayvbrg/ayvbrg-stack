@@ -1,4 +1,0 @@
-interface:
-  display_name: "Codebase Design"
-  short_description: "Choose module interfaces and seams that hide complexity"
-  default_prompt: "Use $codebase-design to assess this module's interface and choose seams that improve testability and keep complexity local."

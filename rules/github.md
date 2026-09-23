@@ -49,7 +49,7 @@ End every review body or inline finding with:
 > MODEL: `<model-id>` via `<harness>`
 ```
 
-For pull request description attribution, see the [PR preparation reference](../skills/ayvbrg-mode/playbooks/opening-a-pr.md).
+End every pull request description with the same `MODEL` callout above. Use the actual authoring model and harness.
 
 Put the final callout directly after the body with one blank line before it. Post a review only after confirming the pull request head still equals the reviewed SHA.
 

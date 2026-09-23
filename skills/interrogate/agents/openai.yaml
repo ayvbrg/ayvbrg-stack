@@ -1,7 +1,6 @@
 interface:
-  display_name: "Interrogate"
-  short_description: "Review code against requirements and repository rules"
-  default_prompt: "Use $interrogate to review this change or design against its requirements and repository coding standards without editing it."
-
+  display_name: Interrogate
+  short_description: "Review code and PRs against standards and specs"
+  default_prompt: Use $interrogate for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

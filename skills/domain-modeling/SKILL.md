@@ -1,7 +1,6 @@
 ---
 name: domain-modeling
-description: "Use when defining or challenging project terminology, resolving domain relationships, editing a CONTEXT.md glossary, or recording an architectural decision. Reading an existing glossary alone does not trigger this skill."
-disable-model-invocation: true
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
 ---
 
 # Domain Modeling

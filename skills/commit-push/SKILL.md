@@ -3,6 +3,8 @@ name: commit-push
 description: "Use when the user or a delivery workflow asks to commit changes, push a branch, or publish completed repository work as a GitHub pull request. Honor an explicitly selected commit-only or push-only operation."
 ---
 
+
+Before GitHub operations or publishing review text, follow [GitHub rules](../../rules/github.md). Use `gh`.
 # Commit and push
 
 Read the repository instructions before acting. Preserve unrelated work and match the repository's live conventions.

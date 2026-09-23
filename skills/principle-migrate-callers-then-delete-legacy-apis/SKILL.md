@@ -1,15 +1,21 @@
 ---
 name: principle-migrate-callers-then-delete-legacy-apis
-description: "Use when an internal API replacement permits a coordinated caller migration."
+description: "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers."
 ---
 
-# Migrate callers then delete legacy APIs
+# Migrate Callers Then Delete Legacy APIs
 
-When an internal API is replaced, migrate its callers and remove the old path in the same refactor. Use this when external consumers do not require compatibility and the project permits coordinated changes.
+When we decide a new API is the right design, migrate callers and remove the old API in the same refactor wave instead of preserving compatibility layers.
 
-1. Inventory callers, tests, types, documentation, and examples.
-2. Migrate every affected consumer to the new contract.
-3. Delete the retired API and tests that protect only its implementation.
-4. Verify the new contract and search for remaining active references to the old path.
+**Rule:**
+- Do not keep legacy API paths only because internal callers still exist
+- Inventory callers, migrate them, and delete the old API immediately
+- Treat temporary adapters as exceptional and time-boxed, not default architecture
+- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
 
-Keep a compatibility adapter only for a real external consumer. Give it an owner and removal condition. Existing internal callers are migration work, not a reason to preserve two APIs.
+**When this applies:**
+- No external users depend on backward compatibility
+- The project can absorb coordinated breaking changes
+- The new API is part of a simplification or refactor initiative
+
+Keeping both old and new APIs creates dual-path complexity, slows cleanup, and makes the codebase feel append-only.

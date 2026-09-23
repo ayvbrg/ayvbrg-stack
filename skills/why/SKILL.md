@@ -1,86 +1,159 @@
 ---
 name: why
-description: "Use when the user asks why code was designed that way, wants the history behind a decision, or a workflow needs rationale, past failures, or preservation constraints from the shared record. Use the full source panel only for an explicit exhaustive investigation or full audit."
-disable-model-invocation: true
+description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
 ---
 
+
+For GitHub operations and any published text, follow [GitHub rules](../../rules/github.md) and use `gh`.
 # Why
 
-Investigate the reasons behind the code's design. Use [How](../how/SKILL.md) for runtime behavior.
+Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
 
-## Evidence standard
+Investigate the motivation and intent behind code.
 
-Code shows what exists, not why it exists. Ground claims in commits, pull requests, tickets, documents, chat, observability, error tracking, or analytics. Label uncited intent as inference. Preserve contradictions and gaps.
+Companion to the `how` skill. `how` answers what the code does and how it works. `why` answers what forces led to its shape.
 
-Before synthesis, read [Epistemics](references/epistemics.md). Use its confidence tiers and phrasing in the output.
+## Operating Posture
 
-## Step 1. Anchor the question
+Operate as a **careful, cautious, and precise investigator**. Be honest about what you know vs what you're inferring. Read `references/epistemics.md` for the full confidence framework and phrasing guide. The synthesizer must follow it.
 
-State the target and the question. Resolve vague targets from the current conversation and say what you chose.
+## Step 1. Understand the Target and the Question
 
-Build a compact code anchor:
+Parse what the user is asking. The **target** is usually a chunk of code, a pattern, a feature, or a named design decision. The **question** is usually a design rationale, a tradeoff, a motivating edge case, an external constraint, dead code, or a broad history sweep.
 
-- relevant paths, line ranges, and symbols
-- blame and history for the target
-- substantive pull requests and linked tickets
-- dates, authors, and identifiers that help search other systems
+If the target is vague ("why do we do it this way?" with no clear referent), make your best guess from conversation context (open files, recent edits, cursor location, what was just discussed). State your interpretation briefly so the user can redirect if you're off, then proceed.
 
-Pass this code anchor to the investigators so they can reuse it.
+## Step 2. Establish the Code Anchor
 
-## Step 2. Pick investigation depth
+Before spawning investigators, anchor the investigation in concrete code. You need:
 
-### Default
+- The relevant file path(s) and line range(s)
+- The key symbols (function names, class names, constants)
+- An initial commit list. The last few commits touching the target.
+- PR numbers from merge commits (pattern `(#1234)` in the subject line)
 
-Dispatch one read-only investigator using the **Why investigator** role in [Delegate roles](../ayvbrg-mode/references/delegates.md).
+Build this inline.
 
-Give it:
+```bash
+# Blame target lines for last-touch commits
+git blame -L <start>,<end> <file>
 
-1. the [investigator prompt](references/investigator-prompt.md) in `default` mode, with its assigned source set and access scope
-2. the code anchor
-3. the user's question
-4. the [source playbook index](references/source-playbook.md) and its matching category playbooks
-5. the [incident and postmortem playbook](references/sources/incident-postmortem.md) when the target looks defensive
+# Full file history, with patches, through renames
+git log --follow -p -- <file>
 
-Assign source control and the available evidence sources most likely to answer the question, within the existing access grant. The investigator may follow relevant links across that assigned set. It reports what it searched, null results, and sources it could not access. An unsearched source is a gap, not a null result.
+# Last N commits touching the file, PR numbers visible
+git log --oneline -20 -- <file>
 
-### Full source panel
+# Extract PR numbers from a commit message
+git log -1 --format=%B <commit>
+```
 
-Use the full panel only when the user explicitly asks for exhaustive coverage, every source, or a full audit.
+Pull PR bodies and discussion via `gh` for any substantive commits:
 
-Map available tools to these categories:
+```bash
+gh pr view <number> --json title,body,author,createdAt,mergedAt,labels,closingIssuesReferences,comments,reviews
+```
 
-1. source control history
-2. issue or ticket tracking
-3. long-form documents
-4. real-time team chat
-5. infrastructure observability
-6. error or exception tracking
-7. product analytics
+Capture this as seed context (file paths, symbols, commits, PR numbers, linked ticket IDs). Pass it to the investigators.
 
-Start one **Why category investigator** per available category in one batch. Each receives the shared investigator prompt in `full-panel` mode, its assigned category and access scope, its category playbook, the code anchor, and the question. Each searches its own category and returns cross-category leads to the parent. Record unavailable categories as gaps. Null results from searched categories are evidence.
+## Step 3. Spawn Parallel Investigators (default posture)
 
-## Step 3. Synthesize
+**Default to the full parallel investigation.**
 
-For the default path, synthesize the investigator's findings directly. For a full panel, dispatch one read-only **Why synthesizer** with:
+### Discovery
 
-1. every finding and null result
-2. the code anchor
-3. the question
-4. [Epistemics](references/epistemics.md)
-5. the [synthesizer prompt](references/synthesizer-prompt.md)
+Before spawning investigators, list the available MCPs from the current harness. Use its available-tools map or tool discovery to inspect enabled servers.
 
-Spot-check citations before presenting the result. Keep direct evidence, inference, competing hypotheses, and unknowns separate.
+Map each available MCP to one evidence category:
 
-## Output
+1. Source control history
+2. Issue / ticket tracker
+3. Long-form documents
+4. Real-time team chat
+5. Infrastructure observability
+6. Error / exception tracking
+7. Product analytics warehouse
 
-Adapt these sections to the evidence:
+Source control is always available through git and `gh`. For the other six, classify using the MCP name, server instructions, tool names, and resource descriptors. If an MCP could fit more than one category, choose the one matching its primary evidence. Record ambiguous cases in the coverage map.
 
-- **Question.** The target and what the user asked.
-- **Code.** Paths, symbols, and history anchors.
-- **Direct evidence.** Cited claims.
-- **Reasonable inference.** Each claim includes its inference chain and confidence.
-- **Competing hypotheses.** Include only when the record supports more than one account.
-- **Unknowns.** Missing answers and inaccessible sources.
-- **Sources consulted.** One line per searched or unavailable source, including null results.
+Aim for a complete **coverage map**, not a minimal one. Document the null, don't skip the search.
 
-If the user plans to change the code, end with Preserve, Change, Avoid, and Risk constraints derived from the evidence.
+Launch all matching investigators in a single message so they run concurrently. Don't ask one agent to cover multiple MCPs.
+
+Subagent config (each):
+- `subagent_type`: `generalPurpose`
+- `model`: the `why investigators` selection from the shared table
+- Read-only assignment: investigators must not write. Delegate must preserve required read-only MCP access using the host's actual permission controls.
+
+Each investigator gets:
+1. The base prompt from `references/investigator-prompt.md`
+2. The category playbook `references/sources/<source>.md` for the selected MCP, adapted from the examples in `references/source-playbook.md`
+3. The cross-cutting `references/sources/incident-postmortem.md` **if the target code looks defensive** (null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, OOM handlers)
+4. The code anchor from Step 2 (file paths, symbols, commit hashes, PR numbers, ticket IDs)
+5. The user's original question
+
+### Investigator roster. One per available evidence category
+
+Spawn one investigator per category that has a matching MCP. Each owns exactly one tool or MCP.
+
+Each entry names the category and the kind of "why" it uniquely surfaces. Use it to know what to expect back, how to name a gap when a category returns empty, and (only in the rare provably-irrelevant case) to justify a skip.
+
+1. **Source control investigator**. Git history, `gh` for PRs, code comments, tests. Always spawn. The only guaranteed source. Best at surfacing *implementation-time rationale captured during review*.
+
+2. **Issue / ticket tracker investigator** (e.g. Linear, Jira, GitHub Issues, Plane, Shortcut MCP). Best at surfacing *the product or business forcing function*. Strongest when the why is external to engineering.
+
+3. **Long-form documents investigator** (e.g. Notion, Confluence, Google Docs, Coda MCP). Best at surfacing *long-form design rationale*. Where the why is written out before it becomes code.
+
+4. **Real-time team chat investigator** (e.g. Slack, Discord, Microsoft Teams, Mattermost MCP). Best at surfacing *real-time deliberation that never reached a doc*. Especially important when the source control, ticket, and doc paper trail is thin.
+
+5. **Infrastructure observability investigator** (e.g. Datadog, New Relic, Honeycomb, Grafana, Splunk MCP). Infra/runtime view. Best at surfacing *infrastructure and runtime reality that motivated the code*. Strongest when the target reacts to an infra signal (timeouts, retries, rate limits, circuit breakers).
+
+6. **Error / exception tracking investigator** (e.g. Sentry, Rollbar, Bugsnag, Airbrake MCP). Best at surfacing *the specific exceptions and error trajectories that motivated defensive or corrective code*. Strongest for catch blocks, null guards, type checks, retries, and other defenses.
+
+7. **Product analytics warehouse investigator** (e.g. Databricks, Snowflake, BigQuery, ClickHouse, dbt, Redshift MCP). Product/data view. Best at surfacing *product and data reality that shaped the code*. Strongest for flag-gated code, experiment-driven ships, data migrations, and "where did this number come from" questions.
+
+### When to skip an investigator
+
+Only skip with an **explicit, written justification** that goes in the final "Sources Consulted" section. Two valid reasons:
+
+- **No MCP is available for that category** in this environment. Flag this as a gap, not a choice. Example: "Real-time team chat skipped. No matching MCP available, so the conversational record was not searchable."
+- **The source is provably irrelevant**, not just "probably irrelevant." A high bar. Example: "Error / exception tracking skipped. Target is a build-time script with no runtime code path."
+
+If your scope assessment suggests a single-commit trivial target where the PR description already contains the complete answer, you may answer inline **only after** confirming all seven available category searches would be redundant. Say so explicitly. This should be rare.
+
+## Step 4. Synthesize
+
+Spawn one synthesizer subagent:
+
+- `subagent_type`: `generalPurpose`
+- `model`: the `why synthesizer` selection from the shared table
+- Read-only assignment: the synthesizer must not write. Preserve read-only MCP access needed to spot-verify citations through the host's actual permission controls.
+
+The synthesizer gets:
+1. The investigator findings, including any null results and any categories skipped with justification
+2. The code anchor from Step 2 (file paths, symbols, commit hashes, PR numbers, ticket IDs)
+3. The user's original question
+4. The epistemics framework from `references/epistemics.md`
+5. The synthesizer prompt template from `references/synthesizer-prompt.md`
+
+## Step 5. Present
+
+Take the synthesizer's output and present it to the user. You may lightly edit for clarity or add context from the conversation, but **do not rewrite the confidence language**.
+
+## Output Format
+
+The output structure is the one in `references/synthesizer-prompt.md`: The Question, The Code in Question, What We Found, What We Can Reasonably Infer, Competing Hypotheses, What We Don't Know, Sources Consulted, Confidence Summary. Adapt as needed, but keep the confidence separation intact, and keep Sources Consulted as one line per investigator, including the ones that returned nothing or were skipped, with the reason.
+
+After the Sources Consulted block, if the user's `why` question is a precursor to actually changing this code, convert the lineage findings into a Preserve / Change / Avoid / Risk constraint set suitable for planning the change.
+
+## Common Failure Modes to Avoid
+
+- **Recency bias**. Assuming the most recent commit is authoritative. The current shape is often the accretion of many earlier decisions. Trace back.
+
+## Reference Files
+
+- `references/epistemics.md`. Confidence tiers and phrasing guide. The synthesizer must follow it.
+- `references/investigator-prompt.md`. Base prompt template for investigator subagents.
+- `references/source-playbook.md`. Index pointing at the category playbooks below.
+- `references/sources/*.md`. One self-contained example playbook per category, plus cross-cutting `incident-postmortem.md`. Give an investigator the single file that matches its category and adapt it to the available MCP.
+- `references/synthesizer-prompt.md`. Prompt template for the synthesizer subagent, including the output format.

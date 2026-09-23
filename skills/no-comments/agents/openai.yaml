@@ -1,4 +1,6 @@
 interface:
-  display_name: "No Comments"
-  short_description: "Clean task comments before review; skip review-only tasks"
-  default_prompt: "Use $no-comments to check our task's changes for eligible content before dispatching Comment Sicko, then clean comments and suppressions and address accepted findings within scope. Follow its empty-scope skip rule. Do not invoke it for a review-only request."
+  display_name: No Comments
+  short_description: 'Spawn Comment Sicko, fix accepted findings, and offer encodings '
+  default_prompt: Use $no-comments for this task, following its complete workflow.
+policy:
+  allow_implicit_invocation: false

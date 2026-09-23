@@ -1,6 +1,5 @@
 interface:
   display_name: "Grill with Docs"
-  short_description: "Question a design while recording terms and decisions"
-  default_prompt: "Use $grill-with-docs to question this plan and record the domain terms and architectural decisions we resolve."
+  short_description: "Grill a design and write its docs"
 policy:
   allow_implicit_invocation: false

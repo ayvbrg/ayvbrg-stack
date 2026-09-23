@@ -1,21 +1,25 @@
 ---
 name: principle-model-the-domain
-description: "Use when stateful logic or repeated branching exposes a missing domain structure."
+description: "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. Encode the domain in a structure instead of scattered conditionals."
 ---
 
-# Model the domain
+# Model the Domain
 
-Choose a data structure that matches the domain before writing logic. Scattered booleans, repeated shape assumptions, and branching across files signal a missing model.
+Encode the real domain in a data structure instead of scattering it across conditionals.
 
-Define core types early, trace every access pattern, and choose structures that match the dominant paths. Consider:
+**Why:** Scattered booleans, repeated shape assumptions, and branching spread across files are accidental complexity. A structure that matches the domain makes invalid states unrepresentable and deletes branches. Choosing it at write time is cheap. Recovering it later reads as a refactor and gets deferred.
 
-- A state machine for lifecycle transitions.
-- A typed object for values that share an invariant.
-- A map, registry, table, or discriminated union for distributed branching.
-- A reducer or command model for state mutations.
-- A queue, cache, index, graph, tree, or normalized collection when access patterns demand it.
-- A module that owns one body of domain knowledge. Execution phases such as load, validate, and save do not by themselves define ownership.
+**Reach for structures like these:**
 
-Prefer straightforward local code when a structure would add indirection without removing branches, duplicated rules, invalid states, or lifecycle risk. Three similar statements can be clearer than a premature abstraction.
+- A state machine instead of scattered booleans, phases, or lifecycle checks.
+- A typed object/model instead of loose parameters or repeated shape assumptions.
+- A map, registry, lookup table, or discriminated union instead of branching spread across files.
+- A reducer or command/event model instead of ad hoc state mutations.
+- A module organized around one body of domain knowledge instead of a sequence such as load, validate, transform, and save. Execution order is not ownership.
+- A small module boundary that gathers repeated behavior, ownership, or invariants.
+- A queue, cache, index, graph/tree, or normalized collection where the data access pattern calls for it.
+- Any other structure that fits. When none fits, work out what the code must never allow and how the data gets read, then find the structure that encodes exactly that.
 
-Follow [Type system discipline](../principle-type-system-discipline/SKILL.md) to enforce the chosen invariants in typed code.
+Do not force an abstraction. Prefer boring code if the current shape is already clear, local, and unlikely to grow. Be skeptical of an abstraction that adds indirection without removing branches, duplicated rules, invalid states, or lifecycle risk.
+
+The sign that you skipped this is a new feature that grows an existing if/else chain by one more branch, or a second boolean that must stay in sync with the first. Temporal decomposition is another sign. Phase-named modules repeat the same domain rules across steps.

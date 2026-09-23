@@ -1,7 +1,3 @@
 interface:
   display_name: "Prototype"
-  short_description: "Try logic or UI options before choosing a design"
-  default_prompt: "Use $prototype to build throwaway options that answer the design question in this task and report what the experiment shows."
-
-policy:
-  allow_implicit_invocation: false
+  short_description: "Prototype to answer a design question"

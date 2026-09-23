@@ -1,7 +1,7 @@
 interface:
-  display_name: "Automate Me"
-  short_description: "Turn working preferences into a personal mode skill"
-  default_prompt: "Use $automate-me to create or update my personal mode skill from the preferences in this conversation."
-
+  display_name: Automate Me
+  short_description: Use for "automate me", "create/update/refresh my -mode skill",
+    "
+  default_prompt: Use $automate-me for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

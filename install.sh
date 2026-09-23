@@ -25,16 +25,21 @@ Usage:
 The checkout must already exist. Pull, then run this script. It does not
 install Nix, packages, or the rest of the Mac configuration.
 
-AGENTS.md is copied to $AGENTS_GLOBAL_STATE and every harness links to that
-copy, matching bootstrap.sh and Home Manager. Codex agent roles are copied
-(not symlinked) because Codex rejects symlinks for those files. Rerun after
-editing AGENTS.md or a custom agent.
+AGENTS.md is copied to $AGENTS_GLOBAL_STATE and both Codex and Claude Code link
+to that copy, matching bootstrap.sh and Home Manager. Codex agent roles are
+copied (not symlinked) because Codex rejects symlinks for those files. Rerun
+after editing AGENTS.md or a Codex role. Invoke \$ayvbrg-mode in Codex or
+/ayvbrg-mode in Claude Code when needed.
+
+Paths left behind by the retired Cursor integration are removed when they
+still point into this checkout.
 EOF
 }
 
 agent_skill_copies() {
   cat <<EOF
 $ROOT/config/agents/AGENTS.md|$AGENTS_GLOBAL_STATE
+$ROOT/config/agents/agents/codex/ayvbrg-agent.toml|$HOME/.codex/agents/ayvbrg-agent.toml
 $ROOT/config/agents/agents/codex/ci-watcher.toml|$HOME/.codex/agents/ci-watcher.toml
 $ROOT/config/agents/agents/codex/comment-sicko.toml|$HOME/.codex/agents/comment-sicko.toml
 EOF
@@ -45,35 +50,40 @@ agent_skill_links() {
 $AGENTS_GLOBAL_STATE|$HOME/.agents/AGENTS.md
 $ROOT/config/agents/rules|$HOME/.agents/rules
 $ROOT/config/agents/skills|$HOME/.agents/skills
+$AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.claude/CLAUDE.md
 $ROOT/config/agents/skills|$HOME/.claude/skills
-$ROOT/config/agents/agents/claude/ci-watcher.md|$HOME/.claude/agents/ci-watcher.md
-$ROOT/config/agents/agents/claude/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
-$AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
-$AGENTS_GLOBAL_STATE|$HOME/.cursor/rules/agents.mdc
-$ROOT/config/agents/rules/python.md|$HOME/.cursor/rules/python.mdc
-$ROOT/config/agents/rules/communication.md|$HOME/.cursor/rules/communication.mdc
-$ROOT/config/agents/rules/github.md|$HOME/.cursor/rules/github.mdc
-$ROOT/config/agents/agents/cursor/ci-watcher.md|$HOME/.cursor/agents/ci-watcher.md
-$ROOT/config/agents/agents/cursor/comment-sicko.md|$HOME/.cursor/agents/comment-sicko.md
+$ROOT/config/agents/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
+$ROOT/config/agents/agents/claude-code/ci-watcher.md|$HOME/.claude/agents/ci-watcher.md
+$ROOT/config/agents/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 EOF
 }
 
-legacy_agent_paths() {
+legacy_agent_links() {
   cat <<EOF
-$HOME/.claude/agents/ayvbrg-agent.md
+$HOME/.cursor/rules/agents.mdc
+$HOME/.cursor/rules/connectors.mdc
+$HOME/.cursor/rules/communication.mdc
+$HOME/.cursor/rules/github.mdc
+$HOME/.cursor/rules/genmedia.mdc
+$HOME/.cursor/rules/python.mdc
+$HOME/.cursor/rules/research.mdc
+$HOME/.cursor/rules/authorization.mdc
 $HOME/.cursor/agents/ayvbrg-agent.md
-$HOME/.codex/agents/ayvbrg-agent.toml
+$HOME/.cursor/agents/ci-watcher.md
+$HOME/.cursor/agents/comment-sicko.md
 EOF
 }
 
 require_checkout() {
+  local agent
   [[ -e "$ROOT/.git" ]] || fail "run this from a git checkout of the dotfiles"
   [[ -d "$ROOT/config/agents/skills" ]] || fail "agent skills are missing at $ROOT/config/agents/skills"
   [[ -f "$ROOT/config/agents/AGENTS.md" ]] || fail "global agent instructions are missing"
-  [[ -d "$ROOT/config/agents/agents/claude" ]] || fail "claude agents are missing at $ROOT/config/agents/agents/claude"
-  [[ -d "$ROOT/config/agents/agents/cursor" ]] || fail "cursor agents are missing at $ROOT/config/agents/agents/cursor"
   [[ -d "$ROOT/config/agents/agents/codex" ]] || fail "codex agents are missing at $ROOT/config/agents/agents/codex"
+  for agent in ayvbrg-agent ci-watcher comment-sicko; do
+    [[ -f "$ROOT/config/agents/agents/claude-code/$agent.md" ]] || fail "claude agent is missing: $agent"
+  done
 }
 
 current_link() {
@@ -103,29 +113,23 @@ link_path() {
   ln -s "$source" "$target"
 }
 
+is_owned_legacy_link() {
+  local target="$1" link
+  [[ -L "$target" ]] || return 1
+  link="$(current_link "$target")"
+  [[ "$link" == "$ROOT"/* || "$link" == "$AGENTS_GLOBAL_STATE" ]]
+}
+
 remove_legacy_agents() {
   local target
   while IFS= read -r target; do
     [[ -n "$target" ]] || continue
-    rm -f "$target"
-  done < <(legacy_agent_paths)
-}
-
-is_retired_rule_link() {
-  local target="$1" rule="$2"
-  [[ -L "$target" ]] &&
-    [[ "$(current_link "$target")" == */config/agents/rules/"$rule".md ]]
-}
-
-remove_retired_rule_link() {
-  local target="$1" rule="$2"
-  if is_retired_rule_link "$target" "$rule"; then
-    rm -f "$target"
-  fi
+    is_owned_legacy_link "$target" && rm -f "$target"
+  done < <(legacy_agent_links)
 }
 
 apply_links() {
-  local source target rule
+  local source target
   require_checkout
   stage "Link agent skills"
   note "Sources are in $ROOT. Nix is not used."
@@ -135,15 +139,12 @@ apply_links() {
   while IFS='|' read -r source target; do
     link_path "$source" "$target"
   done < <(agent_skill_links)
-  for rule in connectors research genmedia authorization; do
-    remove_retired_rule_link "$HOME/.cursor/rules/$rule.mdc" "$rule"
-  done
   remove_legacy_agents
   success "Agent skills are linked from this checkout."
 }
 
 inspect_links() {
-  local source target status rule drift=0
+  local source target status drift=0
   require_checkout
   stage "Inspect agent skill links"
   while IFS='|' read -r source target; do
@@ -172,18 +173,11 @@ inspect_links() {
   done < <(agent_skill_links)
   while IFS= read -r target; do
     [[ -n "$target" ]] || continue
-    if [[ -e "$target" || -L "$target" ]]; then
-      printf '%b  %s (legacy, should be removed)\n' "${YELLOW}legacy${RESET}" "$target"
+    if is_owned_legacy_link "$target"; then
+      printf '%b  %s (retired link, should be removed)\n' "${YELLOW}legacy${RESET}" "$target"
       drift=1
     fi
-  done < <(legacy_agent_paths)
-  for rule in connectors research genmedia authorization; do
-    target="$HOME/.cursor/rules/$rule.mdc"
-    if is_retired_rule_link "$target" "$rule"; then
-      printf '%b  %s (retired rule, should be removed)\n' "${YELLOW}legacy${RESET}" "$target"
-      drift=1
-    fi
-  done
+  done < <(legacy_agent_links)
   ((drift == 0)) || fail "one or more agent skill links differ from this checkout"
   success "Every agent skill link matches this checkout."
 }

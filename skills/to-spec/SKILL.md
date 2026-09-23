@@ -1,20 +1,21 @@
 ---
 name: to-spec
 description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
-disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Resolve the issue tracker and triage label vocabulary from the project configuration. If setup is missing, run [init-ayvbrg-skills](../init-ayvbrg-skills/SKILL.md) as a prerequisite using existing repository evidence. Ask only for a consequential tracker choice that the repository cannot settle.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-2. Choose and record the seams at which tests will observe the feature. Prefer an existing public seam at the highest useful level. Add a seam only when the behavior cannot be verified through an existing one. Use the request, established decisions, and codebase evidence to make the choice. Ask only when the desired behavior itself is unresolved.
+2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. When the caller supplies an existing draft or parent record, update that record in place and preserve its request, sources, and progress links. Create a new record only when there is no matching destination. Apply the `ready-for-agent` triage label - no need for additional triage.
+Check with the user that these seams match their expectations.
+
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 

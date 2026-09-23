@@ -1,6 +1,5 @@
 interface:
   display_name: "Wayfinder"
-  short_description: "Map uncertain work into decisions across sessions"
-  default_prompt: "Use $wayfinder to chart this effort's unresolved decisions, or continue the existing map supplied in this request."
+  short_description: "Map a large effort as decision tickets"
 policy:
   allow_implicit_invocation: false

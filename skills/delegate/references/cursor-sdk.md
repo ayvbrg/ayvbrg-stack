@@ -1,6 +1,6 @@
 # Cursor SDK runner
 
-Run through the [Cursor Python SDK](https://cursor.com/docs/sdk/python). Cursor loads the shared instructions itself through [its global instructions](~/.cursor/rules/agents.mdc).
+Run through the [Cursor Python SDK](https://cursor.com/docs/sdk/python). Include the required instruction and skill paths in the delegate brief; this catalog is installed for Codex and Claude Code, not Cursor.
 
 ## Prerequisites
 

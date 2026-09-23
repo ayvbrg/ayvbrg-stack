@@ -1,45 +1,64 @@
 ---
 name: reflect
-description: "Use when the user asks to reflect on a coding session, improve skills or the agent environment from its lessons, or review recurring corrections. Use current conversation context unless a history search is explicitly requested."
-disable-model-invocation: true
+description: Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect.
 ---
 
 # Reflect
 
-Mine the current conversation for durable improvements to skills and the agent environment.
+Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
+
+Mine the current conversation for durable learnings, then route them into skill edits.
+
+## When to invoke
+
+Invoke when the user says "reflect" or "/reflect". Skip when the conversation is trivial, off-topic, or already covered by an existing skill the parent followed correctly. One-offs are not learnings.
 
 ## Process
 
-### 1. Prepare the session context
+### 1. Locate the active transcript
 
-Prepare a compact digest from the conversation context already available in the session. If the user explicitly requests recall or a history search, read the [transcript rule](../../rules/transcripts.md) before retrieving stored history. Give reviewers the digest or authorized transcript and its access boundaries.
+The parent locates its own transcript through the [transcript rule](../../rules/transcripts.md), scoped to the current app and workspace. Inspect session metadata and the opening user message using that harness's schema. Do not assume Cursor's `message.content[0].text` schema for other harnesses. If no path resolves, write a tight digest of the session and pass that instead.
 
-### 2. Start two reviewers
+### 2. Spawn three reviewers in parallel
 
-Read [Delegate roles](../ayvbrg-mode/references/delegates.md). Start these read-only reviewers together:
+Launch three ordinary delegates together with an explicit model on each. Reviewers need MCP access for context lookups (tickets, chat threads, observability traces referenced in the transcript). Keep the required MCPs available while enforcing the assigned read-only scope.
 
-- **Reflect judgment reviewer** role with the [judgment reviewer brief](references/judgment-reviewer.md).
-- **Reflect tooling reviewer** role with the [tooling reviewer brief](references/tooling-reviewer.md).
+| Lens | `model` | Prompt template |
+|---|---|---|
+| Judgment | the `reflect judgment` selection from the shared table | `references/judgment-reviewer.md` |
+| Tooling | the `reflect tooling` selection from the shared table | `references/tooling-reviewer.md` |
+| Divergent | the `reflect divergent` selection from the shared table | `references/divergent-reviewer.md` |
 
-Give both reviewers the same sources, projects, and read-only scope. Follow the [transcript rule](../../rules/transcripts.md) for stored history. Include relevant local instruction files. Reviewers return leads outside the task scope to the parent. The parent applies edits.
+Pass each template verbatim, substituting the transcript path or digest where marked. Reviewers return findings in the delegate result.
 
 ### 3. Synthesize
 
-Dispatch one read-only **Reflect synthesizer** with the [synthesizer brief](references/synthesizer.md), both complete reviews, and the same access scope. It returns severity-ordered Accepted and Backlog lists, a Rejected list with reasons, and spot-checked citations.
+One ordinary delegate using the `reflect synthesizer` selection in the shared table. The synthesizer's quality check includes spot-verifying citations, which can require MCP access. Keep the required MCPs available while enforcing the assigned read-only scope. Use `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. The synthesizer returns a structured Accepted / Rejected / Backlog list.
 
-### 4. Apply the requested scope
+### 4. Structural enforcement check
 
-Present the complete synthesis, including proposed edits and backlog tickets. Accepted means recommended by the review. For a review or proposal-only request, leave every item proposed. For a request to improve or fix the named skills or agent environment, apply validated in-scope edits without another selection round. Preserve the actual request as the source; do not describe reviewer acceptance as user approval.
+Sanity-check the synthesizer's Accepted list. For any item that would be enforced more reliably by a lint rule, script, metadata flag, or runtime check, move it from Accepted to Backlog. See the **encode-lessons-in-structure** principle skill.
 
-Move a finding to Backlog when a lint, script, metadata flag, or runtime check would enforce it better than prose. File backlog items only when the request includes the team's devex tracker. Leave the rest as proposals in the synthesis.
+### 5. Apply
 
-Route in-scope edits:
+Present the synthesizer's full Accepted/Rejected/Backlog output to the user. If the user already authorized edits within a defined scope, apply Accepted items within that scope. Otherwise, wait for the user to pick which subset to apply and redirect routings. Do not treat a request to reflect as permission to edit skills.
 
-- Make a trivial existing-file edit directly.
-- For substantive agent instructions, new skills, or description tuning, run [Writing for agents](../writing-for-agents/SKILL.md).
+File Backlog items to the configured tracker when tracker updates are authorized; otherwise include them in the report.
 
-Run the repository's skill validator when one exists.
+For each approved Accepted item, follow the Routing field exactly:
 
-### 5. Report
+- Trivial existing-skill edit (a one-line bullet, a tightened sentence, a stale fact corrected): parent does directly.
+- Substantive existing-skill edit (a new section, a new pattern table, more than ~10 lines): hand to the installed `skill-creator` skill and run its draft / test / iterate loop.
+- `tune description: <skill path>` (the skill exists but didn't trigger when it should have): hand to `skill-creator` and run its description-optimization loop.
+- `new skill via skill-creator: <kebab-name>`: hand creation to `skill-creator`. Do not invent the shape ad hoc.
 
-List applied edits, new checks, filed backlog items, proposals left unapplied or unfiled, and rejected findings with their reasons.
+If your environment ships a SKILL.md validator, run it on every touched skill before declaring done. Skip this step if it doesn't.
+
+### 6. Summarize for the user
+
+Short list, no preamble:
+
+- Edits applied: `<skill path>`. What changed, one line each.
+- New skills created: `<skill path>`. One line each (rare).
+- Backlog filed to the devex tracker: `<issue title>` (`<tags>`). One line each.
+- Dropped: one line per rejected finding + reason from the synthesizer.

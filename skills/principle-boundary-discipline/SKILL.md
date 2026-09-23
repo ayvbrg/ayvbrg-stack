@@ -1,18 +1,17 @@
 ---
 name: principle-boundary-discipline
-description: "Use when validation, errors, or adapters cross a system boundary."
+description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
 ---
 
-# Boundary discipline
+# Boundary Discipline
 
-Validate external input at entry boundaries. Internal code trusts invariants already established by types or prior validation while their assumptions remain valid. Keep business logic in pure functions and the shell thin and mechanical.
+Place validation, type narrowing, and error handling at system boundaries. Trust internal code unconditionally. Business logic lives in pure functions. The shell is thin and mechanical.
 
-**Why:** Repeating established checks adds noise without new proof. Keep logic out of framework wiring so it can be tested without the framework.
+**Why:** Scattered validation is noisy, redundant, and gives a false sense of safety. Keep logic out of framework wiring so it can be tested without the framework.
 
 **The pattern:**
-
 - **At boundaries** (CLI args, config files, external APIs, network protocols): validate, return errors, handle defensively.
-- **Inside the system:** use typed data and propagate errors. Check changing state and business-operation preconditions where those invariants are owned.
+- **Inside the system:** typed data, error propagation, no re-validation. Trust the types.
 - **Across the boundary.** Expose domain concepts, not the boundary's private representation. Keep general-purpose mechanism inside and special-purpose policy at the edge.
 
 **Applications:**
@@ -20,7 +19,7 @@ Validate external input at entry boundaries. Internal code trusts invariants alr
 Validation and error handling:
 - Validate config at parse time (the boundary), not inside business logic
 - Parse raw data into domain types at the boundary
-- Do not re-export transport, storage, framework, or wire types through the public interface
+- Do not re-export transport, storage, framework, or wire types through the public surface
 - No redundant nil checks deep in call chains if the boundary already validated
 
 Code organization:
@@ -30,6 +29,5 @@ Code organization:
 - Scoring and assessment: pure transforms from state to results
 
 **The tests:**
-
-- "Does this check repeat an established invariant under unchanged assumptions?" If yes, it is redundant.
+- "Is this data crossing a system boundary right now?" If not, validation is redundant.
 - "Can this be a pure function that the shell just calls?" If yes, extract it.

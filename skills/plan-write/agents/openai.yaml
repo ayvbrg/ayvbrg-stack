@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Write"
+  short_description: "Write a draft as an executable spec"
+  default_prompt: "Use $plan-write to make this draft plan ready for implementation."

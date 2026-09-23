@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Init"
+  short_description: "Initialize the local plan tracker"
+  default_prompt: "Use $plan-init to initialize local planning in this repository."

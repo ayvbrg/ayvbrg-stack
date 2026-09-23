@@ -1,4 +1,8 @@
 interface:
-  display_name: "Type System Discipline"
-  short_description: "Apply type system discipline guidance"
-  default_prompt: "Use $principle-type-system-discipline to apply type system discipline to this task."
+  display_name: Principle Type System Discipline
+  short_description: Apply when designing types, reviewing a function signature, or
+    w
+  default_prompt: Use $principle-type-system-discipline for this task, following its
+    complete workflow.
+policy:
+  allow_implicit_invocation: false

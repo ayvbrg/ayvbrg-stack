@@ -1,6 +1,0 @@
-interface:
-  display_name: "Improve Codebase Architecture"
-  short_description: "Find module improvements and explore a chosen design"
-  default_prompt: "Use $improve-codebase-architecture to find deepening opportunities in this codebase and help me choose one to explore."
-policy:
-  allow_implicit_invocation: false

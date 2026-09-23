@@ -1,4 +1,7 @@
 interface:
-  display_name: "Experience First"
-  short_description: "Apply experience first guidance"
-  default_prompt: "Use $principle-experience-first to apply experience first to this task."
+  display_name: Principle Experience First
+  short_description: Apply when product, UX, or feature-scope tradeoffs come up. Choo
+  default_prompt: Use $principle-experience-first for this task, following its complete
+    workflow.
+policy:
+  allow_implicit_invocation: false

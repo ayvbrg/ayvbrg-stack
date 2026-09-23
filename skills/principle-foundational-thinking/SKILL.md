@@ -1,18 +1,20 @@
 ---
 name: principle-foundational-thinking
-description: "Use when shared foundations determine the order of dependent work."
+description: "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
 ---
 
-# Foundational thinking
+# Foundational Thinking
 
-Structural decisions preserve future options. Code-level decisions protect simplicity. Over-engineering often commits to a design too early. The right foundational data structure keeps options open.
+**Structural decisions** protect option value. **Code-level decisions** protect simplicity.
 
-Choose the data model through [Type system discipline](../principle-type-system-discipline/SKILL.md) before sequencing its dependent work.
+**Data structures first.** Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths.
 
-For concurrent ownership, apply [Separate before serializing shared state](../principle-separate-before-serializing-shared-state/SKILL.md).
+At code level, DRY the structure, not every line. Types and data models should converge. Three similar statements still beat a premature abstraction. Prefer explicit over clever. Test behavior and edge cases, not line counts.
 
-**Scaffold first.** If something helps every later phase, do it first. Ask "does every subsequent phase benefit from this existing?" CI, linting, test infrastructure, and shared types are scaffold. Preserve future options through sequence. Set up infrastructure before features, and add tests before fixes. Test behavior and edge cases, not line counts. For direct verification and small, single-purpose commits, apply [Prove it works](../principle-prove-it-works/SKILL.md).
+**Concurrency corollary.** Before sharing state between actors, ask "what happens if another actor modifies this concurrently?" If not "nothing", isolate.
+
+**Scaffold first.** If something helps every later phase, do it first. Ask "does every subsequent phase benefit from this existing?" CI, linting, test infrastructure, and shared types are scaffold. Sequence for option value: setup before features, tests before fixes. Keep commits small and single-purpose.
 
 Each increment should land a coherent abstraction or deepen one that exists. Do not spread a new capability across callers as special-case coordination.
 
-Before scaffolding, apply [Minimize reader load](../principle-minimize-reader-load/SKILL.md) to remove dead weight.
+Subtraction comes before scaffolding. Remove dead code first, then lay foundations.

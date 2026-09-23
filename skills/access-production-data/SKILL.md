@@ -1,7 +1,6 @@
 ---
 name: access-production-data
 description: "Use when querying or changing a production database or telemetry store, inspecting live schemas or analytics, or operating production flags or migrations, including through Databricks, Metabase, or SigNoz."
-disable-model-invocation: true
 ---
 
 # Access production data

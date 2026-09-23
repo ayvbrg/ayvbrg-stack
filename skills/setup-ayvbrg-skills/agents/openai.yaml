@@ -1,0 +1,6 @@
+interface:
+  display_name: "Setup Ayvbrg Skills"
+  short_description: "Set up local planning in this workspace"
+  default_prompt: "Use $setup-ayvbrg-skills to set up local planning in this workspace."
+policy:
+  allow_implicit_invocation: false

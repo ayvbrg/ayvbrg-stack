@@ -1,7 +1,7 @@
 interface:
-  display_name: "How"
-  short_description: "Trace code behavior, runtime flow, and ownership"
-  default_prompt: "Use $how to explain how this subsystem works, tracing its runtime flow and ownership with code references."
-
+  display_name: How
+  short_description: Use for "how does X work", code walkthroughs before changing
+    som
+  default_prompt: Use $how for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

@@ -1,7 +1,0 @@
-interface:
-  display_name: "Initialize Ayvbrg Skills"
-  short_description: "Set up project context and its selected tracker"
-  default_prompt: "Use $init-ayvbrg-skills to set up or repair this project's context and selected tracker while preserving existing records."
-
-policy:
-  allow_implicit_invocation: true

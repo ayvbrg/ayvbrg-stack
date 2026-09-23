@@ -1,16 +1,21 @@
 ---
 name: principle-outcome-oriented-execution
-description: "Use when a planned rewrite needs explicit verification boundaries for temporary breakage."
+description: "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code."
 ---
 
-# Outcome-oriented execution
+# Outcome-Oriented Execution
 
-For a planned rewrite or migration, converge on the intended architecture without adding throwaway compatibility code merely to keep every intermediate edit stable.
+Optimize for the intended, verifiable end state rather than preserving smooth intermediate states.
 
-- Declare the phase boundaries and where temporary breakage is acceptable before starting.
-- Keep temporary breakage scoped, reversible, and inside a unit that has not yet reached its verification boundary.
-- Run focused checks for actively changed areas during the migration.
-- Restore the required checks before completing the unit or handing it to dependent work.
-- Run full relevant static and runtime verification before declaring the plan complete.
+**Why:** Keeping every intermediate step fully stable often creates temporary compatibility code that becomes long-lived debt. Converge on the target architecture and prove correctness at explicit verification boundaries.
 
-[Sequence verifiable units](../principle-sequence-verifiable-units/SKILL.md) still requires each completed unit to pass before the next begins. This principle changes the edits allowed inside a unit, not the verification or delivery gates.
+**Core rule:**
+- Prioritize end-state integrity over transitional stability
+- Intermediate breakage is acceptable when it is planned, scoped, and reversible
+- Always run final verification before declaring done
+
+**Guardrails:**
+- Use this for planned rewrites and migrations with explicit phase boundaries
+- Declare where temporary breakage is acceptable
+- Keep high-signal checks for actively touched areas while migrating
+- Require full static and runtime verification at plan completion

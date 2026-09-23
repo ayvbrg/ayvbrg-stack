@@ -1,7 +1,6 @@
 interface:
-  display_name: "Arena"
-  short_description: "Compare candidates and combine compatible ideas"
-  default_prompt: "Use $arena to compare competing solutions to this task and integrate the strongest compatible ideas into one result."
-
+  display_name: Arena
+  short_description: Spawn N parallel candidates at the same task, pick a base, graft
+  default_prompt: Use $arena for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

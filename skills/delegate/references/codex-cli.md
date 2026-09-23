@@ -9,7 +9,7 @@ Run through [Codex CLI](https://developers.openai.com/codex/cli/reference). Code
 
 ## Run
 
-`codex exec` reads the brief from stdin, streams JSONL progress through `tee` so the run is readable while live, and writes the final reply on exit:
+`codex exec` has no named-agent flag. For an assignment that requires Ayvbrg Agent, CI Watcher, or Comment Sicko, read the matching `~/.codex/agents/<role>.toml` and include its `developer_instructions` in the brief before launch. Preserve the caller's model and effort selection instead of the role file's pins when a session override applies. `codex exec` reads that brief from stdin, streams JSONL progress through `tee` so the run is readable while live, and writes the final reply on exit:
 
 ```bash
 RUN_DIR=$(mktemp -d "${TMPDIR:-/tmp}/codex-delegate.XXXXXX")

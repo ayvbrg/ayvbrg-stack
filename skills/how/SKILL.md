@@ -1,46 +1,57 @@
 ---
 name: how
-description: 'Use when the user asks "how does this work?", "walk me through this", or "are we sure?", or a workflow needs to trace unfamiliar code, runtime flow, ownership, or change placement. Use why for design rationale.'
-disable-model-invocation: true
+description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
 ---
 
 # How
 
-Explain how a subsystem works at the level a senior engineer needs to change it safely.
+Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
 
-## Step 1. Frame
+Explore the codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.
 
-State the question and scope. Resolve ambiguity from conversation context and proceed.
+## Step 1. Assess Complexity
 
-Choose the path:
+If the scope is ambiguous, state your interpretation and explore. The user can redirect.
 
-- **Simple.** One module, utility, symbol, or narrow flow.
-- **Complex.** A subsystem, cross-cutting feature, or flow spanning several owners.
+- **Simple** (a single module, a small utility, a narrow question such as "how does function X work"): no explorers. One explainer explores and explains in a single pass. Go to Step 2b.
+- **Complex** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): spawn parallel explorers first, then hand off to the explainer. Go to Step 2a.
 
-Prefer the simple path. Add explorers only when that path cannot cover the system.
+When in doubt, take the simple path.
 
-## Step 2. Explore
+## Step 2a. Explore (complex questions only)
 
-Read the delegate specifications in [Delegate roles](../ayvbrg-mode/references/delegates.md).
+Decompose the question into 2 to 4 exploration angles, each a distinct slice of the subsystem. Spawn all explorers in a single message:
 
-For a simple question, dispatch one read-only **How explainer** delegate with the [explainer prompt](references/explainer-prompt.md) in `direct` mode. Supply the question, scope, and known source pointers; set prior explorer findings to `none`. The delegate explores and explains in one pass.
+- `subagent_type`: `generalPurpose`
+- `model`: the `how explorer` selection from the shared table
+- `readonly`: `true`
 
-For a complex question, split the system into two to four distinct angles. Start one read-only **How explorer** per angle with the [explorer prompt](references/explorer-prompt.md). Each explorer returns components, traced flow, files read, and non-obvious behavior. Then dispatch one read-only **How explainer** delegate with the [explainer prompt](references/explainer-prompt.md) in `synthesis` mode. Supply the question, scope, source pointers, and every explorer finding.
+Each explorer gets the prompt in `references/explorer-prompt.md` with its angle filled in. Then go to Step 3.
 
-Exploration is complete when the delegate can trace the path from input or trigger to output or effect without a missing hop.
+## Step 2b. Direct Explain (simple questions)
 
-## Step 3. Present
+Spawn one Task subagent that explores and explains in one pass:
 
-Adapt this structure to the question:
+- `subagent_type`: `generalPurpose`
+- `model`: the `how explainer` selection from the shared table
+- `readonly`: `true`
 
-- **Overview.** What the subsystem owns.
-- **Key concepts.** The types, services, and boundaries needed for the explanation.
-- **Flow.** Trigger, data movement, decisions, side effects, and result.
-- **Placement.** The files and owners a change would touch.
-- **Gotchas.** Non-obvious behavior and sharp edges.
+Build its prompt from `references/explainer-prompt.md` without the explorer-findings section. Go to Step 4.
 
-Cite files and symbols. Include code only when it shortens the explanation.
+## Step 3. Synthesize (complex questions only)
 
-## Architectural critique
+Once all explorers have returned, spawn one Task subagent to synthesize their findings into one explanation:
 
-When the user asks for problems or improvements, finish the explanation first. For this architectural critique, run [Interrogate](../interrogate/SKILL.md#route) with `mode=adversarial` and the [architectural critique rubric](references/critique-rubric.md) as an extra lens. Present the explanation before the selected review output.
+- `subagent_type`: `generalPurpose`
+- `model`: the `how explainer` selection from the shared table
+- `readonly`: `true`
+
+Build its prompt from `references/explainer-prompt.md` with every explorer's findings filled in.
+
+## Step 4. Present
+
+Present the explainer's output to the user. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+
+## Output Format
+
+The explanation uses the sections defined in `references/explainer-prompt.md`, dropping any that do not apply: Overview, Key Concepts, How It Works, Where Things Live, Gotchas.

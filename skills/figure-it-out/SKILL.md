@@ -1,54 +1,54 @@
 ---
 name: figure-it-out
-description: "Use when no existing playbook fits, the work is large or cross-cutting, a migration spans many call sites, or the user will review a substantial effort after stepping away."
-disable-model-invocation: true
+description: "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions via show-me-your-work. Use for /figure-it-out, 'figure it out', a large migration, or when no narrower playbook applies."
 ---
 
 # Figure it out
 
-When no playbook fits, design a workflow before writing code. Its phases apply the scientific method and record decisions for a human to review later. Scale rigor to the task, with a bias toward more scrutiny.
+Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
 
-Route focused tasks to an existing playbook when one fits: [Bug fix](../ayvbrg-mode/playbooks/bug-fix.md), [Perf issue](../ayvbrg-mode/playbooks/perf-issue.md), [Feature](../ayvbrg-mode/playbooks/feature.md), [Eval](../ayvbrg-mode/playbooks/eval.md), or [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md). Use Figure it out for large or cross-cutting versions of that work, such as a migration across many call sites or a change with several substantial parts. Also use it for work the user reviews after stepping away, even when a smaller version would fit another playbook.
+When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away. Bias toward more rigor. The cost of building the wrong thing dwarfs the cost of being careful.
 
 ## Start
 
-Open a todolist whose first item is "Load the shared guidance and [Principles section](../ayvbrg-mode/SKILL.md#principles) from [ayvbrg-mode](../ayvbrg-mode/SKILL.md) once, reusing them when already active. Keep Figure it out as the selected workflow and continue here without rerunning workflow selection." Add the phases below as the remaining todos.
+Open a todolist whose first item is to read the Principles section of the **ayvbrg-mode** skill. Then add the phases below as todos.
 
 ## Phase A: Frame
 
-Before starting the run, establish:
+Ground first, then commit. Don't start the run until you can state:
 
-- A falsifiable definition of done.
-- The scope, estimated units and effort, and known blockers. Report blockers before committing to the run.
-- The rigor level, biased high. Require more checks and evidence for irreversible decisions or changes with broad effects. Scale them down for reversible, low-impact steps.
+- The definition of done as a falsifiable predicate (the **prove-it-works** principle skill).
+- Scope, quantified: rough units and effort, plus the blockers grounding surfaced.
+- The rigor level, biased high. One-way doors and high blast radius get more. Reversible low-stakes steps get less. Rigor is gates and artifacts, not "try harder".
 
-Present the framing and tradeoffs before a long run, then continue the requested work. Ask only when missing product intent blocks the run or the scope or outcome must materially change. Keep reversible independent work moving while that answer is pending.
+Present the framing and tradeoffs before committing to a long run. Reversible work proceeds (the **never-block-on-the-human** principle skill), but a multi-hour run earns one checkpoint.
 
 ## Phase B: Design the workflow
 
-Split the work into units that can land independently. Put verification and shared setup before features.
+Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first. Scaffold and verification come before features (the **foundational-thinking** principle skill).
 
-- Build the verification tool and capture the baseline before the change, so the check compares old and new behavior.
-- For irreversible design decisions, run [architect](../architect/SKILL.md). Skip it for mechanical work with a concrete shape. Per [Laziness protocol](../principle-laziness-protocol/SKILL.md), do not run a second [arena](../arena/SKILL.md) over a settled design.
-- Parallelize independent work and give each worker isolated writes. Use the Figure-it-out worker role from [Delegate roles](../ayvbrg-mode/references/delegates.md#implementation), or the unit's matching implementation role.
-- Record the phases for the human to review.
+- Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value vs new value".
+- For one-way-door design decisions, run the **architect** skill (it runs **arena**). Skip it for mechanical work whose shape is already concrete. A second arena over a settled design is over-engineering (the **laziness-protocol** principle skill).
+- Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **separate-before-serializing-shared-state** principle skill). Don't over-fan.
+- Write the designed phase list down. That list is what the human reviews.
 
-Add the designed steps to the todolist after the Phase C entry and before Phase D. Execute each step through the Phase C loop. Record the Phase D log as each step completes.
+Then execute the design. Add its steps to the todolist as concrete items, after the Phase C entry and before Phase D. Run each under the Phase C loop discipline, and weave the Phase D log through them, a row as each step lands, rather than saving the whole trail for the end.
 
 ## Phase C: Run the loop
 
-For each unit, state the hypothesis and make the smallest change. Measure the real artifact against the completion condition. Keep the change if it advances the work. Otherwise, revert it. Apply [Prove it works](../principle-prove-it-works/SKILL.md) to each unit before the next.
+Each unit is an experiment. State the hypothesis, make the smallest change, measure against the predicate on the real artifact, keep it if it advanced, revert it if it didn't.
+Apply the **sequence-verifiable-units** principle skill, verifying each unit before starting the next instead of batching checks at the end.
 
-- Inspect the artifact to verify the result. When a check passes unexpectedly, inspect the observation method first. A blank screenshot can pass a check that does not inspect its content.
-- Pair delegated work with the Figure-it-out judge from [Delegate roles](../ayvbrg-mode/references/delegates.md#reflection-and-assessment) and inspect the delegates' artifacts yourself. If a worker satisfies the check without meeting the requirement, reset the attempt and strengthen the contract. If the check is wrong, fix it in a separate change.
-- Report VERIFIED, NOT VERIFIED, or INCONCLUSIVE. Treat an inconclusive result as unverified and report failures explicitly.
+- Verify by inspecting the artifact, never a self-report. When something passes too easily, suspect the observation method before the system.
+- Use `feature` for delegated implementation unless a unit names a specialized implementation role, and `judgment and prose` for its judge, resolved through Delegate. Pair delegated work with a judge and audit the delegates' artifacts yourself before trusting them. If a worker games the gate, reset and harden the contract. If the gate itself is wrong, fix the gate in its own change rather than routing around it.
+- A verdict is VERIFIED, NOT VERIFIED, or INCONCLUSIVE. Inconclusive is not a pass. Don't hide a negative.
 
 ## Phase D: Keep the audit trail
 
-Run [show-me-your-work](../show-me-your-work/SKILL.md) to maintain one canonical TSV with a row per decision and per unit, linking the evidence. Commit the trail when the reviewer needs it to assess confidence in the work. Prefer evidence produced by committed scripts so the reviewer can reproduce it.
+Log the run via the **show-me-your-work** skill, one canonical TSV with a row per decision and per unit, evidence as links. figure-it-out's work is usually ambitious enough to commit the trail so the reviewer can read it in the PR. Commit it when confidence has to be shown. Prefer evidence produced by committed scripts. The trail plus the diff is what lets the human come back and trust the work.
 
 ## Phase E: Verify and hand back
 
-Check the whole result against Phase A's completion condition on the real product. Encode recurring corrections in a check, lint rule, or script.
+Check the whole against the Phase A predicate on the real product, not just the harness. Encode any recurring correction as a gate, a lint rule, a check, or a script (the **encode-lessons-in-structure** principle skill).
 
-**Reply:** the designed playbook, the rigor level and its reason, the decision-trail path, what meets the completion condition, and what remains open.
+**Reply:** the playbook you designed, the rigor level and why, the decision-trail path, what's verified against the predicate, and what's still open.

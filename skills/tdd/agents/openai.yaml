@@ -1,7 +1,6 @@
 interface:
-  display_name: "TDD"
-  short_description: "Build behavior through failing-test-first cycles"
-  default_prompt: "Use $tdd to implement this behavior through failing-test-first cycles at the agreed public interfaces."
-
+  display_name: Tdd
+  short_description: 'Use only when the user explicitly asks for TDD, a failing test, '
+  default_prompt: Use $tdd for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

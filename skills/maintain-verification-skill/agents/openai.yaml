@@ -1,7 +1,7 @@
 interface:
-  display_name: "Maintain Verification Skill"
-  short_description: "Audit or repair an existing app verification skill"
-  default_prompt: "Use $maintain-verification-skill to audit this project's verification skill, limiting the pass to a named correction when the task specifies one."
-
+  display_name: Maintain Verification Skill
+  short_description: Periodic pass that keeps a project's verification skill and feat
+  default_prompt: Use $maintain-verification-skill for this task, following its complete
+    workflow.
 policy:
   allow_implicit_invocation: false

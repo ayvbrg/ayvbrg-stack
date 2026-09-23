@@ -1,6 +1,0 @@
-interface:
-  display_name: "Wait What"
-  short_description: "Re-explain the last point with context and plain words"
-  default_prompt: "Use $wait-what to explain your last point again with the context I am missing and simpler technical language."
-policy:
-  allow_implicit_invocation: false

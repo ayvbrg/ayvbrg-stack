@@ -7,48 +7,50 @@ description: "Use when the user or an applicable workflow explicitly assigns a b
 
 The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Prepare the brief according to [Subagents](../ayvbrg-mode/SKILL.md#subagents). Include the goal, owned files, constraints, completion criteria, and exact verification commands. Include the authorized operations, their targets, and any user-reserved boundaries under [Ownership](#ownership). Write it to a file and pass the path. A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer.
 
+## Upstream call fields
+
+`Task` in an upstream workflow means a subagent dispatched here, not a required tool name. Preserve the requested role, model, parallelism, write boundary, and completion criteria while using the current API. `generalPurpose` means an ordinary subagent. For a named role, use the installed [Codex](../../agents/codex) or [Claude Code](../../agents/claude-code) definition for the selected runner. Load its instructions into an ordinary delegate when that runner cannot use the named definition.
+
+`readonly` describes the assignment's write boundary. Preserve required read-only MCP access without assuming Cursor's permission-mode behavior. `run_in_background` means dispatch and later collect the result from the same running child. Use separate worktrees for concurrent writers. A cloud-only proof requires a real remote environment; a local fallback must be disclosed and cannot satisfy that requirement by assertion.
+
+Use the calling workflow's role name directly in the [model table](../ayvbrg-mode/references/delegates.md). Repeated role names form an ordered panel or pool. Candidate and reviewer panels use every member; judge pools choose one. A session model restriction overrides every row for that session without editing saved defaults. Resolve a compatible runner for the override instead of retaining an incompatible saved runner. An explicit session effort wins; otherwise validate the saved effort and report any supported-effort substitution before dispatch.
+
 ## Choose the runner
 
-1. **Native subagent.** Inspect the current harness's subagent tool. When it accepts the requested model, spawn the delegate there with the model and supported parameters. For Codex, follow [Codex subagents](#codex-subagents), including the verified routed models. Leave unrelated fields at their defaults. A model's presence in the app picker alone does not establish native subagent support.
-2. **External runner.** When the harness cannot serve the model, read the reference for the registry row's runner and follow it in full. Each runner has host-level authority and no approval prompts. Keep its process attached, and when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
+1. **Native subagent for a Codex row.** Inspect the current harness's subagent tool. When it accepts the requested model, spawn the delegate there with the model and supported parameters. For Codex, follow [Codex subagents](#codex-subagents). Leave unrelated fields at their defaults. A model's presence in the app picker alone does not establish native subagent support.
+2. **External runner.** When the row explicitly selects an external runner, or native Codex cannot serve a Codex row, read the reference for that runner and follow it in full. Each runner has host-level authority and no approval prompts. Keep its process attached, and when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
    - [Codex CLI](references/codex-cli.md) for GPT models and enabled codex-router models when native spawning is unavailable.
-   - [Claude Agent SDK](references/claude-agent-sdk.md) for `claude-*` ids and their aliases.
+   - [Claude Code CLI](references/claude-cli.md) for `claude-*` ids and their aliases.
    - [Cursor SDK](references/cursor-sdk.md) for `grok-*`.
-3. **Fallback.** When the external runner, authentication method, or model is unavailable before the run starts, automatically spawn a current-harness subagent without a model override for that assignment. Preserve the requested runner count, brief, scope, and completion criteria. Report the requested model, the actual model and effort, and the reason for substitution. Label unresolved inherited settings as inherited. If no working subagent runner is available, report the unfilled assignment and blocker instead of reducing the required count. For a non-review assignment that fails after starting, report the failed row without replacing it.
+3. **Fallback.** If a requested slug is unavailable, inspect the runner's current catalog or rejection and prefer a supported equivalent from the same family at the closest reasoning tier, following the calling skill's fallback. Preserve its required count. Report requested and actual model, effort, and the reason. Respect explicit session model restrictions; do not substitute outside them. If no permitted runner can complete the assignment, report it unfilled. A runtime transport failure is not a completed assessment. Keep the failed attempt's evidence before retrying.
 
 For review assignments, preserve the required number of completed independent assessments. If a reviewer fails before completing its assessment, collect the failure, close the attempt, and dispatch a fresh substitute with the same frozen candidate and brief. Keep each review separate from implementation and from the other reviewers' findings. A completed review that finds defects counts as a completed assessment; its verdict is not a reason to replace it. Substitutes may use the same model family as another reviewer unless the workflow requires a particular family or fixed model for a controlled comparison. Disclose any reduced model diversity without claiming cross-family corroboration. If a working substitute that satisfies the assignment is unavailable, keep the review incomplete and continue independent work.
 
-| Harness     | Subagent tool                  | Serves natively                                                                              |
-| ----------- | ------------------------------ | -------------------------------------------------------------------------------------------- |
-| Codex       | `spawn_agent`                  | Models advertised by the tool and the verified routes in [Codex subagents](#codex-subagents) |
-| Claude Code | `Agent` with `model`           | aliases only: `fable` for `claude-fable-5-1`, plus `opus`, `sonnet`, `haiku`                 |
-| Cursor      | its subagent tool with a model | Cursor's model catalog, including `grok-4.6`                                                 |
+### Role values
 
-### Codex subagents
+The registry records exact **Model**, **Parameters**, and **Runner** columns. Pass the model ID unchanged and apply the recorded effort and flags separately. `no effort override` means omit the effort parameter; it does not mean low effort. Honor `fast true` only on a runner that supports that flag. For a Claude row with `thinking adaptive`, use the CLI's model-native adaptive thinking and pass its effort through `--effort`; check the active configuration before claiming that setting ran. Do not infer another runner from a model's family when the row already names one.
 
-Use native subagents for bounded work within the current task. Creating a separate app task requires an explicit user request. Delegation still requires a user request or an applicable workflow instruction.
+`codex` means native Codex subagents first, then the [Codex CLI](references/codex-cli.md) when native dispatch cannot serve the selection. `claude-code` uses the [Claude Code CLI runner](references/claude-cli.md) with the installed agent named by the caller, or `ayvbrg-agent` for a mode worker without a narrower named role. `cursor` uses the [Cursor SDK runner](references/cursor-sdk.md). Read the selected reference before launch. Model, effort, and fast settings must match the selected row. Codex and Claude Code both load the installed shared catalog; a Claude main agent can dispatch a Codex row through Codex CLI, and a Codex main agent can dispatch a Claude row through Claude Code CLI.
 
-Use the exact model ID. The following codex-router routes have completed native subagent runs and may be tried even when omitted from the tool's advertised model list:
+`inherit-parent` and `auto` resolve to the parent's model and effort. Omit the native overrides; for an external Codex CLI run, pass the actual resolved parent values so its own defaults do not change the selection. Keep the assignment unfilled when those values are unknown or unavailable. A job with no saved row needs a recorded task-specific selection.
 
-| Model                           | Supported reasoning levels |
-| ------------------------------- | -------------------------- |
-| `opencode-go/glm-5.3-flash`     | `low`, `high`, `max`       |
-| `opencode-go/deepseek-v4-flash` | `low`, `high`, `max`       |
-
-Exclude Muse Spark from model selection. Verify current reasoning support against the tool schema or the router's model metadata before spawning:
+Validate the model and effort against the runner before dispatch. Confirm native support from the subagent tool's schema, the runner's live catalog, or the router catalog:
 
 ```bash
 jq -r '.models[] | select(.slug == "<slug>") | .supported_reasoning_levels[].effort' ~/.codex/codex-router/merged-models.json
 ```
 
-Use the caller's effort override or the job's explicit registry setting. When neither specifies an effort, the parent selects `reasoning_effort` from the model's supported levels:
+A model the runner does not carry, an effort it does not accept, or a missing runner credential is an unavailable assignment. Report it and use the fallback in [Choose the runner](#choose-the-runner) instead of passing an ID the runner rejects.
 
-- For `gpt-6-astra`, use `medium`. These are effort settings on the same model ID.
-- For other models, use `low` for narrow, read-only scouts, `medium` where supported for routine implementation, and `high` for difficult work. Reserve higher levels for assignments that justify the added effort. For models without `medium`, choose `low` or `high` according to the task.
+### Codex subagents
 
-Respect fixed model and effort settings imposed by a named agent definition. Report an unsupported user-specified effort instead of silently changing it.
+Use native subagents for bounded work within the current task. Creating a separate app task requires an explicit user request. Delegation still requires a user request or an applicable workflow instruction.
 
-Always set `fork_turns: "none"`. Give each agent a self-contained brief with distinct ownership and instruct it to complete the assignment without further delegation.
+Pass an exact model ID that the subagent tool advertises or that the router catalog carries. A catalog route is a candidate, not proof of native support; inspect an actual rejection before selecting another runner. Router IDs pass through as the model string; they do not require the upstream provider's own CLI. The router catalog records the reasoning levels each model accepts, per [Role values](#role-values).
+
+Use the caller's effort override or the job's explicit table setting. If neither supplies effort, use the runner's documented model default. Do not introduce a separate personal effort policy.
+
+A named role must not silently override the requested model or effort. Load its instructions into an ordinary delegate when the host's fixed role settings conflict. Set `fork_turns: "none"` when supported and pass a self-contained brief. Preserve further skill calls required by the upstream role; do not add a blanket leaf restriction.
 
 Include the task, model, and effort in the agent name. With this tool's lowercase-letter, digit, and underscore constraint, use names such as `auth_scan_glm_5_3_flash_low`. In user-facing updates, use `auth_scan (GLM 5.3 Flash - low)`. When the runner exposes a free-form display name, use that readable form there too. Label inherited settings as inherited when their resolved values are unavailable. Report any fallback so the original label is not mistaken for the model that ran.
 
@@ -58,7 +60,7 @@ Include the task, model, and effort in the agent name. With this tool's lowercas
 ## Ownership
 
 - Each file has one writer, and each concurrent writer gets its own worktree.
-- Delegates are leaves. Each one finishes its brief itself. The parent integrates every result.
+- The calling skill determines whether the assignment is a leaf or may call other skills. The parent integrates every result.
 - State the target branches, PRs, or services, any user-reserved boundaries, and whether the delegate or parent owns publication. The publication owner follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md). An edits-only or read-only delegate returns its result to the parent within that limit.
 - Carry the requested task and its limits into the brief under [Never block on the human](../principle-never-block-on-the-human/SKILL.md). Execute assigned steps without new permission checkpoints. A leaf returns work outside its assignment to the parent while completing independent assigned work.
 

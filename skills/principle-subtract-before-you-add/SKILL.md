@@ -1,16 +1,20 @@
 ---
 name: principle-subtract-before-you-add
-description: "Use when an addition or rewrite can start from a simpler base."
+description: "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base."
 ---
 
-# Subtract before you add
+# Subtract Before You Add
 
-Remove unnecessary complexity before building on a system. Keep removals within the requested scope and preserve required behavior.
+When evolving a system, remove complexity first, then build.
 
-- Remove dead code, redundant validators, and obsolete references before introducing their replacement.
-- Reach the smallest useful design before polishing it.
-- Design for observed usage and stated requirements. Avoid speculative parsers, guards, and compatibility paths.
-- Remove repeated instructions and unnecessary templates from prompts while preserving their operational requirements.
-- Delete a reference with no distinct content after updating its callers.
+**Why:** Adding to a complex system compounds complexity. Removing first leaves less code, reveals the essential structure, and usually makes the next design obvious. Default to subtraction.
 
-[Minimize reader load](../principle-minimize-reader-load/SKILL.md) evaluates the resulting structure. This principle determines the order of the work.
+Make simplification a continual investment. Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.
+
+**The pattern:**
+- Sequence removal before construction
+- Cut before you polish (get to the minimum before investing in quality)
+- Design for observed usage, not speculative edge cases
+- No speculative validators, parsers, or guards beyond what the spec demands
+- Simplify prompts (remove redundant instructions, excessive templates)
+- When a reference has no novel content, delete it rather than leaving a stub

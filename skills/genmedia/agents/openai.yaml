@@ -1,7 +1,0 @@
-interface:
-  display_name: "genmedia"
-  short_description: "Generate or edit media through fal.ai and genmedia"
-  default_prompt: "Use $genmedia to create the media described in this task through fal.ai, using the requested model or suitable default routing."
-
-policy:
-  allow_implicit_invocation: false

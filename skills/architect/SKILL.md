@@ -1,42 +1,39 @@
 ---
 name: architect
-description: "Use when designing or changing module boundaries, public interfaces, ownership, or core types, choosing between competing designs, or when a workflow requests a design-only sketch before implementation."
-disable-model-invocation: true
+description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
 ---
 
 # Architect
 
+Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
+
 Design before implementing. Sketch types, function signatures, class shapes, and module boundaries with `not implemented` bodies and pseudocode. Synthesize across multiple model perspectives, then fill in code against the chosen sketch. If implementation proves the sketch wrong, throw it out and redesign.
 
-## Invocation contract
+## Start
 
-Default to design and implementation when invoked on its own. When the caller requests `design-only` or assigns implementation elsewhere, return the design package after synthesis. Limit writes to the requested sketch and rationale artifacts; leave application implementation to the caller. This is a completed handoff, not a request for another approval.
+Open a todolist with one entry per phase before starting.
 
-Accept existing subsystem findings, source references, constraints, and approved decisions as inputs. Reuse what still applies and investigate only missing or changed context. Keep settled decisions as constraints unless new evidence invalidates them. Pass these inputs and the invocation mode to candidate runners.
-
-## Phases
-
-Track Ground and Sketch for `design-only`. For the default invocation, also track Agree, Implement, and Scrap. Honor an explicitly requested checkpoint.
+1. Ground
+2. Sketch
+3. Agree
+4. Implement
+5. Scrap
 
 ## Phase A: Ground the problem
 
-Run [codebase-design](../codebase-design/SKILL.md). Use its module, interface, seam, adapter, depth, leverage, and locality vocabulary throughout the design. When the task reshapes existing modules, read [Deepening](../codebase-design/DEEPENING.md). Pass the resulting seam and dependency constraints to every Phase B candidate.
+Build a real mental model of every system the new code touches. Run the **how** skill over the relevant subsystems.
 
-Use the supplied findings to trace each affected subsystem. Run [how](../how/SKILL.md) only for missing or stale parts; a completed trace from the caller does not need another explanation pass. When existing structure is the constraint or the design must push back on it, assess the structure using the [critique rubric](../how/references/critique-rubric.md). The owning agent performs this assessment.
+Naming a file isn't grounding. Produce the traced model `how` prescribes. If the design redefines ownership or layering, also run the **why** skill on the existing shape so the rationale becomes a constraint, not a guess.
 
-Grounding must trace the relevant behavior, not just name files. If the design redefines ownership or layering and the supplied context does not explain the existing rationale, run [why](../why/SKILL.md) so that rationale becomes a constraint.
-
-Reuse a current trace of the closest shipped analogue, or trace it before sketching. Map where it registers, validates, persists, routes, bills, and reaches consumers. That map is the default contract. Use a different contract only when code, history, or an affected consumer shows why the precedent cannot carry the new case.
-
-For genuinely greenfield work, skip only the existing-system tracing. Keep the [codebase-design](../codebase-design/SKILL.md) grounding.
+Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
 ## Phase B: Sketch
 
-Run [arena](../arena/SKILL.md) using the design-sketch task, Phase A grounding, and [runner prompt](references/runner-prompt.md). Pass [Architect candidates](../ayvbrg-mode/references/delegates.md#architect-candidates) as the caller-supplied panel.
+Run the **arena** skill with the design-sketch task and the Phase A grounding artifacts. Pass `references/runner-prompt.md` as each runner's prompt. Each candidate produces a design package shaped per `references/rationale-template.md`.
 
-Pass the [runner prompt](references/runner-prompt.md) as each runner's prompt. Each candidate produces a design package shaped per the [rationale template](references/rationale-template.md): the caller's usage written first, then the type sketch, function signatures, module map, and prose rationale derived from it.
+Use the `architect runners` list from the [shared model table](../ayvbrg-mode/references/delegates.md) through Delegate.
 
-Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This applies [Exhaust the design space](../principle-exhaust-the-design-space/SKILL.md). Explore distinct shapes for the unresolved design while honoring the caller's settled constraints.
+Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **exhaust-the-design-space** principle skill made concrete. Whole-shape alternatives, not point fixes inside one shape.
 
 Screen every candidate against [`references/design-red-flags.md`](references/design-red-flags.md) before synthesis. Reject or revise shallow modules, information leakage, temporal decomposition, and pass-through methods.
 
@@ -44,15 +41,13 @@ Compare viable candidates on interface depth. Prefer the design that hides more 
 
 Arena returns one synthesized design package. The synthesis decision populates the rationale's "Synthesis decision" section.
 
-For `design-only`, return the package with reused decisions, new decisions, remaining uncertainties, and implementation guidance, then stop. The caller continues its workflow. Phases C through E apply to the default invocation.
-
 ## Phase C: Agree (opt-in)
 
 Default: proceed directly to implementation with the synthesized design. No human checkpoint.
 
-Opt in to a checkpoint when the invoker adds "stop for a checkpoint" while invoking `architect`, says "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
+Opt in to a checkpoint when the invoker explicitly asks: "/architect with checkpoint," "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
 
-The synthesis may ship as its own scaffold commit. Run [Interrogate](../interrogate/SKILL.md#route) with `mode=adversarial` on the synthesized sketch before implementation.
+The synthesis can ship as its own commit either way, as the "scaffold first" mode of the **foundational-thinking** principle skill. Planned and scoped breakage during fill-in is fine, per the **outcome-oriented-execution** principle skill. For adversarial pressure on the design before implementing, run the **interrogate** skill on the synthesized sketch.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 
@@ -60,30 +55,30 @@ If the human pushes back on the shape (in a checkpoint or after the fact), treat
 
 Replace `not implemented` bodies with code, pseudocode with logic. The synthesized sketch is the contract.
 
-Deviations from the sketch are signal worth surfacing, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching. Surface it; don't bolt it on.
+Deviations from the sketch are signal worth surfacing, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching.
 
 ## Phase E: Scrap when the architecture is wrong
 
-If implementation keeps producing friction the sketch cannot absorb, throw it out and apply [Redesign from first principles](../principle-redesign-from-first-principles/SKILL.md) with [Fix root causes](../principle-fix-root-causes/SKILL.md).
+If implementation keeps producing friction the sketch can't absorb, throw the sketch out. Don't bolt fixes onto a wrong design, per the **redesign-from-first-principles** and **fix-root-causes** principle skills.
 
-The signal is a _pattern_, not single instances. Tells:
+The signal is a *pattern*, not single instances. Tells:
 
 - The same shape of workaround appearing repeatedly across unrelated code.
 - Multiple unrelated edge cases that all need special-case branches.
 - Types that need escape hatches (`any`, casts, optional fields always set in practice) to compile.
 - The "we need a lock" reflex when the sketch said the state wasn't shared.
 - Callers having to know the abstraction's internal rules to use it.
-- Two or more independent Phase D deviations of the same shape across the implementation. Surfacing deviations is Phase D's job; a repeated pattern of them is Phase E's trigger.
+- Two or more independent Phase D deviations of the same shape across the implementation.
 
-Repeated friction across independent paths triggers a redesign. A lone hard case does not.
+Use judgment. A few edge cases don't condemn an architecture. Some problems are legitimately complex. Complexity in the data is not complexity in the design.
 
 When you scrap:
 
-1. Reuse the implementation findings and run [how](../how/SKILL.md) for any missing trace. The implementation lessons become inputs to the new design.
-2. Apply [Redesign from first principles](../principle-redesign-from-first-principles/SKILL.md) with the new constraints.
-3. Apply [Minimize reader load](../principle-minimize-reader-load/SKILL.md); the new sketch starts smaller.
-4. Return to Phase B and re-run [arena](../arena/SKILL.md).
+1. Re-run the **how** skill over what's been built.
+2. Redesign as if the new constraints had been day-one assumptions, per redesign-from-first-principles.
+3. Subtract before adding, per the **subtract-before-you-add** principle skill. The new sketch should be smaller than the old one before it grows.
+4. Return to Phase B and re-run arena.
 
 ## Outputs
 
-The caller's usage is written first and the type sketch derived from it. One file with new types and signatures for small changes; module map plus type definitions for larger work. The rationale ships alongside, shaped per the [rationale template](references/rationale-template.md), including the usage sketch and the synthesis decision.
+The caller's usage is written first and the type sketch derived from it. One file with new types and signatures for small changes. Module map plus type definitions for larger work. The rationale ships alongside, shaped per `references/rationale-template.md`, including the usage sketch and the synthesis decision.

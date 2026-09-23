@@ -1,7 +1,7 @@
 interface:
-  display_name: "Swarm"
-  short_description: "Run parallel coverage slices, exploration, or races"
-  default_prompt: "Use $swarm to run the parallel coverage or race described in this task and return one report with evidence and remaining gaps."
-
+  display_name: Swarm
+  short_description: Fan out N parallel workers, drain them, and return one report.
+    U
+  default_prompt: Use $swarm for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

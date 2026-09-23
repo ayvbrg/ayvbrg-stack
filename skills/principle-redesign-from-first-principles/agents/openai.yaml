@@ -1,4 +1,7 @@
 interface:
-  display_name: "Redesign from First Principles"
-  short_description: "Apply redesign from first principles guidance"
-  default_prompt: "Use $principle-redesign-from-first-principles to apply redesign from first principles to this task."
+  display_name: Principle Redesign From First Principles
+  short_description: Apply when integrating a new requirement into an existing design
+  default_prompt: Use $principle-redesign-from-first-principles for this task, following
+    its complete workflow.
+policy:
+  allow_implicit_invocation: false

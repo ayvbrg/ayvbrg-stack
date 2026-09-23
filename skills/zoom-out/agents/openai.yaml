@@ -1,6 +1,0 @@
-interface:
-  display_name: "Zoom Out"
-  short_description: "Understand what a subsystem does, how, and why"
-  default_prompt: "Use $zoom-out to explain this change or subsystem in plain language, connecting what it does, how it works, and why it exists."
-policy:
-  allow_implicit_invocation: false

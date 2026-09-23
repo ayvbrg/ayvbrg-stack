@@ -1,7 +1,6 @@
 interface:
-  display_name: "Architect"
-  short_description: "Explore module designs before implementation"
-  default_prompt: "Use $architect to design the modules and interfaces for this change, honoring any design-only limit in the task."
-
+  display_name: Architect
+  short_description: Sketch types, signatures, and module structure before code, then
+  default_prompt: Use $architect for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

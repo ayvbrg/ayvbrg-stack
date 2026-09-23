@@ -1,6 +1,6 @@
 # Source playbooks
 
-[Why](../SKILL.md#step-2-pick-investigation-depth) defaults to one investigator with an assigned set of sources. Give it the matching playbooks below. The explicit full source panel assigns one investigator per available category, each with its category playbook. Read only the playbooks needed for the assignment. These are examples for common MCPs; adapt them for another tool in the same category.
+The why skill spawns one investigator per available evidence category, each reading a single source-specific playbook below. The playbooks are concrete examples for common MCPs. Adapt them for a different MCP in the same category.
 
 | Category | Playbook | Example MCP it documents |
 |---|---|---|

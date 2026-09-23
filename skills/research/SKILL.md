@@ -1,18 +1,27 @@
 ---
 name: research
-description: "Use when investigating outside-repo questions, understanding a public repository or library from primary sources, ingesting sources, querying the research vault, or refreshing findings and checking staleness. Keep private repository material out of the vault."
+description: "Use for primary-source research, a Wayfinder research ticket, or work in the shared research vault. Keep private repository material out of the vault."
 ---
 
 # Research
 
 ## Choose the path
 
-- For a routine lookup that needs neither saved evidence nor a saved note, investigate primary sources directly. Answer with source links and distinguish sourced facts from inference. Vault setup, vault search, and delegation are not required. If the lookup produces a reusable finding worth saving, use the vault workflow below to preserve it.
+- For a routine lookup requiring new source reading, use the background investigation below and answer from its cited findings. Do not set up the vault unless the finding is reusable and worth saving.
+- For a Wayfinder research ticket with a caller-supplied `.plans/<state>/<slug-id>/map/research/<NN>-<slug>.md` path, use the background investigation below and save the cited, plan-specific note at that path. Keep this branch local; do not use the shared vault. The coordinator owns map and ticket status.
 - For source ingestion, vault queries, refreshing saved findings, or saving reusable findings, follow the vault workflow below.
 
-## Save reusable findings
+## Investigate in the background
 
-Save findings automatically when you judge them worth keeping for future work. Routine lookups need no saved note unless they produce a reusable finding.
+When a research task needs new source reading, use [Delegate](../delegate/SKILL.md) with the `research` row in [the model table](../ayvbrg-mode/references/delegates.md). Start one background agent with an exclusive Markdown output path. For Wayfinder, use the caller's note path. Otherwise run `mktemp -d` and give the agent `<returned-directory>/findings.md`; for vault work, the parent files accepted evidence into the vault after reading its contract. Set `OUTPUT` to the chosen path. Give the agent the question, source boundaries, file pointers, and `test -s "$OUTPUT"` as the file completion check. Require one Markdown findings file, not separate notes for each source.
+
+The agent investigates primary sources: official documentation, source code, specifications, and first-party APIs. It follows every load-bearing claim to the source that owns it, cites that source or a pinned revision beside the claim, and separates observed facts from inference. The file holds the question, answer, evidence, uncertainty, and source links. Keep working on independent tasks while it reads. On completion, inspect the file and its citations yourself before using it; the parent owns map or vault updates and acceptance.
+
+If this skill is running **inside** an already-dispatched `research` worker, perform that investigation and write the assigned file directly. Do not dispatch another research agent.
+
+## Save reusable findings to the shared vault
+
+This section applies to the vault path, not a caller-supplied Wayfinder note. Save reusable public findings automatically when you judge them worth keeping for future work. A routine lookup's temporary findings file does not need vault filing unless the result is reusable.
 
 Keep the full research record in the shared vault. Repository docs and ADRs may summarize relevant conclusions and link to accessible sources. Keep one canonical research record rather than a second full copy in the working repository.
 
@@ -26,7 +35,7 @@ Before vault work, read the vault's `AGENTS.md`, `README.md`, `.docs/research.md
 
 Those files own filing, OKF metadata, source capture, repository pins, security, and maintenance commands. Do not duplicate their rules here.
 
-When the vault workflow requires new source investigation, start a background agent with the Research investigator role in `../ayvbrg-mode/references/delegates.md`. Keep working while it reads. Require primary sources and give it the vault contract needed to return filing-ready evidence.
+When the vault workflow requires new source investigation, use [Investigate in the background](#investigate-in-the-background) after reading the vault contract. Pass the contract's source-capture and pin requirements in the brief.
 
 ## Vault work
 

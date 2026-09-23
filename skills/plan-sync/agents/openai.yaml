@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Sync"
+  short_description: "Reconcile PRs and delivery gates"
+  default_prompt: "Use $plan-sync to reconcile open plans with delivery evidence."

@@ -8,7 +8,7 @@ alwaysApply: true
 
 ## Access and scope
 
-Read stored history when the user requests recall, a history search, or worktree cleanup. A cleanup request authorizes relevant history checks to determine which worktrees are in use and what work must be preserved. Other skill invocations do not authorize history searches unless the user invokes `recall`.
+Read stored history when the user requests recall, a history search, or worktree cleanup. A cleanup request authorizes relevant history checks to determine which worktrees are in use and what work must be preserved. A request to reflect authorizes the current session's record. A requested skill eval or decision-trail verification may inspect records produced by that run. Other skill invocations do not authorize unrelated history searches.
 
 Search only the current app unless the user names another app. For worktree cleanup, search relevant history across Claude Code, Codex, and T3 Code without another permission request. Limit that exception to the repositories selected for cleanup and their worktrees. For other searches, use only the current project unless the user requests a broader project scope.
 

@@ -1,12 +1,13 @@
 ---
 name: swarm
-description: "Use when the user or a workflow asks for parallel coverage slices, exploration partitions, model races, or gauntlets that need one aggregate report. Use arena when the task requires selecting a base and grafting candidate work."
-disable-model-invocation: true
+description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
 ---
 
 # Swarm
 
-Fan out N parallel workers. They may cover separate slices, race the same brief, or mix both. The parent waits, aggregates, and returns one report.
+Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
+
+Fan out N parallel isolated workers. They may cover separate slices, race the same brief, or mix both. The parent waits, aggregates, and returns one report.
 
 ## Start
 
@@ -21,15 +22,15 @@ Open a todolist with one entry per phase before launching anything.
 
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Set N from the user or derive it from the shape. N is the total worker count, not the harness concurrency limit. For a model race, the caller supplies one direct delegate specification per arm and those specifications set N.
-4. Use caller-supplied delegate specifications when present. Otherwise use the Swarm worker role in `../ayvbrg-mode/references/delegates.md` for every worker. Reuse one specification across coverage slices. For a model race, use each caller-supplied specification as one arm.
-5. Give each worker its own writable output when it writes. Use a worktree, branch, or `/tmp/swarm-<slug>/worker-<n>/`.
+3. Set N from the user or derive it from the shape. N is total workers, not the cloud concurrency limit.
+4. Pick the worker model from `swarm workers` in `~/.agents/skills/ayvbrg-mode/references/delegates.md`. For a model race, name each arm's model up front.
+5. Give each worker its own writable output when it writes.
 
 ## Phase B: Fan out
 
-Dispatch all N workers in one batch using their direct delegate specifications. Give each worker its exact slice or race arm and its output path.
+Spawn all N workers together through Delegate with the configured model. Use isolated native or CLI workers, with separate worktrees for writers. If the task requires a remote environment the harness cannot provide, report the gap instead of treating local execution as equivalent.
 
-When a worker must start from a non-default branch, give it a prepared worktree and name that path in its brief.
+When a worker must start from a non-default pushed branch, start its checkout at that branch.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence.
 

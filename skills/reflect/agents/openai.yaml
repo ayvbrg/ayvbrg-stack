@@ -1,7 +1,6 @@
 interface:
-  display_name: "Reflect"
-  short_description: "Find durable improvements from the current session"
-  default_prompt: "Use $reflect to review this conversation and apply validated improvements to the named skills or tooling within my requested scope."
-
+  display_name: Reflect
+  short_description: Spawn three parallel review subagents over the active transcript
+  default_prompt: Use $reflect for this task, following its complete workflow.
 policy:
   allow_implicit_invocation: false

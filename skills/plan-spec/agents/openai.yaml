@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Spec"
+  short_description: "Read the local plan format and lifecycle"
+  default_prompt: "Use $plan-spec to check this workspace's plan format and lifecycle."

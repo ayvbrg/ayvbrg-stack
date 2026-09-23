@@ -1,22 +1,21 @@
-# Feature
+### Feature
 
-**You own the design. Plan, review, verify.** Delegate implementation; stay in the lead.
+**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
 
-Start from the user's feature request. The user does not need to supply a spec or ticket graph. When no design exists, steps 1 and 2 establish it before implementation.
-
-1. Reuse the supplied subsystem findings when they trace the affected behavior and still match the current code. Run [how](../../how/SKILL.md) for missing or stale parts. Keep the findings and source references available for the design and implementation briefs.
-2. Identify the design decisions that remain open. Reuse an approved spec or design when it settles them and its constraints still hold. Otherwise run [architect](../../architect/SKILL.md#invocation-contract) in `design-only` mode for the unresolved decisions, passing the accepted findings, constraints, and existing decisions. Architect returns a design package; this playbook owns implementation. Record the chosen design or the approved source being reused.
+1. `how` over the affected subsystem.
+2. `architect` for parallel design exploration. Skipping stays as `architect skipped: <reason>`. Do not fold the design decision silently into implementation.
 3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
    - **Blocking first steps.** Gates run before fan-out.
    - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
-   - **Shared mutable state.** Default to splitting the target per [Separate before serializing shared state](../../principle-separate-before-serializing-shared-state/SKILL.md). Serialize only for real invariants.
+   - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle skill). Serialize only for real invariants.
    - **Smallest safe decomposition.** If one worker is best, name why.
-4. Dispatch the implementation through [delegate](../../delegate/SKILL.md) using the Feature implementer role in [Delegate roles](../references/delegates.md). Pass the accepted findings and design, file scope, success criteria, verification commands, and a named data shape per [Type system discipline](../../principle-type-system-discipline/SKILL.md). The parent inspects the delegate's diff and verification evidence before acceptance. If implementation reveals a design question the accepted package cannot answer, return that question and evidence to step 2. This parent acceptance check remains mandatory; [Laziness protocol](../../principle-laziness-protocol/SKILL.md) does not override it. The delegate owns its diff directly and returns questions or requests for further work to the parent. Preserve shared primitives across every consumer and verify each one.
-5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass; flag it.
-6. Rebase into small, ordered commits; stack follow-ups. Apply [Prove it works](../../principle-prove-it-works/SKILL.md) to each small unit before the next.
-7. If the design is contested, run [Interrogate](../../interrogate/SKILL.md#route) with `mode=adversarial` before shipping. Resolve its findings against the evidence and user's requirements.
-8. Run [Opening a PR](opening-a-pr.md).
+4. Delegate code-writing to a subagent using the `feature` model from the [shared table](../references/delegates.md), dispatched through [Delegate](../../delegate/SKILL.md) with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before the delegate writes logic, and success criteria). Review its diff yourself. When the implementation admits multiple valid shapes (error handling, abstraction layer, test structure), delegate via the **arena** skill instead so the runners surface the alternatives and the cross-judge guards the pick. Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). You can spawn a subagent even though you are one. "The app is small" and "a subagent cannot spawn one" are both wrong. A subagent forbidden to spawn satisfies this by owning the diff directly with the same review separation. No "standing by" reply that waits on a nested agent. Comments per **Comments**. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
+5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it.
+6. Rebase into small, ordered commits. Stack follow-ups.
+   Use the **sequence-verifiable-units** principle skill, building, verifying, and committing each small unit before the next.
+7. If the design is contested, `interrogate` before shipping.
+8. Run **Opening a PR**.
 
-Code-coupled work goes to a single leaf owner with the checkpoint in its brief. The parent dispatches independent slices after the blocking phase, such as audits, cross-subsystem investigations, or competing experiments. Rewrite the checkpoint at phase boundaries; the parent spawns a fresh owner rather than chaining interrupts.
+Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline. That owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries. Spawn a fresh owner rather than chaining interrupts.
 
-**Reply:** what you built, what you chose and why, open decisions. Tables for design alternatives.
+**Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.

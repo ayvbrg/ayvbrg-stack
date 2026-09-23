@@ -1,17 +1,15 @@
 ---
 name: principle-redesign-from-first-principles
-description: "Use when a new requirement, migration, or internal API replacement changes the target shape."
+description: "Apply when integrating a new requirement into an existing design. Redesign as if the requirement had been a foundational assumption from day one, instead of bolting it on."
 ---
 
-# Redesign from first principles
+# Redesign From First Principles
 
-Define the target as if the new requirement had existed on day one. Adapt the existing design to that target.
+When integrating a change, don't bolt it onto the existing design. Redesign as if the requirement had been there from the start.
 
-1. Read the affected design and inventory every caller, type, test, document, and example.
-2. State the target module, interface, data shape, and call graph.
-3. Apply [Subtract before you add](../principle-subtract-before-you-add/SKILL.md) before building the new design.
-4. Apply [Migrate callers then delete legacy APIs](../principle-migrate-callers-then-delete-legacy-apis/SKILL.md) in the same wave.
-5. Apply [Outcome-oriented execution](../principle-outcome-oriented-execution/SKILL.md) to planned temporary breakage inside reversible phase boundaries.
-6. Verify each unit and the final runtime path.
+- Read all affected files and understand the current design
+- Ask: "if we were writing this from scratch with this new requirement, what would we build?"
+- Propagate the change through every reference: types, docs, examples, rationale sections
+- Think about the whole redesign, then deliver it incrementally
 
-The finished internal change has one path. The migration skill owns external compatibility exceptions and their removal conditions.
+This is the method for preserving option value when integrating changes into an existing design.

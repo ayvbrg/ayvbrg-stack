@@ -3,6 +3,8 @@ name: make-pr-easy-to-review
 description: "Use when preparing implementation work for review or when the user asks to clean up a branch, diff, or pull request, including unpublished work. Keep review-only requests read-only and narrower cleanup requests within their named target."
 ---
 
+
+Before GitHub operations or publishing review text, follow [GitHub rules](../../rules/github.md). Use `gh`.
 # Make PR easy to review
 
 Prepare a branch, diff, or PR so a reviewer can understand its intent, important files, and risk. Preserve behavior throughout cleanup.
@@ -14,7 +16,7 @@ Keep review-only requests read-only and narrow cleanup requests within their nam
 1. Resolve the target from the named PR, branch, ref range, diff, or files. Otherwise use the current branch and its working-tree changes. For a PR, resolve its head and base. For an unpublished branch, use its intended base or the repository's default branch and resolve the merge base. A PR is optional. If the base remains ambiguous, ask before changes that depend on it.
 2. Record the target refs, file scope, and working-tree status. Inspect commits, diff size, changed paths, and generated files. Read the PR description only when a PR exists. Preserve unrelated staged, unstaged, and untracked work.
 3. Identify reviewability issues: noisy commits, stale description, unrelated changes, mixed mechanical and logic changes, missing tests, or unclear reviewer entry points.
-4. For implementation preparation or explicitly requested cleanup, run [no-comments](../no-comments/SKILL.md) with the same target, file scope, and behavior-preserving constraint. Include documentation and configuration changes in its eligibility check. Follow its empty-scope skip and completed-pass reuse rules. Review-only requests skip both no-comments and Comment Sicko. Report findings that require behavior changes instead of applying them.
+4. For implementation preparation or explicitly requested cleanup, run [no-comments](../no-comments/SKILL.md) with the same target, file scope, and behavior-preserving constraint. Review-only requests skip both no-comments and Comment Sicko. Report findings that require behavior changes instead of applying them.
 5. Apply in-scope reviewability improvements. Organize task-owned history under [History cleanup](#history-cleanup). Verify the final diff preserves intended behavior with checks appropriate to the changes. When checking a history-only rewrite, require identical trees.
 6. Prepare reviewer guidance for the resulting diff. For a read-only or preparation-only request, return it in the session. Otherwise update the task's PR as needed. When called by another workflow, return the cleanup results to its publication owner. For standalone cleanup, finish through [commit-push](../commit-push/SKILL.md). Publication reuses this completed cleanup pass.
 
