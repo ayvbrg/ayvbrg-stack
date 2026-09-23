@@ -6,13 +6,13 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 
 | Role                       | Member | Model                             | Parameters                           | Runner        |
 | -------------------------- | ------ | --------------------------------- | ------------------------------------ | ------------- |
-| feature                    | —      | `gpt-6-sol`                       | effort `high`                        | `codex`       |
+| feature                    | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | refactoring                | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | bug-fix                    | —      | `gpt-6-sol`                       | effort `high`                        | `codex`       |
 | perf-issue                 | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | hillclimb                  | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | judgment and prose         | —      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
-| hardest tasks              | —      | `gpt-6-astra`                     | effort `high`                        | `codex`       |
+| hardest tasks              | —      | `gpt-6-astra`                     | effort `medium`                      | `codex`       |
 | how explorer               | —      | `gpt-6-luna`                      | effort `high`                        | `codex`       |
 | how explainer              | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | why investigators          | —      | `gpt-6-luna`                      | effort `medium`                      | `codex`       |
