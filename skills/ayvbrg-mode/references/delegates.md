@@ -6,9 +6,9 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 
 | Role                       | Member | Model                             | Parameters                           | Runner        |
 | -------------------------- | ------ | --------------------------------- | ------------------------------------ | ------------- |
-| feature                    | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
+| feature                    | —      | `gpt-6-sol`                       | effort `high`                        | `codex`       |
 | refactoring                | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
-| bug-fix                    | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
+| bug-fix                    | —      | `gpt-6-sol`                       | effort `high`                        | `codex`       |
 | perf-issue                 | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | hillclimb                  | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | judgment and prose         | —      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
@@ -19,7 +19,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | research                   | —      | `gpt-6-luna`                      | effort `high`                        | `codex`       |
 | multi-phase plan explorer  | —      | `gpt-6-luna`                      | effort `high`                        | `codex`       |
 | why synthesizer            | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
-| reflect tooling            | —      | `gpt-6-astra`                     | effort `medium`                      | `codex`       |
+| reflect tooling            | —      | `gpt-6-sol`                       | effort `high`                        | `codex`       |
 | reflect judgment           | —      | `gpt-6-astra`                     | effort `medium`                      | `codex`       |
 | reflect divergent          | —      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
 | reflect synthesizer        | —      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
@@ -32,7 +32,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | architect runners          | B      | `gpt-6-astra`                     | effort `medium`                      | `codex`       |
 | interrogate reviewers      | A      | `claude-opus-5-5`                 | effort `medium`, thinking `adaptive` | `claude-code` |
 | interrogate reviewers      | B      | `gpt-6-astra`                     | effort `medium`                      | `codex`       |
-| implement-spec implementer | —      | `gpt-6-sol`                       | effort `high`                        | `codex`       |
+| implement-spec implementer | —      | `gpt-6-sol`                       | effort `medium`                      | `codex`       |
 | implement-spec explorer    | —      | `opencode-go/deepseek-v4.1-flash` | effort `high`                        | `codex`       |
 | implement-spec merger      | —      | `gpt-6-sol`                       | effort `low`                         | `codex`       |
 | ci-watcher                 | —      | `gpt-6-luna`                      | effort `medium`                      | `codex`       |
