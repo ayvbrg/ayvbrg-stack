@@ -4,36 +4,36 @@ Role names follow [pstack setup-pstack](https://github.com/cursor/plugins/blob/m
 
 Use the calling workflow's role directly. Repeated roles form ordered panels; dispatch every member. The `arena cross-judge pool` selects one member, preferring a different model family from the parent. [Delegate](../../delegate/SKILL.md) owns parameter validation, dispatch, fallback, and acceptance.
 
-| Role                       | Member | Model                             | Parameters                           | Runner        |
-| -------------------------- | ------ | --------------------------------- | ------------------------------------ | ------------- |
-| feature                    | —      | `nine-router/cx/gpt-6-sol`        | effort `medium`                      | `codex`       |
-| refactoring                | —      | `nine-router/cx/gpt-6-sol`        | effort `medium`                      | `codex`       |
-| bug-fix                    | —      | `nine-router/cx/gpt-6-sol`        | effort `high`                        | `codex`       |
-| perf-issue                 | —      | `nine-router/cx/gpt-6-sol`        | effort `medium`                      | `codex`       |
-| hillclimb                  | —      | `nine-router/cx/gpt-6-sol`        | effort `medium`                      | `codex`       |
-| judgment and prose         | —      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
-| hardest tasks              | —      | `nine-router/cx/gpt-6-astra`      | effort `medium`                      | `codex`       |
-| how explorer               | —      | `nine-router/cx/gpt-6-luna`       | effort `high`                        | `codex`       |
-| how explainer              | —      | `nine-router/cx/gpt-6-sol`        | effort `medium`                      | `codex`       |
-| why investigators          | —      | `nine-router/cx/gpt-6-luna`       | effort `medium`                      | `codex`       |
-| research                   | —      | `nine-router/cx/gpt-6-luna`       | effort `high`                        | `codex`       |
-| multi-phase plan explorer  | —      | `nine-router/cx/gpt-6-luna`       | effort `high`                        | `codex`       |
-| why synthesizer            | —      | `nine-router/cx/gpt-6-sol`        | effort `medium`                      | `codex`       |
-| reflect tooling            | —      | `nine-router/cx/gpt-6-sol`        | effort `high`                        | `codex`       |
-| reflect judgment           | —      | `nine-router/cx/gpt-6-astra`      | effort `medium`                      | `codex`       |
-| reflect divergent          | —      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
-| reflect synthesizer        | —      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
-| arena runners              | A      | `claude-opus-5-5`                 | effort `medium`, thinking `adaptive` | `claude-code` |
-| arena runners              | B      | `nine-router/cx/gpt-6-sol`        | effort `high`                        | `codex`       |
-| arena cross-judge pool     | A      | `nine-router/cx/gpt-6-astra`      | effort `medium`                      | `codex`       |
-| arena cross-judge pool     | B      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
-| swarm workers              | —      | `opencode-go/deepseek-v4.1-flash` | effort `high`                        | `codex`       |
-| architect runners          | A      | `claude-fable-5-1`                | effort `medium`, thinking `adaptive` | `claude-code` |
-| architect runners          | B      | `nine-router/cx/gpt-6-astra`      | effort `medium`                      | `codex`       |
-| interrogate reviewers      | A      | `claude-opus-5-5`                 | effort `medium`, thinking `adaptive` | `claude-code` |
-| interrogate reviewers      | B      | `nine-router/cx/gpt-6-astra`      | effort `medium`                      | `codex`       |
-| implement-spec implementer | —      | `nine-router/cx/gpt-6-sol`        | effort `medium`                      | `codex`       |
-| implement-spec explorer    | —      | `opencode-go/deepseek-v4.1-flash` | effort `high`                        | `codex`       |
-| implement-spec merger      | —      | `nine-router/cx/gpt-6-sol`        | effort `low`                         | `codex`       |
-| ci-watcher                 | —      | `nine-router/cx/gpt-6-luna`       | effort `medium`                      | `codex`       |
-| comment-sicko              | —      | `nine-router/cx/gpt-6-luna`       | effort `medium`                      | `codex`       |
+| Role                       | Member | Model              | Parameters                           | Runner        |
+| -------------------------- | ------ | ------------------ | ------------------------------------ | ------------- |
+| feature                    | —      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| refactoring                | —      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| bug-fix                    | —      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| perf-issue                 | —      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| hillclimb                  | —      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| judgment and prose         | —      | `claude-fable-5-1` | effort `medium`, thinking `adaptive` | `claude-code` |
+| hardest tasks              | —      | `gpt-6-astra`      | effort `high`                        | `codex`       |
+| how explorer               | —      | `claude-opus-5-5`  | effort `medium`, thinking `adaptive` | `claude-code` |
+| how explainer              | —      | `claude-fable-5-1` | effort `medium`, thinking `adaptive` | `claude-code` |
+| why investigators          | —      | `claude-opus-5-5`  | effort `medium`, thinking `adaptive` | `claude-code` |
+| research                   | —      | `gpt-6-astra`      | effort `medium`                      | `codex`       |
+| multi-phase plan explorer  | —      | `claude-opus-5-5`  | effort `medium`, thinking `adaptive` | `claude-code` |
+| why synthesizer            | —      | `claude-opus-5-5`  | effort `max`, thinking `adaptive`    | `claude-code` |
+| reflect tooling            | —      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| reflect judgment           | —      | `claude-opus-5-5`  | effort `high`, thinking `adaptive`   | `claude-code` |
+| reflect divergent          | —      | `claude-opus-5-5`  | effort `high`, thinking `adaptive`   | `claude-code` |
+| reflect synthesizer        | —      | `claude-opus-5-5`  | effort `high`, thinking `adaptive`   | `claude-code` |
+| arena runners              | A      | `claude-fable-5-1` | effort `high`, thinking `adaptive`   | `claude-code` |
+| arena runners              | B      | `gpt-6-astra`      | effort `high`                        | `codex`       |
+| arena cross-judge pool     | A      | `claude-fable-5-1` | effort `high`, thinking `adaptive`   | `claude-code` |
+| arena cross-judge pool     | B      | `gpt-6-astra`      | effort `high`                        | `codex`       |
+| swarm workers              | —      | `claude-opus-5-5`  | effort `medium`, thinking `adaptive` | `claude-code` |
+| architect runners          | A      | `claude-fable-5-1` | effort `high`, thinking `adaptive`   | `claude-code` |
+| architect runners          | B      | `gpt-6-astra`      | effort `high`                        | `codex`       |
+| interrogate reviewers      | A      | `claude-opus-5-5`  | effort `high`, thinking `adaptive`   | `claude-code` |
+| interrogate reviewers      | B      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| implement-spec implementer | —      | `gpt-6-sol`        | effort `high`                        | `codex`       |
+| implement-spec explorer    | —      | `claude-opus-5-5`  | effort `medium`, thinking `adaptive` | `claude-code` |
+| implement-spec merger      | —      | `claude-opus-5-5`  | effort `medium`, thinking `adaptive` | `claude-code` |
+| ci-watcher                 | —      | `gpt-6-luna`       | effort `medium`                      | `codex`       |
+| comment-sicko              | —      | `gpt-6-luna`       | effort `medium`                      | `codex`       |
