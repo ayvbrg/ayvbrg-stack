@@ -30,7 +30,32 @@ Apply this convention to coordinator records, notes, progress, briefs, task deci
 
 `.plans/coordinators/workspace.md` is a TOC of coordinator records. `.plans/inbox/workspace.md` indexes messages. Record directories use `README.md` as their TOC once they contain records, including `.plans/handoffs/`. Keep these indexes link-only with short subject labels. Current state, owner, and next action belong in the linked records.
 
-Before editing shared TOCs or `.plans/README.md`, acquire the workspace-local index lock with `mkdir .plans/.index-write-lock` from the canonical root. Only exit 0 grants the write interval. Re-read the indexes, merge the links, and release with `rmdir .plans/.index-write-lock`, including on failure. Release only a lock this session acquired. If occupied, leave the required link changes in your own record and retry later. Confirm the holder has stopped before removing an abandoned lock.
+Run shared TOC and `.plans/README.md` edits through this function. Pass the canonical workspace root, full session ID, and an index-update command with its arguments. The command must re-read the indexes and merge the intended links while it holds the lock. Keep the command limited to index reads and writes.
+
+```bash
+with_plan_index_lock() {
+	bash -s -- "$@" <<'BASH'
+set -eu
+cd "$1"
+session=$2
+shift 2
+: "${1:?index update command required}"
+lock=.plans/.index-write-lock
+mkdir "$lock" || exit 1
+cleanup() {
+	rm -f "$lock/owner"
+	rmdir "$lock"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+printf 'host=%s\nsession=%s\npid=%s\n' "$(hostname)" "$session" "$$" > "$lock/owner"
+"$@"
+BASH
+}
+```
+
+Only successful acquisition grants a write interval. On contention, read `.plans/.index-write-lock/owner`, leave pending links in your own record, and retry later. Before removing an abandoned lock, confirm that its recorded process and session have stopped on the recorded host. Missing holder metadata requires an ownership check; age alone does not establish abandonment.
 
 Records remain discoverable with `rg --files --hidden .plans -g '*.md' | sort` while an index update waits. An index entry grants no ownership and proves no completion.
 

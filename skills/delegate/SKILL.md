@@ -19,6 +19,8 @@ Use the calling workflow's role name directly in the [model table](../ayvbrg-mod
 
 ## Choose the runner
 
+Check `HERDR_ENV` first. When it is `1`, use [Herdr sessions](#herdr-sessions) instead of the runner order below. When it is unset, keep the existing runner selection.
+
 1. **Native subagent for a Codex row.** Inspect the current harness's subagent tool. When it accepts the requested model, spawn the delegate there with the model and supported parameters. For Codex, follow [Codex subagents](#codex-subagents). Leave unrelated fields at their defaults. A model's presence in the app picker alone does not establish native subagent support.
 2. **External runner.** When the row explicitly selects an external runner, or native Codex cannot serve a Codex row, read the reference for that runner and follow it in full. Each runner has host-level authority and no approval prompts. Keep its process attached, and when the harness backgrounds it, wait on that same process rather than starting a second one because output paused.
    - [Codex CLI](references/codex-cli.md) for GPT models and enabled codex-router models when native spawning is unavailable.
@@ -27,6 +29,10 @@ Use the calling workflow's role name directly in the [model table](../ayvbrg-mod
 3. **Fallback.** If a requested slug is unavailable, inspect the runner's current catalog or rejection and prefer a supported equivalent from the same family at the closest reasoning tier, following the calling skill's fallback. Preserve its required count. Report requested and actual model, effort, and the reason. Respect explicit session model restrictions; do not substitute outside them. If no permitted runner can complete the assignment, report it unfilled. A runtime transport failure is not a completed assessment. Keep the failed attempt's evidence before retrying.
 
 For review assignments, preserve the required number of completed independent assessments. If a reviewer fails before completing its assessment, collect the failure, close the attempt, and dispatch a fresh substitute with the same frozen candidate and brief. Keep each review separate from implementation and from the other reviewers' findings. A completed review that finds defects counts as a completed assessment; its verdict is not a reason to replace it. Substitutes may use the same model family as another reviewer unless the workflow requires a particular family or fixed model for a controlled comparison. Disclose any reduced model diversity without claiming cross-family corroboration. If a working substitute that satisfies the assignment is unavailable, keep the review incomplete and continue independent work.
+
+### Herdr sessions
+
+Run delegates as interactive agent TUIs in Herdr panes so the user can watch and step in. Follow the [shared Herdr procedure](references/herdr.md), then the selected runner's Herdr section. Use this branch in place of native subagents or headless background agents; only the completion wait runs in the background. If Herdr cannot run the selected runner interactively, report the assignment unfilled.
 
 ### Role values
 

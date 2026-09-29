@@ -7,7 +7,19 @@ Run through [Codex CLI](https://developers.openai.com/codex/cli/reference). Code
 - `codex` is installed and `codex login status` succeeds.
 - The target is a Git working tree, with its own worktree for each concurrent writer.
 
-## Run
+## Herdr TUI
+
+When `HERDR_ENV=1`, follow the [shared Herdr procedure](herdr.md). For a named role, include its `~/.codex/agents/<role>.toml` developer instructions in the brief. Start the interactive CLI with the user's `cx` flags and the resolved model and effort:
+
+```bash
+herdr agent start <name> --kind codex --pane <id> -- \
+	--dangerously-bypass-approvals-and-sandbox --search \
+	-m <model> -c 'model_reasoning_effort="<effort>"'
+```
+
+Continue with the shared procedure's visible-header check, prompt, background wait, `result.md` read, acceptance, and pane cleanup.
+
+## Non-interactive run
 
 `codex exec` has no named-agent flag. For an assignment that requires Ayvbrg Agent, CI Watcher, or Comment Sicko, read the matching `~/.codex/agents/<role>.toml` and include its `developer_instructions` in the brief before launch. Preserve the caller's model and effort selection instead of the role file's pins when a session override applies. `codex exec` reads that brief from stdin, streams JSONL progress through `tee` so the run is readable while live, and writes the final reply on exit:
 

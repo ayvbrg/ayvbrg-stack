@@ -1,6 +1,6 @@
 # Claude Code CLI runner
 
-Run Claude rows through [Claude Code's non-interactive CLI](https://code.claude.com/docs/en/cli-reference). The installed [Claude agents](../../../agents/claude-code) supply the named role's instructions without fixing a model or effort. Use `ci-watcher` or `comment-sicko` when the caller requests that role; use `ayvbrg-agent` for ordinary mode workers. Resolve model and effort from the caller's [Delegate row](../../ayvbrg-mode/references/delegates.md) and session overrides before launch. Claude Code loads the shared skills and global instructions installed by `link-agent-skills.sh` or Home Manager.
+Run Claude rows through [Claude Code's CLI](https://code.claude.com/docs/en/cli-reference). The installed [Claude agents](../../../agents/claude-code) supply the named role's instructions without fixing a model or effort. Use `ci-watcher` or `comment-sicko` when the caller requests that role; use `ayvbrg-agent` for ordinary mode workers. Resolve model and effort from the caller's [Delegate row](../../ayvbrg-mode/references/delegates.md) and session overrides before launch. Claude Code loads the shared skills and global instructions installed by `link-agent-skills.sh` or Home Manager.
 
 ## Prerequisites
 
@@ -8,7 +8,19 @@ Run Claude rows through [Claude Code's non-interactive CLI](https://code.claude.
 - The requested `~/.claude/agents/<agent-name>.md`, `~/.claude/skills`, and `~/.claude/CLAUDE.md` are installed. Run `./link-agent-skills.sh` from the active dotfiles checkout if missing.
 - Give concurrent writers separate Git worktrees. A read-only assignment may share the target checkout.
 
-## Run
+## Herdr TUI
+
+When `HERDR_ENV=1`, follow the [shared Herdr procedure](herdr.md). Start the interactive CLI with the selected role, model, effort, and permission mode:
+
+```bash
+herdr agent start <name> --kind claude --pane <id> -- \
+	--agent <agent-name> --model <model> --effort <effort> \
+	--dangerously-skip-permissions
+```
+
+Continue with the shared procedure's visible-header check, prompt, background wait, `result.md` read, acceptance, and pane cleanup.
+
+## Non-interactive run
 
 Write the self-contained brief to a file before launch. Set the exact model and supported effort chosen by Delegate. Run from the assigned target so Claude reads that workspace's `CLAUDE.md` and files:
 
