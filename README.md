@@ -29,6 +29,12 @@ Edit [the delegation table](skills/ayvbrg-mode/references/delegates.md) directly
 
 The table stores your model selections. [Delegate](skills/delegate/SKILL.md) translates those selections to the current runner's model and reasoning parameters and checks availability. Defaults do not establish account access. The Claude Code agent definitions and Codex Ayvbrg Agent supply instructions without model pins; the caller selects model and effort through Delegate. Codex CI Watcher and Comment Sicko pin their Luna settings in their agent files; keep those definitions aligned with the table. A session-only model override does not change saved settings.
 
+## GPT-6 instruction migration
+
+The October 2026 instruction update follows OpenAI's [GPT-6 migration guidance](https://developers.openai.com/api/docs/guides/latest-model) and [skills audit guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra). The saved OpenAI roles already use GPT-6 models. The update keeps their workload tiers and effort settings, along with the Claude roles used for independent perspectives.
+
+[Never Block on the Human](skills/principle-never-block-on-the-human/SKILL.md) owns completion and authorization. [Prove It Works](skills/principle-prove-it-works/SKILL.md) owns verification scope and stopping criteria. Workflow callers use these rules so a routine edit can finish with focused evidence, while architectural choices still receive design exploration. User-requested checkpoints, planning-only outputs, and publication boundaries remain explicit.
+
 ## Scope
 
 Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode can write a multi-phase plan and dispatch its PR phases. Standing autopilot, Cursor's hosted bot UI, and automatic merging remain outside this workflow.

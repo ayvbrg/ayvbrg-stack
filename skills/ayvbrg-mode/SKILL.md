@@ -17,15 +17,15 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 Remaining triggers:
 
-- Nontrivial change, architecture decision, or "are we sure?" → the **how** skill.
+- An unclear runtime path, ownership boundary, or subsystem contract that affects the change → the **how** skill.
 - About to use the host's question tool on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle.
 - Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
-- Code crossing a function boundary → the **architect** skill, parallel design exploration before implementing.
+- A choice among materially different types, interfaces, or module boundaries → the **architect** skill for parallel design exploration before implementing.
 - Parallel fan-out → the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Use **arena** for design or code bakeoffs with base selection and grafting.
 - Contested design → the **interrogate** skill in adversarial mode before shipping.
 - "code-review", "pr-review", "review this code", or "review this PR" → the **interrogate** skill for a read-only code assessment against standards and the spec. Requests for CI status or handling existing review feedback use Babysit.
 - Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
-- Any prose surface → the **unslop** skill. Your reply is a prose surface. Write it per **Writing the reply**. Agent-facing prose also follows the **skill-creator** skill (the installed skill authoring workflow).
+- Any prose surface → the **unslop** skill. Your reply is a prose surface. Write it per **Writing the reply**. Agent-facing prose follows [Writing for agents](../writing-for-agents/SKILL.md). Use the installed **skill-creator** workflow when creating or restructuring a skill package.
 - Docs, RFCs, readmes, PR descriptions, or commit messages → the **technical-writing** skill (`/technical-writing`).
 - Before commit → the `deslop` skill from the local catalog (`/deslop`).
 - Before submitting changes for review → [No comments](../no-comments/SKILL.md). A read-only review does not authorize cleanup.
@@ -51,7 +51,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Outcome-Oriented Execution** (**principle-outcome-oriented-execution**). Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
 - **Experience First** (**principle-experience-first**). Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
 - **Exhaust the Design Space** (**principle-exhaust-the-design-space**). A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
-- **Build the Lever** (**principle-build-the-lever**). Any non-trivial work. Build the tool that does or proves it (codemod, script, generator), not by hand. The tool is the artifact a reviewer reruns.
+- **Build the Lever** (**principle-build-the-lever**). Repetitive edits, reproducible analysis, or verification that needs a reusable tool. Reuse existing tools before building one.
 
 **Architecture**
 
@@ -64,7 +64,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Verification**
 
-- **Prove It Works** (**principle-prove-it-works**). After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
+- **Prove It Works** (**principle-prove-it-works**). Choose checks for the changed behavior, inspect the real artifact, and stop verification when acceptance and required checks pass.
 - **Fix Root Causes** (**principle-fix-root-causes**). Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
 - **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Call the code the way its users do and assert the result against a literal expected value. If the test would still pass when every imported function returns `undefined`, rewrite the assertion or delete the test.
@@ -72,7 +72,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Delegation**
 
 - **Guard the Context Window** (**principle-guard-the-context-window**). Context fills up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents, keep summaries in the main thread.
-- **Never Block on the Human** (**principle-never-block-on-the-human**). Tempted to ask "should I do X?" on reversible work. Proceed, present the result, let the human course-correct.
+- **Never Block on the Human** (**principle-never-block-on-the-human**). Decide whether to proceed, ask for input, or stop during requested work.
 
 **Meta**
 
@@ -80,11 +80,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use the available tools to complete authorized work. Reversible work proceeds without asking. Send messages to others only when the user or an explicitly invoked workflow authorizes them.
-
-**Get authorization** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages. Authorization already given for the action remains valid; do not ask again.
-
-**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
+Follow [Never Block on the Human](../principle-never-block-on-the-human/SKILL.md) for completion, mid-task steering, authorization, and explicit stopping points.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 

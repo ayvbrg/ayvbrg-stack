@@ -1,7 +1,6 @@
 interface:
   display_name: Create Verification Skill
-  short_description: Generate a project-local verification skill that drives your
-    app
+  short_description: Create a reusable app verification workflow
   default_prompt: Use $create-verification-skill for this task, following its complete
     workflow.
 policy:

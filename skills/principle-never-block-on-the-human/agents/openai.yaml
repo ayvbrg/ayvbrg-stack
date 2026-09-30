@@ -1,7 +1,6 @@
 interface:
   display_name: Principle Never Block On The Human
-  short_description: Apply when tempted to ask 'should I do X?' on reversible work.
-    P
+  short_description: Complete authorized work within the requested scope
   default_prompt: Use $principle-never-block-on-the-human for this task, following
     its complete workflow.
 policy:
