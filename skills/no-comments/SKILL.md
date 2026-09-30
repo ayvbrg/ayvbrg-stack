@@ -7,6 +7,8 @@ description: "Spawn Comment Sicko, fix accepted findings, and offer encodings fo
 
 Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
 
+Use the [pstack No comments workflow](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) with the installed Comment Sicko definitions for Codex and Claude Code. Explicit user or loaded-workflow invocation authorizes this cleanup.
+
 Spawn Comment Sicko. Act on accepted findings.
 
 Defer to Comment Sicko's fresh perspective.

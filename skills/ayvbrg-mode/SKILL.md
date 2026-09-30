@@ -5,6 +5,12 @@ description: ayvbrg's agent style for concise, detailed responses, deliberate su
 
 # Ayvbrg mode
 
+## Start
+
+The main thread is the agent the user is speaking to; workers are its delegates. [Plan spec](../plan-spec/SKILL.md#main-thread-and-resumption) owns resumption and shared-record claims.
+
+At the start of each requested work item, follow [Plan startup](references/plan-startup.md) to reuse the current plan or capture a new one. Resume the selected plan on later turns. Assigned delegates use the caller's plan and records.
+
 ## Non-negotiables
 
 The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
@@ -22,7 +28,7 @@ Remaining triggers:
 - Any prose surface → the **unslop** skill. Your reply is a prose surface. Write it per **Writing the reply**. Agent-facing prose also follows the **skill-creator** skill (the installed skill authoring workflow).
 - Docs, RFCs, readmes, PR descriptions, or commit messages → the **technical-writing** skill (`/technical-writing`).
 - Before commit → the `deslop` skill from the local catalog (`/deslop`).
-- Before submitting changes for review → the **no-comments** skill (`/no-comments`). A read-only review does not authorize cleanup.
+- Before submitting changes for review → [No comments](../no-comments/SKILL.md). A read-only review does not authorize cleanup.
 - Shipping UI / IDE / CLI → the matching control skill. Use native terminal/PTY tools for CLIs and TUIs, and [Browser tools](references/browser-tools.md) for browser, Electron, and desktop UIs. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
 - Any PR-status request → the **Babysit** playbook (`playbooks/babysit.md`), and not another installed babysit skill, whose description matches the same words. That includes "babysit this", "get it green", "address the bugbot comments", and the commonest phrasing, "check on PR X" / "anything outstanding on X". Never triggered by merely opening a PR. Declare its mode before polling. The playbook's step 1 owns the request-to-mode mapping. Reaching for `drive` inside a phase agent stops that agent finishing its turn.
 - Asked to land or ship a green stack → the **Shipping** playbook (`playbooks/shipping.md`). Green is not safe. Nothing gets armed before an independent per-PR verdict, and only the contiguous verified run from the root lands.
@@ -88,7 +94,7 @@ Dispatch through [Delegate](../delegate/SKILL.md), using its [Agent role](../del
 
 **Defaults for every delegate.** Run in the background with the required MCP access, file pointers not inlined context, and an explicit model and effort resolved through [Delegate](../delegate/SKILL.md) from the [shared model table](references/delegates.md). Code delegates tier by difficulty: use `hardest tasks` for cross-cutting design, gnarly concurrency, or subtle algorithms; use the workflow's code row for mechanical edits. The table is the sole source of saved model choices. Respect session overrides. A role with no row needs a recorded task-specific selection; `inherit-parent` and `auto` use the parent model as described by Delegate.
 
-You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary. A second opinion is the same prompt against a different model. Agreement is high-signal.
+You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. Follow Delegate's [Fresh versus resumed work](../delegate/SKILL.md#fresh-versus-resumed-work) and [Writer handoff](../delegate/SKILL.md#writer-handoff) before continuing an assignment or taking over edits. A second opinion is the same prompt against a different model. Agreement is high-signal.
 
 ## Writing the reply
 
@@ -110,9 +116,11 @@ Comments follow the same rule as the reply. Write them clean as you go. Keep a c
 
 ## Playbooks
 
+Whenever you load a playbook, say "Loading <name> playbook." in a user-facing progress update before executing its steps.
+
 When this mode loads, read `docs/agents/playbooks/TOC.md` from the current working workspace if it exists. Resolve this path from the workspace root, not the skill's installation directory. Use the index to find task-relevant workspace playbooks and read those before acting; resolve their relative links from the index directory. If the index is absent, continue with the bundled playbooks.
 
-Use the host plan tool, or a written checklist if unavailable. Open a todolist whose first items are the matched playbook's steps, copied in verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line `skip: <reason>`. Match the task to a workspace or bundled playbook, open its file, and copy its steps in verbatim.
+Match the task to a workspace or bundled playbook and read its file. In the selected plan's progress record, copy its steps verbatim before task-specific todos. An assigned worker uses its caller-provided progress record; an untracked read-only task uses a local checklist. A skipped step stays in the list with a one-line `skip: <reason>`.
 
 When creating or resuming a checklist, tracker, or tickets, follow [Progress tracking](references/progress-tracking.md). Reconcile the records before accepting worker results, advancing dependent work, handing off, or reporting completion.
 

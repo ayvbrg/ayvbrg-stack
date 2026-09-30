@@ -1,7 +1,6 @@
 interface:
   display_name: Automate Me
-  short_description: Use for "automate me", "create/update/refresh my -mode skill",
-    "
-  default_prompt: Use $automate-me for this task, following its complete workflow.
+  short_description: Create or update a repeatable agent playbook
+  default_prompt: Use $automate-me to capture this workflow as a discoverable playbook.
 policy:
   allow_implicit_invocation: false

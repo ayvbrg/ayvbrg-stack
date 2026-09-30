@@ -1,102 +1,21 @@
 ---
 name: automate-me
-description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via skill-creator + unslop, optionally pulling fresh evidence from recent transcripts."
+description: "Use for automate me or requests to capture, create, update, or refresh a repeatable workflow as an agent playbook. Produces a discoverable playbook from the current task and user conventions."
 ---
 
 # Automate me
 
-A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
-
-This skill orchestrates three others: an inline mining pass (see step 1), the installed `skill-creator` (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.
+Turn a repeatable task into one playbook. Keep the name `automate-me` as the entry point.
 
 ## Flow
 
-### 0. Check for an existing skill
+1. **Ground the instructions.** Explicitly invoke the installed OpenAI Docs skill at `~/.codex/skills/.system/openai-docs/SKILL.md` for current GPT-6 prompting and agent-instruction guidance. Complete its official search-and-fetch phase before reading any other authoring reference or inspecting the target workspace. Only then explicitly invoke [Writing for agents](../writing-for-agents/SKILL.md), including its pointer and completion-criterion guidance. Use the host's native skill tool when available; otherwise read these exact files and follow their workflows under [Skill dispatch](../../rules/skills.md). Record the fetched sources and the guidance that affected the draft. If GPT-6 guidance is unavailable, report that gap and use only verified general guidance without substituting another model.
+2. **Find the workflow.** Start from the current conversation, supplied artifacts, and the workspace's `docs/agents/playbooks/TOC.md` when present. Read matching playbooks in full. Update the existing workflow when its outcome matches; create one for a distinct outcome. Use stored history only when the user explicitly requests recall or a history search under [Transcripts](../../rules/transcripts.md). Ask only for missing intent that would change the workflow's outcome or boundaries.
+3. **Choose the destination.** Preserve an existing playbook's path. A new workspace playbook goes in `docs/agents/playbooks/<outcome>.md`. Use ayvbrg-mode's bundled `playbooks/` only when the user requests a change to that shared stack. Name the outcome in short lowercase hyphenated words. Confirm the destination has no conflicting workflow before writing.
+4. **Write the playbook.** Use a Markdown title, a precise invocation trigger, required inputs and boundaries, ordered steps with observable completion criteria, verification, and the final reply's required contents. Link existing skills and references instead of copying their rules. Use the current tools and scoped authorization. Capture repeatable decisions; leave session-specific paths, IDs, results, and one-off preferences in the work record. Apply [Unslop](../unslop/SKILL.md).
+5. **Make it discoverable.** Add or update the workspace TOC entry with the trigger and a relative link. For a bundled playbook, update ayvbrg-mode's Playbooks list. Keep the trigger in one authoritative router and check it reaches the intended file. Discovery is complete when the relevant router selects this playbook for its trigger and leaves unrelated tasks on their existing route.
+6. **Verify and deliver.** Check every link and required input. Exercise at least a fresh-work case, a resumed-work case when applicable, and an out-of-scope case using realistic prompts. Require agents to reach the promised outcome or report the exact blocked step. Retain the draft and test evidence for review. Complete repository delivery through [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md), respecting any explicit publication limit.
 
-Look recursively for `.agents/skills/**/*-mode/SKILL.md` and `~/.agents/skills/*-mode/SKILL.md` matching the user's handle. Mode skills can live in a personal category directory (`.agents/skills/<handle>/`), not only at the top level. If one exists, confirm intent with the host's question tool (unless they already said "update my skill" or similar):
+## Reply
 
-- Update the existing skill (default for repeat runs)
-- Start fresh (rare, ask why before doing it)
-
-Update mode changes the rest of the flow:
-- Step 1 mines only history since the skill was last edited (`git log -1 --format=%cI <path>`).
-- Step 2 asks what's changed or missing, not what to capture from zero.
-- Step 4 edits the existing file in place. Preserve sections the user hasn't contradicted. Revise ones with new evidence. Add new sections only for genuinely new rules.
-
-### 1. Mine their history
-
-Locate the active workspace's transcripts before fanning out. Locate records through [Transcripts](../../rules/transcripts.md), using the current harness's store and schema within the authorized workspace.
-
-Survey recent agent conversations within that scope for recurring patterns. Dispatch through [Delegate](../delegate/SKILL.md), using the `swarm workers` row in the shared table; respect session model restrictions. Run multiple parallel subagents across slices of history (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
-
-- Response preferences (length, tone, format, "dumb it down" corrections)
-- Delegation habits (subagents, models, specialized workflows, parallelism)
-- Verification posture (what "done" means, unit tests vs live repro, reviewers)
-- Code and prose discipline (style, principles cited, lint/format tools)
-- Process conventions (worktrees, commits, PRs, review/merge tooling)
-- Meta preferences (fixing skills mid-task, proposing new ones)
-
-Cross-check across slices before elevating a signal. Patterns seen in 2+ slices are high-confidence. Lone signals are weak and usually get dropped.
-
-### 2. Ask the user directly
-
-Mining misses intent that hasn't come up yet. Use the host's question tool (structured multi-choice) rather than asking the user to type from scratch.
-
-Shape: one or two questions with 4-6 options each, `allow_multiple: true` for category questions. Start broad ("Which areas matter most?"), then follow up on selected areas with specific options. After the structured rounds, one free-form chat question catches anything the options missed.
-
-Don't dump 20 questions.
-
-### 3. Cluster findings
-
-Group the combined signals into sections. Common ones (use only what applies):
-
-- **Response style**: length, tone, format.
-- **Autonomy**: how much to do without asking, MCP tool use.
-- **Understand first**: which skills to reach for when scoping or investigating a change.
-- **Subagents**: default, parallelism, model-to-task, specialized workflows.
-- **Prose / code discipline**: principles, lint tools, style guides.
-- **Review and verify**: repro posture, verification skills, live-testing tools.
-- **Process**: git worktrees, commits, PRs, review/merge tooling.
-- **Skills**: skill-authoring habits, fix-the-skill-first, proposing new skills.
-
-The **ayvbrg-mode** skill shows the shape. Read it for granularity. Don't copy its content. The user's rules are not the same as ayvbrg-mode's.
-
-### 4. Draft the skill
-
-Use the installed `skill-creator` skill to author the skill. Placement:
-
-- Path: preserve an existing mode skill's category. For a new mode, use `.agents/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `.agents/skills/<handle>-mode/SKILL.md` in the project (or `~/.agents/skills/<handle>-mode/` if the user prefers a personal skill).
-- Handle: the user's first name or chosen identifier.
-- Frontmatter `description`: trigger on their name + `/<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
-- Frontmatter formatting: follow `skill-creator`'s YAML rules. Keep `description` as one YAML scalar. Quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.
-- Frontmatter `disable-model-invocation: true` by default. Opt out only if the user explicitly wants their mode to apply on every turn.
-
-### 5. Iterate on prose
-
-Apply the **unslop** skill and `skill-creator`'s writing guidelines to every line.
-
-Show the draft to the user and take feedback. Expect multiple iterations. Cut ruthlessly. A mode skill is not a manual.
-
-### 6. Land it
-
-Work in a worktree off main. Commit and open a PR. Don't push to main directly.
-
-## Guardrails
-
-- **Don't overfit to one conversation.** A preference stated once and contradicted another time is noise. Require multiple instances before codifying it.
-- **Don't be clever.** Restating other skills' contents, inventing metaphors, or writing "poetic" prose for an agent reader is cost without benefit. Keep it operational.
-- **Reference, don't inline.** Other skills the user relies on should appear as path references, not pasted excerpts. Same for any principle docs they maintain elsewhere.
-- **Keep sections minimal.** Only add a section if the user has a specific, non-default rule there. "Communicate clearly" is not a section. "Short paragraphs. Tables when comparing options. Bullets only when items are genuinely parallel." is.
-- **Name conventions generic.** Use "the user" or "the human" in imperatives, not the author's first name.
-- **Don't force symmetry.** If a user has no process rules worth writing down, skip the Process section entirely.
-
-## Evaluation
-
-A `-mode` skill is subjective output. A `skill-creator`-style test/iterate benchmark loop isn't useful here. Vibe-check with the user: does it read like them? Did it miss anything? Then ship.
-
-Run a description-optimization loop only if the skill's trigger accuracy turns out to be a problem in practice.
-
-## When not to use
-
-- User wants a task-specific skill (not working conventions): `skill-creator` alone, no mining required.
-- User wants to capture one narrow workflow (e.g. "how I write commit messages"). That's a regular skill, not a mode skill.
+Return the playbook path, invocation trigger, changed behavior, documentation sources, verification results, and PR or remaining blocker.

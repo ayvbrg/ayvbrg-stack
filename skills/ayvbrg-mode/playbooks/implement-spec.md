@@ -1,6 +1,6 @@
 ### Implement spec
 
-Deliver the supplied spec scope and its existing tickets on one integration branch and one PR. A multi-phase caller may supply one phase's ticket subset and acceptance, leaving program-wide acceptance to the plan coordinator. Treat ticket dependencies as a graph: the frontier contains tickets whose prerequisites are integrated and verified. The parent owns that frontier, acceptance, finding triage, and publication. Spec writing and ticket creation stay with the planning skills.
+Deliver the supplied spec scope and its existing tickets on one integration branch and one PR. A multi-phase caller may supply one phase's ticket subset and acceptance, leaving program-wide acceptance to the main thread responsible for the plan. Treat ticket dependencies as a graph: the frontier contains tickets whose prerequisites are integrated and verified. The parent owns that frontier, acceptance, finding triage, and publication. Spec writing and ticket creation stay with the planning skills.
 
 Use [Delegate](../../delegate/SKILL.md) for every worker and the [model table](../references/delegates.md) for routing. Implementation and review fixes use `implement-spec implementer`; exploration uses `implement-spec explorer`; merge work uses `implement-spec merger`. Run Interrogate in adversarial mode with its shared `interrogate reviewers` panel. Prefer pointers to the spec, tickets, notes, and commits over repeating their contents. Supply accessible snapshots when a worker cannot open a source.
 

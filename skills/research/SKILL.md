@@ -8,7 +8,7 @@ description: "Use for primary-source research, a Wayfinder research ticket, or w
 ## Choose the path
 
 - For a routine lookup requiring new source reading, use the background investigation below and answer from its cited findings. Do not set up the vault unless the finding is reusable and worth saving.
-- For a Wayfinder research ticket with a caller-supplied `.plans/<state>/<slug-id>/map/research/<NN>-<slug>.md` path, use the background investigation below and save the cited, plan-specific note at that path. Keep this branch local; do not use the shared vault. The coordinator owns map and ticket status.
+- For a Wayfinder research ticket with a caller-supplied `.plans/<state>/<slug-id>/map/research/<NN>-<slug>.md` path, use the background investigation below and save the cited, plan-specific note at that path. Keep this branch local; do not use the shared vault. The main thread owns map and ticket status.
 - For source ingestion, vault queries, refreshing saved findings, or saving reusable findings, follow the vault workflow below.
 
 ## Investigate in the background
