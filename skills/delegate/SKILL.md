@@ -13,9 +13,19 @@ For tracked assignments, use [Progress tracking](../ayvbrg-mode/references/progr
 
 ## Upstream call fields
 
-`Task` in an upstream workflow means a subagent dispatched here, not a required tool name. Preserve the requested role, model, parallelism, write boundary, and completion criteria while using the current API. `generalPurpose` means an ordinary subagent. For a named role, use the installed [Codex](../../agents/codex) or [Claude Code](../../agents/claude-code) definition for the selected runner. Load its instructions into an ordinary delegate when that runner cannot use the named definition.
+`Task` in an upstream workflow means a subagent dispatched here, not a required tool name. Preserve the requested role, model, parallelism, write boundary, and completion criteria while using the current API. Resolve the agent definition through [Agent role](#agent-role), including when the upstream workflow says `generalPurpose`.
 
 `readonly` describes the assignment's write boundary. Preserve required read-only MCP access without assuming Cursor's permission-mode behavior. `run_in_background` means dispatch and later collect the result from the same running child. Use separate worktrees for concurrent writers. A cloud-only proof requires a real remote environment; a local fallback must be disclosed and cannot satisfy that requirement by assertion.
+
+## Agent role
+
+For an ordinary worker delegated by an ayvbrg-mode coordinator, select `ayvbrg-agent`. A model-table role such as `feature` or `implement-spec implementer` selects the model and effort; it does not replace the agent definition. Preserve a specialized agent or routed skill's own role prompt when the assignment requires one.
+
+For a routed skill without a named agent definition, use `ayvbrg-agent` as the runner definition. Retain the routed skill's role prompt and model selection in the assignment.
+
+Use the installed [Codex](../../agents/codex) or [Claude Code](../../agents/claude-code) definition for the selected runner. For native Codex, pass `agent_type: "ayvbrg-agent"` for ordinary mode workers. For Claude Code, pass `--agent ayvbrg-agent`.
+
+When the runner cannot load the selected definition, read that definition and include its full instructions in the brief before launch. This applies to Codex CLI and Cursor SDK too. Preserve the selected model and effort. An ordinary mode worker must read ayvbrg-mode's full `SKILL.md`, including its Principles index, before work. Record the selected definition or instruction fallback in the assignment brief. A missing definition leaves the assignment unfilled under the runner fallback policy.
 
 Use the calling workflow's role name directly in the [model table](../ayvbrg-mode/references/delegates.md). Repeated role names form an ordered panel or pool. Candidate and reviewer panels use every member; judge pools choose one. A session model restriction overrides every row for that session without editing saved defaults. Resolve a compatible runner for the override instead of retaining an incompatible saved runner. An explicit session effort wins; otherwise validate the saved effort and report any supported-effort substitution before dispatch.
 
@@ -40,7 +50,7 @@ Run delegates as interactive agent TUIs in Herdr panes so the user can watch and
 
 The registry records exact **Model**, **Parameters**, and **Runner** columns. Pass the model ID unchanged and apply the recorded effort and flags separately. `no effort override` means omit the effort parameter; it does not mean low effort. Honor `fast true` only on a runner that supports that flag. For a Claude row with `thinking adaptive`, use the CLI's model-native adaptive thinking and pass its effort through `--effort`; check the active configuration before claiming that setting ran. Do not infer another runner from a model's family when the row already names one.
 
-`codex` means native Codex subagents first, then the [Codex CLI](references/codex-cli.md) when native dispatch cannot serve the selection. `claude-code` uses the [Claude Code CLI runner](references/claude-cli.md) with the installed agent named by the caller, or `ayvbrg-agent` for a mode worker without a narrower named role. `cursor` uses the [Cursor SDK runner](references/cursor-sdk.md). Read the selected reference before launch. Model, effort, and fast settings must match the selected row. Codex and Claude Code both load the installed shared catalog; a Claude main agent can dispatch a Codex row through Codex CLI, and a Codex main agent can dispatch a Claude row through Claude Code CLI.
+`codex` means native Codex subagents first, then the [Codex CLI](references/codex-cli.md) when native dispatch cannot serve the selection. `claude-code` uses the [Claude Code CLI runner](references/claude-cli.md). `cursor` uses the [Cursor SDK runner](references/cursor-sdk.md). Each runner loads the definition selected by [Agent role](#agent-role). Read the selected reference before launch. Model, effort, and fast settings must match the selected row. Codex and Claude Code both load the installed shared catalog; a Claude main agent can dispatch a Codex row through Codex CLI, and a Codex main agent can dispatch a Claude row through Claude Code CLI.
 
 `inherit-parent` and `auto` resolve to the parent's model and effort. Omit the native overrides; for an external Codex CLI run, pass the actual resolved parent values so its own defaults do not change the selection. Keep the assignment unfilled when those values are unknown or unavailable. A job with no saved row needs a recorded task-specific selection.
 
@@ -64,7 +74,7 @@ A named role must not silently override the requested model or effort. Load its 
 
 Include the task, model, and effort in the agent name. With this tool's lowercase-letter, digit, and underscore constraint, use names such as `auth_scan_glm_5_3_flash_low`. In user-facing updates, use `auth_scan (GLM 5.3 Flash - low)`. When the runner exposes a free-form display name, use that readable form there too. Label inherited settings as inherited when their resolved values are unavailable. Report any fallback so the original label is not mistaken for the model that ran.
 
-- Omit `agent_type` unless the brief is for a named agent in `~/.codex/agents/`.
+- Set `agent_type` to the definition selected by [Agent role](#agent-role) when the native tool supports it. Otherwise include that definition's instructions in the brief and omit `agent_type`.
 - After collecting a completed or failed delegate's result, mark it done with the lifecycle tool available in the session. In Codex sessions exposing `interrupt_agent`, call it for the finished child. Use `close_agent` when that is the provided lifecycle tool.
 
 ## Ownership

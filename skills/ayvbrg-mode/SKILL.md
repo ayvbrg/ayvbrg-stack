@@ -84,7 +84,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-Dispatch through [Delegate](../delegate/SKILL.md). For playbook-step workers, require them to read this SKILL.md in full, including its Principles index, before work and follow the applicable principle skills. Routed skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) keep their own role prompts and model selections.
+Dispatch through [Delegate](../delegate/SKILL.md), using its [Agent role](../delegate/SKILL.md#agent-role) selection for ordinary mode workers. For playbook-step workers, require them to read this SKILL.md in full, including its Principles index, before work and follow the applicable principle skills. Routed skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) keep their own role prompts and model selections.
 
 **Defaults for every delegate.** Run in the background with the required MCP access, file pointers not inlined context, and an explicit model and effort resolved through [Delegate](../delegate/SKILL.md) from the [shared model table](references/delegates.md). Code delegates tier by difficulty: use `hardest tasks` for cross-cutting design, gnarly concurrency, or subtle algorithms; use the workflow's code row for mechanical edits. The table is the sole source of saved model choices. Respect session overrides. A role with no row needs a recorded task-specific selection; `inherit-parent` and `auto` use the parent model as described by Delegate.
 
