@@ -9,6 +9,8 @@ The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegate
 
 When the workspace has a local tracker, read its `docs/agents/issue-tracker.md` before writing the brief. Use its working-record path and naming rules. Pass the absolute tracker and plan paths to the delegate so its notes use the same store. Keep the dispatched brief unchanged; write a linked successor brief for a revised assignment. Write the brief to a file and pass its path. A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer.
 
+For tracked assignments, use [Progress tracking](../ayvbrg-mode/references/progress-tracking.md) to specify record ownership and the worker's required progress updates in the brief.
+
 ## Upstream call fields
 
 `Task` in an upstream workflow means a subagent dispatched here, not a required tool name. Preserve the requested role, model, parallelism, write boundary, and completion criteria while using the current API. `generalPurpose` means an ordinary subagent. For a named role, use the installed [Codex](../../agents/codex) or [Claude Code](../../agents/claude-code) definition for the selected runner. Load its instructions into an ordinary delegate when that runner cannot use the named definition.
@@ -75,3 +77,5 @@ Include the task, model, and effort in the agent name. With this tool's lowercas
 ## Accept
 
 Read the final reply, inspect the diff, and run the brief's verification commands yourself. The parent owns acceptance. A finished run and a confident final message are evidence, not acceptance.
+
+For tracked assignments, complete [result acceptance](../ayvbrg-mode/references/progress-tracking.md#accept-results) before treating the assignment as complete or advancing its dependents.

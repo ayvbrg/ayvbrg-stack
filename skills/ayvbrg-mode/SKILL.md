@@ -114,6 +114,8 @@ When this mode loads, read `docs/agents/playbooks/TOC.md` from the current worki
 
 Use the host plan tool, or a written checklist if unavailable. Open a todolist whose first items are the matched playbook's steps, copied in verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line `skip: <reason>`. Match the task to a workspace or bundled playbook, open its file, and copy its steps in verbatim.
 
+When creating or resuming a checklist, tracker, or tickets, follow [Progress tracking](references/progress-tracking.md). Reconcile the records before accepting worker results, advancing dependent work, handing off, or reporting completion.
+
 A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A request to **dispatch plan `<plan-id>`** or **implement `<plan-id>`** uses Plan dispatch. These explicit routes precede generic Implement spec and figure-it-out routing. A large or cross-cutting effort without a requested local plan, or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. An explicit request for **Implement spec** uses that playbook for the supplied spec and ticket graph. Use **figure-it-out** whenever no workspace or bundled playbook fits. It designs a bespoke, rigorous playbook for the task. The `plan-*`, `to-spec`, and `to-tickets` skills own the local tracker contract.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y. `playbooks/investigation.md`.

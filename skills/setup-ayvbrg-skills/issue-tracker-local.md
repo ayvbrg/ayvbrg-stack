@@ -61,6 +61,8 @@ Records remain discoverable with `rg --files --hidden .plans -g '*.md' | sort` w
 
 ## Working records
 
+For tracked work, read `~/.agents/skills/ayvbrg-mode/references/progress-tracking.md` for worker updates, coordinator acceptance, and completion checks. The record paths and ownership below apply to this workspace.
+
 Keep retained working records with their plan. Reuse the plan for the same intent. If authorized work needs persistent notes but has no plan, create a minimal `plan.md` in `drafts` for unstarted work or `open` for work already underway. This creates no spec, tickets, worker session, or new authorization.
 
 Create only the files needed, relative to the selected plan directory:
