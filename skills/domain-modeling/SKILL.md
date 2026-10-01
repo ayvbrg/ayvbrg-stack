@@ -9,6 +9,8 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
+Read the workspace's `docs/agents/domain.md` first when present. Its glossary, context-map, and ADR paths override the defaults below, including when creating files lazily.
+
 Most repos have a single context:
 
 ```

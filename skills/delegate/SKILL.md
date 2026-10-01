@@ -15,7 +15,7 @@ For tracked assignments, use [Progress tracking](../ayvbrg-mode/references/progr
 
 `Task` in an upstream workflow means a delegate dispatched here. Choose its transport through [Choose the runner](#choose-the-runner), rather than assuming a tool named `Task` exists. Preserve the requested role, model, parallelism, write boundary, and completion criteria. Resolve the agent definition through [Agent role](#agent-role), including when the upstream workflow says `generalPurpose`.
 
-`readonly` describes the assignment's write boundary. Preserve required read-only MCP access. `run_in_background` means dispatch and later collect the result from the same running child. Use separate worktrees for concurrent writers. A cloud-only proof requires a real remote environment; a local fallback must be disclosed and cannot satisfy that requirement by assertion.
+`readonly` describes the assignment's write boundary. Preserve required read-only MCP access. `run_in_background` means dispatch and later collect the result from the same running child. Use separate worktrees for concurrent writers, following [Worktree preferences](../../rules/worktrees.md). Include the canonical workspace and preferences file paths in each writer's brief. A cloud-only proof requires a real remote environment; a local fallback must be disclosed and cannot satisfy that requirement by assertion.
 
 ## Agent role
 

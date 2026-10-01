@@ -23,6 +23,12 @@ Ask ayvbrg-mode to plan a multi-phase change to create one `.plans/<state>/<slug
 
 Use [Automate me](skills/automate-me/SKILL.md) to create or revise a repeatable workflow as a workspace playbook. It loads OpenAI Docs for GPT-6 and Writing for agents before drafting and adds the workflow to the playbook index.
 
+## Configure a workspace
+
+Run `$setup-ayvbrg-skills` once per workspace. It inspects existing configuration, asks one topic at a time about local plans, domain docs, and worktree storage and naming, then saves the answers under `docs/agents/`. Reruns preserve saved answers and ask only for missing choices. You can also request a change to just the worktree preferences.
+
+[Worktree preferences](rules/worktrees.md) defines how workflows read `docs/agents/worktrees.md`. Delegates use the canonical workspace's configuration. Existing worktrees stay in place, and cleanup discovers them through Git even when they live outside the configured root.
+
 ## Configure models
 
 Edit [the delegation table](skills/ayvbrg-mode/references/delegates.md) directly. It records your model choices with explicit model IDs, effort, thinking, fast settings, and the `codex` or `claude-code` runner.

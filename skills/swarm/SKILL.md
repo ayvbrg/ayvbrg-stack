@@ -28,7 +28,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers together through Delegate with the configured model. Use isolated native or CLI workers, with separate worktrees for writers. If the task requires a remote environment the harness cannot provide, report the gap instead of treating local execution as equivalent.
+Spawn all N workers together through Delegate with the configured model. Use isolated native or CLI workers, with separate worktrees for writers allocated under [Worktree preferences](../../rules/worktrees.md). If the task requires a remote environment the harness cannot provide, report the gap instead of treating local execution as equivalent.
 
 When a worker must start from a non-default pushed branch, start its checkout at that branch.
 

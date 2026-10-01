@@ -1,25 +1,68 @@
 ---
 name: setup-ayvbrg-skills
-description: Set up or repair a workspace's local plan tracker, session-record indexes, and domain-doc pointers; fulfills Matt skills' setup prerequisite.
+description: Interview the user to configure or repair a workspace's local planning, domain-doc layout, and worktree storage preferences; fulfills Matt skills' setup prerequisite.
 ---
 
-# Set up the planning workspace
+# Set up the agent workspace
 
-Run once per workspace; repeat safely to repair missing pieces. The user's tracker choice is local `.plans`, including for repositories with a GitHub remote. GitHub remains the PR delivery surface, not the plan or ticket tracker. Do not create a separate global orchestrator workspace.
+Explore the workspace, ask for its unresolved preferences, then save the answers where other skills read them. Run once per workspace; reruns preserve choices and repair missing pieces. A request to change one setting limits setup to that setting and its pointers.
 
-1. Read [plan-spec](../plan-spec/SKILL.md) and resolve the canonical workspace root through its discovery rule. Run `git status --short --branch` and `git remote -v` only when that root is a Git checkout. Inspect existing `.plans/`, `.scratch/`, `docs/agents/`, root `AGENTS.md` and `CLAUDE.md`, `CONTEXT.md`, `CONTEXT-MAP.md`, `docs/adr/`, and context-scoped ADR directories when present. Check for monorepo signals such as `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or populated packages with their own source trees. Summarize the observed state and intended files, then carry out the settled choices. Preserve existing plans, instructions, glossary, and ADRs. An existing conflicting tracker or domain layout needs a concrete migration decision before changing it.
-2. Read [the local tracker template](issue-tracker-local.md). Run `mkdir -p .plans/drafts .plans/next .plans/open .plans/done .plans/discarded .plans/inbox .plans/handoffs docs/agents`, then `rg --files --hidden .plans docs/agents -g '*.md' | sort`. Under the template's index lock, create missing `.plans/README.md` with Drafts, Next, Open, Blocked, and Recently finished links. Initialize `.plans/inbox/workspace.md` as a link-only TOC and link it from the plan index. Preserve existing `.plans/coordinators/` records as history; new work requires no coordinator directory or record. Create no message until one is needed. Preserve existing entries on repair. When migration is authorized, use the template's record rules to move active legacy records before replacing their former files with TOCs. Move flat plans into their own `<slug-id>/plan.md` folders and rehome their maps and tickets only when ownership is clear. Repair incoming links and report ambiguous ownership.
-3. Create or update `docs/agents/issue-tracker.md` from the template. Include its record naming, working-record paths, index maintenance, status vocabulary, main-thread resumption, shared-record claims, inbox, and optional handoff-note rules. Preserve workspace-specific constraints and merge changes into existing instructions. Retire the old coordinator-admission and mandatory outgoing-handoff clauses when repairing a generated tracker; preserve its locations, delivery gates, and other workspace constraints. Create or update `docs/agents/domain.md` from [the domain consumer template](domain.md), recording the observed single- or multi-context layout and actual ADR locations; keep example paths from becoming false project facts. Keep `CONTEXT.md` and `docs/adr/` lazy: [domain-modeling](../domain-modeling/SKILL.md) creates them only when a term or decision is resolved. These project docs own the durable tracker and domain details; do not copy their procedures into `AGENTS.md`.
-4. Add or update one `## Agent skills` block in the root `AGENTS.md`. Preserve surrounding instructions and any equivalent existing pointers. If no root `AGENTS.md` exists, create one with only this block. Use these trigger-based pointers, adapting the wording only when the repository already has a clearer equivalent:
+## 1. Explore
 
-   ```markdown
-   ## Agent skills
+Read [plan-spec](../plan-spec/SKILL.md) for workspace discovery. In a linked worktree, also read [the worktree rule](../../rules/worktrees.md) to find the canonical workspace. Inspect existing `.plans/`, `.scratch/`, `docs/agents/`, root `AGENTS.md` and `CLAUDE.md`, `CONTEXT.md`, `CONTEXT-MAP.md`, and ADR directories. Run `git status --short --branch` and `git remote -v` only in Git checkouts.
 
-   - Local plans and working records: before writing notes or worker briefs, tracking progress, coordinating work, handing off a session, or changing a plan, read `docs/agents/issue-tracker.md`.
-   - Domain vocabulary and decisions: before writing a spec or tickets or changing domain terms, read `docs/agents/domain.md`.
-   ```
+Check for monorepo signals such as `pnpm-workspace.yaml`, package workspaces, or populated packages with their own source trees. Identify saved choices, missing configuration, and conflicts. Read current instructions before proposing replacements. Existing plans, domain docs, and worktrees stay in place unless the user requests a migration.
 
-   The tracker doc owns session records and their TOCs; keep that operational detail there. Do not create Claude or Cursor integration files.
-5. Run `test -f .plans/README.md`, `test -d .plans/handoffs`, `test -f .plans/inbox/workspace.md`, `test -f docs/agents/issue-tracker.md`, and `test -f docs/agents/domain.md`. Run `rg -n -F '## Status vocabulary' docs/agents/issue-tracker.md`, `rg -n -F '## Main-thread records and inbox' docs/agents/issue-tracker.md`, `rg -n -F '## Session handoffs' docs/agents/issue-tracker.md`, and `rg -n -F 'docs/agents/' AGENTS.md`. Reread the resulting pointers and documents to verify the workspace contract is present, links resolve, and earlier instructions were not displaced. Report the files created or repaired and which planning and engineering skills now read them; the user can edit `docs/agents/*.md` directly afterward.
+## 2. Ask one topic at a time
 
-The generated tracker document owns working records and coordination. Setup creates missing folders, TOCs, documents, and pointers, then stops. It creates no work item, session record, dispatch, commit, or publication.
+Summarize what exists, then ask the first unresolved question below. Lead with a recommendation and a concrete example. Use the host's question tool when available, otherwise ask in chat. Wait for the answer before asking the next dependent question or writing that choice. Recommendations are not answers.
+
+Reuse explicit answers from this session and saved preferences. On a repair run, ask only about missing or conflicting choices. A user can accept the recommendation, give a custom value, or defer a topic. Continue independent inspection or setup for answered topics while an answer is pending. Mark deferred topics incomplete instead of silently choosing defaults. Once the requested choices are settled, summarize the files and values and write them without a second approval round unless the user requested a preview checkpoint.
+
+### Workspace and planning
+
+For a new setup, ask whether this repository owns its local plans or belongs to a parent workspace with a shared `.plans/` tracker. Recommend the observed workspace root and show the resulting absolute tracker path. When the root is already explicit in instructions or the session, reuse it.
+
+The `plan-*` skills use local `.plans/` files, including for repositories with a GitHub remote. Explain that GitHub remains the PR destination. If a different tracker already exists or the user requests one, preserve it and ask whether local plans should complement it. Record an agreed relationship in the tracker document. Replacing the local plan backend requires a separate change to its consumers; do not claim that recording another tracker enables that backend. Do not create a separate global orchestrator workspace.
+
+### Domain documents
+
+For a new setup, ask where the glossary and ADRs should live. Recommend the existing locations, or root `CONTEXT.md` and `docs/adr/` when absent. Offer a multi-context layout only when exploration found distinct contexts. If selected, ask for the context boundaries and their paths. Save the chosen paths in `docs/agents/domain.md` and adapt the consumer template to match them. Existing docs establish the choice on repair runs unless the user asks to change it.
+
+### Worktree storage
+
+Read [the worktree rule](../../rules/worktrees.md). Ask where new worktrees should be stored. Offer a workspace-relative `.worktrees` directory or a shared `~/worktrees` directory, and accept a custom path. Show how a relative root resolves against the canonical workspace.
+
+Then ask for the directory format beneath that root. Offer `{repo}/{task}-{id}` and `{repo}-{task}-{id}` as examples. Explain the placeholders defined in the rule and show an expanded path using the selected root. Validate the answer under the rule; explain an invalid value and ask for a correction. Save the selected Root and Format in `docs/agents/worktrees.md` using [the worktree template](worktrees.md). Setup configures future creation and does not create or move worktrees.
+
+## 3. Write the answered configuration
+
+For full setup, initialize local planning through [the local planning procedure](local-planning.md) after the workspace choice is settled. For a worktree-only or domain-only request, skip that procedure.
+
+Create `docs/agents/` under the canonical workspace if needed. Write only documents whose choices are settled:
+
+- `issue-tracker.md` follows the local planning procedure and owns tracker and session-record details.
+- `domain.md` starts from [the domain consumer template](domain.md). Replace its example locations and layout with the selected ones. Keep glossary and ADR creation lazy; [domain-modeling](../domain-modeling/SKILL.md) creates them when terms or decisions are resolved.
+- `worktrees.md` contains the selected Root and Format. The shared worktree rule owns their interpretation.
+
+Add or update one `## Agent skills` block in the canonical workspace's `AGENTS.md`. Preserve surrounding instructions and equivalent pointers. If that file is absent, create it with only this block. Include only pointers whose documents exist:
+
+```markdown
+## Agent skills
+
+- Local plans and working records: before writing notes or worker briefs, tracking progress, coordinating work, handing off a session, or changing a plan, read `docs/agents/issue-tracker.md`.
+- Domain vocabulary and decisions: before writing a spec or tickets or changing domain terms, read `docs/agents/domain.md`.
+- Worktrees: before creating, assigning, or cleaning up worktrees, read `docs/agents/worktrees.md`.
+```
+
+When setup starts in a child repository of a shared workspace, add pointers there to the canonical workspace and these documents using paths that resolve from that repository. Workers receive the absolute workspace and configuration paths. Keep procedures in their owning documents. Do not create Claude or Cursor integration files.
+
+## 4. Verify and report
+
+Read each generated document and its pointers. Verify that paths resolve, choices match the answers, and repair preserved existing records and surrounding instructions. Run the local planning procedure's checks when that part of setup ran.
+
+For worktrees, expand a sample path using the selected Root and Format without creating a worktree. For domain docs, verify that the consumer document names the selected glossary and ADR paths, including files intentionally left for lazy creation.
+
+Report the saved choices, files created or repaired, and pending questions. Name which skills read each document and explain that the user can edit `docs/agents/*.md` directly later. Claim full setup only when all requested topics are settled and verified.
+
+Setup creates configuration and missing tracker indexes. It creates no work item, session record, dispatch, commit, or publication.

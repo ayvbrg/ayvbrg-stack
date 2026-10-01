@@ -4,7 +4,7 @@ Follow [GitHub rules](../../../rules/github.md) for publication, attribution, re
 
 Invoked when a playbook produces repository changes for delivery. Read-only investigations, reviews, and status requests end with their findings. Honor an explicit commit-only, push-only, or no-PR request.
 
-**Worktree.** Work from a git worktree off main. Subagents inherit it. Multiple `Task` calls on the same branch each get their own worktree, or `git fetch && git reset --hard origin/<branch>` between them. Dirty branch with unrelated work: patch out, fresh worktree, apply. Snarled worktree: reset from main, redo minimally.
+**Worktree.** Read [Worktree preferences](../../../rules/worktrees.md). Reuse a suitable existing worktree or create one off main at the configured path. Give concurrent writers separate worktrees and branches. Preserve unrelated or uncommitted work when preparing the checkout.
 
 **Commits.** Commit liberally. Rebase into small, ordered commits before opening PRs. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit. New commit when separable.
 
