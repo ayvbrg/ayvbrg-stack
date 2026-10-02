@@ -5,11 +5,44 @@ description: "Use when the user or an applicable workflow explicitly assigns a b
 
 # Delegate
 
-The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Prepare the brief according to [Subagents](../ayvbrg-mode/SKILL.md#subagents). Include the goal, owned files, constraints, completion criteria, and exact verification commands. Include the authorized operations, their targets, and any user-reserved boundaries under [Ownership](#ownership).
+The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Resolve the actual model and effort under [Agent role](#agent-role) and [Role values](#role-values) before drafting. Prepare the brief according to [Subagents](../ayvbrg-mode/SKILL.md#subagents) and [Prompt the selected model](#prompt-the-selected-model). Include the goal, owned files, constraints, completion criteria, and exact verification commands. Include the authorized operations, their targets, and any user-reserved boundaries under [Ownership](#ownership).
 
 When the workspace has a local tracker, read its `docs/agents/issue-tracker.md` before writing the brief. Use its working-record path and naming rules. Pass the absolute tracker and plan paths to the delegate so its notes use the same store. Keep the dispatched brief unchanged; write a linked successor brief for a revised assignment. Write the brief to a file and pass its path. A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer.
 
 For tracked assignments, use [Progress tracking](../ayvbrg-mode/references/progress-tracking.md) to specify record ownership and the worker's required progress updates in the brief.
+
+## Prompt the selected model
+
+Apply the matching guidance to initial and successor briefs using the resolved model, including any fallback. Keep the selected runner, parameters, and authorization unchanged. For an unlisted model, use the shared brief contract above until its official guidance supports a specific adjustment.
+
+When a workflow requires the same prompt across models, preserve that frozen prompt. Compare model-specific prompts only in a separately labeled prompt comparison.
+
+<important if="you are drafting a brief for gpt-6-astra, gpt-6.1-sol, or gpt-6-luna">
+
+Use the [GPT-6 prompting guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra#prompting-best-practices) as a starting point. Its behavioral observations concern Astra. Check their effect on the selected Sol or Luna workload before treating them as proven improvements.
+
+- Define the final deliverable and where authorized work ends. Distinguish a completed implementation with checks from a proposal or read-only assessment.
+- Name the required checks and when verification ends. Expand checks only for new changes, failures, or unresolved concerns.
+- Specify the result's format and evidence, and whether further delegation is authorized by the assignment.
+- Preserve required workflow steps, but leave implementation choices open. Remove redundant procedures and unrelated reading from the brief, following [OpenAI's skill guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+
+</important>
+
+<important if="you are drafting an unattended multistep brief for claude-opus-5-5">
+
+Apply the [Opus 5.5 unattended-run guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#unattended-agentic-runs).
+
+- State that progress reports are interim. Ask the worker to take its next available action in the same turn until the completion criteria hold or a concrete blocker prevents progress.
+- Name the checklist or result artifact that shows remaining work. A text-only final turn does not establish completion while checklist items or started commands remain unfinished.
+- Request progress at useful milestones, with findings and next actions. Avoid instructions to expose private reasoning as status.
+
+</important>
+
+<important if="you are coordinating claude-opus-5-5 delegates and can measure elapsed time">
+
+Supply measured elapsed time in coordination messages. Include an advisory time budget only when the task has a defensible estimate. Evaluate quality before adopting a budget, and preserve required checks. When a hard limit is required, enforce it through a runner timeout. [Anthropic's timing guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#time-signals-for-multi-agent-harnesses) distinguishes time signals from effort settings. Keep effort selection under [Role values](#role-values).
+
+</important>
 
 ## Upstream call fields
 
