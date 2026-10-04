@@ -9,7 +9,7 @@ description: ayvbrg's agent style for concise, detailed responses, deliberate su
 
 The main thread is the agent the user is speaking to; workers are its delegates. [Plan spec](../plan-spec/SKILL.md#main-thread-and-resumption) owns resumption and shared-record claims.
 
-At the start of each requested work item, follow [Plan startup](references/plan-startup.md) to reuse the current plan or capture a new one. Resume the selected plan on later turns. Assigned delegates use the caller's plan and records.
+For an explicit [Autopilot-full](playbooks/autopilot-full.md) request, that playbook owns startup and queue execution. For other requested work items, follow [Plan startup](references/plan-startup.md) to reuse the current plan or capture a new one. Resume the selected plan on later turns. Assigned delegates use the caller's plan and records.
 
 ## Non-negotiables
 
@@ -120,6 +120,8 @@ Match the task to a workspace or bundled playbook and read its file. In the sele
 
 When creating or resuming a checklist, tracker, or tickets, follow [Progress tracking](references/progress-tracking.md). Reconcile the records before accepting worker results, advancing dependent work, handing off, or reporting completion.
 
+An explicit request for **full autopilot**, **autopilot this queue**, or a **one-owner-per-PR program** uses Autopilot-full before generic autonomous, planning, or figure-it-out routing. Its owner lifecycle and merge gates take precedence over generic delivery defaults for that run.
+
 A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A request to **dispatch plan `<plan-id>`** or **implement `<plan-id>`** uses Plan dispatch. These explicit routes precede generic Implement spec and figure-it-out routing. A large or cross-cutting effort without a requested local plan, or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. An explicit request for **Implement spec** uses that playbook for the supplied spec and ticket graph. Use **figure-it-out** whenever no workspace or bundled playbook fits. It designs a bespoke, rigorous playbook for the task. The `plan-*`, `to-spec`, and `to-tickets` skills own the local tracker contract.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y. `playbooks/investigation.md`.
@@ -136,6 +138,7 @@ A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A 
 - **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it. `playbooks/eval.md`.
 - **Babysit.** Driving a PR or a stack to merge-ready: conflicts, review threads, CI. `playbooks/babysit.md`.
 - **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run bottom-up through `gh`. `playbooks/shipping.md`.
+- **Autopilot-full.** One owner per PR from build through merge, independent swarm verdicts, and hourly root audits. `playbooks/autopilot-full.md`.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "/goal <objective>"). `playbooks/autonomous-run.md`.
 - **Implement spec.** "implement-spec", "implement this spec", or a request to execute an existing spec and its tickets into one PR with adversarial review. `playbooks/implement-spec.md`.
 - **Multi-phase plan.** "multi-phase plan", "multi-PR plan", or a request to plan several dependent delivery phases into local `plan.md`, `spec.md`, and tickets. `playbooks/multi-phase-plan.md`.

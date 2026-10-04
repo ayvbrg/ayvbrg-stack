@@ -40,7 +40,7 @@ The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude
 
 [Transcripts](rules/transcripts.md) owns scoped history access. [Browser tools](skills/ayvbrg-mode/references/browser-tools.md) supplies native browser and desktop verification. [Skill dispatch](rules/skills.md) resolves skill names. Installed plugin skills and system skills remain outside this repository catalog.
 
-The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53e579f1481697931fc44f5445171397cfa2b24b/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans; standing autopilot and Cursor bot routines remain excluded. Transport helpers and the utilities below are local additions, not upstream copies.
+The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53e579f1481697931fc44f5445171397cfa2b24b/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans; Cursor bot routines remain excluded. Transport helpers and the utilities below are local additions, not upstream copies.
 
 ## Upstream core skills
 
@@ -104,6 +104,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53
 
 - [authoring-a-skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md)
 - [autonomous-run](skills/ayvbrg-mode/playbooks/autonomous-run.md)
+- [autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md)
 - [babysit](skills/ayvbrg-mode/playbooks/babysit.md)
 - [bug-fix](skills/ayvbrg-mode/playbooks/bug-fix.md)
 - [eval](skills/ayvbrg-mode/playbooks/eval.md)

@@ -43,7 +43,7 @@ The October 2026 instruction update follows OpenAI's [GPT-6 migration guidance](
 
 ## Scope
 
-Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode can write a multi-phase plan and dispatch its PR phases. Standing autopilot, Cursor's hosted bot UI, and automatic merging remain outside this workflow.
+Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode can write a multi-phase plan and dispatch its PR phases. For full autopilot, [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) assigns one owner per PR through merge, with independent verification and hourly audits. See [Claude Code and Codex tools](skills/ayvbrg-mode/references/autopilot-runtime.md) for runtime commands. Cursor's hosted bot UI remains outside this workflow.
 
 The local planning skills and selected Matt engineering skills are installed alongside the pstack port. The remaining local utilities are listed separately in [the reference](REFERENCE.md).
 
