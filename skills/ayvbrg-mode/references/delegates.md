@@ -32,7 +32,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | architect runners          | B      | `gpt-6-astra`     | effort `high`                        | `codex`       |
 | interrogate reviewers      | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
-| implement-spec implementer | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
+| implement-spec implementer | —      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | implement-spec explorer    | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | implement-spec merger      | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `gpt-6-luna`      | effort `medium`                      | `codex`       |
