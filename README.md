@@ -11,7 +11,7 @@ $ayvbrg-mode Add resumable uploads. Verify recovery after an app restart
 and open a PR with the evidence. Leave it open for review.
 ```
 
-Use `$how` for a traced explanation, `$why` for rationale, `$architect` for design, and `$interrogate` for a review in the parent, or request adversarial mode for two independent reviewers. `$teach` explains the current subject in plain language; `$bro` restates the last response simply. Interrogate uses the local review modes described above.
+Use `$how` for a traced explanation, `$why` for rationale, `$architect` for design, and `$interrogate` for a review in the parent, or request adversarial mode for two independent reviewers. `$teach` explains the current subject in plain language; `$bro` restates the last response simply. Interrogate uses the local review modes described above. Ask `$ayvbrg-help` which skill or playbook fits a task, or how to repair a run that went wrong.
 
 The mode selects investigation, feature, bug-fix, refactoring, performance, prototype, multi-phase planning, verification, and delivery playbooks. Read the selected playbook for its complete steps. State any narrower stopping point in the request.
 
