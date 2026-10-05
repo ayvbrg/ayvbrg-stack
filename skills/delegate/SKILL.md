@@ -62,11 +62,12 @@ Use the calling workflow's role name directly in the [model table](../ayvbrg-mod
 
 ## Choose the runner
 
-Support only the `codex` and `claude-code` runners. Check `HERDR_ENV` first, then apply the first matching route below.
+The saved runner selects the provider, not the dispatch transport. CLI and Herdr routes support `codex` and `claude-code`. T3 Code can use other providers advertised by its live catalog for an explicit selection. Check `HERDR_ENV` first, then apply the first matching route below.
 
 1. When `HERDR_ENV=1`, use [Herdr sessions](#herdr-sessions) for every delegate. Native subagents and headless CLI tasks are not fallbacks inside Herdr. If a pane cannot run the selected CLI, report the assignment unfilled.
-2. Otherwise, when the parent is Codex or Claude Code and the delegate uses that same harness, prefer its native subagent tool. Use Codex's `spawn_agent` or Claude Code's `Agent` tool. Inspect the exposed schema for the selected agent, model, and parameters. If native dispatch is unavailable or cannot serve that selection, use step 3.
-3. For cross-harness delegation or unavailable native dispatch, use [CLI tasks](#cli-tasks). Read the [Codex CLI](references/codex-cli.md) or [Claude Code CLI](references/claude-cli.md) reference for the selected runner. Keep the process attached to the parent's task execution tool and collect that same task when it finishes.
+2. When T3 Code exposes `orchestrator_capabilities` and `delegate_task`, use [T3 Code delegation](references/t3-code.md). That route chooses between provider-native agents and T3-owned children using the requested model, parameters, and workspace boundary.
+3. Otherwise, when the parent is Codex or Claude Code and the delegate uses that same harness, prefer its native subagent tool. Use Codex's `spawn_agent` or Claude Code's `Agent` tool. Inspect the exposed schema for the selected agent, model, and parameters. If native dispatch is unavailable or cannot serve that selection, use step 4.
+4. For cross-provider delegation or unavailable native dispatch, use [CLI tasks](#cli-tasks). Read the [Codex CLI](references/codex-cli.md) or [Claude Code CLI](references/claude-cli.md) reference for the selected runner. Keep the process attached to the parent's task execution tool and collect that same task when it finishes.
 
 If a requested model is unavailable, inspect the selected runner's current catalog or rejection. Follow the calling skill's fallback and prefer a supported equivalent from the same family at the closest reasoning tier. Preserve the required count. Report the requested and actual model, effort, and reason. Respect explicit session model restrictions. Route a substitute through the same rules above, including Herdr's pane requirement. If no permitted runner can complete the assignment, report it unfilled. Keep a failed attempt's evidence before retrying. A runtime transport failure is not a completed assessment.
 
@@ -93,7 +94,7 @@ Run [Codex CLI](references/codex-cli.md) for a `codex` delegate and [Claude Code
 
 The registry records exact **Model**, **Parameters**, and **Runner** columns. Pass the model ID unchanged and apply the recorded effort and flags separately. `no effort override` means omit the effort parameter; it does not mean low effort. Honor `fast true` only on a runner that supports that flag. For a Claude row with `thinking adaptive`, use the CLI's model-native adaptive thinking and pass its effort through `--effort`; check the active configuration before claiming that setting ran. Do not infer another runner from a model's family when the row already names one.
 
-The registry's runner selects Codex or Claude Code. [Choose the runner](#choose-the-runner) selects Herdr, native dispatch, or a CLI task. Each route loads the definition selected by [Agent role](#agent-role). Model, effort, and fast settings must match the selected row. Both CLIs load the installed shared instructions.
+The registry's runner selects Codex or Claude Code. [Choose the runner](#choose-the-runner) selects Herdr, provider-native dispatch, T3-owned dispatch, or a CLI task. Each route loads the definition selected by [Agent role](#agent-role). Model, effort, and fast settings must match the selected row. Both CLIs load the installed shared instructions.
 
 `inherit-parent` and `auto` resolve to the parent's model and effort. Omit the native overrides; for an external Codex CLI run, pass the actual resolved parent values so its own defaults do not change the selection. Keep the assignment unfilled when those values are unknown or unavailable. A job with no saved row needs a recorded task-specific selection.
 
@@ -135,6 +136,8 @@ Start each independent work order and independent assessment in a fresh agent or
 
 Use the recorded native agent ID for a follow-up when its lifecycle supports it. For CLI follow-ups, use [Codex resume](references/codex-cli.md#resume-the-assignment) or [Claude Code resume](references/claude-cli.md#resume-the-assignment) with the explicit conversation ID. Reapply the selected agent instructions, model, effort, supported fast settings, and write boundary. Write an immutable successor brief stating the correction, retained constraints, and required verification. Give every turn new result and log paths.
 
+For T3-owned tasks, follow [T3 lifecycle](references/t3-code.md#collect-and-release). A child thread ID does not resume a delegated task.
+
 After an interruption, lost directives, saturated context, or a resume that cannot load its conversation, inspect partial work and start a fresh delegate with consolidated scope and current evidence. Diagnose failed attempts under [Failure diagnosis](#failure-diagnosis) before choosing a corrected retry or a fresh replacement. A usage error can retry with the corrected command against the same assignment. Apply [Writer handoff](#writer-handoff) before either continuation or replacement.
 
 ## Writer handoff
@@ -144,6 +147,7 @@ Before the parent or a successor writes a delegate's files, collect the outgoing
 - Native Codex or Claude Code uses the exposed completion and lifecycle tools. If abandoning a running agent, stop it and collect the terminal state before transfer.
 - A CLI task must have exited. For cancellation, stop only the recorded owned task or process and wait for its termination. Keep its exit status and logs. If the host cannot establish termination, leave the files with the outgoing writer and keep the transfer blocked.
 - A Herdr delegate must reach a settled state and its owned pane must close before the next writer takes over. Inspect partial edits on abandoned runs and retain their evidence.
+- A T3-owned delegate must satisfy [T3 lifecycle](references/t3-code.md#collect-and-release), including any pending child-thread runs.
 
 Inspect the resulting diff and partial actions, record the released scope and successor in the plan's Journal or progress record, then grant that scope to one writer. For untracked work, record the transfer with the assignment brief. The parent may then fix or commit those files; a resumed worker reacquires the assignment instead of racing the parent.
 

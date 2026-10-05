@@ -1,6 +1,6 @@
 # Autopilot runtime
 
-Use these tools when running [Autopilot-full](../playbooks/autopilot-full.md) in Claude Code or Codex.
+Use these tools when running [Autopilot-full](../playbooks/autopilot-full.md) in Claude Code, Codex, or T3 Code.
 
 ## Scope and dispatch
 
@@ -11,6 +11,8 @@ Dispatch through [Delegate](../../delegate/SKILL.md) for agent definitions, mode
 Use the exposed tool schema at runtime. Record the target repository's verified remote-tracking `main` ref as `TRUNK_REF` for the merge checks.
 
 ## Owners and verification lanes
+
+In T3 Code, use [T3 delegation](../../delegate/references/t3-code.md) to choose native agents or app-owned tasks. Use that reference's task IDs, completion handling, and cancellation rules for app-owned tasks. Keep each owner's required worktree isolation when selecting the transport. The provider-native tool mappings below apply only when Delegate selects that transport.
 
 | Operation | Claude Code | Codex with `collaboration` tools |
 | --- | --- | --- |
@@ -31,6 +33,8 @@ On an operator stop, send the zero-writes order to every owner and require it to
 
 ## Hourly audit
 
+Choose one scheduler. For a T3 root with scheduler tools, use [T3 scheduled wakes](#t3-scheduled-wakes) with `everyMs: 3600000`, including Codex and Claude Code threads. Otherwise select the matching runtime below.
+
 Arm the schedule only on the operator's go. Keep its ID with the program records. The prompt must run all of Autopilot-full step 6 against the same program, queue, owner IDs, `decisions.tsv` files, and `children.tsv` files. Keep the hourly cadence independent of completion notifications. Notify the operator on meaningful changes, completion, failures, or required action; unchanged state still receives the full audit without a status message.
 
 **Claude Code.** Use `/loop 1h <audit prompt>`, or invoke the bundled loop skill through `Skill` with `skill: "loop"` and `args: "1h <audit prompt>"`. Its fixed schedule uses `CronCreate`; inspect it with `CronList` and cancel it with `CronDelete`. If calling `CronCreate` directly, use an hourly five-field cron expression and a recurring task with the audit prompt. Keep the root session open. Scheduled prompts run between turns, and recurring tasks expire after seven days; renew an ongoing program before expiry. These are [Claude scheduling limits](https://code.claude.com/docs/en/scheduled-tasks), not permission to omit audits. Verify scheduler availability in the actual root, including a cloud root.
@@ -38,6 +42,14 @@ Arm the schedule only on the operator's go. Keep its ID with the program records
 **Codex desktop.** Use `mcp__codex_app__automation_update`, exposed in code mode as `tools.mcp__codex_app__automation_update` through `functions.exec`. Create it with `mode: "create"`, `kind: "heartbeat"`, `destination: "thread"`, `status: "ACTIVE"`, a descriptive `name`, an hourly `rrule`, and the audit `prompt`. Omit `targetThreadId` to attach it to the current root chat. Inspect with `mode: "view"` and its returned `id`. To pause or remove it, inspect the tool's current update or delete schema and use that same ID, preserving the prompt and recurrence on updates. Check the result before claiming the schedule is armed or suspended. Reconcile recorded agent IDs with the live tree on each wake; an agent that cannot resume is replaced under step 6.
 
 Codex CLI without the app heartbeat tool needs a supported scheduler that wakes the same root and can reach its owners. `/goal`, a blocking sleep, and `wait_agent` are not hourly schedulers. Report a missing scheduler as an unfilled step rather than silently dropping the audit or claiming that a one-turn wait schedules future work.
+
+## T3 scheduled wakes
+
+Use T3's `schedule_task` only for an authorized recurring run. First inspect `orchestrator_capabilities` for `features.scheduledTasks` and call `list_scheduled_tasks` to reuse a matching task. The [nightly tool definitions](https://github.com/pingdotgg/t3code/blob/37de6cbde65c/apps/server/src/mcp/toolkits/orchestrator/tools.ts) and the exposed schema define the available operations.
+
+Create with the recurring task's `prompt`, a descriptive `title`, `bindToCurrentThread: true`, and a structured `schedule` object. For an hourly interval use `{ type: "interval", everyMs: 3600000 }`. Record the returned `scheduledTaskId`, `boundThreadId`, and `nextRunAt`. Verify the returned binding matches the root thread before reporting that the wake is armed.
+
+Use `update_scheduled_task` with that ID to change the prompt or schedule, or set `enabled: false` to suspend it. Use `delete_scheduled_task` to remove it when the program ends. Confirm the resulting state through `list_scheduled_tasks`. Provider and runtime settings inherit from the bound thread. Reconcile task IDs and actual child liveness after a restart; a persistent schedule does not prove an earlier child survived.
 
 ## Playbook from trunk
 
