@@ -36,7 +36,7 @@ Read the skill's `SKILL.md` before you recommend it. Its description wins when i
 | Shape a branch so a reviewer can read it | [make-pr-easy-to-review](../../make-pr-easy-to-review/SKILL.md) |
 | Capture an idea as a draft plan | [plan-add](../../plan-add/SKILL.md) |
 | Turn a settled draft into a spec and tickets | [plan-write](../../plan-write/SKILL.md) |
-| Execute or resume a plan by ID | [plan-dispatch](../../plan-dispatch/SKILL.md) |
+| Execute or resume a plan by ID | [Autopilot playbook](../../ayvbrg-mode/playbooks/autopilot.md) |
 | See plan states, blockers, and next actions | [plan-status](../../plan-status/SKILL.md) |
 | Reconcile open plans with PRs, CI, and reviews | [plan-sync](../../plan-sync/SKILL.md) |
 | Learn from finished and discarded plans | [plan-retro](../../plan-retro/SKILL.md) |
@@ -79,3 +79,5 @@ Workflows read these, and a user rarely invokes them: [plan-spec](../../plan-spe
 ## Outside this catalog
 
 Installed plugin skills and the harness's system skills live outside this repository. Route to one by the description the harness lists for it.
+
+For verified ready PRs, use [Autopilot playbook](../../ayvbrg-mode/playbooks/autopilot.md). Ayvbrg-mode routes full-autopilot requests to the full playbook for an authorized build-to-merge queue, stack requests to the stack playbook for a chain you land yourself, and Orchestrate requests to its playbook for a standing multi-day program.

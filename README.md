@@ -17,9 +17,9 @@ The mode selects investigation, feature, bug-fix, refactoring, performance, prot
 
 Use `implement-spec` with an existing spec and its tickets to run the [Implement spec playbook](skills/ayvbrg-mode/playbooks/implement-spec.md). It runs concurrent implementers and merger workers, completes two adversarial reviews and fixes, cleans up worker worktrees, then opens one ready PR and stops. Local planning skills own spec and ticket authoring.
 
-[Plan startup](skills/ayvbrg-mode/references/plan-startup.md) reuses an unresolved plan or runs Plan add for new implementation work, then continues through Plan dispatch. The user's current chat is the main thread; workers are its spawned delegates. A new session can resume the plan without an outgoing coordinator handoff. Existing session records remain history and running delegates retain their file grants. Read-only tasks and explicit plan-skill requests keep their narrower scope.
+[Plan startup](skills/ayvbrg-mode/references/plan-startup.md) reuses an unresolved plan or runs Plan add for new implementation work, then continues through Autopilot. The user's current chat is the main thread; workers are its spawned delegates. A new session can resume the plan without an outgoing coordinator handoff. Existing session records remain history and running delegates retain their file grants. Read-only tasks and explicit plan-skill requests keep their narrower scope.
 
-Ask ayvbrg-mode to plan a multi-phase change to create one `.plans/<state>/<slug-id>/` folder with `plan.md`, `spec.md`, and tickets. The [Multi-phase plan playbook](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses `ayvbrg-agent` for bounded read-only exploration and stops before coding. Later, `dispatch plan <plan-id>` in the mode runs the ready PR phases through [Plan dispatch](skills/ayvbrg-mode/playbooks/plan-dispatch.md).
+Ask ayvbrg-mode to plan a multi-phase change to create one `.plans/<state>/<slug-id>/` folder with `plan.md`, `spec.md`, and tickets. The [Multi-phase plan playbook](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses `ayvbrg-agent` for bounded read-only exploration and stops before coding. Later, `dispatch plan <plan-id>` in the mode runs the ready PR phases through [Autopilot](skills/ayvbrg-mode/playbooks/autopilot.md).
 
 Use [Automate me](skills/automate-me/SKILL.md) to create or revise a repeatable workflow as a workspace playbook. It loads OpenAI Docs for GPT-6 and Writing for agents before drafting and adds the workflow to the playbook index.
 
@@ -43,7 +43,7 @@ The October 2026 instruction update follows OpenAI's [GPT-6 migration guidance](
 
 ## Scope
 
-Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode can write a multi-phase plan and dispatch its PR phases. For full autopilot, [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) assigns one owner per PR through merge, with independent verification and hourly audits. See [Claude Code and Codex tools](skills/ayvbrg-mode/references/autopilot-runtime.md) for runtime commands. Cursor's hosted bot UI remains outside this workflow.
+Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode can write a multi-phase plan and dispatch its PR phases. For full autopilot, [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) assigns one owner per PR through merge, with independent verification and hourly audits. See [Claude Code, Codex, and T3 tools](skills/ayvbrg-mode/references/autopilot-runtime.md) for runtime commands. Cursor's hosted bot UI remains outside this workflow.
 
 The local planning skills and selected Matt engineering skills are installed alongside the pstack port. The remaining local utilities are listed separately in [the reference](REFERENCE.md).
 
@@ -54,3 +54,11 @@ Run `./link-agent-skills.sh` from the checkout intended to provide your active c
 The installer configures Codex and Claude Code. Both load the shared skills, rules, and global instructions. [Delegate](skills/delegate/SKILL.md#choose-the-runner) uses Herdr panes inside Herdr, native subagents for the same harness when available, and CLI tasks otherwise. Delegates default to `ayvbrg-agent` unless the orchestrator selects another definition. Claude Code CLI loads it with `--agent`; Codex CLI receives its instructions in the brief.
 
 Behavioral rules remain Markdown instructions linked from `AGENTS.md` and the relevant skills. [Native Codex rules](https://learn.chatgpt.com/docs/agent-configuration/rules) govern command execution permissions; they do not replace these workflow instructions.
+
+## Selective upstream updates
+
+The original baseline remains `53e579f1481697931fc44f5445171397cfa2b24b`. Selected workflow changes were imported from [pstack at 4e5b1cf2ccb0](https://github.com/cursor/plugins/tree/4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536/pstack): stack and Orchestrate, Swarm evidence, Babysit ownership, Shipping lane reuse, append-only decision trails, Architect red flags, measurement checks, and Reflect findings without quotas. The [upstream comparison](https://github.com/cursor/plugins/compare/53e579f1481697931fc44f5445171397cfa2b24b...4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536) records the source changes. This is a selective import, not a claim that the entire catalog matches that revision.
+
+The [Autopilot playbook](skills/ayvbrg-mode/playbooks/autopilot.md) replaces the plan-dispatch skill and retains `.plans` execution. Ayvbrg-mode routes each workflow directly to its playbook; they share [plan execution](skills/ayvbrg-mode/references/execute-plan.md). Plain mode delivers verified ready PRs; [stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md) delivers a verified chain for the user to land; [full](skills/ayvbrg-mode/playbooks/autopilot-full.md) permits owner merges under the user's grant. [Orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md) scales verification to each program unit. Orchestrate also invalidates dependent receipts when a prerequisite changes. All preserve local records, saved models, and Delegate's Codex/Claude/T3 transport choices. PR-opening Interrogate explicitly uses the existing two-reviewer adversarial mode; Swarm remains separate.
+
+[Benchmark checklist](skills/benchmark-checklist/SKILL.md) and [Explain the Number](skills/principle-explain-the-number/SKILL.md) vet measured performance and eval claims. Cursor-hosted bot routines remain excluded.

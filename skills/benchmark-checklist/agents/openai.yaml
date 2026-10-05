@@ -1,0 +1,5 @@
+interface:
+  display_name: "Benchmark Checklist"
+  short_description: "Verify performance measurements before using them"
+policy:
+  allow_implicit_invocation: false

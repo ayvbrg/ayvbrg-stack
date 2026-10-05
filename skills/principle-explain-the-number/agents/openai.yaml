@@ -1,0 +1,5 @@
+interface:
+  display_name: "Principle Explain The Number"
+  short_description: "Check what measured performance and eval numbers mean"
+policy:
+  allow_implicit_invocation: false

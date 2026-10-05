@@ -51,6 +51,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53
 | [automate-me](skills/automate-me/SKILL.md) | Use for automate me or requests to capture, create, update, or refresh a repeatable workflow as an agent playbook. Produces a discoverable playbook from the current task and user conventions. |
 | [ayvbrg-help](skills/ayvbrg-help/SKILL.md) | Help with this agent catalog: setup, starting ayvbrg-mode, which skill, playbook, or principle fits a task, and repairing a run that went wrong. Use for /ayvbrg-help or a how-do-I question about these skills. A request to do work goes to ayvbrg-mode. |
 | [ayvbrg-mode](skills/ayvbrg-mode/SKILL.md) | ayvbrg's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for ayvbrg, /ayvbrg-mode, or requests to work in this style. |
+| [benchmark-checklist](skills/benchmark-checklist/SKILL.md) | Vet measured performance before reporting or acting on it. |
 | [blast-radius](skills/blast-radius/SKILL.md) | Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust. |
 | [bro](skills/bro/SKILL.md) | Restate the last message in plain human language, with no jargon. |
 | [correct](skills/correct/SKILL.md) | Use for /correct to find recurring agent mistakes and prevent them through architecture, types, lint checks, or tests. |
@@ -66,6 +67,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53
 | [principle-encode-lessons-in-structure](skills/principle-encode-lessons-in-structure/SKILL.md) | Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text. |
 | [principle-exhaust-the-design-space](skills/principle-exhaust-the-design-space/SKILL.md) | Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing. |
 | [principle-experience-first](skills/principle-experience-first/SKILL.md) | Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones. |
+| [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md) | Check what limits a measured result and whether it measured the intended work. |
 | [principle-fix-root-causes](skills/principle-fix-root-causes/SKILL.md) | Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes. |
 | [principle-foundational-thinking](skills/principle-foundational-thinking/SKILL.md) | Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious. |
 | [principle-guard-the-context-window](skills/principle-guard-the-context-window/SKILL.md) | Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads. |
@@ -99,12 +101,14 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53
 
 ## Local planning skills
 
-[plan-spec](skills/plan-spec/SKILL.md) defines the `.plans` contract. [plan-init](skills/plan-init/SKILL.md), [plan-add](skills/plan-add/SKILL.md), [plan-write](skills/plan-write/SKILL.md), [plan-dispatch](skills/plan-dispatch/SKILL.md), [plan-status](skills/plan-status/SKILL.md), [plan-sync](skills/plan-sync/SKILL.md), and [plan-retro](skills/plan-retro/SKILL.md) run its lifecycle. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace. [to-spec](skills/to-spec/SKILL.md) and [to-tickets](skills/to-tickets/SKILL.md) write the settled contract and tickets.
+[plan-spec](skills/plan-spec/SKILL.md) defines the `.plans` contract. [plan-init](skills/plan-init/SKILL.md), [plan-add](skills/plan-add/SKILL.md), [plan-write](skills/plan-write/SKILL.md), [plan-status](skills/plan-status/SKILL.md), [plan-sync](skills/plan-sync/SKILL.md), and [plan-retro](skills/plan-retro/SKILL.md) run its lifecycle. The [Autopilot playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) execute plans through their [shared reference](skills/ayvbrg-mode/references/execute-plan.md). [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace. [to-spec](skills/to-spec/SKILL.md) and [to-tickets](skills/to-tickets/SKILL.md) write the settled contract and tickets.
 
 ## Playbooks
 
 - [authoring-a-skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md)
 - [autonomous-run](skills/ayvbrg-mode/playbooks/autonomous-run.md)
+- [autopilot-stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md)
+- [orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md)
 - [autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md)
 - [babysit](skills/ayvbrg-mode/playbooks/babysit.md)
 - [bug-fix](skills/ayvbrg-mode/playbooks/bug-fix.md)
@@ -117,7 +121,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53
 - [opening-a-pr](skills/ayvbrg-mode/playbooks/opening-a-pr.md)
 - [pause-safely](skills/ayvbrg-mode/playbooks/pause-safely.md)
 - [perf-issue](skills/ayvbrg-mode/playbooks/perf-issue.md)
-- [plan-dispatch](skills/ayvbrg-mode/playbooks/plan-dispatch.md)
+- [autopilot](skills/ayvbrg-mode/playbooks/autopilot.md)
 - [prototype](skills/ayvbrg-mode/playbooks/prototype.md)
 - [refactoring](skills/ayvbrg-mode/playbooks/refactoring.md)
 - [runtime-forensics](skills/ayvbrg-mode/playbooks/runtime-forensics.md)
@@ -130,3 +134,5 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/53
 ## Attribution
 
 Pstack is copied under [its MIT license](PSTACK-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
+
+Selected imports through `4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536` and local adaptations are recorded in [the catalog provenance](README.md#selective-upstream-updates). Measurement workflows use [benchmark-checklist](skills/benchmark-checklist/SKILL.md) and [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md).

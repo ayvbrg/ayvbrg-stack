@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan Dispatch"
-  short_description: "Assign and track ready plan work"
-  default_prompt: "Use $plan-dispatch to implement this ready local plan."

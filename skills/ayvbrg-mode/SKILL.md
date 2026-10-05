@@ -9,7 +9,7 @@ description: ayvbrg's agent style for concise, detailed responses, deliberate su
 
 The main thread is the agent the user is speaking to; workers are its delegates. [Plan spec](../plan-spec/SKILL.md#main-thread-and-resumption) owns resumption and shared-record claims.
 
-For an explicit [Autopilot-full](playbooks/autopilot-full.md) request, that playbook owns startup and queue execution. For other requested work items, follow [Plan startup](references/plan-startup.md) to reuse the current plan or capture a new one. Resume the selected plan on later turns. Assigned delegates use the caller's plan and records.
+For an explicit Autopilot, Autopilot-full, Autopilot-stack, or Orchestrate request, use the matching playbook below. Each owns startup and execution through [Execute a local plan](references/execute-plan.md). Preserve the requested mode and delivery limit; a request only to explain or plan a workflow does not start it. For other requested work items, follow [Plan startup](references/plan-startup.md) to reuse the current plan or capture a new one. Resume the selected plan on later turns. Assigned delegates use the caller's plan and records.
 
 ## Non-negotiables
 
@@ -30,6 +30,7 @@ Remaining triggers:
 - Before commit → the `deslop` skill from the local catalog (`/deslop`).
 - Before submitting changes for review → [No comments](../no-comments/SKILL.md). A read-only review does not authorize cleanup.
 - Shipping UI / IDE / CLI → the matching control skill. Use native terminal/PTY tools for CLIs and TUIs, and [Browser tools](references/browser-tools.md) for browser, Electron, and desktop UIs. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
+- Running a benchmark, measuring perf yourself, or reporting a speedup or regression you measured → [Benchmark checklist](../benchmark-checklist/SKILL.md) before you report or act on the number.
 - Any PR-status request → the **Babysit** playbook (`playbooks/babysit.md`), and not another installed babysit skill, whose description matches the same words. That includes "babysit this", "get it green", "address the bugbot comments", and the commonest phrasing, "check on PR X" / "anything outstanding on X". Never triggered by merely opening a PR. Declare its mode before polling. The playbook's step 1 owns the request-to-mode mapping. Reaching for `drive` inside a phase agent stops that agent finishing its turn.
 - Asked to land or ship a green stack → the **Shipping** playbook (`playbooks/shipping.md`). Green is not safe. Nothing gets armed before an independent per-PR verdict, and only the contiguous verified run from the root lands.
 - Bugbot or the agentic security review commented → skeptical posture. They catch real bugs and also file non-issues and nitpicks, so assess each on its merits and dismiss noise with a concrete reason instead of churning code. Triage fix / dismiss / ask per `references/bugbot-triage.md`.
@@ -68,6 +69,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Fix Root Causes** (**principle-fix-root-causes**). Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
 - **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Call the code the way its users do and assert the result against a literal expected value. If the test would still pass when every imported function returns `undefined`, rewrite the assertion or delete the test.
+
+- **Explain the Number** (**principle-explain-the-number**). Before you trust, report, or act on a number you measured, find what limits it and rule out that it measured something other than the work you think.
 
 **Delegation**
 
@@ -122,7 +125,9 @@ When creating or resuming a checklist, tracker, or tickets, follow [Progress tra
 
 An explicit request for **full autopilot**, **autopilot this queue**, or a **one-owner-per-PR program** uses Autopilot-full before generic autonomous, planning, or figure-it-out routing. Its owner lifecycle and merge gates take precedence over generic delivery defaults for that run.
 
-A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A request to **dispatch plan `<plan-id>`** or **implement `<plan-id>`** uses Plan dispatch. These explicit routes precede generic Implement spec and figure-it-out routing. A large or cross-cutting effort without a requested local plan, or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. An explicit request for **Implement spec** uses that playbook for the supplied spec and ticket graph. Use **figure-it-out** whenever no workspace or bundled playbook fits. It designs a bespoke, rigorous playbook for the task. The `plan-*`, `to-spec`, and `to-tickets` skills own the local tracker contract.
+An explicit **autopilot-stack** request builds a verified chain for the operator to land. **Orchestrate** runs a standing multi-day program; work one agent could finish inside the session budget collapses to Autonomous run. Plain **autopilot** executes local work to verified ready PRs without merging. These modes retain the `.plans` executor and their own delivery policies.
+
+A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A request to **dispatch plan `<plan-id>`** or **implement `<plan-id>`** uses Autopilot. These explicit routes precede generic Implement spec and figure-it-out routing. A large or cross-cutting effort without a requested local plan, or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. An explicit request for **Implement spec** uses that playbook for the supplied spec and ticket graph. Use **figure-it-out** whenever no workspace or bundled playbook fits. It designs a bespoke, rigorous playbook for the task. The `plan-*`, `to-spec`, and `to-tickets` skills own the local tracker contract.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y. `playbooks/investigation.md`.
 - **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence. `playbooks/bug-fix.md`.
@@ -138,11 +143,13 @@ A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A 
 - **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it. `playbooks/eval.md`.
 - **Babysit.** Driving a PR or a stack to merge-ready: conflicts, review threads, CI. `playbooks/babysit.md`.
 - **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run bottom-up through `gh`. `playbooks/shipping.md`.
+- **Autopilot-stack.** Build and verify one linear base-branch stack for the operator to land. `playbooks/autopilot-stack.md`.
+- **Orchestrate.** Run a standing multi-day program with unit-scaled verification, durable local records, and bounded worker fan-out. `playbooks/orchestrate.md`.
 - **Autopilot-full.** One owner per PR from build through merge, independent swarm verdicts, and hourly root audits. `playbooks/autopilot-full.md`.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "/goal <objective>"). `playbooks/autonomous-run.md`.
 - **Implement spec.** "implement-spec", "implement this spec", or a request to execute an existing spec and its tickets into one PR with adversarial review. `playbooks/implement-spec.md`.
 - **Multi-phase plan.** "multi-phase plan", "multi-PR plan", or a request to plan several dependent delivery phases into local `plan.md`, `spec.md`, and tickets. `playbooks/multi-phase-plan.md`.
-- **Plan dispatch.** "dispatch plan `<plan-id>`" or "implement `<plan-id>`" with an existing local plan ID. `playbooks/plan-dispatch.md`.
+- **Autopilot.** Execute or resume a request or local plan, including "dispatch plan `<plan-id>`" and "implement `<plan-id>`", with independent Swarm verification and ready-PR delivery. `playbooks/autopilot.md`.
 - **Session pickup.** Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch. `playbooks/session-pickup.md`.
 - **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, a harness restart, or imminent context compaction. The complement to Session pickup. Full steps: `playbooks/pause-safely.md`.
 - **Worktree and simulator cleanup.** Reclaiming local disk by pruning merged or abandoned git worktrees and stale iOS simulators ("what's using my disk", "clean up worktrees", "prune safe-to-prune worktrees", "free up space", "delete old simulators"). `playbooks/worktree-cleanup.md`.
