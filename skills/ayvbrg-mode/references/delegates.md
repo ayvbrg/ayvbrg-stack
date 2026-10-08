@@ -29,7 +29,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | arena cross-judge pool     | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | swarm workers              | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
 | architect runners          | A      | `claude-opus-5-5` | effort `max`, thinking `adaptive`    | `claude-code` |
-| architect runners          | B      | `gpt-6-astra`     | effort `high`                        | `codex`       |
+| architect runners          | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | interrogate reviewers      | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | implement-spec implementer | —      | `gpt-6.1-sol`     | effort `medium`                      | `claude-code` |
