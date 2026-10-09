@@ -12,7 +12,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | perf-issue                 | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | hillclimb                  | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | judgment and prose         | —      | `claude-opus-5-5` | effort `max`, thinking `adaptive`    | `claude-code` |
-| hardest tasks              | —      | `claude-opus-5-5` | effort `max`, thinking `adaptive`    | `claude-code` |
+| hardest tasks              | —      | `gpt-6-astra`     | effort `high`                        | `codex`       |
 | how explorer               | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | how explainer              | —      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | why investigators          | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
@@ -26,9 +26,9 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | arena runners              | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena runners              | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | arena cross-judge pool     | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
-| arena cross-judge pool     | B      | `gpt-6-astra`     | effort `high`                        | `codex`       |
+| arena cross-judge pool     | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | swarm workers              | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
-| architect runners          | A      | `claude-opus-5-5` | effort `max`, thinking `adaptive`    | `claude-code` |
+| architect runners          | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | architect runners          | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | interrogate reviewers      | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
