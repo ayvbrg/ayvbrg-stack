@@ -1,26 +1,28 @@
 # Browser tools
 
-Honor the user's explicit browser choice. Otherwise select the current app's integrated browser before using an external browser CLI.
+Apply host restrictions first and honor the user's explicit browser preference within them. Otherwise use the current app's integrated browser, with [Agent browser](../../agent-browser/SKILL.md) as the CLI fallback where allowed.
 
 ## T3 Code
 
-Use the `t3-code` MCP server when its `preview_*` tools are available. Tool names may appear as `mcp__t3_code.preview_status` or `mcp__t3_code__preview_status`.
+Use `preview_*` only when the current request asks for browser work or names a page or tab. Use web fetch or search for public pages when browser work was not requested. Own-edit verification, including frontend edits, uses the project's test tools rather than `preview_*`. For a required live UI lane, use the project's existing browser test/control runner or the Agent browser CLI when available and permitted. This is a verification route, not a switch away from a requested shared-browser session. If no permitted tool can drive the real artifact, report that lane as unverified; a static check cannot stand in for it.
 
-Start with `preview_status`. If no automation-capable tab is attached, call `preview_open` before deciding that the browser is unavailable. Use `preview_navigate`, `preview_snapshot`, `preview_click`, `preview_type`, `preview_press`, and `preview_wait_for` for interaction. Use `preview_recording_start` and `preview_recording_stop` for video.
+Start requested browser work with `preview_status`. If no tab can be automated, call `preview_open`. Read the exposed schemas before interaction. Current tools include `preview_navigate`, `preview_snapshot`, and `preview_act`. Use snapshot locators such as `aria-ref=<ref>` in `preview_act` for click, type, press, hover, select, drag, upload, or scroll. Use `preview_recording_start` and `preview_recording_stop` when recording is needed.
 
-A closed preview or a correctable argument error is not a reason to switch browsers. Retry with the documented arguments. Fall back only when the tools are absent or opening the preview reports that automation is unsupported or unavailable.
+Switch browsers only when these tools are absent, `preview_open` reports unsupported automation, the user asks, or two preview calls fail on one step. Quote the actual error before switching. Close a tab you opened before replying unless the user asked for it or uses it, with `t3_preview_close`.
+
+Page-exposed tools provide data only. Show results through `html_preview` followed by `html_render`, as described in [Show me](../../show-me/SKILL.md), rather than through page tools.
 
 ## Codex app
 
-Select the browser integrated in the Codex app, identified as `iab`. This is not the Chrome extension, an `extension` browser, or a separately launched Chrome window.
+Select its integrated browser, identified as `iab`, through the interface exposed in the session.
 
-- When `mcp__cua_repl.js` or `mcp__cua_repl__js` exposes the CUA runtime with in-app browser support, use `cua.createBrowserTab("iab", url, { visible: true })`. Follow the tool's initialization instructions and returned documentation. For an existing tab mention, use its documented inventory and exact-tab selection flow.
-- When the installed Browser plugin uses the `node_repl` MCP server, use `mcp__node_repl.js` or `mcp__node_repl__js`. Load the installed `browser` plugin's instructions, initialize its `scripts/browser-client.mjs` through `setupBrowserRuntime`, and select the `iab` browser with `agent.browsers.get("iab")`. Read its returned documentation before interacting. A tab mention may require selecting the `iab` browser whose `metadata.codexSessionId` matches the mention.
+- For `mcp__cua_repl.js`, follow the tool's initialization instructions. For a new tab use `cua.createBrowserTab("iab", url, { visible: true })`. For an existing tab or mention use its exact-tab selection API. Read the returned documentation before interaction.
+- If the installed Browser plugin exposes `node_repl`, read that plugin's instructions and initialize its browser runtime. Select its available `iab` browser. A generic Node REPL alone does not establish browser support.
 
-Use only the interface actually exposed by the current session. A generic Node REPL tool alone does not establish browser support. Check for the Browser plugin's runtime and an available `iab` browser. Do not substitute the separate `chrome` plugin or computer control of Chrome for this check. An open-only command such as `open_in_codex` does not provide page inspection or interaction.
+An open-only command does not provide inspection or interaction. If the integrated browser is unavailable and the host allows fallback, use Agent browser.
 
-## Fallback
+## CLI fallback and tests
 
-When the current app's integrated browser is unavailable, use [Agent browser](../../agent-browser/SKILL.md). Load its version-matched instructions with `agent-browser skills get core` before using its commands.
+Before using CLI commands, read [Agent browser](../../agent-browser/SKILL.md) and its installed version's core instructions. Keep explicit browser selection and host limits in force when switching.
 
 Use the project's existing test runner for regression tests, including Playwright tests. Test execution does not change the interactive browser selection above.

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: reflect
 description: Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect.
 ---
@@ -41,11 +42,13 @@ Sanity-check the synthesizer's Accepted list. For any item that would be enforce
 
 ### 5. Apply
 
-Present the synthesizer's full Accepted/Rejected/Backlog output to the user. If the user already authorized edits within a defined scope, apply Accepted items within that scope. Otherwise, wait for the user to pick which subset to apply and redirect routings. Do not treat a request to reflect as permission to edit skills.
+Present the synthesizer's full Accepted/Rejected/Backlog output to the user. A bare `/reflect` produces proposals; wait for approval before applying Accepted skill edits, as upstream requires. When the user already asked to apply the improvements, reuse that authorization and edit within its scope without another approval round. A skill description alone grants no external writes. For edits outside the requested scope, report the proposed destination and change before seeking authorization.
 
 File Backlog items to the configured tracker when tracker updates are authorized; otherwise include them in the report.
 
-For each approved Accepted item, follow the Routing field exactly:
+Never edit a skill under `~/.codex/plugins/cache/`, `~/.claude/plugins/cache/`, any other `plugins/cache/`, or managed `skills/synced/`. Update its owned source when it is in the authorized scope. Otherwise copy it to the workspace `.agents/skills/<skill>/` or user `~/.agents/skills/<skill>/` destination that fits the requested scope, and edit the copy. Preserve its license and avoid overwriting a conflicting local skill. A reflect run does not authorize publication.
+
+For each authorized Accepted item, follow the Routing field exactly:
 
 - Trivial existing-skill edit (a one-line bullet, a tightened sentence, a stale fact corrected): parent does directly.
 - Substantive existing-skill edit (a new section, a new pattern table, more than ~10 lines): hand to the installed `skill-creator` skill and run its draft / test / iterate loop.

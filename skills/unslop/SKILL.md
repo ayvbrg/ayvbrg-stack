@@ -1,6 +1,7 @@
 ---
+disable-model-invocation: true
 name: unslop
-description: Cut AI tells from any writing. Must always apply.
+description: Cut AI tells from writing when drafting, revising, or reviewing prose.
 ---
 
 # Unslop

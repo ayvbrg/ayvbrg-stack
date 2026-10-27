@@ -56,6 +56,15 @@ Read the skill's `SKILL.md` before you recommend it. Its description wins when i
 | Stop agents from repeating a mistake in this repo | [correct](../../correct/SKILL.md) |
 | Find their way around this catalog | [ayvbrg-help](../SKILL.md) |
 
+| Sharpen a request without executing it | [sharpen](../../sharpen/SKILL.md) |
+| Confirm how the agent understood the task | [in-your-own-words](../../in-your-own-words/SKILL.md) |
+| Catch up on this conversation | [ketchup](../../ketchup/SKILL.md) |
+| Write or review TypeScript | [typescript-best-practices](../../typescript-best-practices/SKILL.md) |
+| Create a code-linked formal verification skill | [create-formal-verification-skill](../../create-formal-verification-skill/SKILL.md) |
+| Check a formal skill for code drift | [maintain-formal-verification-skill](../../maintain-formal-verification-skill/SKILL.md) |
+| Explore a TLA+ model and draw counterexamples | [statechart](../../statechart/SKILL.md) |
+| Interview a design and record ADRs | [grill-with-docs](../../grill-with-docs/SKILL.md) |
+
 ## Close calls
 
 - **how, why, teach.** `how` explains what the code does. `why` explains the reasons. `teach` runs both and explains the result plainly.

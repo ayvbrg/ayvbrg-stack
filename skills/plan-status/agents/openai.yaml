@@ -2,3 +2,5 @@ interface:
   display_name: "Plan Status"
   short_description: "Report plans, blockers, and PR waits"
   default_prompt: "Use $plan-status to report the current local plan queue."
+policy:
+  allow_implicit_invocation: true

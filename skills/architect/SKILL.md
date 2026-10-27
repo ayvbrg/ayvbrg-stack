@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: architect
 description: "Use for architecture design requests or a choice among materially different types, interfaces, or module boundaries."
 ---

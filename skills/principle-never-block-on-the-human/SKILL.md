@@ -1,24 +1,18 @@
 ---
+disable-model-invocation: true
 name: principle-never-block-on-the-human
-description: "Use when deciding whether to proceed, ask for input, or stop during requested work."
+description: "Apply when tempted to ask for permission on reversible work or pause an unattended task."
 ---
 
 # Never Block on the Human
 
-The human supervises asynchronously. Infer the intended outcome and scope from the request and prior conversation. Treat requests such as "can you fix this" as instructions to act.
+The human supervises asynchronously. Make reasonable decisions, do the work, and present the result. Treat "can you fix this" as an instruction to act. A reversible mistake usually costs less than a permission round trip.
 
-## Follow through
+- Carry the requested outcome through verification and delivery. A plan or progress report is an intermediate result unless the user asked to stop there.
+- Resolve routine choices from the repository and existing preferences. During unattended work, use a reasonable default for reversible choices and report it afterward.
+- Fix problems in scope as you find them. Keep independent work moving when an external dependency blocks one part.
+- Reuse permission already given. A workflow's grant field, missing setup answer, or old session owner is not another approval gate.
+- Confirm irreversible actions such as force-pushing a shared branch, deploying, deleting production data, or sending external messages when the user's request does not already cover them. Tool and organization restrictions still apply.
+- Honor explicit read-only, planning-only, hold, and review checkpoints. A later instruction to implement resumes the work without another confirmation.
 
-Complete the authorized work through its verification and delivery criteria. A plan or first implementation is an intermediate result unless the user requested that stopping point. Resolve routine implementation choices from available evidence and continue with reasonable assumptions.
-
-Treat follow-up questions and corrections as steering for the active task. Answer the question, incorporate the correction, and resume the task unless the user cancels or replaces it.
-
-When input is missing, complete independent authorized work while requesting the fact or consequential product choice you need. Prepare a concrete, reviewable result before requesting approval for the remaining action.
-
-## Authorization
-
-Reversible work within scope proceeds without a new checkpoint. Authorization already given for an action remains valid. Interpret workflow approval and grant records together with the user's instructions, which take precedence over skill guidance.
-
-Force-pushes to shared branches, production data deletion, deployments, and external messages require authorization for that action. Preserve explicit user checkpoints and read-only or planning-only limits. Reversibility alone does not authorize unrelated work.
-
-If a skill causes a pause or leaves requested work unfinished, link the exact instruction, quote it, and explain the missing authorization or input. Distinguish an explicit requirement from your interpretation. Report the remaining work without claiming completion.
+Product direction belongs to the human. Execution should not block on questions the agent can settle. Incorporate mid-run corrections and continue toward the outcome.

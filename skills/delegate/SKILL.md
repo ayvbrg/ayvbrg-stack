@@ -5,15 +5,15 @@ description: "Use when the user or an applicable workflow explicitly assigns a b
 
 # Delegate
 
-The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Resolve the actual model and effort under [Agent role](#agent-role) and [Role values](#role-values) before drafting. Prepare the brief according to [Subagents](../ayvbrg-mode/SKILL.md#subagents) and [Prompt the selected model](#prompt-the-selected-model). Include the goal, owned files, constraints, completion criteria, and exact verification commands. Include the authorized operations, their targets, and any user-reserved boundaries under [Ownership](#ownership).
+The caller names a role from [Delegate roles](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Resolve the actual model and effort under [Agent role](#agent-role) and [Role values](#role-values) before drafting. Prepare the brief according to [Subagents](../ayvbrg-mode/SKILL.md#subagents) and [Prompt the selected model](#prompt-the-selected-model). Include the goal, owned files, constraints, completion criteria, and exact verification commands. Include any publication limit or user-reserved boundary under [Ownership](#ownership).
 
-When the workspace has a local tracker, read its `docs/agents/issue-tracker.md` before writing the brief. Use its working-record path and naming rules. Pass the absolute tracker and plan paths to the delegate so its notes use the same store. Keep the dispatched brief unchanged; write a linked successor brief for a revised assignment. Write the brief to a file and pass its path. A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer.
+When the workspace has a local tracker, read its `docs/agents/issue-tracker.md` before writing the brief. Use its working-record path and naming rules. Pass the absolute tracker and plan paths to the delegate so its notes use the same store. For a changed assignment, link the follow-up brief to its predecessor. Write the brief to a file and pass its path. A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer.
 
 For tracked assignments, use [Progress tracking](../ayvbrg-mode/references/progress-tracking.md) to specify record ownership and the worker's required progress updates in the brief.
 
 ## Prompt the selected model
 
-Apply the matching guidance to initial and successor briefs using the resolved model, including any fallback. Keep the selected runner, parameters, and authorization unchanged. For an unlisted model, use the shared brief contract above until its official guidance supports a specific adjustment.
+Apply the matching guidance to initial and successor briefs using the resolved model, including any fallback. Preserve the selected runner, parameters, and scope. For an unlisted model, use the shared brief contract above until its official guidance supports a specific adjustment.
 
 When a workflow requires the same prompt across models, preserve that frozen prompt. Compare model-specific prompts only in a separately labeled prompt comparison.
 
@@ -58,20 +58,20 @@ Use the installed [Codex](../../agents/codex) or [Claude Code](../../agents/clau
 
 When the runner cannot load the selected definition, read that definition and include its full instructions in the brief before launch. Codex CLI requires this fallback because it has no named-agent flag. Preserve the selected model and effort. An `ayvbrg-agent` worker must read ayvbrg-mode's full `SKILL.md`, including its Principles index, before work. Record the selected definition or instruction fallback in the assignment brief. A missing definition leaves the assignment unfilled under the runner fallback policy.
 
-Use the calling workflow's role name directly in the [model table](../ayvbrg-mode/references/delegates.md). Repeated role names form an ordered panel or pool. Candidate and reviewer panels use every member; judge pools choose one. A session model restriction overrides every row for that session without editing saved defaults. Resolve a compatible runner for the override instead of retaining an incompatible saved runner. An explicit session effort wins; otherwise validate the saved effort and report any supported-effort substitution before dispatch.
+Use the calling workflow's role name directly in the [model table](../ayvbrg-mode/references/delegates.md). Repeated role names form an ordered panel or pool. Candidate and reviewer panels use every member; judge pools choose one. A session model restriction overrides every row for that session without editing saved defaults. Resolve a compatible runner for the override instead of retaining an incompatible saved runner. An explicit session effort wins. Validate the selected settings against the runner and apply only a fallback permitted by its host and the assignment.
 
 ## Choose the runner
 
-The saved runner selects the provider, not the dispatch transport. CLI and Herdr routes support `codex` and `claude-code`. T3 Code can use other providers advertised by its live catalog for an explicit selection. Check `HERDR_ENV` first, then apply the first matching route below.
+The saved runner selects the provider, not the dispatch transport. CLI and Herdr routes support `codex` and `claude-code`. T3 Code can use other providers advertised by its live catalog for an explicit selection. Apply host routing restrictions first, then the first matching route below. Ordinary coding requires no delegation or T3 tools.
 
-1. When `HERDR_ENV=1`, use [Herdr sessions](#herdr-sessions) for every delegate. Native subagents and headless CLI tasks are not fallbacks inside Herdr. If a pane cannot run the selected CLI, report the assignment unfilled.
-2. When T3 Code exposes `orchestrator_capabilities` and `delegate_task`, use [T3 Code delegation](references/t3-code.md). That route chooses between provider-native agents and T3-owned children using the requested model, parameters, and workspace boundary.
+1. In T3 Code, use [T3 Code delegation](references/t3-code.md) for transport selection and lifecycle. Same-provider native children must finish in this turn with supported settings. Background work, isolated checkouts, other providers, and settings beyond native support use `delegate_task`. T3 rejection leaves the selection unavailable without an unasked fallback.
+2. Outside T3, when `HERDR_ENV=1`, use [Herdr sessions](#herdr-sessions) for every delegate. Native subagents and headless CLI tasks are not fallbacks inside Herdr. If a pane cannot run the selected CLI, report the assignment unfilled.
 3. Otherwise, when the parent is Codex or Claude Code and the delegate uses that same harness, prefer its native subagent tool. Use Codex's `spawn_agent` or Claude Code's `Agent` tool. Inspect the exposed schema for the selected agent, model, and parameters. If native dispatch is unavailable or cannot serve that selection, use step 4.
 4. For cross-provider delegation or unavailable native dispatch, use [CLI tasks](#cli-tasks). Read the [Codex CLI](references/codex-cli.md) or [Claude Code CLI](references/claude-cli.md) reference for the selected runner. Keep the process attached to the parent's task execution tool and collect that same task when it finishes.
 
-If a requested model is unavailable, inspect the selected runner's current catalog or rejection. Follow the calling skill's fallback and prefer a supported equivalent from the same family at the closest reasoning tier. Preserve the required count. Report the requested and actual model, effort, and reason. Respect explicit session model restrictions. Route a substitute through the same rules above, including Herdr's pane requirement. If no permitted runner can complete the assignment, report it unfilled. Keep a failed attempt's evidence before retrying. A runtime transport failure is not a completed assessment.
+Outside T3, if a requested model is unavailable, inspect the selected runner's current catalog or rejection. Follow the calling skill's permitted fallback and prefer a supported equivalent from the same family at the closest reasoning tier. Preserve the required count. Report the requested and actual model, effort, and reason. Respect explicit session model restrictions. Route a substitute through the same rules above, including Herdr's pane requirement. If no permitted runner can complete the assignment, report it unfilled. Keep a failed attempt's evidence before retrying. A runtime transport failure is not a completed assessment.
 
-For review assignments, preserve the required number of completed independent assessments. If a reviewer fails before completing its assessment, collect the failure, close the attempt, and dispatch a fresh substitute with the same frozen candidate and brief. Keep each review separate from implementation and from the other reviewers' findings. A completed review that finds defects counts as a completed assessment; its verdict is not a reason to replace it. Substitutes may use the same model family as another reviewer unless the workflow requires a particular family or fixed model for a controlled comparison. Disclose any reduced model diversity without claiming cross-family corroboration. If a working substitute that satisfies the assignment is unavailable, keep the review incomplete and continue independent work.
+For review assignments, preserve the required number of completed independent assessments. If a reviewer fails before completing its assessment, collect the failure, close the attempt, and dispatch a fresh reviewer with the same frozen candidate and brief when the host and assignment permit that selection. Keep each review separate from implementation and from the other reviewers' findings. A completed review that finds defects counts as a completed assessment; its verdict is not a reason to replace it. Substitutes may use the same model family as another reviewer unless the workflow requires a particular family or fixed model for a controlled comparison. Disclose any reduced model diversity without claiming cross-family corroboration. If a working substitute that satisfies the assignment is unavailable, keep the review incomplete and continue independent work.
 
 ### Herdr sessions
 
@@ -100,13 +100,13 @@ The registry's runner selects Codex or Claude Code. [Choose the runner](#choose-
 
 Validate the model and effort against the runner before dispatch. Use the native tool's exposed schema or the installed CLI's help and available model selection. Treat an actual model or effort rejection as evidence of unavailability. The saved model table records intent; it does not prove current runner support.
 
-A model the runner does not carry, an effort it does not accept, or a missing runner credential is an unavailable assignment. Report it and use the fallback in [Choose the runner](#choose-the-runner) instead of passing an ID the runner rejects.
+A model the runner does not carry, an effort it does not accept, or a missing runner credential is an unavailable assignment. Report it and follow the host-specific policy in [Choose the runner](#choose-the-runner). Preserve exact selections unless a substitution is permitted.
 
 ### Codex subagents
 
-Use native subagents only when [Choose the runner](#choose-the-runner) selects that route. Creating a separate app task requires an explicit user request. Delegation still requires a user request or an applicable workflow instruction.
+Use native subagents only when [Choose the runner](#choose-the-runner) selects that route. Delegation requires a user request or an applicable workflow instruction. A new top-level app thread requires an explicit user request.
 
-Pass an exact model ID advertised by the exposed subagent tool. Inspect an actual rejection before selecting another runner. Validate reasoning levels under [Role values](#role-values).
+Pass an exact model ID advertised by the exposed subagent tool. Treat an actual rejection as evidence and follow the host-specific runner policy. Validate reasoning levels under [Role values](#role-values).
 
 Use the caller's effort override or the job's explicit table setting. If neither supplies effort, use the runner's documented model default. Do not introduce a separate personal effort policy.
 
@@ -121,7 +121,7 @@ Include the task, model, and effort in the agent name. With this tool's lowercas
 
 Use native dispatch only when [Choose the runner](#choose-the-runner) selects that route. Claude Code's tool is `Agent`, formerly `Task`. Inspect the exposed schema before selecting parameters. [Agent role](#agent-role) owns `subagent_type`.
 
-Preserve the selected model and effort. For a background delegate, wait for completion and `Read` its returned output file. Use `TaskOutput` when that is the exposed collection tool, and `TaskStop` when abandoning the task. Apply [Accept](#accept).
+Preserve the selected model and effort. In T3, native `Agent` must use `run_in_background: false` and finish in this turn. Outside T3, for a background delegate, wait for completion and `Read` its returned output file. Use `TaskOutput` when that is the exposed collection tool, and `TaskStop` when abandoning the task. Apply [Accept](#accept).
 
 ## Ownership
 
@@ -132,9 +132,9 @@ Preserve the selected model and effort. For a background delegate, wait for comp
 
 ## Fresh versus resumed work
 
-Start each independent work order and independent assessment in a fresh agent or CLI conversation with a self-contained brief. Resume only a follow-up to the same assignment after collecting its previous turn. Record the agent definition, runner, worktree, model, effort, parent task ID, and harness conversation ID separately. A shell `session_id` or Bash task ID collects a process; it is not a Codex thread ID or Claude conversation UUID.
+Start each independent work order and independent assessment in a fresh agent or CLI conversation with a self-contained brief. Resume only a follow-up to the same assignment after collecting its previous turn. Retain the agent definition, resolved settings, workspace, and IDs needed to collect or continue the assignment. A shell `session_id` or Bash task ID collects a process; it is not a Codex thread ID or Claude conversation UUID.
 
-Use the recorded native agent ID for a follow-up when its lifecycle supports it. For CLI follow-ups, use [Codex resume](references/codex-cli.md#resume-the-assignment) or [Claude Code resume](references/claude-cli.md#resume-the-assignment) with the explicit conversation ID. Reapply the selected agent instructions, model, effort, supported fast settings, and write boundary. Write an immutable successor brief stating the correction, retained constraints, and required verification. Give every turn new result and log paths.
+Use the recorded native agent ID for a follow-up when its lifecycle supports it. For CLI follow-ups, use [Codex resume](references/codex-cli.md#resume-the-assignment) or [Claude Code resume](references/claude-cli.md#resume-the-assignment) with the explicit conversation ID. Preserve the selected settings and write boundary. Pass the correction and required verification in a linked follow-up brief, with fresh result and log paths.
 
 For T3-owned tasks, follow [T3 lifecycle](references/t3-code.md#collect-and-release). A child thread ID does not resume a delegated task.
 
@@ -149,7 +149,7 @@ Before the parent or a successor writes a delegate's files, collect the outgoing
 - A Herdr delegate must reach a settled state and its owned pane must close before the next writer takes over. Inspect partial edits on abandoned runs and retain their evidence.
 - A T3-owned delegate must satisfy [T3 lifecycle](references/t3-code.md#collect-and-release), including any pending child-thread runs.
 
-Inspect the resulting diff and partial actions, record the released scope and successor in the plan's Journal or progress record, then grant that scope to one writer. For untracked work, record the transfer with the assignment brief. The parent may then fix or commit those files; a resumed worker reacquires the assignment instead of racing the parent.
+Once the outgoing writer has stopped, inspect its diff and partial actions before the parent or one successor takes over. Update the existing progress record when the assignment is tracked. A follow-up turn must not overlap the new owner's edits.
 
 ## Failure diagnosis
 
@@ -159,7 +159,7 @@ Before retrying, collect the failed attempt's task state, exit status, stderr, f
 | --- | --- |
 | Unknown flag or usage error | Check installed help for that exact subcommand and correct the command. Codex resume has different flags from fresh exec. |
 | Authentication failure | Check `codex login status` or `claude auth status`. Report missing access without exposing credentials or changing the provider. |
-| Unsupported model or effort | Validate the actual rejection and apply the caller's permitted substitution under Choose the runner. |
+| Unsupported model or effort | Validate the actual rejection and follow Choose the runner. T3 preserves the unavailable selection without an unasked substitution. |
 | Connection failure or exhausted reconnects | Verify the configured endpoint or local listener without printing secrets. Retain the transport failure; retry only after its cause changes. |
 | Missing, stale, or unsuccessful terminal result | Leave the assignment incomplete. Inspect this attempt's events and output paths; an earlier reply cannot satisfy it. |
 | Resume cannot load its conversation | Preserve the failed resume evidence and partial work. Release the writer and start a fresh self-contained assignment. |

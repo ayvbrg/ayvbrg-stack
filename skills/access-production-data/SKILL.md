@@ -1,45 +1,24 @@
 ---
+disable-model-invocation: true
 name: access-production-data
-description: "Use when querying or changing a production database or telemetry store, inspecting live schemas or analytics, or operating production flags or migrations, including through Databricks, Metabase, or SigNoz."
+description: Query databases and telemetry, inspect live schemas, or change production data, dashboards, flags, and migrations through the available backend tools.
 ---
 
 # Access production data
 
-Treat every database and telemetry store as production unless the user proves otherwise in the current conversation.
+Use the environment and task to resolve the target. Read configuration or live metadata to distinguish development, staging, and production. Apply [Never Block on the Human](../principle-never-block-on-the-human/SKILL.md) to consequential actions; this skill adds no approval ladder.
 
-## Steps
+1. Resolve the database, environment, operation, and expected effect. Reads proceed. Production mutations proceed when the request covers the production target and intended effect; a request to fix application code does not by itself request a live data repair. Reuse that scope without a second approval round. For a destructive production operation, establish the exact affected objects or rows and use the user's existing instruction when it covers that action. Resolve missing scope before that operation while continuing independent work.
+2. Read only the relevant backend recipe.
 
-1. Classify the operation before the first command.
-   - Read-only queries, schema inspection, and non-mutating explain plans proceed without approval.
-   - A write requires explicit authorization. Use read-only inspection to resolve the exact operation, expected effect, and affected rows or objects.
-   - Decline `DROP`, `TRUNCATE`, `DELETE`, destructive `UPDATE`, schema-destructive `ALTER`, irreversible migrations, data purges, and unclear operations.
+   | Backend | Recipe |
+   | --- | --- |
+   | Databricks Unity Catalog | [Databricks](references/databricks.md) |
+   | Metabase analytics | [Metabase](references/metabase.md) |
+   | SigNoz telemetry | [SigNoz](references/signoz.md) |
 
-   Prefer bounded aggregates. Redact sensitive fields. Keep raw production data out of committed files and replies.
+   For another store, inspect its live tooling. A read-only tool remains read-only; use an available supported write tool for requested mutations.
+3. Inspect the live tool schema. Start with bounded aggregates and relevant time windows. Before a mutation, inspect the target state, choose the smallest operation that achieves the request, and establish how to verify or recover it. Exercise migrations in development when available and verify both states of a changed flag. Missing credentials or enforced permissions are concrete tool blockers; report them without inventing an access path.
+4. Verify the returned object or resulting state. Report the target, operation, bounds, result, and evidence. Redact sensitive fields and keep raw production data out of committed files and replies.
 
-   Stop and report a declined operation without loading a backend recipe.
-
-   **Complete when:** the operation is classified as read-only, a write requiring authorization, or declined and stopped.
-
-2. Choose one backend and read only its recipe.
-
-   | Backend                  | Recipe                                        |
-   | ------------------------ | --------------------------------------------- |
-   | Databricks Unity Catalog | [Databricks recipe](references/databricks.md) |
-   | Metabase analytics       | [Metabase recipe](references/metabase.md)     |
-   | SigNoz telemetry         | [SigNoz recipe](references/signoz.md)         |
-
-   For another store, inspect its live tooling and retain this skill's safety rules.
-
-   **Complete when:** one recipe or live tool owns the operation.
-
-3. Inspect the live tool schema. Bound every query, add a time window when relevant, and aggregate before reading raw rows.
-
-   Before a permitted write, show the resolved target, operation, expected effect, and affected rows or objects. Reuse explicit authorization when it covers that target, action, scope, and expected effect. Proceed without another confirmation when they match. If authorization is missing or the resolved operation exceeds it, obtain explicit approval for the uncovered target, action, or scope before writing. The destructive-operation prohibitions in step 1 still apply.
-
-   Run migrations against development first. A production migration requires a merged pull request and a separate explicit request. Verify flags both on and off.
-
-   **Complete when:** the operation ran within its bounds or a safety rule stopped it.
-
-4. Verify the returned object, result, dashboard, flag, or migration directly. Report the classification, operation, backend, bounds, result, and proof. For every write, identify the explicit authorization used. Separate observed facts from inference.
-
-   **Complete when:** every reported claim traces to the verified result.
+Finish when the requested result is verified, or identify the exact blocked operation and the work that remains.

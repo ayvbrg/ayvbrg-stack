@@ -1,4 +1,5 @@
 interface:
+  default_prompt: "Use $benchmark-checklist for this task."
   display_name: "Benchmark Checklist"
   short_description: "Verify performance measurements before using them"
 policy:

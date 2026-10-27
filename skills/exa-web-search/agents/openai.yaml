@@ -2,3 +2,5 @@ interface:
   display_name: "Exa Web Search"
   short_description: "Find and retrieve current web evidence through Exa"
   default_prompt: "Use $exa-web-search to answer this question with current web evidence and direct source links."
+policy:
+  allow_implicit_invocation: true

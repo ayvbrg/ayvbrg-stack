@@ -2,3 +2,5 @@ interface:
   display_name: "Make PR Easy to Review"
   short_description: "Prepare a branch, diff, or pull request for review"
   default_prompt: "Use $make-pr-easy-to-review to clean up the specified change set for review without changing its behavior."
+policy:
+  allow_implicit_invocation: true

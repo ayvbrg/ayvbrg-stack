@@ -27,7 +27,7 @@ Use the global `signoz` server to analyze production logs and traces.
    Keep raw log or trace retrieval at 100 rows or fewer per probe. Retrieve message bodies and span attributes only when required. Bound `start`, `end`, `limit`, and `offset` for builder queries.
 
    **Complete when:** each probe has an explicit time range, filters, and row limit.
-4. For an approved dashboard change, inspect the live mutation schema, apply the exact approved operation, and verify the returned dashboard.
+4. For a requested dashboard change, inspect the live mutation schema, apply the scoped operation, and verify the returned dashboard.
 
    **Complete when:** every reported claim identifies the tool, bounded time range, filters, relevant identifiers, result, and direct verification.
 

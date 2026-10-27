@@ -1,36 +1,35 @@
 # T3 Code delegation
 
-Use this route when the current session exposes T3's `orchestrator_capabilities` and `delegate_task`. Use the namespace actually exposed by the host. The installed app alone does not establish tool access.
+Ordinary coding needs no T3 tools. Use this route only for authorized delegation in T3 Code. Discover tools by their exposed names and schemas, including tools loaded later. Consult the relevant tool contract rather than loading the full T3 manual by default.
 
 ## Select the transport
 
-1. Call `orchestrator_capabilities`. Resolve the requested runner to a provider instance and the exact model in its live catalog. Preserve explicit model selections and the shared model table's defaults. Read the instance's child-task flags, constraints, and model option descriptors.
-2. Prefer the provider's native subagent tool for same-provider work when it supports the selected model, parameters, and workspace. An explicit request for a T3-owned child selects `delegate_task` instead.
-3. Use `delegate_task` for cross-provider work or when the native tool cannot serve the selection. Require `features.appOwnedSubagents`, `canRunChildTask`, and, for a different provider, `canRunCrossProviderChildTask`.
-4. Preserve the assigned workspace. T3-owned children inherit the parent's project, branch, and checkout. The checked schema has no workspace override. For an isolated writer, use the selected provider's CLI route from [Delegate](../SKILL.md#cli-tasks), unless the exposed native tool can supply the required workspace. A task prompt that asks the child to change directories does not change T3's thread workspace.
+1. Use a provider-native child only for same-provider work that finishes in this turn and whose model, settings, and workspace the native tool supports. Claude Code's native `Agent` runs with `run_in_background: false`. An explicit `delegate_task` request selects T3 instead.
+2. Use `delegate_task` for another provider, requested settings the native tool cannot serve, background work, or an isolated checkout. Before the first call, call `orchestrator_capabilities` once per thread. Refresh only after an error or a user-named provider change. Resolve the exact provider instance, model, option descriptors, and child-task support from that catalog.
+3. For a separate checkout, pass `isolation: "worktree"`. T3 creates and binds the child's checkout. Keep checkout setup out of shell commands and the task prompt. Use `isolation: "shared"` only when sharing the checkout fits the assignment's write boundary.
 
-Other catalog providers are available only through a compatible T3 route and an explicit model selection. For a provider without an installed role definition, include the selected role's full instructions in the brief. Apply [Delegate's fallback policy](../SKILL.md#choose-the-runner) if the model, options, credentials, or workspace cannot be served.
+Preserve the requested provider, model, and user settings. If T3 cannot serve them, report the unavailable selection and continue independent work. A rejection does not authorize switching models, providers, native tools, Workflow, or CLIs. This host rule overrides Delegate's general fallback policy.
 
-`create_threads` and `t3_thread_launch` create ordinary top-level conversations. Use them only when the user requests separate conversations. They do not satisfy a delegated-child assignment.
+`create_threads` and `t3_thread_launch` create top-level conversations only when the user asks for a new thread. A request for a subagent, delegate, or parallel work uses child delegation.
 
 ## Dispatch
 
-Pass a self-contained `task` with the brief's absolute path, owned files, and required context pointers. T3 copies no parent conversation history. Include the selected agent definition's full instructions in that brief. The tool's `role` classifies the task, such as `review` or `implementation`; it does not load `ayvbrg-agent`.
+Pass a self-contained `task` with the brief's absolute path, owned files, constraints, verification, and required context pointers. T3 copies no parent history. Include the selected agent definition's instructions in the brief. The tool's `role` classifies the task, such as `review` or `implementation`; it does not load `ayvbrg-agent`.
 
-Set `target.providerInstanceId` and `target.model` from the live catalog. Translate effort and other requested settings through that model's advertised `target.options` IDs and values. The accepted forms are `[{ id, value }]` and `{ id: value }`. Options inherit only for the same provider and model. If the requested setting has no supported mapping, use the fallback policy instead of claiming it ran.
+Set `target.providerInstanceId` and `target.model` from the catalog. Put effort and other selected settings in `target.options` using advertised IDs and values. The exposed schema accepts `[{ id, value }]` or `{ id: value }`. Options inherit only for the same provider and model. An unsupported setting leaves the selection unavailable.
 
-Keep `runtimeMode` and `interactionMode` inherited unless the assignment requires an authorized supported override. Use a fresh `clientRequestId` for each assignment or review round, and reuse that ID for retries of the same request. Record `taskId`, `childThreadId`, and `childRunId` separately with the provider, model, options, and workspace.
+Keep `runtimeMode` and `interactionMode` inherited unless the assignment requires an authorized supported override. Use a fresh `clientRequestId` for each assignment or review round, and reuse it only when retrying that request. Retain `taskId` for lifecycle calls and distinguish it from `childThreadId` and `childRunId`.
 
-Prefer `mode: "async"`. Continue independent work, then yield when only the child remains. T3 delivers a completion notification to the parent. Use `task_status` when the result is needed during an active turn, rather than adding a polling watcher. For `mode: "wait"`, `timeoutMs` limits the parent's wait. `waitTimedOut` leaves the child running; collect that same `taskId`.
+Follow the running task's returned `next`. When completion will wake the parent, finish independent work and end the turn. Do not poll with `task_status`, sleeps, watchers, Monitor, or ScheduleWakeup. A `mode: "wait"` timeout leaves the child running; follow its `next` rather than launching a replacement.
 
 ## Collect and release
 
-Read `task_status` with the recorded `taskId`. A terminal turn with `workState: "waiting_for_children"` is unfinished. Collect the published `summary` when the task reaches `result_available`, then apply [Accept](../SKILL.md#accept). Reading the terminal result acknowledges automatic delivery.
+After completion wakes the parent, read `task_status` with the recorded `taskId` and collect its `summary`. A finished turn with `workState: "waiting_for_children"` or `hasPendingChildRuns: true` is unfinished. Apply [Accept](../SKILL.md#accept) when the result is available and the writer has stopped.
 
-For a new delegated review round, call `delegate_task` again with the original brief, previous findings, responses, and unresolved objections. Use a new request ID and task ID. `t3_thread_send` starts or steers thread turns; it does not reopen the original task or create another delegated result.
+Every delegated review or re-check is a new `delegate_task` with the brief, prior findings, responses, and unresolved objections. `t3_thread_send` does not create a new delegated result. Fix small findings in the parent once write ownership is released instead of starting another review task for them.
 
-Before transferring write ownership, verify the task is terminal and `hasPendingChildRuns` is false. Cancel an active task with `task_cancel`, then confirm termination with `task_status`. Cancellation of a terminal task disposes delivery but does not stop later child-thread runs. If such a run remains, use `t3_thread_interrupt` and `t3_thread_wait` on that recorded child thread and run, then recheck pending work. Retain partial edits and failure evidence before replacement.
+Use `task_cancel` for a task that is replaced, no longer needed, or abandoned. It stops running and queued turns, delegates, and later runs in that child thread. Never use `t3_thread_interrupt` on a `childThreadId`. A `cancel_requested` response is not proof of termination. Wait for completion delivery before reading terminal status. Before another writer edits the scope, establish terminal state and no pending child runs, then inspect partial edits and retain failure evidence. If termination is not established, keep ownership with the outgoing writer.
 
 ## Source contract
 
-Checked against installed nightly `0.0.46-nightly.20261005.2667`, commit `37de6cbde65c`. Recheck the exposed schema when the nightly changes. The [tool definitions](https://github.com/pingdotgg/t3code/blob/37de6cbde65c/apps/server/src/mcp/toolkits/orchestrator/tools.ts), [input and result contracts](https://github.com/pingdotgg/t3code/blob/37de6cbde65c/packages/contracts/src/orchestratorMcp.ts), and [service implementation](https://github.com/pingdotgg/t3code/blob/37de6cbde65c/apps/server/src/mcp/OrchestratorMcpService.ts) own the API details.
+Checked against the T3 host instructions and exposed `orchestrator_capabilities`, `delegate_task`, `task_status`, and `task_cancel` schemas on 2026-10-27. These live contracts supersede the older nightly API assumptions. Recheck the relevant schema when it changes.

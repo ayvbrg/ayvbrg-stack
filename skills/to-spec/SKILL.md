@@ -1,74 +1,30 @@
 ---
+disable-model-invocation: true
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: Synthesize the conversation and repository evidence into an actionable specification in the configured tracker.
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+# Write a specification
 
-Read the workspace tracker for its operations and status vocabulary. If it is missing, run [Setup ayvbrg skills](../setup-ayvbrg-skills/SKILL.md), then read the generated tracker document.
+Use what the conversation and codebase establish. Choose routine implementation and testing details yourself. Record a reversible assumption rather than starting another interview. Preserve a checkpoint only when the user requested one.
 
-## Process
+Read the workspace tracker when present. Use the caller's destination, otherwise the selected plan's `spec.md`. If local planning is needed but absent, run [Plan init](../plan-init/SKILL.md). A tracker setup interview is not a prerequisite.
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. Inspect the affected code, domain glossary, and relevant ADRs. Reuse existing knowledge from the active task.
+2. Choose the highest useful test seams. Prefer existing seams and record the choice. Resolve an empirical question with a bounded experiment when needed.
+3. Write the specification using the sections below. Distinguish decisions from unresolved product questions. A blocked decision does not prevent writing the settled parts.
+4. Save it to the configured tracker and link it from the work record. Use `Status: ready-for-agent` when the acceptance criteria are actionable. Report the result and remaining uncertainty. Writing a spec does not start implementation unless the caller already requested implementation.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+## Specification sections
 
-Check with the user that these seams match their expectations.
+- **Problem statement.** The user's problem and its current consequence.
+- **Solution.** The intended observable behavior.
+- **User stories.** The distinct actors and outcomes the change must support. Cover real branches without padding the list with synonyms.
+- **Implementation decisions.** Modules, interfaces, schema, and contracts needed to implement the solution. Include a short prototype-derived type or state machine when it states a decision more precisely than prose.
+- **Testing decisions.** Observable behaviors, existing seams, regression cases, and relevant prior tests.
+- **Acceptance and verification.** Checkable completion criteria, exact commands, working directories, and expected outcomes. File paths belong here when required to run a check or identify an affected contract.
+- **Delivery.** The stopping point from the request. Multi-PR work includes `Delivery mode: multi-PR` and a `## Delivery phases` section with phase dependencies, ticket IDs, branch bases, and checks.
+- **Out of scope.** Boundaries that materially affect implementation.
+- **Open questions.** Only consequential unresolved choices, with available evidence and the next action.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
-
-<spec-template>
-
-## Problem Statement
-
-The problem that the user is facing, from the user's perspective.
-
-## Solution
-
-The solution to the problem, from the user's perspective.
-
-## User Stories
-
-A LONG, numbered list of user stories. Each user story should be in the format of:
-
-1. As an <actor>, I want a <feature>, so that <benefit>
-
-<user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
-</user-story-example>
-
-This list of user stories should be extremely extensive and cover all aspects of the feature.
-
-## Implementation Decisions
-
-A list of implementation decisions that were made. This can include:
-
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
-
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
-
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
-
-## Testing Decisions
-
-A list of testing decisions that were made. Include:
-
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
-
-## Out of Scope
-
-A description of the things that are out of scope for this spec.
-
-## Further Notes
-
-Any further notes about the feature.
-
-</spec-template>
+Avoid speculative file-by-file designs. Keep executable verification precise. [Plan spec](../plan-spec/SKILL.md) owns the local record contract.

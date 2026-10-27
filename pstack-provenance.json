@@ -1,0 +1,432 @@
+{
+  "repository": "https://github.com/cursor/plugins",
+  "revision": "164ced10fa576ddf91e1f03b4fa9d1183c8272fe",
+  "scope": "Compared catalog with selective behavioral ports; not byte-identical upstream.",
+  "excluded": {
+    "skills/ketchup-video": "Cursor video facilities unavailable; local ketchup and show-me cover text and diagrams.",
+    "skills/make-bot-ui": "Cursor hosted bot UI unavailable.",
+    "agents": "Dormant upstream agents are not installed; local runner definitions remain authoritative."
+  },
+  "adaptations": [
+    "Local ayvbrg names and .plans tracker",
+    "Saved model/effort choices and provider transport",
+    "T3 delegate, PR watch, browser, and visualization contracts",
+    "Task-scoped unattended authorization; host enforcement unchanged",
+    "Statechart macOS process-group lifecycle test retry; production runtime pinned unchanged",
+    "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
+    "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
+    "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused."
+  ],
+  "skills": [
+    {
+      "name": "access-production-data",
+      "upstreamPath": null,
+      "invocation": "explicit"
+    },
+    {
+      "name": "agent-browser",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "architect",
+      "upstreamPath": "skills/architect/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "arena",
+      "upstreamPath": "skills/arena/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "automate-me",
+      "upstreamPath": "skills/automate-me/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "ayvbrg-help",
+      "upstreamPath": "skills/poteto-help/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "ayvbrg-mode",
+      "upstreamPath": "skills/poteto-mode/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "benchmark-checklist",
+      "upstreamPath": "skills/benchmark-checklist/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "blast-radius",
+      "upstreamPath": "skills/blast-radius/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "bro",
+      "upstreamPath": "skills/bro/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "commit-push",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "context7-docs",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "correct",
+      "upstreamPath": "skills/correct/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "create-formal-verification-skill",
+      "upstreamPath": "skills/create-formal-verification-skill/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "create-verification-skill",
+      "upstreamPath": "skills/create-verification-skill/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "delegate",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "deslop",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "domain-modeling",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "exa-web-search",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "figure-it-out",
+      "upstreamPath": "skills/figure-it-out/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "grill-with-docs",
+      "upstreamPath": null,
+      "invocation": "explicit"
+    },
+    {
+      "name": "grilling",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "handoff",
+      "upstreamPath": null,
+      "invocation": "explicit"
+    },
+    {
+      "name": "how",
+      "upstreamPath": "skills/how/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "in-your-own-words",
+      "upstreamPath": "skills/in-your-own-words/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "interrogate",
+      "upstreamPath": "skills/interrogate/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "ketchup",
+      "upstreamPath": "skills/ketchup/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "maintain-formal-verification-skill",
+      "upstreamPath": "skills/maintain-formal-verification-skill/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "maintain-verification-skill",
+      "upstreamPath": "skills/maintain-verification-skill/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "make-pr-easy-to-review",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "no-comments",
+      "upstreamPath": "skills/no-comments/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "plan-add",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "plan-init",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "plan-retro",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "plan-spec",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "plan-status",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "plan-sync",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "plan-write",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "principle-attack-the-premise",
+      "upstreamPath": "skills/principle-attack-the-premise/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-boundary-discipline",
+      "upstreamPath": "skills/principle-boundary-discipline/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-build-the-lever",
+      "upstreamPath": "skills/principle-build-the-lever/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-encode-lessons-in-structure",
+      "upstreamPath": "skills/principle-encode-lessons-in-structure/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-exhaust-the-design-space",
+      "upstreamPath": "skills/principle-exhaust-the-design-space/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-experience-first",
+      "upstreamPath": "skills/principle-experience-first/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-explain-the-number",
+      "upstreamPath": "skills/principle-explain-the-number/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-fix-root-causes",
+      "upstreamPath": "skills/principle-fix-root-causes/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-foundational-thinking",
+      "upstreamPath": "skills/principle-foundational-thinking/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-guard-the-context-window",
+      "upstreamPath": "skills/principle-guard-the-context-window/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-laziness-protocol",
+      "upstreamPath": "skills/principle-laziness-protocol/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-make-operations-idempotent",
+      "upstreamPath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "upstreamPath": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-minimize-reader-load",
+      "upstreamPath": "skills/principle-minimize-reader-load/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-model-the-domain",
+      "upstreamPath": "skills/principle-model-the-domain/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-never-block-on-the-human",
+      "upstreamPath": "skills/principle-never-block-on-the-human/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-outcome-oriented-execution",
+      "upstreamPath": "skills/principle-outcome-oriented-execution/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-prove-it-works",
+      "upstreamPath": "skills/principle-prove-it-works/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-redesign-from-first-principles",
+      "upstreamPath": "skills/principle-redesign-from-first-principles/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state",
+      "upstreamPath": "skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-sequence-verifiable-units",
+      "upstreamPath": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-subtract-before-you-add",
+      "upstreamPath": "skills/principle-subtract-before-you-add/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-test-behavior-not-implementation",
+      "upstreamPath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-type-system-discipline",
+      "upstreamPath": "skills/principle-type-system-discipline/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "prototype",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "recall",
+      "upstreamPath": "skills/recall/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "reflect",
+      "upstreamPath": "skills/reflect/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "research",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
+      "name": "setup-ayvbrg-skills",
+      "upstreamPath": "skills/setup-pstack/SKILL.md",
+      "invocation": "automatic"
+    },
+    {
+      "name": "sharpen",
+      "upstreamPath": "skills/sharpen/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "show-me",
+      "upstreamPath": null,
+      "invocation": "explicit"
+    },
+    {
+      "name": "show-me-your-work",
+      "upstreamPath": "skills/show-me-your-work/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "statechart",
+      "upstreamPath": "skills/statechart/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "swarm",
+      "upstreamPath": "skills/swarm/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "tdd",
+      "upstreamPath": "skills/tdd/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "teach",
+      "upstreamPath": "skills/teach/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "technical-writing",
+      "upstreamPath": "skills/technical-writing/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "to-spec",
+      "upstreamPath": null,
+      "invocation": "explicit"
+    },
+    {
+      "name": "to-tickets",
+      "upstreamPath": null,
+      "invocation": "explicit"
+    },
+    {
+      "name": "typescript-best-practices",
+      "upstreamPath": "skills/typescript-best-practices/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "unslop",
+      "upstreamPath": "skills/unslop/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "wayfinder",
+      "upstreamPath": null,
+      "invocation": "explicit"
+    },
+    {
+      "name": "why",
+      "upstreamPath": "skills/why/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "writing-for-agents",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    }
+  ]
+}

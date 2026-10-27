@@ -1,8 +1,6 @@
 interface:
-  display_name: Principle Test Behavior Not Implementation
-  short_description: 'Apply when you write, change, or keep a test. Call the code
-    the '
-  default_prompt: Use $principle-test-behavior-not-implementation for this task, following
-    its complete workflow.
+  display_name: "Principle Test Behavior Not Implementation"
+  short_description: "Catch broken behavior while allowing internal refactors"
+  default_prompt: "Use $principle-test-behavior-not-implementation for this task, following its complete workflow."
 policy:
   allow_implicit_invocation: false

@@ -8,11 +8,9 @@ alwaysApply: true
 
 ## Access and scope
 
-Read stored history when the user requests recall, a history search, or worktree cleanup. A cleanup request authorizes relevant history checks to determine which worktrees are in use and what work must be preserved. A request to reflect authorizes the current session's record. A requested skill eval or decision-trail verification may inspect records produced by that run. Other skill invocations do not authorize unrelated history searches.
+Read relevant history when it helps complete the task, including recall, resumption, reflection, worktree cleanup, and checking a run's decisions. Start with the current conversation and project. Use another app's records for the same project when the relevant work happened there. Cross-project reads require the task to include those projects, such as an explicit cross-project recall or cleanup scope. No separate permission round trip is needed for task-relevant history.
 
-Search only the current app unless the user names another app. For worktree cleanup, search relevant history across Claude Code, Codex, and T3 Code without another permission request. Limit that exception to the repositories selected for cleanup and their worktrees. For other searches, use only the current project unless the user requests a broader project scope.
-
-Apply these boundaries to app history tools, local stores, and delegated searches. Give each delegate the authorized app and project scope. Filter by project metadata before reading message contents. Limit searches to the requested scope rather than sweeping every workspace.
+Filter by project and task metadata before reading message contents. Give delegates the same bounded search scope. Broader unrelated history is outside the task.
 
 ## Claude Code — JSONL
 

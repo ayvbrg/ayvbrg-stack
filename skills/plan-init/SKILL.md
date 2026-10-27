@@ -1,12 +1,14 @@
 ---
 name: plan-init
-description: Initialize or repair the local .plans tracker and session-record indexes once for a workspace.
+description: Initialize or repair the local .plans tracker and its indexes without an interactive setup prerequisite.
 ---
 
 # Initialize plans
 
-Read [plan-spec](../plan-spec/SKILL.md) and use its workspace-root discovery rule. Run `git status --short --branch` when the root is a Git checkout, and `rg --files --hidden .plans docs/agents -g '*.md' | sort` where those paths exist. If a different tracker is explicitly configured, report that conflict before writing.
+Read [Plan spec](../plan-spec/SKILL.md) and resolve the workspace root. Reuse an explicitly configured tracker. When no local tracker exists, use `.plans/` at that root.
 
-Run [setup-ayvbrg-skills](../setup-ayvbrg-skills/SKILL.md). It asks for unresolved workspace, domain-doc, and worktree preferences, then creates missing state folders, `.plans/README.md`, the inbox TOC, `docs/agents/issue-tracker.md`, domain and worktree configuration, and root `AGENTS.md` pointer; it preserves existing records. Check those files after setup with `test -f .plans/README.md`, `test -f .plans/inbox/workspace.md`, and `test -f docs/agents/issue-tracker.md`. Require the inbox `workspace.md` to index messages without duplicating their state. Run `rg --files --hidden .plans -g 'plan.md' | sort` to ensure every existing plan is in a `<slug-id>` folder and linked from the index.
+Run [Initialize local planning](../setup-ayvbrg-skills/local-planning.md) directly. Preserve existing records and workspace-specific configuration. Domain-document and worktree preferences are independent of tracker initialization.
 
-Return the tracker root, any unanswered setup questions, and any legacy records needing a deliberate migration. An initialized tracker does not imply that the domain and worktree choices are complete. Initialization creates no plan or worker and commits nothing.
+Check `.plans/README.md`, `.plans/inbox/workspace.md`, and `docs/agents/issue-tracker.md`. Enumerate existing `plan.md` files and verify each is indexed. Repair missing links without moving ambiguous legacy records.
+
+Return the tracker root, files created or repaired, and any legacy migration still needed. No plan, worker, commit, or setup interview is required merely to initialize the tracker.

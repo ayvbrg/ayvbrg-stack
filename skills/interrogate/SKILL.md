@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: interrogate
 description: "Use for code-review, pr-review, review this code or PR, interrogate, adversarial review, multi-model review, challenge this, stress test this code, find blind spots, or tear this apart. Reviews against intent, standards, and the spec in the parent by default; explicit adversarial reviews use two independent delegates."
 ---

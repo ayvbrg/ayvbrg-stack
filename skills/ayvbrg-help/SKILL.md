@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: ayvbrg-help
 description: "Help with this agent catalog: setup, starting ayvbrg-mode, which skill, playbook, or principle fits a task, and repairing a run that went wrong. Use for /ayvbrg-help or a how-do-I question about these skills. A request to do work goes to ayvbrg-mode."
 ---

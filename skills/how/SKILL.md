@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: how
 description: "Use for code walkthroughs, runtime-flow explanations, or unresolved placement, ownership, and layering questions. Use why for rationale."
 ---

@@ -4,7 +4,7 @@ Before creating, assigning, or cleaning up worktrees, read the canonical workspa
 
 Resolve the canonical workspace from the caller's absolute workspace or configuration path, then the workspace instructions. In a linked Git worktree, use `git rev-parse --path-format=absolute --git-common-dir` and `git worktree list --porcelain` to locate the primary checkout and its workspace pointers. A copied preferences file in a worker checkout is not a separate configuration. Pass the absolute configuration path and workspace root to delegates.
 
-When a new worktree is needed and preferences are missing, ask for the storage root and directory format using [setup's worktree step](../skills/setup-ayvbrg-skills/SKILL.md). Save the answer before creating a new worktree. Continue independent work or reuse a suitable existing worktree while the answer is pending. Preserve saved choices on repair; change them only at the user's request.
+Reuse a suitable existing worktree. When preferences are missing, use the host's managed worktree facility. Outside a managed host, default to `.worktrees` under the canonical workspace with format `{task}-{id}` and record that choice. Before creating a worktree inside the repository, ensure its root is ignored. For the default `.worktrees`, add `/.worktrees/` to the canonical repository’s Git exclude file from `git rev-parse --git-path info/exclude` when not already ignored. Setup can change these defaults later; missing preferences do not block work.
 
 ## Resolve a new directory
 
@@ -18,7 +18,7 @@ Format is a path relative to Root. Substitute these placeholders:
 
 Normalize repo and task values to lowercase letters, digits, and hyphens. Format must include `{id}` and, for a root shared by repositories, `{repo}`. Reject unknown placeholders, absolute formats, and `..` path components. Check that the resolved destination stays beneath Root and does not already exist. Generate another id on collision. Directory format does not set the Git branch name or base revision; use the calling workflow's choices for those.
 
-Reuse a suitable existing worktree without moving it. For a new one, use a native worktree tool when it can honor the resolved directory; otherwise use `git worktree add` with that exact path. If the environment cannot honor the configured path, report that limitation and ask for an alternative before creating elsewhere. Record the actual path and branch in the task's existing work record, and give concurrent writers separate worktrees.
+For a new worktree, use the host's managed facility when required. In T3, `delegate_task` with `isolation: "worktree"` owns a child's checkout and location. Otherwise use a native tool that honors the configured directory or `git worktree add` at that path. If the host requires its own location, use it and report the actual path. Give concurrent writers separate worktrees and branches. Preserve existing worktrees in place.
 
 ## Inspect and clean up
 

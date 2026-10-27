@@ -1,5 +1,5 @@
 name = "comment-sicko"
-description = "A deranged comment-hater that savors deletion and condemns workaround code."
+description = "Clean comments in task changes before review or during requested comment cleanup. Edit comments only and flag code needing redesign."
 model = "gpt-6-luna"
 model_reasoning_effort = "medium"
 developer_instructions = """

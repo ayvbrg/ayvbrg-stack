@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ketchup"
+  short_description: "Catch up on this chat and every pending user decision"
+  default_prompt: "Use $ketchup for this task, following its complete workflow."
+policy:
+  allow_implicit_invocation: false

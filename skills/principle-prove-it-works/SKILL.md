@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: principle-prove-it-works
 description: "Use when choosing verification for a change or checking an artifact before declaring completion."
 ---

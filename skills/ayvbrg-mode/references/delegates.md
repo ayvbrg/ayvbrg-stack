@@ -1,6 +1,6 @@
 # Delegate roles
 
-Role names follow [pstack setup-pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md); the table records your selected models and runner parameters. Explicit session choices override saved defaults without changing this file.
+Role names follow [pstack setup-pstack](https://github.com/cursor/plugins/blob/164ced10fa576ddf91e1f03b4fa9d1183c8272fe/pstack/skills/setup-pstack/SKILL.md); the table records your selected models and runner parameters. Explicit session choices override saved defaults without changing this file.
 
 Use the calling workflow's role directly. Repeated roles form ordered panels; dispatch every member. The `arena cross-judge pool` selects one member, preferring a different model family from the parent. [Delegate](../../delegate/SKILL.md) owns parameter validation, dispatch, fallback, and acceptance.
 
@@ -32,7 +32,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | architect runners          | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | interrogate reviewers      | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
-| implement-spec implementer | —      | `gpt-6.1-sol`     | effort `medium`                      | `claude-code` |
+| implement-spec implementer | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
 | implement-spec explorer    | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | implement-spec merger      | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |

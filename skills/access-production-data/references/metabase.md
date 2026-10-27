@@ -29,7 +29,7 @@ Use the global `metabase` server to inspect production analytics.
    ```
 
    **Complete when:** the query has explicit parameters, filters, aggregation, and row limits.
-4. For an approved content change, inspect the live mutation schema, apply the exact approved operation, and fetch the changed object.
+4. For a requested content change, inspect the live mutation schema, apply the scoped operation, and fetch the changed object.
 
    **Complete when:** the report states saved-content and database IDs, query window, parameters, filters, aggregation, row limit, result, and direct verification.
 

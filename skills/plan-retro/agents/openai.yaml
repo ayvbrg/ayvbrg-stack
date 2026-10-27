@@ -2,3 +2,5 @@ interface:
   display_name: "Plan Retro"
   short_description: "Find repeated lessons in finished plans"
   default_prompt: "Use $plan-retro to review completed plans for recurring workflow lessons."
+policy:
+  allow_implicit_invocation: true

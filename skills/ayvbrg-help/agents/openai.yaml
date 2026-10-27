@@ -3,4 +3,4 @@ interface:
   short_description: "Find the skill, playbook, or setup step for a task"
   default_prompt: "Use $ayvbrg-help to answer my question about these skills."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

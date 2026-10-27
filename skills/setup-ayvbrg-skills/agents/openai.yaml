@@ -1,6 +1,6 @@
 interface:
   display_name: "Setup Ayvbrg Skills"
-  short_description: "Choose workspace plans, docs, and worktree settings"
-  default_prompt: "Use $setup-ayvbrg-skills to walk me through workspace planning, domain docs, and worktree preferences."
+  short_description: "Set workspace plans, docs, and worktree defaults"
+  default_prompt: "Use $setup-ayvbrg-skills to configure workspace planning, domain docs, and worktrees using existing preferences and defaults."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

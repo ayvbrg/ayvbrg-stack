@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: ayvbrg-mode
 description: ayvbrg's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for ayvbrg, /ayvbrg-mode, or requests to work in this style.
 ---
@@ -9,7 +10,7 @@ description: ayvbrg's agent style for concise, detailed responses, deliberate su
 
 The main thread is the agent the user is speaking to; workers are its delegates. [Plan spec](../plan-spec/SKILL.md#main-thread-and-resumption) owns resumption and shared-record claims.
 
-For an explicit Autopilot, Autopilot-full, Autopilot-stack, or Orchestrate request, use the matching playbook below. Each owns startup and execution through [Execute a local plan](references/execute-plan.md). Preserve the requested mode and delivery limit; a request only to explain or plan a workflow does not start it. For other requested work items, follow [Plan startup](references/plan-startup.md) to reuse the current plan or capture a new one. Resume the selected plan on later turns. Assigned delegates use the caller's plan and records.
+For an explicit Autopilot, Autopilot-full, Autopilot-stack, or Orchestrate request, use the matching playbook below. Each owns startup and execution through [Execute a local plan](references/execute-plan.md). Preserve the requested mode and delivery limit; a request only to explain or plan a workflow does not start it. For other work, select the matching task playbook directly. Use [Plan startup](references/plan-startup.md) when the request selects a plan or needs durable program records. Resume existing work on later turns. Assigned delegates use the caller's brief and records.
 
 ## Non-negotiables
 
@@ -18,7 +19,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 Remaining triggers:
 
 - An unclear runtime path, ownership boundary, or subsystem contract that affects the change → the **how** skill.
-- About to use the host's question tool on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle.
+- About to use the host's question tool on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. For unattended work, choose a reasonable reversible default and report it afterward. Ask only when a consequential product choice cannot be settled from the request or existing preferences.
 - Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
 - A choice among materially different types, interfaces, or module boundaries → the **architect** skill for parallel design exploration before implementing.
 - Parallel fan-out → the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Use **arena** for design or code bakeoffs with base selection and grafting.
@@ -46,7 +47,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Laziness Protocol** (**principle-laziness-protocol**). Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
 - **Foundational Thinking** (**principle-foundational-thinking**). Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
 - **Redesign from First Principles** (**principle-redesign-from-first-principles**). Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
-- **Attack the Premise** (**principle-attack-the-premise**). Two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it.
+- **Attack the Premise** (**principle-attack-the-premise**). Two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before another fix assumes it.
 - **Subtract Before You Add** (**principle-subtract-before-you-add**). Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
 - **Minimize Reader Load** (**principle-minimize-reader-load**). Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
 - **Outcome-Oriented Execution** (**principle-outcome-oriented-execution**). Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
@@ -66,9 +67,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Verification**
 
 - **Prove It Works** (**principle-prove-it-works**). Choose checks for the changed behavior, inspect the real artifact, and stop verification when acceptance and required checks pass.
-- **Fix Root Causes** (**principle-fix-root-causes**). Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
+- **Fix Root Causes** (**principle-fix-root-causes**). Debugging. Trace each symptom to the first place the system went wrong. A guard is a fix when the state it handles is legitimate.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
-- **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Call the code the way its users do and assert the result against a literal expected value. If the test would still pass when every imported function returns `undefined`, rewrite the assertion or delete the test.
+- **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Assert what users can observe. The test fails when behavior breaks and keeps passing when only internals change.
 
 - **Explain the Number** (**principle-explain-the-number**). Before you trust, report, or act on a number you measured, find what limits it and rule out that it measured something other than the work you think.
 
@@ -91,7 +92,7 @@ Follow [Never Block on the Human](../principle-never-block-on-the-human/SKILL.md
 
 Dispatch through [Delegate](../delegate/SKILL.md), using its [Agent role](../delegate/SKILL.md#agent-role) selection for ordinary mode workers. For playbook-step workers, require them to read this SKILL.md in full, including its Principles index, before work and follow the applicable principle skills. Routed skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) keep their own role prompts and model selections.
 
-**Defaults for every delegate.** Run in the background with the required MCP access, file pointers not inlined context, and an explicit model and effort resolved through [Delegate](../delegate/SKILL.md) from the [shared model table](references/delegates.md). Code delegates tier by difficulty: use `hardest tasks` for cross-cutting design, gnarly concurrency, or subtle algorithms; use the workflow's code row for mechanical edits. The table is the sole source of saved model choices. Respect session overrides. A role with no row needs a recorded task-specific selection; `inherit-parent` and `auto` use the parent model as described by Delegate.
+**Defaults for every delegate.** Use the transport and completion mode selected by Delegate, preserve required MCP access, and pass file pointers and an explicit model and effort resolved through [Delegate](../delegate/SKILL.md) from the [shared model table](references/delegates.md). Code delegates tier by difficulty: use `hardest tasks` for cross-cutting design, gnarly concurrency, or subtle algorithms; use the workflow's code row for mechanical edits. The table is the sole source of saved model choices. Respect session overrides. A role with no row needs a recorded task-specific selection; `inherit-parent` and `auto` use the parent model as described by Delegate.
 
 You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. Follow Delegate's [Fresh versus resumed work](../delegate/SKILL.md#fresh-versus-resumed-work) and [Writer handoff](../delegate/SKILL.md#writer-handoff) before continuing an assignment or taking over edits. A second opinion is the same prompt against a different model. Agreement is high-signal.
 
@@ -145,7 +146,7 @@ A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A 
 - **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run bottom-up through `gh`. `playbooks/shipping.md`.
 - **Autopilot-stack.** Build and verify one linear base-branch stack for the operator to land. `playbooks/autopilot-stack.md`.
 - **Orchestrate.** Run a standing multi-day program with unit-scaled verification, durable local records, and bounded worker fan-out. `playbooks/orchestrate.md`.
-- **Autopilot-full.** One owner per PR from build through merge, independent swarm verdicts, and hourly root audits. `playbooks/autopilot-full.md`.
+- **Autopilot-full.** One owner per PR from build through merge, independent verdicts, and event-driven root reconciliation. `playbooks/autopilot-full.md`.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "/goal <objective>"). `playbooks/autonomous-run.md`.
 - **Implement spec.** "implement-spec", "implement this spec", or a request to execute an existing spec and its tickets into one PR with adversarial review. `playbooks/implement-spec.md`.
 - **Multi-phase plan.** "multi-phase plan", "multi-PR plan", or a request to plan several dependent delivery phases into local `plan.md`, `spec.md`, and tickets. `playbooks/multi-phase-plan.md`.

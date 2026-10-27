@@ -22,4 +22,4 @@ After verifying a worker result, the main thread records the accepted outcome in
 
 Before a final reply, pause, handoff, or context compaction, read the records for the assigned scope and reconcile them with the evidence. Every completed item needs its required verification. Every unfinished item needs its current state and next action. Apply the declared delivery gate separately from ticket completion.
 
-Completion requires these updates to be saved in the authoritative records. If access or ownership prevents an update, retain the proposed changes in the writer's accessible record and report the tracking blocker. Continue independent work while the update waits. Report completion only for the scope whose required records and checks are complete.
+Save updates in the authoritative records when accessible. If access or ownership prevents an update, retain the proposed changes and evidence in an accessible record and report the tracking limitation. Continue dependent work when its implementation prerequisites are verified; an unavailable tracker does not undo completed work or create a new permission gate.

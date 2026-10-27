@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: principle-build-the-lever
 description: "Use for repetitive edits, reproducible analysis, or verification that needs a reusable tool."
 ---
