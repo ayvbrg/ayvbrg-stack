@@ -169,6 +169,16 @@
       "invocation": "automatic"
     },
     {
+      "name": "modernise",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/t3dotgg/tstack",
+        "revision": "1085050f3baed1ac724caa4a8166145fb2ac88af",
+        "path": "skills/modernize/SKILL.md"
+      }
+    },
+    {
       "name": "no-comments",
       "upstreamPath": "skills/no-comments/SKILL.md",
       "invocation": "explicit"
@@ -347,6 +357,11 @@
       "name": "research",
       "upstreamPath": null,
       "invocation": "automatic"
+    },
+    {
+      "name": "review-loop",
+      "upstreamPath": null,
+      "invocation": "explicit"
     },
     {
       "name": "setup-ayvbrg-skills",

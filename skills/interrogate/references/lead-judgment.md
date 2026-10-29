@@ -19,9 +19,13 @@ You have the full conversation context. Use it.
 
 Reviewers, especially adversarial ones, tend to fill their review. If they don't find critical issues, they'll inflate nits to fill the space. If a reviewer's findings are all nits and style preferences, the code is probably fine. Say so.
 
+Check each finding and its severity yourself against the stated intent and a proven failure chain. A reviewer label is a claim to assess, not a disposition to inherit. Apply the reviewer prompt's severity definitions; optional improvements do not block approval.
+
 ### Hypothetical vs. Actual
 
 "What if someone passes null here?" is only a finding if the caller can actually pass null. Trace the call site. If the input is validated upstream or the type system prevents it, dismiss the finding. Reviewers working from a diff can't always see the full call chain. You can.
+
+When a decisive claim relies on a command, inspect its inputs and output and rerun it when safe and practical. Confirm it exercises the recorded candidate and dependency versions, rather than stale build output or a substitute. Judge source-proven findings on their trace when execution is unavailable. Missing deciding evidence leaves that assessment incomplete; it does not erase other proven findings.
 
 ### Premature Abstraction Warnings
 
@@ -34,7 +38,7 @@ This is the most common false positive in code review. A finding that amounts to
 ### Missing Context Signals
 
 Watch for findings that reveal the reviewer didn't understand the context:
-- Suggesting changes to code the author didn't write or modify
+- Treating an unrelated pre-existing defect as introduced by this change. An unchanged caller broken by the change, or a defect the change copies or newly reaches, is still in scope.
 - Flagging patterns that are consistent with the rest of the codebase (the reviewer just doesn't know that)
 - Recommending approaches that conflict with constraints you know about
 
@@ -53,6 +57,8 @@ Be especially careful about dismissing security findings and correctness bugs. T
 
 ## Verdict Calibration
 
-A good verdict is useful, not comprehensive. The user should be able to read the "Act On" section, fix those issues, and ship with confidence. If your "Act On" list has more than 5 items, you're probably not filtering hard enough.
+A good verdict lets the user fix the "Act On" issues and ship within the reviewed scope. Group instances of one defect family and include every substantiated blocker. Recommend the smallest credible fix. Keep optional redesigns in "Consider" and refute unsupported findings with evidence.
+
+Check the coverage record before accepting a clean verdict. Earlier approvals, a passing focused test, or a reviewer's confidence establish only the paths their evidence covers. Apply Interrogate's coverage gate to the remaining obligations. Keep confirmed findings visible when a material gap makes the overall assessment incomplete.
 
 The "Dismissed" section is not busywork. It's a trust mechanism. Showing the user what you rejected and why lets them override your judgment where they disagree. This is more valuable than hiding the rejected findings.

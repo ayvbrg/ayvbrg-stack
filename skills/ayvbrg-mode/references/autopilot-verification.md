@@ -10,4 +10,6 @@ The parent reads the actual receipts before accepting a verdict. Send all proven
 
 Record the checked head, base, and patch ID. [Shipping](../playbooks/shipping.md) owns reuse across rebases. A verdict covers a patch; CI covers a head. Reused evidence never excuses checking the changed behavior or the final merge result.
 
-Interrogate runs when its own trigger applies. A verification fix round does not automatically add another adversarial panel. Finish when the relevant checks and independent verdict cover the delivered patch.
+After verification, return to the selected Autopilot playbook for its final [Review loop](../../review-loop/SKILL.md) gate. This reference does not start another loop. Swarm receipts remain verification evidence and do not replace the loop's adversarial Interrogate assessment. Minor fixes inside the loop get affected verification; another full Swarm needs the substantial-change trigger above. Final review does not authorize extra runtime or production actions.
+
+Interrogate otherwise runs when its own trigger applies. Orchestrate retains its selected unit-verification workflow; this final gate is specific to Autopilot for now.

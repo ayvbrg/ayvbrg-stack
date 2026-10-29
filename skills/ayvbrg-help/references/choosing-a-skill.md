@@ -25,6 +25,7 @@ Read the skill's `SKILL.md` before you recommend it. Its description wins when i
 | Run parallel workers over slices of one job | [swarm](../../swarm/SKILL.md) |
 | Assign one bounded task to a subagent or named model | [delegate](../../delegate/SKILL.md) |
 | Review a diff or PR | [interrogate](../../interrogate/SKILL.md) |
+| Update an old PR against current target-branch behavior | [modernise](../../modernise/SKILL.md) |
 | Know what a small diff could break outside itself | [blast-radius](../../blast-radius/SKILL.md) |
 | Fix a bug test-first when a cheap local test exists | [tdd](../../tdd/SKILL.md) |
 | Remove AI-written patterns from a code diff | [deslop](../../deslop/SKILL.md) |
@@ -70,7 +71,7 @@ Read the skill's `SKILL.md` before you recommend it. Its description wins when i
 - **how, why, teach.** `how` explains what the code does. `why` explains the reasons. `teach` runs both and explains the result plainly.
 - **teach, show-me, bro.** `teach` explains a body of work. `show-me` draws the current topic. `bro` restates only the last message.
 - **arena, swarm, delegate.** `arena` gives every worker the same brief and merges the best parts. `swarm` splits one job across workers and returns one report. `delegate` hands one task to one worker.
-- **interrogate, blast-radius.** `interrogate` reviews the diff. `blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
+- **interrogate, blast-radius.** `interrogate` reviews changed behavior through relevant callers, dependencies, and contracts beyond the diff. `blast-radius` focuses on what a change could break elsewhere and the assumptions that make it safe.
 - **architect, prototype.** `architect` compares designs for types and boundaries. `prototype` builds something disposable to answer one design question.
 - **grilling, grill-with-docs.** Both run the same interview. [grill-with-docs](../../grill-with-docs/SKILL.md) also writes ADRs and a glossary as it goes.
 - **deslop, unslop, no-comments.** `deslop` edits code. `unslop` edits prose. `no-comments` edits code comments.

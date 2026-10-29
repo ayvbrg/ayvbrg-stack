@@ -10,7 +10,7 @@ Before GitHub operations or publishing review text, follow [GitHub rules](../../
 
 Review in the parent by default, using its current model and no subagents. This includes ordinary code-review, pr-review, and bare Interrogate invocations.
 
-Use **adversarial mode** when the user explicitly requests adversarial, independent, or multi-model review, or a calling workflow requires it. Implement spec requires this mode. Dispatch two independent reviewers through [Delegate](../delegate/SKILL.md), using the `interrogate reviewers` panel in the [shared model table](../ayvbrg-mode/references/delegates.md). The parent judges their findings; its own assessment does not replace either delegate.
+Use **adversarial mode** when the user explicitly requests adversarial, independent, or multi-model review, or a calling workflow requires it. Implement spec requires this mode. Step 5 loads the shared review inputs before dispatching two independent reviewers through [Delegate](../delegate/SKILL.md), using the `interrogate reviewers` panel in the [shared model table](../ayvbrg-mode/references/delegates.md). The parent judges their findings; its own assessment does not replace either delegate.
 
 Both modes use the same sources, rubric, and verdict. Review is read-only; return findings without applying changes.
 
@@ -18,12 +18,15 @@ Both modes use the same sources, rubric, and verdict. Review is read-only; retur
 
 Identify what to review from context:
 
+- Run `git status --short` first. Preserve unrelated changes and exclude them when the requested paths separate cleanly. Ask only when their ownership or scope cannot be resolved.
 - If the user names a PR, resolve its head and base with `gh pr view` and review that PR's diff and source at the resolved head, not the current checkout by assumption.
 - If the user points at specific files or a diff, use that
-- If on a feature branch, run `git diff main...HEAD` (or the appropriate base branch) for the full changeset
+- For local branch changes, refresh the relevant remote refs and record the merge-base with the actual target branch. Review from that fixed base through the working tree, including staged, unstaged, and relevant untracked files. With no remote, use the caller's base or `HEAD` for uncommitted changes only.
 - If the user's message references recent work, gather the relevant files
 
-Package the diff (or file contents) plus any surrounding context files the reviewers need to understand the code.
+Record the absolute repository path, base SHA, candidate SHA and any uncommitted contents, scoped paths, and diff command. Record producer and consumer revisions when a contract spans repositories or stack layers. Scope limits which changes findings address; read dependencies outside those paths when needed to judge the change. Keep the base and command fixed across rechecks. A changed base or scope requires a fresh assessment of the affected work. Package surrounding code and available focused check results, including missing or pre-existing failures. Keep the candidate unchanged during review.
+
+For an old or rebased PR, inspect relevant target-branch changes since divergence for superseding implementations, changed contracts, or duplicate ownership. Record the current target SHA separately from the fixed review base. When a previous head is available, use `git range-diff` to locate behavior lost or reintroduced during rebase, then verify it in the implementation. A clean rebase is not evidence of semantic compatibility. Review remains read-only; branch updates belong to [Modernise](../modernise/SKILL.md).
 
 ## Step 2, State the Intent
 
@@ -34,7 +37,7 @@ Before reviewing, state the intent explicitly. Derive this from:
 - PR description if one exists
 - The code itself
 
-Write one clear paragraph. If you're unsure about the intent, ask the user before proceeding.
+Write one clear paragraph with the intended behavior and scope exclusions. Resolve routine uncertainty from the sources above. Ask only when competing interpretations would change the verdict, while continuing independent checks.
 
 ## Step 3, Identify the Spec Source
 
@@ -50,19 +53,33 @@ Repository standards override baseline preferences. The smell baseline is a heur
 
 ## Step 5, Review
 
-**Parent mode:** perform the review yourself with the material below. Keep the current model; the delegate table does not select a model for this mode. Then proceed to Step 7 to assess the findings.
+Before either review mode, read `references/reviewer-prompt.md`, `references/rubric.md`, `references/code-quality-review.md`, and `references/lead-judgment.md`. Fill in the reviewer template with:
 
-**Adversarial mode:** freeze the candidate and launch two read-only reviewers together through Delegate, one per `interrogate reviewers` entry, labeled A and B. Keep their investigations independent and the candidate unchanged. Delegate owns model validation, session overrides, fallback, and lifecycle handling. Two completed independent assessments are required; report missing assessments as incomplete review. If the panel does not contain two entries, resolve the configuration before dispatch.
-
-Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent
-2. The diff or file contents
-3. The review rubric from `references/rubric.md`
-4. The code-quality lens from `references/code-quality-review.md`
+2. The recorded candidate, base, diff or file contents, and check results
+3. The review rubric
+4. The code-quality lens
 5. Standards sources with their scope and accessible contents or paths
 6. The spec and scoped ticket requirements, or their absence/access status
+7. The coverage requirement below and, for a recheck, the previous coverage record and findings ledger
 
-In parent mode, apply the template yourself. In adversarial mode, give both reviewers the same filled template. Every reviewer checks standards and spec coverage as well as the existing adversarial lenses; these are not separate reviewer assignments.
+### Establish coverage
+
+Account for every changed behavior and scoped requirement. Use the full scoped diff, including deletions, tests, configuration, and migrations, to find those obligations. Trace each through the surrounding implementation: relevant callers, callees, types, persisted state, and producer or consumer contracts. Check entry, successful completion, and applicable failure, retry, cancellation, or recovery paths. Read enough to establish those paths and their invariants, without auditing unrelated code.
+
+Keep a concise coverage record connecting each behavior to the file locations or symbols traced, evidence examined, and any material gap. A few coverage bullets suffice for a small change; group related paths and summarize checks rather than replaying every read or probe. A file list or search hit alone does not establish coverage. Follow truncated output or filtered snippets to the relevant complete implementation before drawing a conclusion. Investigate required paths even when the first diff pass raises no suspicion.
+
+Treat earlier approvals and summaries as leads. Reuse evidence only after checking its source, reviewed revision, behavior, relevant dependencies, and applicability to this candidate. Code copied or newly reached by this change must satisfy its new callers, trust boundaries, resource limits, and state ownership. Similar code elsewhere does not establish that it is safe here.
+
+Complete the assessment only when every obligation has evidence-backed coverage or an explicit gap. Missing access, unexamined paths, or unavailable deciding evidence leave the affected assessment INCOMPLETE, even with no findings. Check results and runtime evidence remain limited to what they actually exercised. A missing full gate or E2E run alone need not make a source review incomplete when the relevant behavior can be established safely from code and focused evidence.
+
+### Apply the selected mode
+
+**Parent mode:** perform the complete review yourself with the filled template and coverage requirement. Keep the current model; the delegate table does not select a model for this mode. After recording coverage and findings, proceed to Step 7.
+
+**Adversarial mode:** freeze the candidate and launch two read-only reviewers together through Delegate, one per `interrogate reviewers` entry, labeled A and B. Give both the same filled template and require each to assess the whole supplied scope independently, including its own coverage record. Keep their investigations independent and the candidate unchanged. Delegate owns model validation, session overrides, fallback, and lifecycle handling. Two completed independent assessments are required; report missing or materially incomplete assessments as incomplete review. If the panel does not contain two entries, resolve the configuration before dispatch.
+
+Every reviewer checks standards and spec coverage as well as the adversarial lenses. These are not separate reviewer assignments.
 
 ## Step 6, Synthesize
 
@@ -78,7 +95,9 @@ In adversarial mode, collect both results and build a unified picture:
 
 You are the lead reviewer, a pragmatic senior engineer, not a neutral aggregator.
 
-Read `references/lead-judgment.md` for the full framework.
+Apply the lead-judgment framework loaded in Step 5. Verify coverage as well as findings. In adversarial mode, a union of partial reviews does not satisfy the requirement for two independent complete assessments.
+
+For a PR review, reconcile existing human and bot review threads after the independent assessment. Check imported claims against the recorded candidate, retain unresolved valid findings, and identify their source. Imported findings do not count as independent reviewer agreement. On rechecks, retain the supplied ledger and dispositions.
 
 Categorize every finding using these buckets:
 
@@ -88,6 +107,7 @@ Categorize every finding using these buckets:
 - **Dismissed**. Wrong, nitpicky, or missing context. Brief explanation why.
 
 For each finding, include:
+- A stable ID, retained across deduplication and rechecks
 - Which model(s) raised it
 - The category (act on / consider / noted / dismissed)
 - A one-line rationale for the categorization
@@ -100,6 +120,12 @@ Present the verdict in this structure:
 > [The stated intent paragraph from Step 2]
 
 [Name the standards and spec sources consulted, their scope, and any missing or inaccessible sources. Keep missing spec coverage distinct from a passing review.]
+
+### Verdict
+[APPROVE, CHANGES, or INCOMPLETE, tied to the recorded candidate and scope. Material coverage gaps or missing required assessments mean INCOMPLETE; still report proven findings. With complete coverage, unresolved Act On findings mean CHANGES; otherwise APPROVE. Optional suggestions alone do not require changes.]
+
+### Coverage
+[Connect every changed behavior and scoped requirement to the implementation paths traced, source locations, evidence, and any material gap. Identify the candidate and relevant dependency revisions. In adversarial mode retain each reviewer's coverage status. Keep this concise; link a longer record when one exists.]
 
 ### Reviewers
 - Parent mode: [current model], [N findings], reviewed in the parent.
@@ -119,3 +145,5 @@ Present the verdict in this structure:
 
 ### Agreement Map
 [Adversarial mode only: where did reviewers agree or disagree? Omit this section in parent mode.]
+
+[For re-reviews, include prior finding dispositions and the evidence supporting reused coverage. Report actual reviewer settings and usage only when exposed.]

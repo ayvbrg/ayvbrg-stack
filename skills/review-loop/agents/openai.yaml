@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review loop"
+  short_description: "Review completed changes and fix findings in bounded rounds"
+  default_prompt: "Use $review-loop to review the completed changes and resolve findings within three rounds."
+policy:
+  allow_implicit_invocation: false

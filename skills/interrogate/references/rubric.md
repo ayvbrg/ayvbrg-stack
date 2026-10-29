@@ -13,6 +13,8 @@ Does the code actually do what the intent says it should?
 - Does the happy path work? Does the sad path work?
 - Idempotency: what happens if this operation runs twice, or if a previous run crashed halfway? If the answer is "it depends on what state was left behind," there's a missing reconciliation step.
 - Concurrency: if multiple actors can touch the same mutable state (files, branches, shared data), is access serialized structurally (locks, sequential phases, exclusive ownership), or by conventions that won't hold?
+- For persisted state or external effects, what survives a code rollback? Check old and new reader/writer compatibility during the transition. Irreversibility alone is not a defect; verify rollback claims against the actual effects.
+- For setup changes, check existing documented commands, environment variables, secrets, and ports. For gated behavior, trace disabled and unentitled paths, including requests and side effects beyond the UI.
 
 When you find a potential bug, trace the execution path. Don't just flag "this could be nil". Show the call chain that makes it nil.
 
@@ -20,7 +22,9 @@ When you find a potential bug, trace the execution path. Don't just flag "this c
 
 Is the code fixing the actual problem or papering over a symptom?
 
-Answering this often requires looking beyond the changed files. Read the surrounding code (callers, callees, type definitions, sibling modules) and understand the architecture the change lives in. Use the tools available to you (Read, Grep, Glob) to explore. Follow the call chain. Read the types. Understand why the code exists before judging whether the change addresses the right layer.
+Read beyond the changed lines to establish how the changed behavior fits its callers, callees, types, and sibling modules. Follow the call chain even when the diff raises no immediate suspicion. Interrogate's coverage requirement owns the completion criterion; a clean diff scan alone does not satisfy it.
+
+For risky integrations, name the assumptions that make the change safe and establish them from evidence. Inspect the shipped dependency version and local patches when behavior depends on a library contract. Follow scheduling and teardown order, serialized formats, and cross-language consumers when symbol searches cannot establish the contract. Record assumptions that remain unproven under the coverage requirement.
 
 - Guard clauses that mask a deeper invariant violation
 - Retry logic that hides a broken contract
@@ -46,12 +50,16 @@ Don't penalize simple code for lacking abstraction. Premature abstraction is wor
 
 Can you tell that this code works from reading it?
 
-- Are there tests? Do they test behavior or implementation details?
-- Are there assertions/invariants that would catch regressions?
-- If this is a bug fix: is there a test for the bug?
+- Would a wrong result, skipped effect, or duplicate effect fail the test? Would a behavior-preserving internal refactor leave it passing? Derive expected results from requirements, worked examples, or an independent oracle. Shared production logic weakens the evidence but does not by itself prove a defect. Valid property and differential tests can establish behavior.
+- Can the test observe the effect it claims to forbid? For example, pair a no-charge case with a charge case that proves the observer works.
+- If this is a bug fix, does its regression test preserve the real trigger, including caller count, process boundaries, scheduling, and storage behavior? Check whether mocks or fakes remove the failure condition.
 - If this touches an integration boundary: is the full path tested?
 - Check the real thing, not a proxy. If the code checks liveness via file mtime or cached state instead of reading the actual value, that's a verification gap.
 - For delegated or async work: does the code verify actual output artifacts, or does it trust self-reports and summaries?
+- When a change adds or relies on a guardrail, trace its file selection, command wiring, job conditions, and exit propagation. Use existing safe negative fixtures or supplied failure evidence to check that violations are detected. Inspect raised budgets, widened allowlists, deleted assertions, and soft-failed checks for lost protection; judge intentional changes against the scoped requirements.
+- When formal evidence is supplied, check that its bounds, assumptions, state writers, and atomic steps still describe the candidate. Distinguish a stale model from a product defect before trusting a pass or counterexample.
+
+Scale verification to the deciding behavior. Keep the candidate unchanged; a new E2E suite, mutation-testing run, or formal model is not a prerequisite for every review.
 
 ## Complexity Budget
 
