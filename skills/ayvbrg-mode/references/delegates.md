@@ -6,12 +6,12 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 
 | Role                       | Member | Model             | Parameters                           | Runner        |
 | -------------------------- | ------ | ----------------- | ------------------------------------ | ------------- |
-| feature                    | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
-| refactoring                | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
-| bug-fix                    | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
-| perf-issue                 | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
+| feature                    | —      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
+| refactoring                | —      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
+| bug-fix                    | —      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
+| perf-issue                 | —      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | hillclimb                  | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
-| judgment and prose         | —      | `claude-opus-5-5` | effort `max`, thinking `adaptive`    | `claude-code` |
+| judgment and prose         | —      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | hardest tasks              | —      | `gpt-6-astra`     | effort `high`                        | `codex`       |
 | how explorer               | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | how explainer              | —      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
@@ -32,8 +32,8 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | architect runners          | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
 | interrogate reviewers      | A      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `gpt-6.1-sol`     | effort `high`                        | `codex`       |
-| implement-spec implementer | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
+| implement-spec implementer | —      | `claude-opus-5-5` | effort `high`, thinking `adaptive`   | `claude-code` |
 | implement-spec explorer    | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | implement-spec merger      | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
-| comment-sicko              | —      | `claude-opus-5-5` | effort `medium`, thinking `adaptive` | `claude-code` |
+| comment-sicko              | —      | `gpt-6.1-sol`     | effort `medium`                      | `codex`       |
