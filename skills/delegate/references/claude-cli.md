@@ -20,6 +20,17 @@ herdr agent start <name> --kind claude --pane <id> -- \
 
 Continue with the shared procedure's visible-header check, prompt, background wait, `result.md` read, acceptance, and pane cleanup.
 
+## Rex TUI
+
+When [runner selection](../SKILL.md#choose-the-runner) chooses Rex, follow the [shared Rex procedure](rex.md). Use this command after `--` in its `rex split`, followed by the prompt. Replace `ayvbrg-agent` only for the orchestrator's explicit selection:
+
+```bash
+claude --agent ayvbrg-agent --model <model> --effort <effort> \
+	--dangerously-skip-permissions "<prompt>"
+```
+
+Continue with the shared procedure's even layout, visible-header check, background wait, `result.md` read, acceptance, and pane cleanup.
+
 ## Non-interactive run
 
 Launch through the parent's [CLI task tools](../SKILL.md#cli-tasks). Write the self-contained brief to a file before launch. Set the exact model and supported effort chosen by Delegate. Run from the assigned target so Claude reads that workspace's `CLAUDE.md` and files. Replace `DELEGATE_AGENT` only for the orchestrator's explicit selection:

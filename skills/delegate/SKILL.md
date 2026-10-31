@@ -62,20 +62,25 @@ Use the calling workflow's role name directly in the [model table](../ayvbrg-mod
 
 ## Choose the runner
 
-The saved runner selects the provider, not the dispatch transport. CLI and Herdr routes support `codex` and `claude-code`. T3 Code can use other providers advertised by its live catalog for an explicit selection. Apply host routing restrictions first, then the first matching route below. Ordinary coding requires no delegation or T3 tools.
+The saved runner selects the provider, not the dispatch transport. CLI, Herdr, and Rex routes support `codex` and `claude-code`. T3 Code can use other providers advertised by its live catalog for an explicit selection. Apply host routing restrictions first, then the first matching route below. Ordinary coding requires no delegation or T3 tools.
 
 1. In T3 Code, use [T3 Code delegation](references/t3-code.md) for transport selection and lifecycle. Same-provider native children must finish in this turn with supported settings. Background work, isolated checkouts, other providers, and settings beyond native support use `delegate_task`. T3 rejection leaves the selection unavailable without an unasked fallback.
 2. Outside T3, when `HERDR_ENV=1`, use [Herdr sessions](#herdr-sessions) for every delegate. Native subagents and headless CLI tasks are not fallbacks inside Herdr. If a pane cannot run the selected CLI, report the assignment unfilled.
-3. Otherwise, when the parent is Codex or Claude Code and the delegate uses that same harness, prefer its native subagent tool. Use Codex's `spawn_agent` or Claude Code's `Agent` tool. Inspect the exposed schema for the selected agent, model, and parameters. If native dispatch is unavailable or cannot serve that selection, use step 4.
-4. For cross-provider delegation or unavailable native dispatch, use [CLI tasks](#cli-tasks). Read the [Codex CLI](references/codex-cli.md) or [Claude Code CLI](references/claude-cli.md) reference for the selected runner. Keep the process attached to the parent's task execution tool and collect that same task when it finishes.
+3. Outside T3 and Herdr, when `REX_BLOCK` is set, use [Rex sessions](#rex-sessions) for every delegate under the same terms: no native or headless fallback.
+4. Otherwise, when the parent is Codex or Claude Code and the delegate uses that same harness, prefer its native subagent tool. Use Codex's `spawn_agent` or Claude Code's `Agent` tool. Inspect the exposed schema for the selected agent, model, and parameters. If native dispatch is unavailable or cannot serve that selection, use step 5.
+5. For cross-provider delegation or unavailable native dispatch, use [CLI tasks](#cli-tasks). Read the [Codex CLI](references/codex-cli.md) or [Claude Code CLI](references/claude-cli.md) reference for the selected runner. Keep the process attached to the parent's task execution tool and collect that same task when it finishes.
 
-Outside T3, if a requested model is unavailable, inspect the selected runner's current catalog or rejection. Follow the calling skill's permitted fallback and prefer a supported equivalent from the same family at the closest reasoning tier. Preserve the required count. Report the requested and actual model, effort, and reason. Respect explicit session model restrictions. Route a substitute through the same rules above, including Herdr's pane requirement. If no permitted runner can complete the assignment, report it unfilled. Keep a failed attempt's evidence before retrying. A runtime transport failure is not a completed assessment.
+Outside T3, if a requested model is unavailable, inspect the selected runner's current catalog or rejection. Follow the calling skill's permitted fallback and prefer a supported equivalent from the same family at the closest reasoning tier. Preserve the required count. Report the requested and actual model, effort, and reason. Respect explicit session model restrictions. Route a substitute through the same rules above, including the Herdr and Rex pane requirements. If no permitted runner can complete the assignment, report it unfilled. Keep a failed attempt's evidence before retrying. A runtime transport failure is not a completed assessment.
 
 For review assignments, preserve the required number of completed independent assessments. If a reviewer fails before completing its assessment, collect the failure, close the attempt, and dispatch a fresh reviewer with the same frozen candidate and brief when the host and assignment permit that selection. Keep each review separate from implementation and from the other reviewers' findings. A completed review that finds defects counts as a completed assessment; its verdict is not a reason to replace it. Substitutes may use the same model family as another reviewer unless the workflow requires a particular family or fixed model for a controlled comparison. Disclose any reduced model diversity without claiming cross-family corroboration. If a working substitute that satisfies the assignment is unavailable, keep the review incomplete and continue independent work.
 
 ### Herdr sessions
 
 Run delegates as interactive agent TUIs in Herdr panes so the user can watch and step in. Follow the [shared Herdr procedure](references/herdr.md), then the selected runner's Herdr section. Use this branch in place of native subagents or headless background agents; only the completion wait runs in the background. If Herdr cannot run the selected runner interactively, report the assignment unfilled.
+
+### Rex sessions
+
+Run delegates as interactive agent TUIs in Rex panes, as in [Herdr sessions](#herdr-sessions). Follow the [shared Rex procedure](references/rex.md), then the selected runner's Rex section. Only the completion wait runs in the background. If Rex cannot run the selected runner interactively, report the assignment unfilled.
 
 ### CLI tasks
 
@@ -146,7 +151,7 @@ Before the parent or a successor writes a delegate's files, collect the outgoing
 
 - Native Codex or Claude Code uses the exposed completion and lifecycle tools. If abandoning a running agent, stop it and collect the terminal state before transfer.
 - A CLI task must have exited. For cancellation, stop only the recorded owned task or process and wait for its termination. Keep its exit status and logs. If the host cannot establish termination, leave the files with the outgoing writer and keep the transfer blocked.
-- A Herdr delegate must reach a settled state and its owned pane must close before the next writer takes over. Inspect partial edits on abandoned runs and retain their evidence.
+- A Herdr or Rex delegate must reach a settled state and its owned pane must close before the next writer takes over. Inspect partial edits on abandoned runs and retain their evidence.
 - A T3-owned delegate must satisfy [T3 lifecycle](references/t3-code.md#collect-and-release), including any pending child-thread runs.
 
 Once the outgoing writer has stopped, inspect its diff and partial actions before the parent or one successor takes over. Update the existing progress record when the assignment is tracked. A follow-up turn must not overlap the new owner's edits.

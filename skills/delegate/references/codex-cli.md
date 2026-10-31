@@ -21,6 +21,17 @@ herdr agent start <name> --kind codex --pane <id> -- \
 
 Continue with the shared procedure's visible-header check, prompt, background wait, `result.md` read, acceptance, and pane cleanup.
 
+## Rex TUI
+
+When [runner selection](../SKILL.md#choose-the-runner) chooses Rex, follow the [shared Rex procedure](rex.md). Use this command after `--` in its `rex split`, followed by the prompt:
+
+```bash
+codex --dangerously-bypass-approvals-and-sandbox --search \
+	-m <model> -c 'model_reasoning_effort="<effort>"' "<prompt>"
+```
+
+Continue with the shared procedure's even layout, visible-header check, background wait, `result.md` read, acceptance, and pane cleanup.
+
 ## Non-interactive run
 
 Launch through the parent's [CLI task tools](../SKILL.md#cli-tasks). The command reads the brief from stdin, streams JSONL progress, and writes the final reply on exit:
