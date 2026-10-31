@@ -275,15 +275,20 @@ async function signalWhile<T extends { dir: string; reached: (parent: string) =>
 
 async function assertGone(pid: number) {
   for (let i = 0; ; i++) {
+    let code: string | undefined;
     try {
       process.kill(pid, 0);
     } catch (error) {
-      const code = (error as NodeJS.ErrnoException).code;
-      if (code === "ESRCH") return;
-      // macOS can briefly report EPERM while a killed process group disappears.
-      assert.ok(process.platform === "darwin" && pid < 0 && code === "EPERM");
+      code = (error as NodeJS.ErrnoException).code;
+      if (code !== "EPERM") {
+        assert.equal(code, "ESRCH");
+        return;
+      }
     }
-    assert.ok(i < 250, `Process ${pid} is still running.`);
+    assert.ok(
+      i < 250,
+      `Process ${pid} ${code ? "exited, but it was not reaped" : "is still running"}.`,
+    );
     await sleep(20);
   }
 }

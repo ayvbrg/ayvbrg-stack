@@ -1,6 +1,6 @@
 # Pstack for Codex and Claude Code
 
-This catalog ports [upstream pstack](https://github.com/cursor/plugins/tree/164ced10fa576ddf91e1f03b4fa9d1183c8272fe/pstack) to Codex and Claude Code. Either main agent can call the other CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is the local name for `poteto-mode`. Core skill behavior follows the pinned upstream source. CLI adaptations live directly in the affected skills; Delegate owns model selection and subagent transport.
+This catalog ports [upstream pstack](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) to Codex and Claude Code. Either main agent can call the other CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is the local name for `poteto-mode`. Core skill behavior follows the pinned upstream source. CLI adaptations live directly in the affected skills; Delegate owns model selection and subagent transport.
 
 ## Start a task
 
@@ -65,7 +65,7 @@ The [Autopilot playbook](skills/ayvbrg-mode/playbooks/autopilot.md) replaces the
 
 ## October 2026 reconciliation
 
-The catalog was compared against [pstack at `164ced10fa57`](https://github.com/cursor/plugins/tree/164ced10fa576ddf91e1f03b4fa9d1183c8272fe/pstack). [The machine-readable provenance](pstack-provenance.json) maps every local skill, excluded hosted feature, and retained adaptation. This update brings in the seven missing portable skills, upstream principle fixes, portable script fixes, and lighter verification after small follow-ups. Codex and Claude invocation policies now agree.
+The catalog was compared against [pstack at `c742dd61706f`](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack). [The machine-readable provenance](pstack-provenance.json) maps every local skill, excluded hosted feature, and retained adaptation. The local port carries the upstream Arena, goal-restatement, and measurement improvements while retaining its Codex/Claude transport and local plan-record adaptations. Cursor-only video and bot UI features remain excluded.
 
 Unattended work uses the task’s existing scope and reasonable reversible defaults. Local setup interviews, repeated approval checks, and redundant access gates are removed. Explicit user stops and host-enforced permissions still apply. See [Never Block on the Human](skills/principle-never-block-on-the-human/SKILL.md).
 

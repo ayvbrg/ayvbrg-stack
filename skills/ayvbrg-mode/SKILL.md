@@ -18,6 +18,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 Remaining triggers:
 
+- Your first message on a task → restate the user's goal, the problem they are solving, and the smallest expected change. Repeat that goal in delegate briefs, PR `## Why` sections, and final reports, except for a fully specified one-line edit.
 - An unclear runtime path, ownership boundary, or subsystem contract that affects the change → the **how** skill.
 - About to use the host's question tool on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. For unattended work, choose a reasonable reversible default and report it afterward. Ask only when a consequential product choice cannot be settled from the request or existing preferences.
 - Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
@@ -71,7 +72,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
 - **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Assert what users can observe. The test fails when behavior breaks and keeps passing when only internals change.
 
-- **Explain the Number** (**principle-explain-the-number**). Before you trust, report, or act on a number you measured, find what limits it and rule out that it measured something other than the work you think.
+- **Explain the Number** (**principle-explain-the-number**). Before you measure, and before you trust, report, or act on a number you measured, write the decision it could change, find what limits it, and rule out that it measured something other than the work you think.
 
 **Delegation**
 
