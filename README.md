@@ -31,7 +31,7 @@ Run `$setup-ayvbrg-skills` once per workspace. It inspects existing configuratio
 
 ## Configure models
 
-Edit [the delegation table](skills/ayvbrg-mode/references/delegates.md) directly. It records your model choices with explicit model IDs, effort, thinking, fast settings, and the `codex` or `claude-code` runner.
+Edit [the delegation table](skills/ayvbrg-mode/references/delegates.md) directly. It records your model choices with explicit model IDs, effort, thinking, fast settings, and the `pi`, `codex`, or `claude-code` runner. Pi rows use provider-qualified IDs such as `openai/gpt-6.1-sol`.
 
 The table stores your model selections. [Delegate](skills/delegate/SKILL.md) translates those selections to the current runner's model and reasoning parameters and checks availability. Defaults do not establish account access. The Claude Code agent definitions and Codex Ayvbrg Agent supply instructions without model pins; the caller selects model and effort through Delegate. Codex CI Watcher and Comment Sicko pin their Luna settings in their agent files; these standalone roles are separate from Delegate’s saved role selections. A session-only model override does not change saved settings.
 

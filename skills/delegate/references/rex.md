@@ -2,17 +2,17 @@
 
 Read the [Rex skill](../../rex/SKILL.md) through `rex __internal skill` for the installed CLI contract, targets, and IDs. Delegate owns this workflow's invocation, pane placement, and result-file policy. Its [runner selection](../SKILL.md#choose-the-runner) authorizes Rex when `REX_BLOCK` is set, including tasks that do not mention Rex. Follow the procedure below instead of the general skill's focus and layout defaults. When `rex` is missing from `PATH`, call `"$REX_BIN_DIR/rex"`.
 
-Rex has no agent commands. A pane's agent state comes from the TUI's own [program status](https://www.superlogical.com/rex/docs/build/program-status) reports, which Codex and Claude Code send as `working`, then `done` when a turn ends.
+Rex has no agent commands. A pane's agent state comes from the TUI's own [program status](https://www.superlogical.com/rex/docs/build/program-status) reports, which Pi, Codex, and Claude Code send as `working`, then `done` when a turn ends.
 
 ## Run
 
-1. Choose a task-based agent name matching `[a-z][a-z0-9_-]{0,31}`, such as `t01-readers`. It becomes the pane label. Write the brief to a file as Delegate requires. Both runners take the same prompt as their final argument:
+1. Choose a task-based agent name matching `[a-z][a-z0-9_-]{0,31}`, such as `t01-readers`. It becomes the pane label. Write the brief to a file as Delegate requires. Every runner takes the same prompt as its final argument:
 
    ```text
    Read the brief at <path> in full and execute it end to end without stopping for confirmation. When finished, write your completion report as Markdown to <run-dir>/result.md, then reply DONE.
    ```
 
-2. Launch the TUI in a new pane with the [Codex](codex-cli.md#rex-tui) or [Claude Code](claude-cli.md#rex-tui) command after `--`. Create one delegate column to the right of the main thread, then stack later delegates below the last delegate pane:
+2. Launch the TUI in a new pane with the [Pi](pi-cli.md#rex-tui), [Codex](codex-cli.md#rex-tui), or [Claude Code](claude-cli.md#rex-tui) command after `--`. Create one delegate column to the right of the main thread, then stack later delegates below the last delegate pane:
 
    ```bash
    rex split -s "$REX_SESSION" -b "$REX_BLOCK" --split=right --focus=false \
@@ -29,7 +29,7 @@ Rex has no agent commands. A pane's agent state comes from the TUI's own [progra
    	'{"direction":"vertical","before_block_id":"<pk>","after_block_id":"<pk+1>","ratio":<1/(n-k+1)>}'
    ```
 
-4. Confirm the model and effort in the TUI header with `rex capture -s "$REX_SESSION" -b <block> --trim`.
+4. Confirm the model and effort in the TUI header or footer with `rex capture -s "$REX_SESSION" -b <block> --trim`.
 5. Run [`scripts/rex-wait.sh`](../scripts/rex-wait.sh) `"$REX_SESSION" <block>` through the calling shell tool's background facility so the main thread receives a completion notification. Collect that same wait. It prints the final status record and exits with:
 
    | Exit | State | Next |
