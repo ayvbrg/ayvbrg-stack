@@ -128,7 +128,7 @@ remove_legacy_agents() {
   local target
   while IFS= read -r target; do
     [[ -n "$target" ]] || continue
-    is_owned_legacy_link "$target" && rm -f "$target"
+    if is_owned_legacy_link "$target"; then rm -f "$target"; fi
   done < <(legacy_agent_links)
 }
 
