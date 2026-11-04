@@ -104,6 +104,11 @@
       "invocation": "automatic"
     },
     {
+      "name": "diagram-design",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
       "name": "domain-modeling",
       "upstreamPath": null,
       "invocation": "automatic"
@@ -362,6 +367,11 @@
       "name": "review-loop",
       "upstreamPath": null,
       "invocation": "explicit"
+    },
+    {
+      "name": "rex",
+      "upstreamPath": null,
+      "invocation": "automatic"
     },
     {
       "name": "setup-ayvbrg-skills",

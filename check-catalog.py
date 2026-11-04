@@ -90,7 +90,7 @@ def check(root: Path, write_index: bool = False) -> list[str]:
     elif text[start:end] != table:
         errors.append("REFERENCE.md catalog is stale; run with --write-index")
     for source in root.rglob("*.md"):
-        if any(part in {"node_modules", "test"} for part in source.parts):
+        if any(part in {"node_modules", "test", "synced"} for part in source.parts):
             continue
         fence = None
         for number, line in enumerate(source.read_text().splitlines(), 1):

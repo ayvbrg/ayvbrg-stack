@@ -1,0 +1,7 @@
+interface:
+  display_name: "Diagram Design"
+  short_description: "Create branded diagrams and charts as HTML, SVG, or PNG"
+  default_prompt: "Use $diagram-design to create the diagram this task needs."
+
+policy:
+  allow_implicit_invocation: true
