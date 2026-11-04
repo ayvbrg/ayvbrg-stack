@@ -60,6 +60,7 @@ Read the skill's `SKILL.md` before you recommend it. Its description wins when i
 | Sharpen a request without executing it | [sharpen](../../sharpen/SKILL.md) |
 | Confirm how the agent understood the task | [in-your-own-words](../../in-your-own-words/SKILL.md) |
 | Catch up on this conversation | [ketchup](../../ketchup/SKILL.md) |
+| Catch up on this conversation as a short video | [ketchup-video](../../ketchup-video/SKILL.md) |
 | Write or review TypeScript | [typescript-best-practices](../../typescript-best-practices/SKILL.md) |
 | Create a code-linked formal verification skill | [create-formal-verification-skill](../../create-formal-verification-skill/SKILL.md) |
 | Check a formal skill for code drift | [maintain-formal-verification-skill](../../maintain-formal-verification-skill/SKILL.md) |

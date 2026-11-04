@@ -3,7 +3,6 @@
   "revision": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c",
   "scope": "Compared catalog with selective behavioral ports; not byte-identical upstream.",
   "excluded": {
-    "skills/ketchup-video": "Cursor video facilities unavailable; local ketchup and show-me cover text and diagrams.",
     "skills/make-bot-ui": "Cursor hosted bot UI unavailable.",
     "agents": "Dormant upstream agents are not installed; local runner definitions remain authoritative."
   },
@@ -157,6 +156,16 @@
       "name": "ketchup",
       "upstreamPath": "skills/ketchup/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "ketchup-video",
+      "upstreamPath": "skills/ketchup-video/SKILL.md",
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/cursor/plugins",
+        "revision": "ab1f702ce8e8b6557edb56b09f52cde8bfb83f17",
+        "path": "pstack/skills/ketchup-video/SKILL.md"
+      }
     },
     {
       "name": "maintain-formal-verification-skill",
