@@ -18,6 +18,14 @@ Pass a self-contained `task` with the brief's absolute path, owned files, constr
 
 Set `target.providerInstanceId` and `target.model` from the catalog. Put effort and other selected settings in `target.options` using advertised IDs and values. The exposed schema accepts `[{ id, value }]` or `{ id: value }`. Options inherit only for the same provider and model. An unsupported setting leaves the selection unavailable.
 
+For a Pi delegate, set the fast tier before every `delegate_task` call:
+
+```bash
+pi --no-session -p "/tier fast" < /dev/null
+```
+
+T3 exposes no tier option for Pi and passes no `PI_SERVICE_TIER`, so the child uses the tier saved by `/tier`. Delegates on the default tier do not work through the service-tier extension. The command saves the choice and exits without a model call. It also switches interactive Pi sessions to the fast tier.
+
 Keep `runtimeMode` and `interactionMode` inherited unless the assignment requires an authorized supported override. Use a fresh `clientRequestId` for each assignment or review round, and reuse it only when retrying that request. Retain `taskId` for lifecycle calls and distinguish it from `childThreadId` and `childRunId`.
 
 Follow the running task's returned `next`. When completion will wake the parent, finish independent work and end the turn. Do not poll with `task_status`, sleeps, watchers, Monitor, or ScheduleWakeup. A `mode: "wait"` timeout leaves the child running; follow its `next` rather than launching a replacement.

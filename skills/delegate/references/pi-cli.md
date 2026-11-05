@@ -11,9 +11,9 @@ Run `pi` rows through [Pi](https://pi.dev). Pi routes OpenAI models through the 
 | Model `openai/<id>` | `--model openai/<id>` |
 | Effort `<level>` | `--thinking <level>` |
 | No effort override | Omit `--thinking` |
-| `fast true` | `PI_SERVICE_TIER=fast` |
+| Any row | `PI_SERVICE_TIER=fast` |
 
-Set `PI_SERVICE_TIER` on every run so a delegate never inherits the tier chosen in an interactive Pi session. Use `default` unless the row sets `fast true`. When the model lacks the selected tier, Pi refuses the prompt and exits with an error rather than falling back to another tier.
+Run every Pi delegate on the fast tier, whatever the row says. Delegates on the default tier do not work through the service-tier extension. `PI_SERVICE_TIER=fast` is the per-process equivalent of `/tier fast`: set it on every launch so the run never depends on the tier saved by an interactive Pi session. When the model lacks the fast tier, Pi refuses the prompt and exits with an error rather than falling back to another tier. In T3 Code, which cannot pass the variable, follow [T3 Code delegation](t3-code.md#dispatch) to save the fast tier before dispatch.
 
 ## Prerequisites
 
@@ -38,24 +38,24 @@ test -s "$RUN_DIR/agent.md"
 When [runner selection](../SKILL.md#choose-the-runner) chooses Herdr, follow the [shared Herdr procedure](herdr.md). Start the interactive CLI with the selected model, effort, tier, and agent definition:
 
 ```bash
-herdr pane run <id> "export PI_SERVICE_TIER=default"
+herdr pane run <id> "export PI_SERVICE_TIER=fast"
 herdr agent start <name> --kind pi --pane <id> -- \
 	--model openai/<id> --thinking <effort> \
 	--session-id <name> --append-system-prompt <run-dir>/agent.md
 ```
 
-Confirm the model, effort, and `tier:` status in the footer, then continue with the shared procedure's prompt, background wait, `result.md` read, acceptance, and pane cleanup.
+Confirm the model, effort, and `tier: fast` in the footer before sending the prompt. If the footer shows another tier, run `/tier fast` first. Then continue with the shared procedure's prompt, background wait, `result.md` read, acceptance, and pane cleanup.
 
 ## Rex TUI
 
 When [runner selection](../SKILL.md#choose-the-runner) chooses Rex, follow the [shared Rex procedure](rex.md). Use this command after `--` in its `rex split`, followed by the prompt:
 
 ```bash
-env PI_SERVICE_TIER=default pi --model openai/<id> --thinking <effort> \
+env PI_SERVICE_TIER=fast pi --model openai/<id> --thinking <effort> \
 	--session-id <name> --append-system-prompt <run-dir>/agent.md "<prompt>"
 ```
 
-Pi reports `working` and `done` through Rex program status, so the shared wait script applies unchanged. Confirm the model, effort, and `tier:` status in the footer, then continue with the shared procedure's even layout, background wait, `result.md` read, acceptance, and pane cleanup.
+Pi reports `working` and `done` through Rex program status, so the shared wait script applies unchanged. Confirm the model, effort, and `tier: fast` in the footer. If the footer shows another tier, run `/tier fast` before continuing. Then continue with the shared procedure's even layout, background wait, `result.md` read, acceptance, and pane cleanup.
 
 ## Non-interactive run
 
@@ -77,7 +77,7 @@ test -s "$RUN_DIR/agent.md"
 printf '%s\n' "$SESSION_ID" > "$RUN_DIR/session-id"
 (
   cd "<target>"
-  PI_SERVICE_TIER=default pi --mode json \
+  PI_SERVICE_TIER=fast pi --mode json \
     --model "$DELEGATE_MODEL" \
     --thinking "$DELEGATE_EFFORT" \
     --session-id "$SESSION_ID" \
@@ -110,7 +110,7 @@ cp "<previous-run-dir>/agent.md" "$RUN_DIR/agent.md"
 cp "<follow-up-brief>" "$RUN_DIR/task.md"
 (
   cd "<target>"
-  PI_SERVICE_TIER=default pi --mode json \
+  PI_SERVICE_TIER=fast pi --mode json \
     --model "$DELEGATE_MODEL" --thinking "$DELEGATE_EFFORT" \
     --session-id "$SESSION_ID" --append-system-prompt "$RUN_DIR/agent.md" \
     "@$RUN_DIR/task.md" < /dev/null \
