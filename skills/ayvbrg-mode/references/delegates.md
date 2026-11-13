@@ -6,16 +6,16 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 
 | Role                       | Member | Model                | Parameters                           | Runner        |
 | -------------------------- | ------ | -------------------- | ------------------------------------ | ------------- |
-| feature                    | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
-| refactoring                | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
-| bug-fix                    | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
+| feature                    | —      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
+| refactoring                | —      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
+| bug-fix                    | —      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
 | perf-issue                 | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
 | hillclimb                  | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
-| judgment and prose         | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
+| judgment and prose         | —      | `claude-fable-5-2`   | effort `medium`, thinking `adaptive` | `claude-code` |
 | hardest tasks              | —      | `openai/gpt-6-astra` | effort `high`                        | `pi`          |
-| how explorer               | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
+| how explorer               | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |
 | how explainer              | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
-| why investigators          | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
+| why investigators          | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |
 | research                   | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |
 | multi-phase plan explorer  | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
 | why synthesizer            | —      | `claude-opus-5-5`    | effort `max`, thinking `adaptive`    | `claude-code` |
@@ -32,8 +32,9 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | architect runners          | B      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
 | interrogate reviewers      | A      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
+| review-loop reviewer       | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
 | implement-spec implementer | —      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
 | implement-spec explorer    | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
-| implement-spec merger      | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
+| implement-spec merger      | —      | `claude-fable-5-2`   | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
 | comment-sicko              | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |

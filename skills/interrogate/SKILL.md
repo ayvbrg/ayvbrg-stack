@@ -12,7 +12,9 @@ Review in the parent by default, using its current model and no subagents. This 
 
 Use **adversarial mode** when the user explicitly requests adversarial, independent, or multi-model review, or a calling workflow requires it. Implement spec requires this mode. Step 5 loads the shared review inputs before dispatching two independent reviewers through [Delegate](../delegate/SKILL.md), using the `interrogate reviewers` panel in the [shared model table](../ayvbrg-mode/references/delegates.md). The parent judges their findings; its own assessment does not replace either delegate.
 
-Both modes use the same sources, rubric, and verdict. Review is read-only; return findings without applying changes.
+Use **single-reviewer mode** only when a calling workflow names it together with its reviewer role. [Review loop](../review-loop/SKILL.md) names it at `single` depth.
+
+All modes use the same sources, rubric, and verdict. Review is read-only; return findings without applying changes.
 
 ## Step 1, Determine Scope
 
@@ -79,6 +81,8 @@ Complete the assessment only when every obligation has evidence-backed coverage 
 
 **Adversarial mode:** freeze the candidate and launch two read-only reviewers together through Delegate, one per `interrogate reviewers` entry, labeled A and B. Give both the same filled template and require each to assess the whole supplied scope independently, including its own coverage record. Keep their investigations independent and the candidate unchanged. Delegate owns model validation, session overrides, fallback, and lifecycle handling. Two completed independent assessments are required; report missing or materially incomplete assessments as incomplete review. If the panel does not contain two entries, resolve the configuration before dispatch.
 
+**Single-reviewer mode:** freeze the candidate and launch one read-only reviewer through Delegate using the role the calling workflow names. Give it the filled template and the whole supplied scope. One completed independent assessment is required; a missing or materially incomplete one is an incomplete review. Skip Step 6 and apply lead judgment in Step 7.
+
 Every reviewer checks standards and spec coverage as well as the adversarial lenses. These are not separate reviewer assignments.
 
 ## Step 6, Synthesize
@@ -130,6 +134,7 @@ Present the verdict in this structure:
 ### Reviewers
 - Parent mode: [current model], [N findings], reviewed in the parent.
 - Adversarial mode: reviewer [A/B], [actual model], [N findings] (one bullet per delegate).
+- Single-reviewer mode: [role], [actual model], [N findings].
 
 ### Act On
 [Findings that should be addressed. For each: description, which models raised it, why it matters.]

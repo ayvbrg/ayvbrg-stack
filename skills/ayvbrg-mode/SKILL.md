@@ -26,6 +26,7 @@ Remaining triggers:
 - Parallel fan-out → the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Use **arena** for design or code bakeoffs with base selection and grafting.
 - Contested design → the **interrogate** skill in adversarial mode before shipping.
 - "code-review", "pr-review", "review this code", or "review this PR" → the **interrogate** skill for a read-only code assessment against standards and the spec. Requests for CI status or handling existing review feedback use Babysit.
+- "review loop" or "sol loop" → the **Review loop** playbook (`playbooks/review-loop.md`).
 - Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
 - Any prose surface → the **unslop** skill. Your reply is a prose surface. Write it per **Writing the reply**. Agent-facing prose follows [Writing for agents](../writing-for-agents/SKILL.md). Use the installed **skill-creator** workflow when creating or restructuring a skill package.
 - Docs, RFCs, readmes, PR descriptions, or commit messages → the **technical-writing** skill (`/technical-writing`).
@@ -155,4 +156,5 @@ A request to **plan a multi-phase or multi-PR change** uses Multi-phase plan. A 
 - **Session pickup.** Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch. `playbooks/session-pickup.md`.
 - **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, a harness restart, or imminent context compaction. The complement to Session pickup. Full steps: `playbooks/pause-safely.md`.
 - **Worktree and simulator cleanup.** Reclaiming local disk by pruning merged or abandoned git worktrees and stale iOS simulators ("what's using my disk", "clean up worktrees", "prune safe-to-prune worktrees", "free up space", "delete old simulators"). `playbooks/worktree-cleanup.md`.
+- **Review loop.** Bounded review-and-fix rounds on a verified candidate before delivery, at `single` or `panel` depth. `playbooks/review-loop.md`.
 - **Opening a PR.** Deliver repository changes when the task calls for publication. Read-only tasks end with findings. `playbooks/opening-a-pr.md`.

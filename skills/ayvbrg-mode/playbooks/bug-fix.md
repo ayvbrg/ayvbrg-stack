@@ -10,7 +10,8 @@ Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspender
 4. Verify on the same surface under [Prove It Works](../../principle-prove-it-works/SKILL.md). Confirm the original reproduction passes and complete checks for affected behavior. Report inconclusive or inaccessible checks as unverified.
 5. Stage the commits so the failing repro lands before the fix in git history. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
    This is the canonical **sequence-verifiable-units** principle skill, the failing test first and the fix on top.
-6. Run **Opening a PR**.
+6. Run [Review loop](review-loop.md) on the verified candidate.
+7. Run **Opening a PR**.
 
 Investigation fans out `how` + `why` as parallel subagents.
 
