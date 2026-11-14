@@ -26,6 +26,8 @@ Build a real mental model of every system the new code touches. Run the **how** 
 
 Naming a file isn't grounding. Produce the traced model `how` prescribes. If the design redefines ownership or layering, also run the **why** skill on the existing shape so the rationale becomes a constraint, not a guess.
 
+Where an existing path already tolerates the violation the design would close, record that as the system's current rule and a constraint on the design, not as a gap.
+
 Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
 ## Phase B: Sketch
@@ -47,6 +49,8 @@ Arena returns one synthesized design package. The synthesis decision populates t
 Default: proceed directly to implementation with the synthesized design. No human checkpoint.
 
 Opt in to a checkpoint when the invoker explicitly asks: "/architect with checkpoint," "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
+
+The checkpoint is required when the synthesized design makes a money, limit, admission, or data-integrity rule stricter or looser than the base branch enforces today. That is a product decision. Present what the base does now, how often the case occurs and what it has cost (measured from production data when read access exists), and the options with their cost in machinery. When no one can answer, implement the design that keeps the base's rule and report the open decision.
 
 The synthesis can ship as its own commit either way, as the "scaffold first" mode of the **foundational-thinking** principle skill. Planned and scoped breakage during fill-in is fine, per the **outcome-oriented-execution** principle skill. For adversarial pressure on the design before implementing, run the **interrogate** skill on the synthesized sketch.
 
