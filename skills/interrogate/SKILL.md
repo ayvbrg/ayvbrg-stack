@@ -39,7 +39,7 @@ Before reviewing, state the intent explicitly. Derive this from:
 - PR description if one exists
 - The code itself
 
-Write one clear paragraph with the intended behavior and scope exclusions. Resolve routine uncertainty from the sources above. Ask only when competing interpretations would change the verdict, while continuing independent checks.
+Write one clear paragraph with the intended behavior and scope exclusions. State what the change must do for its users and callers, in the requester's terms. Leave out how the candidate does it and the author's names or compliance claims for its parts; reviewers receive the code and the standards and judge the mechanisms themselves. Resolve routine uncertainty from the sources above. Ask only when competing interpretations would change the verdict, while continuing independent checks.
 
 ## Step 3, Identify the Spec Source
 
@@ -83,7 +83,7 @@ Complete the assessment only when every obligation has evidence-backed coverage 
 
 **Single-reviewer mode:** freeze the candidate and launch one read-only reviewer through Delegate using the role the calling workflow names. Give it the filled template and the whole supplied scope. One completed independent assessment is required; a missing or materially incomplete one is an incomplete review. Skip Step 6 and apply lead judgment in Step 7.
 
-Every reviewer checks standards and spec coverage as well as the adversarial lenses. These are not separate reviewer assignments.
+Every reviewer checks standards and spec coverage, and runs the template's deletion pass, as well as the adversarial lenses. These are not separate reviewer assignments.
 
 ## Step 6, Synthesize
 

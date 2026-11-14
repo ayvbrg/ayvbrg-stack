@@ -18,7 +18,7 @@ The author's stated intent for this change:
 
 > {INTENT}
 
-You are reviewing whether the code achieves this intent well. Do NOT question the intent itself. Assume the goal is correct and challenge the execution.
+You are reviewing whether the code achieves this intent well. Assume the goal is correct and challenge the execution. The goal is the required behavior; every mechanism the change adds to reach it is execution and is open to challenge. Where the intent or PR text names or describes a mechanism, treat that as the author's claim and judge the code by what it does.
 
 ## Code Under Review
 
@@ -56,6 +56,8 @@ Review the code through every lens in the rubric and the code-quality lens above
 
 Check the diff against the applicable documented rules and cite the rule for any violation. Repository guidance overrides the baseline. Treat baseline smells as judgment calls and skip complaints already enforced by tooling.
 
+Run a deletion pass. List every lock, retry loop, re-check, deadline or timeout, new table, plugin or shared hook, and defensive branch the change adds. For each, name the stated requirement that needs it and what breaks if it is deleted: the guarantee, and whether a constraint, an atomic or conditional write, the surrounding transaction, or an existing mechanism already enforces it. Check that a production caller and the real dependency can reach the state it guards, and trace every caller's error handling for a guard placed in shared code. Match each mechanism against the standards by what it does, not by the name the rule or the author uses. A mechanism with no requirement behind it, or a guarantee already enforced, is a `warning` whose suggestion is deletion. Return the list as a Mechanism ledger, including the mechanisms you judged earned.
+
 Trace the scoped spec requirements through the implementation. Check for omitted or partial behavior, unrequested additions, and incorrect implementations. Cite the requirement behind each spec finding. If the spec is absent or inaccessible, report that limit rather than inventing requirements or claiming compliance.
 
 For each finding, provide:
@@ -89,6 +91,10 @@ When execution supports a finding, include the reviewed revision, exact command,
 Return your coverage record, verdict, and a structured findings list for the supplied candidate. Apply the coverage requirement to the whole scope even if initial snippets look sound. Material coverage gaps mean INCOMPLETE; still report any proven defects. With complete coverage, blocking findings mean CHANGES; otherwise APPROVE. Use stable IDs and preserve supplied IDs on rechecks, marking each resolved or still open with evidence. An empty findings list is valid and is distinct from complete coverage.
 
 ```
+## Mechanism ledger
+
+- <mechanism, location>: <requirement it serves> / <what breaks if deleted> / earned or unearned
+
 ## Findings
 
 ### R1. [Severity] Short title
