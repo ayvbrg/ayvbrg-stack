@@ -1,7 +1,7 @@
 ---
-disable-model-invocation: true
 name: create-formal-verification-skill
 description: "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \"model-check this race\", \"prove this invariant\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests."
+disable-model-invocation: true
 ---
 
 # Create a formal verification skill
@@ -30,11 +30,9 @@ Pick the tool that answers the question at the lowest cost: a model checker, a p
 
 ## Generate the verify skill
 
-Write `.agents/skills/formal-verify-<area>/SKILL.md` with frontmatter that names the area and says when to use it. Preserve an existing formal verification skill destination when the repository configures another location. Inspect an existing destination before writing; never overwrite an app verification skill. Register the generated skill for the target harness, including `agents/openai.yaml` for Codex. These checks are opt-in and scoped to covered code; do not impose formal verification on ordinary edits. Without frontmatter, the skill never registers. From the skill alone, the next agent must be able to tell whether a change touches the verified code, run the check, tell a real bug from a modeling error, and update the verification when a change is intended. Put the coverage record and the sync commit in the skill, and tell the next agent to move the sync commit forward only after it confirms that the verification describes the code at the new commit. Use this repo's real commands, paths, and nouns, and leave no placeholders.
+Write a project-local skill at `.agents/skills/formal-verify-<area>/SKILL.md`, with frontmatter that names the area and says when to use it. Without frontmatter, the skill never registers. From the skill alone, the next agent must be able to tell whether a change touches the verified code, run the check, tell a real bug from a modeling error, and update the verification when a change is intended. Put the coverage record and the sync commit in the skill, and tell the next agent to move the sync commit forward only after it confirms that the verification describes the code at the new commit. Use this repo's real commands, paths, and nouns, and leave no placeholders.
 
-If the check is a TLA+ model, tell the next agent to read every result with the local [`/statechart`](../statechart/SKILL.md) skill. It reports one shortest counterexample per broken invariant or deadlock rule in plain words. Temporal properties use TLC’s counterexample, which need not be shortest. Within its 500-state drawing budget it draws the reachable graph; above that it draws counterexample paths only, and a passing model may have no chart. The report and raw TLC output remain required. Refer to `/statechart` by name. Its commands, options, and file paths change between releases and machines, so copy none of them into the generated skill or its scripts.
-
-For a TLA+ check, read Statechart’s [execution and acceptance contract](../statechart/references/acceptance.md) before running it. Use a finite model, an outer deadline, isolated temp/cache roots, and explicit tool paths when managed installation is outside scope. Inspect initial-state coverage and property placement; a vacuous pass or an initial-only check is not proof of the intended invariant. Real-TLC execution and the real-code mutation proof must run before this skill is reported as proven; a skipped suite leaves it a draft.
+If the check is a TLA+ model, tell the next agent to read every result with the local [`/statechart`](../statechart/SKILL.md) skill. It shows each invariant violation the checker finds as its shortest path in plain words. When the check passes, `/statechart` draws a chart of how the system moves between states. Refer to `/statechart` by name. Its commands, options, and file paths change between releases and machines, so copy none of them into the generated skill or its scripts.
 
 ## Prove it before you hand off
 

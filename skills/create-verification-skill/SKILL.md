@@ -1,7 +1,7 @@
 ---
-disable-model-invocation: true
 name: create-verification-skill
-description: "Use when asked to create a project verification skill, or when repeated app verification needs a reusable control workflow."
+description: "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behavior."
+disable-model-invocation: true
 ---
 
 # Create a verification skill
@@ -21,8 +21,6 @@ Answer these from the codebase and only ask the user what you cannot observe:
 If the checkout doesn't build or start as-is, fix that first (or report it precisely) before generating; a skill written against a broken base teaches wrong steps. When an irrelevant missing asset blocks startup (a static dir the API never serves, a sample config), the generated skill may create it, clearly marked as verification scaffolding, and remove it in cleanup.
 
 ## 2. Generate the skill
-
-Read the workspace's tracker and artifact policies when present. Keep authoring notes, worker briefs, and progress in the tracker's session-owned records. The generated Evidence and Cleanup instructions use the artifact policy for retained proof. Link between working records and evidence instead of storing task coordination in evidence directories.
 
 Write `.agents/skills/verify-<app>/SKILL.md` with YAML frontmatter (`name: verify-<app>` and a `description` that names the app, the surface, and when to reach for it — without frontmatter the skill never registers) and these sections, each grounded in what the interview actually found (no placeholders left):
 

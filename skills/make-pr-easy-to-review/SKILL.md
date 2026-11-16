@@ -4,7 +4,7 @@ description: "Use when preparing implementation work for review or when the user
 ---
 
 
-Before GitHub operations or publishing review text, follow [GitHub rules](../../rules/github.md). Use `gh`.
+File PRs through [File PR](../file-pr/SKILL.md) and post comments through [Leaving PR comments](../leaving-pr-comments/SKILL.md). Use `gh`.
 # Make PR easy to review
 
 Prepare a branch, diff, or PR so a reviewer can understand its intent, important files, and risk. Preserve behavior throughout cleanup.

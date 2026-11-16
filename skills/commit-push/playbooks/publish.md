@@ -2,7 +2,7 @@
 
 Publish the intended branch and leave an accurate open pull request.
 
-Follow [Opening a PR](../../ayvbrg-mode/playbooks/opening-a-pr.md) for delivery scope and explicit operation limits. Read [GitHub communication](../../../rules/github.md) before drafting the PR.
+Follow [Opening a PR](../../ayvbrg-mode/playbooks/opening-a-pr.md) for delivery scope and explicit operation limits. Draft and file the PR with [File PR](../../file-pr/SKILL.md).
 
 1. Confirm `gh auth status`, the remote repository, target base, and a non-default current branch. Inspect the full branch diff and commit list against the base.
 2. Inspect any existing PR and preserve the intended base and stack relationships. Prepare the change according to [Opening a PR](../../ayvbrg-mode/playbooks/opening-a-pr.md), including cleanup, commit organization, and repository readiness requirements.

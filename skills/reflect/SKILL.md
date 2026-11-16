@@ -1,63 +1,59 @@
 ---
-disable-model-invocation: true
 name: reflect
 description: Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect.
+disable-model-invocation: true
 ---
 
 # Reflect
 
-Dispatch subagents through [Delegate](../delegate/SKILL.md), using the [shared model table](../ayvbrg-mode/references/delegates.md). Preserve the roles and counts below while using the current harness's tool schema.
-
 Mine the current conversation for durable learnings, then route them into skill edits.
-
-## When to invoke
 
 Invoke when the user says "reflect" or "/reflect". Skip when the conversation is trivial, off-topic, or already covered by an existing skill the parent followed correctly. One-offs are not learnings.
 
-## Process
+## 1. Locate the active transcript
 
-### 1. Locate the active transcript
+The parent locates its own transcript through the [transcript rule](../../rules/transcripts.md), scoped to the current app and workspace. Inspect session metadata and the opening user message using that harness's schema. If no path resolves, write a tight digest of the session and pass that instead.
 
-The parent locates its own transcript through the [transcript rule](../../rules/transcripts.md), scoped to the current app and workspace. Inspect session metadata and the opening user message using that harness's schema. Do not assume Cursor's `message.content[0].text` schema for other harnesses. If no path resolves, write a tight digest of the session and pass that instead.
+## 2. Spawn three reviewers in parallel
 
-### 2. Spawn three reviewers in parallel
+Launch three delegates together through [Delegate](../delegate/SKILL.md) in agent mode (`readonly: false`). Reviewers need MCP access to look up the tickets, chat threads, and observability traces the transcript references, and readonly strips MCPs.
 
-Launch three ordinary delegates together with an explicit model on each. Reviewers need MCP access for context lookups (tickets, chat threads, observability traces referenced in the transcript). Keep the required MCPs available while enforcing the assigned read-only scope.
+Each reviewer and the synthesizer name a role in the [shared model table](../ayvbrg-mode/references/delegates.md). Delegate resolves the model and effort, including `auto` or `inherit-parent` and fallback. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **ayvbrg-mode** skill.
 
-| Lens | `model` | Prompt template |
+| Lens | Role | Prompt template |
 |---|---|---|
-| Judgment | the `reflect judgment` selection from the shared table | `references/judgment-reviewer.md` |
-| Tooling | the `reflect tooling` selection from the shared table | `references/tooling-reviewer.md` |
-| Divergent | the `reflect divergent` selection from the shared table | `references/divergent-reviewer.md` |
+| Judgment | `reflect judgment` | `references/judgment-reviewer.md` |
+| Tooling | `reflect tooling` | `references/tooling-reviewer.md` |
+| Divergent | `reflect divergent` | `references/divergent-reviewer.md` |
 
 Pass each template verbatim, substituting the transcript path or digest where marked. Reviewers return findings in the delegate result.
 
-### 3. Synthesize
+## 3. Synthesize
 
-One ordinary delegate using the `reflect synthesizer` selection in the shared table. The synthesizer's quality check includes spot-verifying citations, which can require MCP access. Keep the required MCPs available while enforcing the assigned read-only scope. Use `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. The synthesizer returns a structured Accepted / Rejected / Backlog list.
+One delegate on the `reflect synthesizer` role, agent mode (`readonly: false`). It spot-verifies citations through MCP, and readonly strips MCPs. Pass `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. It returns an Accepted / Rejected / Backlog list.
 
-### 4. Structural enforcement check
+## 4. Structural enforcement check
 
-Sanity-check the synthesizer's Accepted list. For any item that would be enforced more reliably by a lint rule, script, metadata flag, or runtime check, move it from Accepted to Backlog. See the **encode-lessons-in-structure** principle skill.
+Move any Accepted item that a lint rule, script, metadata flag, or runtime check would enforce more reliably to Backlog. See the **encode-lessons-in-structure** principle skill.
 
-### 5. Apply
+## 5. Apply
 
-Present the synthesizer's full Accepted/Rejected/Backlog output to the user. A bare `/reflect` produces proposals; wait for approval before applying Accepted skill edits, as upstream requires. When the user already asked to apply the improvements, reuse that authorization and edit within its scope without another approval round. A skill description alone grants no external writes. For edits outside the requested scope, report the proposed destination and change before seeking authorization.
+Present the synthesizer's full Accepted / Rejected / Backlog output and wait for explicit approval before applying any Accepted edit. The user picks the subset and may redirect routings. Skill changes affect every future agent in the org. Do not auto-apply. When the user already asked to apply the improvements, reuse that authorization and edit within its scope without another approval round.
 
-File Backlog items to the configured tracker when tracker updates are authorized; otherwise include them in the report.
+File each Backlog item to your team's devex or backlog tracker without waiting. Only the Accepted list waits for approval.
 
-Never edit a skill under `~/.codex/plugins/cache/`, `~/.claude/plugins/cache/`, any other `plugins/cache/`, or managed `skills/synced/`. Update its owned source when it is in the authorized scope. Otherwise copy it to the workspace `.agents/skills/<skill>/` or user `~/.agents/skills/<skill>/` destination that fits the requested scope, and edit the copy. Preserve its license and avoid overwriting a conflicting local skill. A reflect run does not authorize publication.
+Never edit a skill under `~/.codex/plugins/cache/`, `~/.claude/plugins/cache/`, any other `plugins/cache/`, or managed `skills/synced/`. Before approval, show its destination, `.agents/skills/<skill>/` or `~/.agents/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.
 
-For each authorized Accepted item, follow the Routing field exactly:
+Follow each approved row's Routing exactly:
 
-- Trivial existing-skill edit (a one-line bullet, a tightened sentence, a stale fact corrected): parent does directly.
+- Trivial existing-skill edit (a one-line bullet, a tightened sentence, a stale fact corrected): the parent does it directly.
 - Substantive existing-skill edit (a new section, a new pattern table, more than ~10 lines): hand to the installed `skill-creator` skill and run its draft / test / iterate loop.
 - `tune description: <skill path>` (the skill exists but didn't trigger when it should have): hand to `skill-creator` and run its description-optimization loop.
 - `new skill via skill-creator: <kebab-name>`: hand creation to `skill-creator`. Do not invent the shape ad hoc.
 
-If your environment ships a SKILL.md validator, run it on every touched skill before declaring done. Skip this step if it doesn't.
+If your environment ships a SKILL.md validator, run it on every touched skill before declaring done.
 
-### 6. Summarize for the user
+## 6. Summarize for the user
 
 Short list, no preamble:
 

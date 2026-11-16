@@ -1,26 +1,22 @@
 ---
-disable-model-invocation: true
 name: principle-prove-it-works
-description: "Use when choosing verification for a change or checking an artifact before declaring completion."
+description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+disable-model-invocation: true
 ---
 
 # Prove It Works
 
-Verify the requested result against the actual artifact. Choose checks that can expose a failure in the changed behavior and complete the repository's required checks.
+Verify every task output by checking the real thing directly. Do not infer from proxies, self-reports, or "it compiles."
 
-## Choose the evidence
+**Why:** Unverified work has unknown correctness. Indirect verification (file mtimes, output freshness, agent self-reports, cached screenshots) feels cheaper than direct observation. Acting on a wrong inference costs far more than checking the source.
 
-- For prose or configuration, inspect the final diff and validate affected links, syntax, or loading behavior. A text-only edit does not require an application build.
-- For code, exercise the changed path and relevant boundary cases. Build when compilation is part of the claim. A build alone does not prove runtime behavior.
-- For an integration, exercise the communication path whose behavior changed. For a bug fix, rerun the original reproduction.
-- For delegated work, inspect the output artifact and apply the assignment's acceptance checks. A delegate's summary alone is insufficient.
+Check the real thing, not a proxy:
+- Check process liveness directly, not indirectly through derived state
+- Read the actual value, not a cached or derived representation
+- When verification fails, suspect the observation method before suspecting the system
 
-Reuse existing tests and tools. Add a regression test or script when it catches a meaningful failure or makes repeated verification reliable. For a reversible, low-impact edit, a focused direct check can be sufficient. Tests that merely restate the implementation add no evidence.
+## Script the check when you can
 
-## Stop when the evidence is sufficient
+The strongest proof is a deterministic script that re-runs the same comparison, not a one-time eyeball. Write the script, run it, and keep its output as an artifact a reviewer can re-run instead of trusting your word.
 
-Once the relevant checks pass and acceptance criteria are met, proceed to delivery. Broaden or repeat verification only for a new change, failure, unresolved risk, or required repository gate. Reuse passing evidence while its artifact, inputs, environment, and verification method remain unchanged.
-
-When a check fails, examine both the observation method and the system. Fix failures caused by the requested change and rerun affected checks. Report inaccessible checks and inconclusive results as unverified, with the missing prerequisite.
-
-Keep commands and results available to the reviewer. Use [Show me your work](../show-me-your-work/SKILL.md) when the work needs a durable decision trail.
+Keep the artifact visible for the human. Commit it only for large or complex work where the trail has to be auditable later, like a big port or migration (the **show-me-your-work** skill).

@@ -1,20 +1,21 @@
 {
   "repository": "https://github.com/cursor/plugins",
-  "revision": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c",
-  "scope": "Compared catalog with selective behavioral ports; not byte-identical upstream.",
+  "revision": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+  "scope": "Core skills follow the pinned upstream with local renames and the adaptations below; local-only skills have upstreamPath null.",
   "excluded": {
     "skills/make-bot-ui": "Cursor hosted bot UI unavailable.",
     "agents": "Dormant upstream agents are not installed; local runner definitions remain authoritative."
   },
   "adaptations": [
     "Local ayvbrg names and .plans tracker",
-    "Saved model/effort choices and provider transport",
+    "Saved model/effort choices in delegates.md and provider transport through Delegate; the how delegate runs on the parent model",
     "T3 delegate, PR watch, browser, and visualization contracts",
     "Task-scoped unattended authorization; host enforcement unchanged",
     "Statechart macOS process-group lifecycle test retry; production runtime pinned unchanged",
     "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
     "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
-    "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused."
+    "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused.",
+    "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules."
   ],
   "skills": [
     {
@@ -123,6 +124,16 @@
       "invocation": "explicit"
     },
     {
+      "name": "file-pr",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/t3dotgg/tstack",
+        "revision": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "path": "skills/file-pr/SKILL.md"
+      }
+    },
+    {
       "name": "grill-with-docs",
       "upstreamPath": null,
       "invocation": "explicit"
@@ -165,6 +176,16 @@
         "repository": "https://github.com/cursor/plugins",
         "revision": "ab1f702ce8e8b6557edb56b09f52cde8bfb83f17",
         "path": "pstack/skills/ketchup-video/SKILL.md"
+      }
+    },
+    {
+      "name": "leaving-pr-comments",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/t3dotgg/tstack",
+        "revision": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "path": "skills/leaving-pr-comments/SKILL.md"
       }
     },
     {
@@ -373,11 +394,6 @@
       "invocation": "automatic"
     },
     {
-      "name": "review-loop",
-      "upstreamPath": null,
-      "invocation": "explicit"
-    },
-    {
       "name": "rex",
       "upstreamPath": null,
       "invocation": "automatic"
@@ -401,6 +417,16 @@
       "name": "show-me-your-work",
       "upstreamPath": "skills/show-me-your-work/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "sol-loop",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/t3dotgg/tstack",
+        "revision": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "path": "skills/sol-loop/SKILL.md"
+      }
     },
     {
       "name": "statechart",
@@ -435,11 +461,6 @@
     {
       "name": "to-tickets",
       "upstreamPath": null,
-      "invocation": "explicit"
-    },
-    {
-      "name": "typescript-best-practices",
-      "upstreamPath": "skills/typescript-best-practices/SKILL.md",
       "invocation": "explicit"
     },
     {

@@ -7,7 +7,7 @@ description: "Modernise or modernize an old PR, or rebase it onto its current ta
 
 Bring an old PR up to date with current code and requirements. Check whether its implementation still fits before rebasing it.
 
-Follow [GitHub rules](../../rules/github.md) for forge operations and [Worktree preferences](../../rules/worktrees.md) before creating a checkout. Use `gh` for GitHub. A review-only request ends with an assessment. A request to modernise or update a PR includes rebasing and updating its branch, within the original scope. Merging, closing, retargeting, and posting review comments require separate authorization.
+Follow [Leaving PR comments](../leaving-pr-comments/SKILL.md) for any comment and [Worktree preferences](../../rules/worktrees.md) before creating a checkout. Use `gh` for GitHub. A review-only request ends with an assessment. A request to modernise or update a PR includes rebasing and updating its branch, within the original scope. Merging, closing, retargeting, and posting review comments require separate authorization.
 
 ## Establish the candidate and intent
 

@@ -1,8 +1,8 @@
 # Delegate roles
 
-Role names follow [pstack setup-pstack](https://github.com/cursor/plugins/blob/164ced10fa576ddf91e1f03b4fa9d1183c8272fe/pstack/skills/setup-pstack/SKILL.md); the table records your selected models and runner parameters. Explicit session choices override saved defaults without changing this file.
+Role names follow [pstack setup-pstack](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/setup-pstack/SKILL.md); the table records your selected models and runner parameters. Explicit session choices override saved defaults without changing this file.
 
-Use the calling workflow's role directly. Repeated roles form ordered panels; dispatch every member. The `arena cross-judge pool` selects one member, preferring a different model family from the parent. [Delegate](../../delegate/SKILL.md) owns parameter validation, dispatch, fallback, and acceptance.
+Use the calling workflow's role directly. Repeated roles form ordered panels; dispatch every member. The `arena cross-judge pool` selects one member from a vendor other than the parent's; Fable and the other Claude models are one vendor. [Delegate](../../delegate/SKILL.md) owns parameter validation, dispatch, fallback, and acceptance.
 
 | Role                       | Member | Model                | Parameters                           | Runner        |
 | -------------------------- | ------ | -------------------- | ------------------------------------ | ------------- |
@@ -13,12 +13,8 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | hillclimb                  | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
 | judgment and prose         | —      | `claude-fable-5-2`   | effort `medium`, thinking `adaptive` | `claude-code` |
 | hardest tasks              | —      | `openai/gpt-6-astra` | effort `high`                        | `pi`          |
-| how explorer               | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |
-| how explainer              | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
-| why investigators          | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |
 | research                   | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |
 | multi-phase plan explorer  | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
-| why synthesizer            | —      | `claude-opus-5-5`    | effort `max`, thinking `adaptive`    | `claude-code` |
 | reflect tooling            | —      | `openai/gpt-6-astra` | effort `high`                        | `pi`          |
 | reflect judgment           | —      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
 | reflect divergent          | —      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
@@ -32,9 +28,5 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | architect runners          | B      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
 | interrogate reviewers      | A      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
-| review-loop reviewer       | —      | `openai/gpt-6.1-sol` | effort `high`                        | `pi`          |
-| implement-spec implementer | —      | `claude-opus-5-5`    | effort `high`, thinking `adaptive`   | `claude-code` |
-| implement-spec explorer    | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
-| implement-spec merger      | —      | `claude-fable-5-2`   | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `claude-opus-5-5`    | effort `medium`, thinking `adaptive` | `claude-code` |
 | comment-sicko              | —      | `openai/gpt-6.1-sol` | effort `medium`                      | `pi`          |

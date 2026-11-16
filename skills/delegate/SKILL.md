@@ -52,7 +52,7 @@ Supply measured elapsed time in coordination messages. Include an advisory time 
 
 ## Agent role
 
-Default every delegate to `ayvbrg-agent`. Use another agent definition only when the orchestrator explicitly selects it. A model-table role such as `feature` or `implement-spec implementer` selects the model and effort; it does not replace the agent definition. Retain a routed skill's role prompt in the assignment brief.
+Default every delegate to `ayvbrg-agent`. Use another agent definition only when the orchestrator explicitly selects it. A model-table role such as `feature` or `swarm workers` selects the model and effort; it does not replace the agent definition. Retain a routed skill's role prompt in the assignment brief.
 
 Use the installed [Codex](../../agents/codex) or [Claude Code](../../agents/claude-code) definition for the selected runner. Pi uses the Claude Code definition. For native Codex, pass `agent_type: "ayvbrg-agent"`. For native Claude Code, pass `subagent_type: "ayvbrg-agent"`. For Claude Code CLI, pass `--agent ayvbrg-agent`. For Pi, pass the definition body with `--append-system-prompt` as the [Pi runner](references/pi-cli.md#prepare-the-agent-definition) describes. Substitute another definition only for the orchestrator's explicit selection.
 

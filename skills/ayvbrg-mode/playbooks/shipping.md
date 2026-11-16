@@ -1,6 +1,6 @@
 ### Shipping
 
-Follow [GitHub rules](../../../rules/github.md) for publication, attribution, review replies, and thread resolution. Use `gh` for GitHub operations.
+Follow [Leaving PR comments](../../leaving-pr-comments/SKILL.md) for every comment, reply, and thread resolution. Use `gh` for GitHub operations.
 
 **You own what lands. Verify each PR independently, land only the verified run from the root, then keep your hands off the queue.**
 

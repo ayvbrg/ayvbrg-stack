@@ -1,11 +1,9 @@
 ---
-disable-model-invocation: true
 name: show-me-your-work
 description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
+disable-model-invocation: true
 ---
 
-
-For GitHub operations and any published text, follow [GitHub rules](../../rules/github.md) and use `gh`.
 # Show me your work
 
 Keep one canonical log.
@@ -23,7 +21,7 @@ Copy `references/decision-log-template.tsv` (the header row) to start a clean lo
 - **evidence.** A link or path that proves it: commit SHA, PR number, `file:line`, or an artifact, trace, or screenshot path. Never a paragraph.
 - **result.** The outcome or predicate state: `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.
 
-An example, plain-spoken so a reviewer reads it at a glance. This is illustration only. Don't copy these rows into a real log.
+An example, plain-spoken so a reviewer reads it at a glance.
 
 ```
 ts	phase	decision	why	evidence	result
@@ -45,13 +43,12 @@ A run is one agent conversation, including its later turns and any summary of it
 
 ## Where it lives
 
-By default the log is local and uncommitted. When the workspace has a tracker, read `docs/agents/issue-tracker.md` and use its session-owned task decision path. A log explaining one verification or audit run stays with that run's evidence under the workspace's artifact policy. Without either policy, use one `<timestamp>-<session-id>-<slug>.tsv` in a local `.audit/` directory, with a UTC creation timestamp and the host session ID. Keep one file per session and task, and reuse it on resume.
+By default the log is a working artifact, not committed. When the workspace has a tracker, read `docs/agents/issue-tracker.md` and use its session-owned task decision path. Otherwise keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
 
 Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
 
 ## Rules
 
-- One row is one decision or checkpoint.
 - Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
 - Prefer evidence produced by committed scripts over hand-made one-offs (the **encode-lessons-in-structure** principle skill).
 
@@ -67,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, use [Delegate](../delegate/SKILL.md) to select one entry from `arena cross-judge pool` in the shared table, on a different model family from the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, use [Delegate](../delegate/SKILL.md) to select one entry from `arena cross-judge pool` in the [shared model table](../ayvbrg-mode/references/delegates.md), on a different model family from the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **ayvbrg-mode** skill.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

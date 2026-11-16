@@ -1,7 +1,7 @@
 ---
-disable-model-invocation: true
 name: statechart
-description: "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives one shortest counterexample per broken invariant or deadlock rule; temporal properties retain TLC’s counterexample. Use for /statechart, or to show a bug as a path through states."
+description: "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states."
+disable-model-invocation: true
 ---
 
 # Statechart
@@ -18,7 +18,7 @@ Work in a scratch folder outside the repo. Write a TLA+ spec and its config. The
 
 `scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript.
 
-Read [Execution and acceptance](references/acceptance.md) before running a model or the test suite. The launcher needs Node 22.18+ within 22.x, Node 23.6+, Bun 1.1.5+, or Deno 2+. Without `TLA2TOOLS`, mise must already be installed and may install Java and the pinned TLC with network access. Setting `TLA2TOOLS` to an existing jar bypasses mise; use `JAVA` or `java` for Java 11+. `JAVA` alone does not bypass mise. Verify the jar version and checksum independently. Use a finite model and an outer deadline, because the first exploration has no built-in time or state bound.
+The first run installs TLC and Java with mise and needs the network.
 
 ## Write the spec
 
@@ -71,11 +71,9 @@ Aim for about 20 arrows or fewer, because a busier chart is hard to read. First 
 
 ## Show the chart
 
-When `chart.mmd` exists, retain its Mermaid text as an artifact. In T3, follow [Render a chart](references/render.md) to place the Pele SVG in standalone HTML, pass that HTML to `html_preview`, then pass the resulting preview to `html_render`. Saving the file alone does not show it. Outside T3, show the Mermaid code block and rendered SVG with the host’s available presentation tools. The chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.
+Show `chart.mmd` to the user as a `mermaid` code block. The chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.
 
-Render charts with Pele. When the user asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the user asks for it. HTML is the T3 presentation wrapper; Pele remains the chart renderer. Preserve SVG export, and provide a PNG file and its path when the user requests an image to use elsewhere.
-
-Do not assume every documented view-hiding rule is enforced by the tool. Inspect reachability, outgoing steps, and all-or-none hiding before handoff. Read `report.md` even after exit 0: no initial states is vacuous, and a non-temporal `PROPERTY` may check initial states only. `Rules not checked` means unresolved, not passing.
+Render charts with Pele. When the user asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the user asks for it. In T3, present the rendered SVG per the T3 section of `references/render.md`.
 
 ## Hand off
 

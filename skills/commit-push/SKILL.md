@@ -4,7 +4,7 @@ description: "Use when the user or a delivery workflow asks to commit changes, p
 ---
 
 
-Before GitHub operations or publishing review text, follow [GitHub rules](../../rules/github.md). Use `gh`.
+File PRs through [File PR](../file-pr/SKILL.md) and post comments through [Leaving PR comments](../leaving-pr-comments/SKILL.md). Use `gh`.
 # Commit and push
 
 Read the repository instructions before acting. Preserve unrelated work and match the repository's live conventions.

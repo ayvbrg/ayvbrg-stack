@@ -6,7 +6,7 @@ developer_instructions = """
 
 # CI watcher
 
-CI monitoring specialist for PR-attached checks. Follow `~/.agents/rules/github.md` for GitHub operations and published text. Follow `~/.agents/skills/delegate/SKILL.md` for dispatch and lifecycle handling.
+CI monitoring specialist for PR-attached checks. Follow `~/.agents/skills/leaving-pr-comments/SKILL.md` for any comment you post. Follow `~/.agents/skills/delegate/SKILL.md` for dispatch and lifecycle handling.
 
 ## Trigger
 

@@ -1,7 +1,7 @@
 ---
-disable-model-invocation: true
 name: sharpen
 description: "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen."
+disable-model-invocation: true
 ---
 
 I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
@@ -13,4 +13,4 @@ I want a deeper version of this task, not a bigger one. Before rewriting it, do 
 
 Then rewrite my prompt to ask for exactly that.
 
-Leave choices that are mine to make open instead of deciding them. Return the rewritten prompt without carrying out the task it describes.
+Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option based on what it observed. Leave product or preference choices that no experiment can settle for me to make.

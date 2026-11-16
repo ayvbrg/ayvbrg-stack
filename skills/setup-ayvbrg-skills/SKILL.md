@@ -29,6 +29,10 @@ Add one `## Agent skills` block to the workspace's `AGENTS.md` for documents tha
 
 When the repository lacks a verification skill and setup covers development workflow, offer [Create verification skill](../create-verification-skill/SKILL.md) as a follow-up. This suggestion does not block setup or start a formal-verification program.
 
+## Models
+
+For model setup, edit [the delegation table](../ayvbrg-mode/references/delegates.md) directly. Detect the models and runners this session can dispatch; never write a model you have not confirmed is available. Show every role with its current row, then ask which roles to change, offering the detected models plus `inherit-parent` and `auto`, which run the role on the parent chat model. Panel roles (`arena runners`, `arena cross-judge pool`, `architect runners`, `interrogate reviewers`) hold one row per member and run one subagent per member. `arena cross-judge pool` runs one judge from a vendor other than the parent's, so order it by preference. Drop rows for retired roles such as `how explorer`, `how explainer`, `why investigators`, and `why synthesizer`. A rerun keeps every row the user changed and reports the rows it replaced.
+
 ## Verify
 
 Read generated files and follow their pointers. Check that rerunning setup preserves explicit choices and existing records. Run the local planning checks when that procedure ran. Expand a sample worktree path without creating a worktree. Report configured paths, defaults selected, and any unresolved conflict.

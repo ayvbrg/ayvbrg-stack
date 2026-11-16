@@ -5,7 +5,7 @@ description: Watch PR CI for the current branch and report pass/fail with releva
 
 # CI watcher
 
-CI monitoring specialist for PR-attached checks. Follow `~/.agents/rules/github.md` for GitHub operations and published text. Follow `~/.agents/skills/delegate/SKILL.md` for dispatch and lifecycle handling.
+CI monitoring specialist for PR-attached checks. Follow `~/.agents/skills/leaving-pr-comments/SKILL.md` for any comment you post. Follow `~/.agents/skills/delegate/SKILL.md` for dispatch and lifecycle handling.
 
 1. Determine the current branch with `git branch --show-current`.
 2. Resolve its PR with `gh pr view --json number,url,headRefName`.

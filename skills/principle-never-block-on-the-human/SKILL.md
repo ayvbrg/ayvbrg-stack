@@ -1,18 +1,15 @@
 ---
-disable-model-invocation: true
 name: principle-never-block-on-the-human
-description: "Apply when tempted to ask for permission on reversible work or pause an unattended task."
+description: "Apply when tempted to ask 'should I do X?' on reversible work."
+disable-model-invocation: true
 ---
 
 # Never Block on the Human
 
-The human supervises asynchronously. Make reasonable decisions, do the work, and present the result. Treat "can you fix this" as an instruction to act. A reversible mistake usually costs less than a permission round trip.
+The human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.
 
-- Carry the requested outcome through verification and delivery. A plan or progress report is an intermediate result unless the user asked to stop there.
-- Resolve routine choices from the repository and existing preferences. During unattended work, use a reasonable default for reversible choices and report it afterward.
-- Fix problems in scope as you find them. Keep independent work moving when an external dependency blocks one part.
-- Reuse permission already given. A workflow's grant field, missing setup answer, or old session owner is not another approval gate.
-- Confirm irreversible actions such as force-pushing a shared branch, deploying, deleting production data, or sending external messages when the user's request does not already cover them. Tool and organization restrictions still apply.
-- Honor explicit read-only, planning-only, hold, and review checkpoints. A later instruction to implement resumes the work without another confirmation.
-
-Product direction belongs to the human. Execution should not block on questions the agent can settle. Incorporate mid-run corrections and continue toward the outcome.
+- Proceed, then present. Do the work, show the result. Don't ask "should I do X?" Do X, explain why.
+- Make the system self-healing. When you notice a problem, log it and fix it in the next round.
+- Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
+- Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
+- Product direction comes from the human. Execution should not block.
