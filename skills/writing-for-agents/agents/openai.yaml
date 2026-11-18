@@ -1,7 +1,3 @@
 interface:
   display_name: "Writing for Agents"
-  short_description: "Write clear skill instructions and context pointers"
-  default_prompt: "Use $writing-for-agents to improve this agent-facing document's instructions, context pointers, and completion criteria."
-
-policy:
-  allow_implicit_invocation: true
+  short_description: "Write documents agents consume"

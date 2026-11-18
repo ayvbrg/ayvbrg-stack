@@ -43,7 +43,7 @@ The October 2026 instruction update follows OpenAI's [GPT-6 migration guidance](
 
 Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode can write a multi-phase plan and dispatch its PR phases. For full autopilot, [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) assigns one owner per PR through merge, with independent verification and event-driven reconciliation. See [Claude Code, Codex, and T3 tools](skills/ayvbrg-mode/references/autopilot-runtime.md) for runtime commands. Cursor's hosted bot UI remains outside this workflow.
 
-The local planning skills and selected Matt engineering skills are installed alongside the pstack port. The remaining local utilities are listed separately in [the reference](REFERENCE.md).
+The local planning skills are installed alongside the pstack port. Ten skills are verbatim copies from [mattpocock/skills at `5863806dd4e1`](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills): `domain-modeling`, `grill-with-docs`, `prototype`, `research`, `to-spec`, and `to-tickets` from `engineering`, and `grilling`, `handoff`, `teach`, and `writing-for-agents` from `productivity`. `tdd` is the pstack one. `grill-with-docs` differs from upstream by one setting: agents may invoke it. `to-spec` and `to-tickets` name `/setup-ayvbrg-skills` where upstream names its own setup skill. The remaining local utilities are listed separately in [the reference](REFERENCE.md).
 
 ## Install and verify
 

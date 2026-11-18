@@ -1,5 +1,4 @@
 interface:
-  default_prompt: "Use $to-spec for this task."
   display_name: "To Spec"
   short_description: "Turn a conversation into a spec"
 policy:

@@ -60,13 +60,13 @@ def check(root: Path, write_index: bool = False) -> list[str]:
             if not isinstance(explicit, bool):
                 raise ValueError("disable-model-invocation must be boolean")
             sidecar = yaml.safe_load((skill.parent / "agents/openai.yaml").read_text())
-            implicit = sidecar["policy"]["allow_implicit_invocation"]
+            implicit = sidecar.get("policy", {}).get("allow_implicit_invocation", True)
             if not isinstance(implicit, bool) or implicit == explicit:
                 raise ValueError("Codex and Claude invocation policies disagree")
             interface = sidecar["interface"]
             if not 25 <= len(interface["short_description"]) <= 64:
                 raise ValueError("short_description must be 25–64 characters")
-            if f"${name}" not in interface["default_prompt"]:
+            if f"${name}" not in interface.get("default_prompt", f"${name}"):
                 raise ValueError("default_prompt must reference the local skill name")
             policies[name] = "explicit" if explicit else "automatic"
             description = description.replace("|", "&#124;").replace("\n", " ")

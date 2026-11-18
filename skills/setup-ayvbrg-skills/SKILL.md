@@ -14,7 +14,7 @@ Read [Plan spec](../plan-spec/SKILL.md) and [Worktree preferences](../../rules/w
 Use these defaults where no choice is recorded:
 
 - Local planning uses `.plans/` at the resolved root. An existing external tracker remains authoritative; local records can hold execution notes without replacing it.
-- Domain documents use existing glossary and ADR paths, otherwise root `CONTEXT.md` and `docs/adr/`. A `CONTEXT-MAP.md` selects multiple contexts. Create domain documents lazily when a real term or decision needs them.
+- Domain documents use existing glossary and ADR paths, otherwise root `GLOSSARY.md` and `docs/adr/`. A `GLOSSARY-MAP.md` selects multiple contexts. Create domain documents lazily when a real term or decision needs them.
 - Worktrees use the host's managed facility. Outside a managed host, use root `.worktrees` with format `{task}-{id}`. The [worktree rule](../../rules/worktrees.md) owns validation and path resolution.
 
 Record inferred defaults as agent choices and report them after setup. Ask only for a consequential preference the workspace and request cannot settle. Existing explicit choices are not questions to ask again.

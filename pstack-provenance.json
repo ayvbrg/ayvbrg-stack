@@ -15,6 +15,7 @@
     "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
     "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
     "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused.",
+    "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present, and Multi-phase plan grills in its settle step.",
     "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules."
   ],
   "skills": [
@@ -136,7 +137,7 @@
     {
       "name": "grill-with-docs",
       "upstreamPath": null,
-      "invocation": "explicit"
+      "invocation": "automatic"
     },
     {
       "name": "grilling",
@@ -466,11 +467,6 @@
     {
       "name": "unslop",
       "upstreamPath": "skills/unslop/SKILL.md",
-      "invocation": "explicit"
-    },
-    {
-      "name": "wayfinder",
-      "upstreamPath": null,
       "invocation": "explicit"
     },
     {
