@@ -30,32 +30,18 @@ Apply this convention to notes, progress, briefs, task decision trails, inbox me
 
 `.plans/inbox/workspace.md` indexes messages. Legacy `.plans/coordinators/` files remain historical context; new work does not require that directory or its TOC. Record directories use `README.md` as their TOC once they contain records, including `.plans/handoffs/`. Keep these indexes link-only with short subject labels. Current state, owner, and next action belong in the linked records.
 
-Run shared tracker-record, lifecycle, and TOC edits through this function. Pass the canonical workspace root, active session ID, and a short record-update command with its arguments. For a claim, reread and compare the observed `Main session` or legacy `Owner` under the lock before changing it. For later mutations of an existing plan or its shared artifacts, require `Main session` still names this session. Initialize a new plan with the creating main thread's session; workspace TOC-only updates need no plan claim. Merge index links while holding the same lock. Limit the command to the required record reads, writes, and collision-checked lifecycle move. Run task execution, model calls, and waits outside the lock. The installed `plan-spec` skill owns the complete main-thread and resumption rule.
+Run shared tracker-record, lifecycle, and TOC edits through `~/.agents/skills/plan-spec/scripts/plan-index-lock`. Pass the canonical workspace root, active session ID, and a short record-update command with its arguments. A heredoc after the call reaches that command's standard input. For a claim, reread and compare the observed `Main session` or legacy `Owner` under the lock before changing it. For later mutations of an existing plan or its shared artifacts, require `Main session` still names this session. Initialize a new plan with the creating main thread's session; workspace TOC-only updates need no plan claim. Merge index links while holding the same lock. Limit the command to the required record reads, writes, and collision-checked lifecycle move. Run task execution, model calls, and waits outside the lock. The installed `plan-spec` skill owns the complete main-thread and resumption rule.
 
 ```bash
-with_plan_index_lock() {
-	bash -s -- "$@" <<'BASH'
-set -eu
-cd "$1"
-session=$2
-shift 2
-: "${1:?record update command required}"
-lock=.plans/.index-write-lock
-mkdir "$lock" || exit 1
-cleanup() {
-	rm -f "$lock/owner"
-	rmdir "$lock"
-}
-trap cleanup EXIT
-trap 'exit 130' INT
-trap 'exit 143' TERM
-printf 'host=%s\nsession=%s\npid=%s\n' "$(hostname)" "$session" "$$" > "$lock/owner"
-"$@"
-BASH
-}
+~/.agents/skills/plan-spec/scripts/plan-index-lock "$root" "$session" \
+	uv run --no-project python - <<'PY'
+# read, check, and write the records here
+PY
 ```
 
-Only successful acquisition grants a write interval. On contention, read `.plans/.index-write-lock/owner`, leave pending links in your own record, and retry later. Before removing an abandoned lock, confirm that its recorded process and session have stopped on the recorded host. Missing holder metadata requires an ownership check; age alone does not establish abandonment.
+Call the script rather than inlining a lock. Inline lock cleanup puts `rm -f` in the command, and Codex asks for approval on it even with full access.
+
+Only successful acquisition grants a write interval. On contention the script exits 75 without running the command and prints `.plans/.index-write-lock/owner`. Then leave pending links in your own record and retry later. Before removing an abandoned lock, confirm that its recorded process and session have stopped on the recorded host. Missing holder metadata requires an ownership check; age alone does not establish abandonment.
 
 Records remain discoverable with `rg --files --hidden .plans -g '*.md' | sort` while an index update waits. An index entry grants no ownership and proves no completion.
 

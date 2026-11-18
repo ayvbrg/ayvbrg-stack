@@ -28,7 +28,7 @@ Write the commit message for a reader who did not see this conversation: the pro
    ```
 
    Omit the parentheses when there is no scope. Add or remove bullets to match the actual change; do not pad a section with filler.
-8. Write the message to a file created by `mktemp`, run `git commit -F`, then remove the file.
+8. Pass the message on standard input with `git commit -F - <<'EOF'`. A temporary message file needs a forced removal, and Codex asks for approval on `rm -f` even with full access.
 9. Verify the commit SHA, subject, committed paths, and remaining working tree.
 
 Complete when the commit exists, contains only intended files, and every remaining change is preserved as out of scope.

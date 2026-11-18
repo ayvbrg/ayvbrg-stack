@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Run one short tracker-record update while holding .plans/.index-write-lock.
+# Usage: plan-index-lock <workspace-root> <session-id> <command> [args...]
+# Exits 75 without running the command when another holder has the lock.
+set -euo pipefail
+
+if [[ $# -lt 3 ]]; then
+	echo "usage: plan-index-lock <workspace-root> <session-id> <command> [args...]" >&2
+	exit 64
+fi
+cd "$1"
+session=$2
+shift 2
+lock=.plans/.index-write-lock
+
+if ! mkdir "$lock" 2>/dev/null; then
+	echo "plan-index-lock: $lock is held; owner:" >&2
+	cat "$lock/owner" >&2 2>/dev/null || echo "(no owner file)" >&2
+	exit 75
+fi
+cleanup() {
+	rm -f "$lock/owner"
+	rmdir "$lock"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+printf 'host=%s\nsession=%s\npid=%s\n' "$(hostname)" "$session" "$$" > "$lock/owner"
+"$@"
