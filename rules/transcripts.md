@@ -26,9 +26,11 @@ Partitioned by date, not by workspace. Filter to the workspace by reading each s
 
 ## T3 Code — SQLite
 
-    ~/.t3/userdata/state.sqlite
+    ~/.t3/userdata/statev2.sqlite
 
-Open it read-only. The readable history lives in the `projection_*` tables: `projection_projects`, `projection_threads`, `projection_thread_messages`, `projection_turns`. Scope by project.
+Open it read-only and scope by `project_id` from `projection_projects`. Threads are in `orchestration_v2_projection_threads`; a delegate's parent is `payload_json` `$.lineage.parentThreadId`. Messages are in `orchestration_v2_projection_messages`, with the text at `payload_json` `$.text`. The messages table holds no tool-call payloads.
+
+The sibling `state.sqlite` is the pre-v2 store: read it only for threads older than October 2026.
 
 ## Handling what you find
 
