@@ -17,9 +17,9 @@ Apply the matching guidance to initial and successor briefs using the resolved m
 
 When a workflow requires the same prompt across models, preserve that frozen prompt. Compare model-specific prompts only in a separately labeled prompt comparison.
 
-<important if="you are drafting a brief for gpt-6-astra, gpt-6.1-sol, or gpt-6-luna">
+<important if="you are drafting a brief for gpt-6.2-astra, gpt-6.2-sol, or another GPT-6 model">
 
-Use the [GPT-6 prompting guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra#prompting-best-practices) as a starting point. Its behavioral observations concern Astra. Check their effect on the selected Sol or Luna workload before treating them as proven improvements.
+Use the [GPT-6 prompting guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra#prompting-best-practices) as a starting point. Its behavioral observations concern Astra. Check their effect on the selected Sol workload before treating them as proven improvements.
 
 - Define the final deliverable and where authorized work ends. Distinguish a completed implementation with checks from a proposal or read-only assessment.
 - Name the required checks and when verification ends. Expand checks only for new changes, failures, or unresolved concerns.
@@ -97,9 +97,9 @@ Run [Pi](references/pi-cli.md) for a `pi` delegate, [Codex CLI](references/codex
 
 ### Role values
 
-The registry records exact **Model**, **Parameters**, and **Runner** columns. Pass the model ID unchanged and apply the recorded effort and flags separately. `no effort override` means omit the effort parameter; it does not mean low effort. Honor `fast true` only on a runner that supports that flag. Pi runs every delegate on the fast tier, whether or not the row sets `fast true`: through `PI_SERVICE_TIER=fast` on CLI, Herdr, and Rex routes, and through a saved `/tier fast` in T3 Code. Pi model IDs carry their provider, such as `openai/gpt-6.1-sol`; pass them unchanged to `--model` and pass effort through `--thinking`. For a Claude row with `thinking adaptive`, use the CLI's model-native adaptive thinking and pass its effort through `--effort`; check the active configuration before claiming that setting ran. Do not infer another runner from a model's family when the row already names one.
+The registry records exact **Model**, **Parameters**, and **Runner** columns. Pass the model ID unchanged and apply the recorded effort and flags separately. `no effort override` means omit the effort parameter; it does not mean low effort. Honor `fast true` only on a runner that supports that flag. Run every OpenAI delegate on the fast tier, whether or not the row sets `fast true`. Pi applies it through `PI_SERVICE_TIER=fast` on CLI, Herdr, and Rex routes, and through a saved `/tier fast` in T3 Code. Codex applies it through `service_tier = "fast"` in its agent files, `-c service_tier="fast"` on CLI, Herdr, and Rex routes, and the `serviceTier` option `priority` in T3 Code. Pi model IDs carry their provider, such as `openai/gpt-6.2-sol`; pass them unchanged to `--model` and pass effort through `--thinking`. For a Claude row with `thinking adaptive`, use the CLI's model-native adaptive thinking and pass its effort through `--effort`; check the active configuration before claiming that setting ran. Do not infer another runner from a model's family when the row already names one.
 
-The registry's runner selects Pi, Codex, or Claude Code. [Choose the runner](#choose-the-runner) selects Herdr, provider-native dispatch, T3-owned dispatch, or a CLI task. Each route loads the definition selected by [Agent role](#agent-role). Model, effort, and fast settings must match the selected row, except that Pi always runs on the fast tier. All three CLIs load the installed shared instructions.
+The registry's runner selects Pi, Codex, or Claude Code. [Choose the runner](#choose-the-runner) selects Herdr, provider-native dispatch, T3-owned dispatch, or a CLI task. Each route loads the definition selected by [Agent role](#agent-role). Model, effort, and fast settings must match the selected row, except that OpenAI delegates on Pi and Codex always run on the fast tier. All three CLIs load the installed shared instructions.
 
 `inherit-parent` and `auto` resolve to the parent's model and effort. Omit the native overrides; for an external Pi or Codex CLI run, pass the actual resolved parent values so its own defaults do not change the selection. Keep the assignment unfilled when those values are unknown or unavailable. A job with no saved row needs a recorded task-specific selection.
 
