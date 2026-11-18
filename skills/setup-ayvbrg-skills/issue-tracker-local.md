@@ -10,13 +10,10 @@ Each plan is one `.plans/<state>/<slug-id>/` folder. The states are `drafts`, `n
 .plans/<state>/<slug-id>/
   plan.md
   spec.md
-  map/map.md
-  map/issues/<NN>-<slug>.md
-  map/research/<NN>-<slug>.md
   tickets/<NN>-<slug>.md
 ```
 
-`plan.md` is the work record. It holds the original request, links to `spec.md`, map, and tickets, the main session, blocker, and next action, dated Journal entries, PRs, delivery evidence, and resolution. `spec.md` is the settled build contract and exists only after `to-spec` runs. Use `rg --files --hidden .plans -g 'plan.md' | sort` to find plans and `rg --files --hidden "$PLAN_DIR" -g '*.md' | sort` to inspect one. For a state transition set `SOURCE` and `DEST` to observed absolute plan folders; run `test ! -e "$DEST" && test ! -L "$DEST" && mv -n "$SOURCE" "$DEST"`, then require `test ! -e "$SOURCE" && test -f "$DEST/plan.md"`. Repair incoming links under [main-thread records](#main-thread-records-and-inbox) and [index maintenance](#indexes).
+`plan.md` is the work record. It holds the original request, links to `spec.md` and tickets, the main session, blocker, and next action, dated Journal entries, PRs, delivery evidence, and resolution. `spec.md` is the settled build contract and exists only after `to-spec` runs. Use `rg --files --hidden .plans -g 'plan.md' | sort` to find plans and `rg --files --hidden "$PLAN_DIR" -g '*.md' | sort` to inspect one. For a state transition set `SOURCE` and `DEST` to observed absolute plan folders; run `test ! -e "$DEST" && test ! -L "$DEST" && mv -n "$SOURCE" "$DEST"`, then require `test ! -e "$SOURCE" && test -f "$DEST/plan.md"`. Repair incoming links under [main-thread records](#main-thread-records-and-inbox) and [index maintenance](#indexes).
 
 ## Record filenames
 
@@ -24,7 +21,7 @@ Name session-owned records `<timestamp>-<session-id>-<slug>.<ext>`. Use the UTC 
 
 Create the name once. Resume the same record for the same session and subject. Use a new timestamp for a distinct record or revised brief. If the destination exists, wait for a new second before creating it. Another session writes its own progress or notes record and links its predecessor when relevant.
 
-Apply this convention to notes, progress, briefs, task decision trails, inbox messages, and handoffs. Plan folder IDs, `plan.md`, `spec.md`, maps, and ticket IDs remain stable and keep their assigned writer. Artifact runs retain the workspace's evidence naming.
+Apply this convention to notes, progress, briefs, task decision trails, inbox messages, and handoffs. Plan folder IDs, `plan.md`, `spec.md`, and ticket IDs remain stable and keep their assigned writer. Artifact runs retain the workspace's evidence naming.
 
 ## Indexes
 

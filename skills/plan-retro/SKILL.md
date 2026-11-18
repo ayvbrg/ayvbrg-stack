@@ -9,7 +9,7 @@ A retro proposes changes to the agent's **environment** (its checks, standards, 
 
 ## Steps
 
-1. Read [plan-spec](../plan-spec/SKILL.md) and the tracker. Run `rg --files --hidden .plans/done .plans/discarded -g 'plan.md' | sort`; read the selected `plan.md`, `spec.md` when present, ticket progress, and linked PRs. For each reachable PR, use `gh pr view "$URL" --json title,body,comments,reviews,files,mergedAt` and `gh pr checks "$URL"` only when those fields answer a concrete question. Follow the [transcript rule](../../rules/transcripts.md) before reading agent history. Read session handoff notes and inbox entries relevant to repeated waits. Done when every selected plan's Journal, Delivery, and Resolution are read.
+1. Read [plan-spec](../plan-spec/SKILL.md) and the tracker. Run `rg --files --hidden .plans/done .plans/discarded -g 'plan.md' | sort` and read each selected plan's `plan.md`, `spec.md`, ticket progress, and the handoff notes and inbox entries behind its waits. For a linked PR, run `gh pr view "$URL" --json title,body,comments,reviews,files,mergedAt` or `gh pr checks "$URL"` when a field answers a concrete question. Read agent history under the [transcript rule](../../rules/transcripts.md). Done when every selected plan's Journal, Delivery, and Resolution are read.
 
 2. Compare request wording, acceptance, actual checks, review corrections, abandoned approaches, and handoffs. Collect candidates under each [lens](#lenses). Done when every lens has been applied to every selected plan.
 
@@ -17,7 +17,7 @@ A retro proposes changes to the agent's **environment** (its checks, standards, 
 
 4. Route each kept candidate to its [destination](#destinations). Propose the smallest edit that would have changed the outcome; name its owner and how to verify it. Load `writing-for-agents` before wording an edit to a skill or steering file.
 
-5. Present the candidates in order of severity, the plan time or rework the repeat cost, each with its examples. Proposals are the output: skills and finished plans change only on the user's approval. Save a dated local note under `.plans/retros/` only when the user asks to keep one; otherwise return the evidence and proposals in the reply.
+5. Present the candidates in order of severity, the plan time or rework the repeat cost, each with its examples. Proposals are the output. Skills and finished plans change on the user's approval, and a dated note goes under `.plans/retros/` when the user asks to keep one.
 
 ## Lenses
 
@@ -35,7 +35,7 @@ A retro proposes changes to the agent's **environment** (its checks, standards, 
 Choose the strongest mechanism the candidate allows, per [encode lessons in structure](../principle-encode-lessons-in-structure/SKILL.md):
 
 - **Check**: a mechanical violation (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check: a rule in the repo's linter, a pre-commit hook, or a CI job, whichever its existing guardrail makes cheapest. Default to building the check over writing the rule.
-- **Review standard**: a judgement call (cross-file consistency, fit with the surrounding style) goes to the standards the reviewer reads, such as `CODING_STANDARDS.md`. The reviewer receives a diff and carries the least context pressure, so it enforces standards; the implementer spends its context on exploration and debugging.
+- **Review standard**: a judgement call (cross-file consistency, fit with the surrounding style) goes to the standards the reviewer reads, such as `CODING_STANDARDS.md`. The reviewer holds only the diff, so it has the context to enforce them.
 - **Plan tooling**: a misunderstanding or wait goes to the plan skill, tracker template, test, or command that shaped it.
 - **Skill or doc**: reference the agent needs only sometimes, reached by a pointer. Extend an existing doc before writing a new one.
 - **`AGENTS.md` / `CLAUDE.md`**: loaded on every turn, so reserve them for navigation pointers.
