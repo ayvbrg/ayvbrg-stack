@@ -445,7 +445,7 @@
       "invocation": "explicit"
     },
     {
-      "name": "teach",
+      "name": "teach-me",
       "upstreamPath": "skills/teach/SKILL.md",
       "invocation": "explicit"
     },
