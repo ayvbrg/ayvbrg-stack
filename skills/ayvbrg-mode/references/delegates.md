@@ -14,7 +14,6 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | judgment and prose         | —      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
 | hardest tasks              | —      | `claude-fable-5-2`     | effort `high`, thinking `adaptive`   | `claude-code` |
 | research                   | —      | `openai/gpt-6.2-sol`   | effort `medium`                      | `pi`          |
-| multi-phase plan explorer  | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | reflect tooling            | —      | `openai/gpt-6.2-astra` | effort `high`                        | `pi`          |
 | reflect judgment           | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | reflect divergent          | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
@@ -28,5 +27,6 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | architect runners          | B      | `openai/gpt-6.2-sol`   | effort `high`                        | `pi`          |
 | interrogate reviewers      | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `openai/gpt-6.2-sol`   | effort `high`                        | `pi`          |
+| merger                     | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | comment-sicko              | —      | `openai/gpt-6.2-sol`   | effort `medium`                      | `pi`          |

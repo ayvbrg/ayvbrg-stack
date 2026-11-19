@@ -8,6 +8,7 @@
   },
   "adaptations": [
     "Local ayvbrg names and .plans tracker",
+    "Full-send and Full-stop follow mattpocock/skills implement-spec at abeeaf95660ba9e8b7c753eb38f441ca707a8823, with per-ticket sol-loop on the feature role, a merger delegate, a swarm on the integration head, and the merge rules from pstack e58dd043600587dbaf58ba315e7f2b38373eeb43.",
     "Saved model/effort choices in delegates.md and provider transport through Delegate; the how delegate runs on the parent model",
     "T3 delegate, PR watch, browser, and visualization contracts",
     "Task-scoped unattended authorization; host enforcement unchanged",
@@ -15,7 +16,9 @@
     "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
     "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
     "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused.",
-    "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present, and Multi-phase plan grills in its settle step.",
+    "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present. The upstream Multi-phase plan playbook is replaced by plan-add, grill-with-docs, and plan-write.",
+    "Babysit follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 on gh only, with leaving-pr-comments, T3 PR watches, and the review-scope rules from t3dotgg/tstack babysit-pr at 6efae364201abc9d9f07443e9caa461f42e51090.",
+    "worker.md follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 with the installed absolute path, a write-boundary rule, and a link to Opening a PR; Delegate opens every brief with it.",
     "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules."
   ],
   "skills": [

@@ -1,9 +1,9 @@
 # Initialize local planning
 
-Run this procedure after setup settles the canonical workspace and its local tracker choice. Use that workspace as the working directory.
+Run this after setup settles the workspace and its tracker choice, from that workspace.
 
-1. Read [the local tracker template](issue-tracker-local.md). Run `mkdir -p .plans/drafts .plans/next .plans/open .plans/done .plans/discarded .plans/inbox .plans/handoffs docs/agents`, then `rg --files --hidden .plans docs/agents -g '*.md' | sort`.
-2. Under the template's index lock, create a missing `.plans/README.md` with Drafts, Next, Open, Blocked, and Recently finished links. Initialize `.plans/inbox/workspace.md` as a link-only TOC and link it from the plan index. Preserve existing records and index entries. Keep `.plans/coordinators/` records as history; new work requires no coordinator directory or record. Create no message until one is needed.
-3. When migration is authorized, use the template's record rules to move active legacy records before replacing their former files with TOCs. Move flat plans into their own `<slug-id>/plan.md` folders and rehome their maps and tickets only when ownership is clear. Repair incoming links and report ambiguous ownership.
-4. Create or update `docs/agents/issue-tracker.md` from the template. Include its record naming, working-record paths, index maintenance, status vocabulary, main-thread resumption, shared-record claims, inbox, and optional handoff-note rules. Preserve workspace-specific constraints and any agreed relationship with another tracker. Retire old coordinator-admission and mandatory outgoing-handoff clauses when repairing a generated tracker; preserve its locations, delivery gates, and other workspace constraints.
-5. Run `test -f .plans/README.md`, `test -d .plans/handoffs`, `test -f .plans/inbox/workspace.md`, and `test -f docs/agents/issue-tracker.md`. Run `rg -n -F '## Status vocabulary' docs/agents/issue-tracker.md`, `rg -n -F '## Main-thread records and inbox' docs/agents/issue-tracker.md`, and `rg -n -F '## Session handoffs' docs/agents/issue-tracker.md`. Verify that existing records and their index links survived.
+1. Read [the local tracker template](issue-tracker-local.md), then run `mkdir -p .plans/drafts .plans/next .plans/open .plans/done .plans/discarded .plans/inbox .plans/handoffs docs/agents`.
+2. Under the template's index lock, create a missing `.plans/README.md` with Drafts, Next, Open, Blocked, and Recently finished headings, and a missing `.plans/inbox/workspace.md` linked from it. Keep existing records and links.
+3. When migration is authorized, move each flat legacy plan into its own `<slug-id>/plan.md` folder, rehome its tickets only when ownership is clear, repair incoming links, and report ambiguous records.
+4. Create or update `docs/agents/issue-tracker.md` from the template, keeping workspace-specific constraints and any agreed link to another tracker.
+5. Check with `test -f .plans/README.md && test -f .plans/inbox/workspace.md && test -d .plans/handoffs && rg -q -F '## Indexes' docs/agents/issue-tracker.md`, and confirm that existing records and index links survived.

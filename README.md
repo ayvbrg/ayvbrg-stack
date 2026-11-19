@@ -11,13 +11,13 @@ $ayvbrg-mode Add resumable uploads. Verify recovery after an app restart
 and open a PR with the evidence. Leave it open for review.
 ```
 
-Use `$how` for a traced explanation, `$why` for rationale from the commit and PR record, `$architect` for design, and `$interrogate` for an adversarial multi-model review in which only findings proven by a run survive. Every Autopilot PR owner runs [Sol loop](skills/sol-loop/SKILL.md) on its PR before it reports code-ready; say "sol loop" to run it on your own changes. The task playbooks open a PR after verification. `$teach-me` explains how the current change or subsystem works and why it was built that way. `$bro` restates the last response simply. Ask `$ayvbrg-help` which skill or playbook fits a task, or how to repair a run that went wrong.
+Use `$how` for a traced explanation, `$why` for rationale from the commit and PR record, `$architect` for design, and `$interrogate` for an adversarial multi-model review in which only findings proven by a run survive. Say "sol loop" to run [Sol loop](skills/sol-loop/SKILL.md) on your changes. `$teach-me` explains how the current change or subsystem works and why it was built that way. `$bro` restates the last response simply. Ask `$ayvbrg-help` which skill or playbook fits a task, or how to repair a run that went wrong.
 
-The mode selects investigation, feature, bug-fix, refactoring, performance, prototype, multi-phase planning, verification, and delivery playbooks. Read the selected playbook for its complete steps. State any narrower stopping point in the request.
+The mode selects investigation, feature, bug-fix, refactoring, performance, prototype, verification, and delivery playbooks. Read the selected playbook for its complete steps. State any narrower stopping point in the request.
 
-Use `dispatch plan <plan-id>` in the mode to run a plan through [Autopilot-stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md), or [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) when the request grants merges: each ticket or declared phase becomes one PR whose owner passes [Sol loop](skills/sol-loop/SKILL.md) before code-ready. Local planning skills own spec and ticket authoring.
+Use `dispatch plan <plan-id>` in the mode to run a plan through [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md), or [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) when the request grants merges. The [local tracker](skills/setup-ayvbrg-skills/issue-tracker-local.md#plan-execution) supplies the spec and ticket graph, implemented on one integration branch.
 
-Ask ayvbrg-mode to plan a multi-phase change to create one `.plans/<state>/<slug-id>/` folder with `plan.md`, `spec.md`, and tickets. The [Multi-phase plan playbook](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) uses `ayvbrg-agent` for bounded read-only exploration and stops before coding. Later, `dispatch plan <plan-id>` runs the phases through Autopilot-stack.
+Plan a change with [plan-add](skills/plan-add/SKILL.md), [grill-with-docs](skills/grill-with-docs/SKILL.md) when the plan is fuzzy, and [plan-write](skills/plan-write/SKILL.md), which leaves one `.plans/<state>/<slug-id>/` folder with `plan.md`, `spec.md`, and tickets. Later, `dispatch plan <plan-id>` runs the plan through Full-stop.
 
 Use [Automate me](skills/automate-me/SKILL.md) to create or revise a repeatable workflow as a workspace playbook. It loads Writing for agents and the target harness documentation before drafting and adds the workflow to the playbook index.
 
@@ -41,7 +41,7 @@ The October 2026 instruction update follows OpenAI's [GPT-6 migration guidance](
 
 ## Scope
 
-Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode can write a multi-phase plan and dispatch its PR phases. For full autopilot, [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) assigns one owner per PR through merge, with independent verification and event-driven reconciliation. See [Claude Code, Codex, and T3 tools](skills/ayvbrg-mode/references/autopilot-runtime.md) for runtime commands. Cursor's hosted bot UI remains outside this workflow.
+Local plan skills own spec authoring, ticket breakdowns, and plan records. Ayvbrg mode dispatches a written plan through Full-stop or Full-send. [Delegate](skills/delegate/SKILL.md) handles owner dispatch outside Cursor, and [Autonomous run](skills/ayvbrg-mode/playbooks/autonomous-run.md) handles host wakes. Cursor's hosted bot UI remains outside this workflow.
 
 The local planning skills are installed alongside the pstack port. Nine skills come from [mattpocock/skills at `5863806dd4e1`](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills): `domain-modeling`, `grill-with-docs`, `prototype`, `research`, `to-spec`, and `to-tickets` from `engineering`, and `grilling`, `handoff`, and `writing-for-agents` from `productivity`. `tdd` is the pstack one. `grill-with-docs` differs from upstream by one setting: agents may invoke it. `to-spec` and `to-tickets` name `/setup-ayvbrg-skills` where upstream names its own setup skill. The remaining local utilities are listed separately in [the reference](REFERENCE.md).
 
@@ -57,7 +57,7 @@ Behavioral rules remain Markdown instructions linked from `AGENTS.md` and the re
 
 The original baseline remains `53e579f1481697931fc44f5445171397cfa2b24b`. Selected workflow changes were imported from [pstack at 4e5b1cf2ccb0](https://github.com/cursor/plugins/tree/4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536/pstack): stack and Orchestrate, Swarm evidence, Babysit ownership, Shipping lane reuse, append-only decision trails, Architect red flags, measurement checks, and Reflect findings without quotas. The [upstream comparison](https://github.com/cursor/plugins/compare/53e579f1481697931fc44f5445171397cfa2b24b...4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536) records the source changes. This is a selective import, not a claim that the entire catalog matches that revision.
 
-The Autopilot playbooks follow upstream: [stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md) delivers a verified chain for the user to land and [full](skills/ayvbrg-mode/playbooks/autopilot-full.md) permits owner merges under the user's grant. Each owner runs Sol loop on its PR before it reports code-ready. [Orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md) runs a standing program. Autopilot-full's queue intake keeps the `.plans` records, and Delegate keeps the Codex/Claude/T3 transport choices.
+Full-send and Full-stop follow Matt Pocock's [implement-spec](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/implement-spec/SKILL.md): a fresh implementer per ticket, a sol-loop per ticket, a merger subagent into one integration branch, then a swarm on the integration head. The merge rules come from [pstack at `e58dd0436005`](https://github.com/cursor/plugins/tree/e58dd043600587dbaf58ba315e7f2b38373eeb43/pstack/skills/poteto-mode/playbooks). [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md) delivers the verified integration PR for the user to land. [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) merges it under the user's grant. [Orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md) runs a standing program.
 
 [Benchmark checklist](skills/benchmark-checklist/SKILL.md) and [Explain the Number](skills/principle-explain-the-number/SKILL.md) vet measured performance and eval claims. Cursor-hosted bot routines remain excluded.
 
@@ -73,12 +73,12 @@ The catalog was compared skill by skill against [pstack at `bf0c7cd80abd`](https
 
 Kept local, and why:
 
-- `ayvbrg-mode` follows upstream wording, with Delegate in place of Cursor's `Task` tool and the local browser and terminal control tools. Its Autopilot-full, Autopilot-stack, and Orchestrate playbooks are upstream's, with `gh` only and each PR owner passing Sol loop before code-ready. Autopilot-full's queue intake paragraph replaces the local Autopilot and Implement spec playbooks and the plan-execution references. Babysit, Shipping, Opening a PR, Multi-phase plan, and Prototype keep their local T3, `gh`, and `.plans` adaptations.
+- `ayvbrg-mode` follows upstream wording, with Delegate in place of Cursor's `Task` tool and local browser and terminal controls. Full-send and Full-stop follow implement-spec, with pstack's swarm verdict and merge rules. Orchestrate, Babysit, Shipping, Opening a PR, and Prototype carry local adaptations.
 - `setup-ayvbrg-skills` configures the workspace (`.plans`, domain documents, worktrees) and edits [the delegation table](skills/ayvbrg-mode/references/delegates.md) for models, because this catalog has no Cursor rules file.
 - `automate-me` writes a workspace playbook under `docs/agents/playbooks/`, with upstream's transcript mining as an optional step, because personal mode skills are not used here.
 - `show-me-your-work` keeps the tracker decision-log location when a workspace has `docs/agents/issue-tracker.md`.
 - `bro` keeps the CONTEXT.md ubiquitous-language clause, which pairs with the local domain-modeling skill.
-- `scripts/check-plan.mjs` returns as a linter for plans written in upstream's checklist shape; `watch-pr` and `worktree-audit.sh` keep their local fixes.
+- `watch-pr` and `worktree-audit.sh` keep their local fixes.
 - `typescript-best-practices` is removed from the catalog; [Type System Discipline](skills/principle-type-system-discipline/SKILL.md) stands alone.
 - Review loop is replaced by [Sol loop](skills/sol-loop/SKILL.md) from [tstack](https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-loop/SKILL.md), unchanged.
 - [file-pr](skills/file-pr/SKILL.md) and [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) come from the same tstack revision. Opening a PR, Babysit, Shipping, commit-push, and modernise point at them, so PR titles, bodies, and comment attribution no longer depend on an always-applied rule.

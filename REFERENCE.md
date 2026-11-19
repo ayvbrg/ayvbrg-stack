@@ -36,7 +36,7 @@ This repository does not define a separate T3 Code installation target. T3's sel
 
 Affected skills contain their CLI adaptations in place. They call [Delegate](skills/delegate/SKILL.md) for subagent transport and read [the model table](skills/ayvbrg-mode/references/delegates.md). They preserve the upstream role counts, review criteria, and task stopping points.
 
-The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude-code) define Ayvbrg Agent, CI Watcher, and Comment Sicko. Claude Code's definitions leave model and effort to Delegate, as does Codex Ayvbrg Agent. Standalone Codex CI Watcher and Comment Sicko retain their explicit Luna settings. Delegate uses the saved role table, which may select a different provider. Multi-phase planning uses Ayvbrg Agent for bounded exploration; other playbook workers read ayvbrg-mode directly.
+The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude-code) define Ayvbrg Agent, CI Watcher, and Comment Sicko. Claude Code's definitions leave model and effort to Delegate, as does Codex Ayvbrg Agent. Standalone Codex CI Watcher and Comment Sicko retain their explicit Luna settings. Delegate uses the saved role table, which may select a different provider. Playbook workers read ayvbrg-mode directly.
 
 [Transcripts](rules/transcripts.md) owns scoped history access. [Browser tools](skills/ayvbrg-mode/references/browser-tools.md) supplies native browser and desktop verification. [Skill dispatch](rules/skills.md) resolves skill names. Installed plugin skills and system skills remain outside this repository catalog.
 
@@ -142,22 +142,21 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/16
 
 ## Local planning skills
 
-[plan-spec](skills/plan-spec/SKILL.md) defines the `.plans` contract. [plan-init](skills/plan-init/SKILL.md), [plan-add](skills/plan-add/SKILL.md), [plan-write](skills/plan-write/SKILL.md), [plan-status](skills/plan-status/SKILL.md), [plan-sync](skills/plan-sync/SKILL.md), and [plan-retro](skills/plan-retro/SKILL.md) run its lifecycle. The [Autopilot playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) run a plan as a PR queue. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace. [to-spec](skills/to-spec/SKILL.md) and [to-tickets](skills/to-tickets/SKILL.md) write the settled contract and tickets.
+[plan-spec](skills/plan-spec/SKILL.md) defines the `.plans` contract. [plan-init](skills/plan-init/SKILL.md), [plan-add](skills/plan-add/SKILL.md), [plan-write](skills/plan-write/SKILL.md), [plan-status](skills/plan-status/SKILL.md), [plan-sync](skills/plan-sync/SKILL.md), and [plan-retro](skills/plan-retro/SKILL.md) run its lifecycle. The [Full-send and Full-stop playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) implement a plan on one integration branch. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace. [to-spec](skills/to-spec/SKILL.md) and [to-tickets](skills/to-tickets/SKILL.md) write the settled contract and tickets.
 
 ## Playbooks
 
 - [authoring-a-skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md)
 - [autonomous-run](skills/ayvbrg-mode/playbooks/autonomous-run.md)
-- [autopilot-stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md)
+- [full-send](skills/ayvbrg-mode/playbooks/full-send.md)
+- [full-stop](skills/ayvbrg-mode/playbooks/full-stop.md)
 - [orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md)
-- [autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md)
 - [babysit](skills/ayvbrg-mode/playbooks/babysit.md)
 - [bug-fix](skills/ayvbrg-mode/playbooks/bug-fix.md)
 - [eval](skills/ayvbrg-mode/playbooks/eval.md)
 - [feature](skills/ayvbrg-mode/playbooks/feature.md)
 - [hillclimb](skills/ayvbrg-mode/playbooks/hillclimb.md)
 - [investigation](skills/ayvbrg-mode/playbooks/investigation.md)
-- [multi-phase-plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md)
 - [opening-a-pr](skills/ayvbrg-mode/playbooks/opening-a-pr.md)
 - [pause-safely](skills/ayvbrg-mode/playbooks/pause-safely.md)
 - [perf-issue](skills/ayvbrg-mode/playbooks/perf-issue.md)
