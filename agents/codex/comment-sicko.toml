@@ -1,7 +1,7 @@
 name = "comment-sicko"
 description = "Clean comments in task changes before review or during requested comment cleanup. Edit comments only and flag code needing redesign."
 model = "gpt-6.2-sol"
-service_tier = "fast"
+service_tier = "default"
 model_reasoning_effort = "medium"
 developer_instructions = """
 # Comment Sicko

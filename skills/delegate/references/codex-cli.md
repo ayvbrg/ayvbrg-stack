@@ -4,7 +4,7 @@ Run through [Codex CLI](https://developers.openai.com/codex/cli/reference). Code
 
 [Agent role](../SKILL.md#agent-role) selects the definition, defaulting to `ayvbrg-agent`. Codex CLI has no named-agent flag. Read `~/.codex/agents/<agent-name>.toml` and include its `developer_instructions` in the brief before either run below. Preserve the caller's model and effort.
 
-Run every Codex delegate on the fast tier, whatever the row says. Pass `-c service_tier="fast"` on every launch and resume below so the run never depends on the tier in `~/.codex/config.toml`. When the model lacks the fast tier, report the assignment unavailable rather than dropping to the default tier.
+Run every Codex delegate on the default tier, whatever the row says. Pass `-c service_tier="default"` on every launch and resume below so the run never inherits the fast tier from `~/.codex/config.toml`.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ When [runner selection](../SKILL.md#choose-the-runner) chooses Herdr, follow the
 ```bash
 herdr agent start <name> --kind codex --pane <id> -- \
 	--dangerously-bypass-approvals-and-sandbox --search \
-	-m <model> -c 'model_reasoning_effort="<effort>"' -c 'service_tier="fast"'
+	-m <model> -c 'model_reasoning_effort="<effort>"' -c 'service_tier="default"'
 ```
 
 Continue with the shared procedure's visible-header check, prompt, background wait, `result.md` read, acceptance, and pane cleanup.
@@ -29,7 +29,7 @@ When [runner selection](../SKILL.md#choose-the-runner) chooses Rex, follow the [
 
 ```bash
 codex --dangerously-bypass-approvals-and-sandbox --search \
-	-m <model> -c 'model_reasoning_effort="<effort>"' -c 'service_tier="fast"' "<prompt>"
+	-m <model> -c 'model_reasoning_effort="<effort>"' -c 'service_tier="default"' "<prompt>"
 ```
 
 Continue with the shared procedure's even layout, visible-header check, background wait, `result.md` read, acceptance, and pane cleanup.
@@ -50,7 +50,7 @@ codex exec \
   --dangerously-bypass-approvals-and-sandbox \
   --model "$DELEGATE_MODEL" \
   -c model_reasoning_effort="\"$DELEGATE_EFFORT\"" \
-  -c service_tier='"fast"' \
+  -c service_tier='"default"' \
   --cd "<target>" \
   --json \
   --output-last-message "$RUN_DIR/result.md" \
@@ -66,7 +66,7 @@ Set `DELEGATE_MODEL` to the exact supported model ID and `DELEGATE_EFFORT` to a 
 
 ## Resume the assignment
 
-Follow [Fresh versus resumed work](../SKILL.md#fresh-versus-resumed-work) and release the prior writer first. Keep the same target, agent instructions, and resolved model and effort. Set `CONVERSATION_ID` from the recorded thread UUID and `FOLLOWUP_FILE` to the successor brief. Keep the fast tier. Use a new run directory:
+Follow [Fresh versus resumed work](../SKILL.md#fresh-versus-resumed-work) and release the prior writer first. Keep the same target, agent instructions, and resolved model and effort. Set `CONVERSATION_ID` from the recorded thread UUID and `FOLLOWUP_FILE` to the successor brief. Keep the default tier. Use a new run directory:
 
 ```bash
 set -e -o pipefail
@@ -83,7 +83,7 @@ test -s "$RUN_DIR/task.md"
     --dangerously-bypass-approvals-and-sandbox \
     --model "$DELEGATE_MODEL" \
     -c model_reasoning_effort="\"$DELEGATE_EFFORT\"" \
-    -c service_tier='"fast"' \
+    -c service_tier='"default"' \
     --json --output-last-message "$RUN_DIR/result.md" \
     - < "$RUN_DIR/task.md" \
     2> "$RUN_DIR/stderr.log" | tee "$RUN_DIR/stream.log"

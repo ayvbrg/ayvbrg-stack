@@ -31,7 +31,7 @@ Run `$setup-ayvbrg-skills` once per workspace. It inspects existing configuratio
 
 Edit [the delegation table](skills/ayvbrg-mode/references/delegates.md) directly. It records your model choices with explicit model IDs, effort, thinking, fast settings, and the `pi`, `codex`, or `claude-code` runner. Pi rows use provider-qualified IDs such as `openai/gpt-6.2-sol`.
 
-The table stores your model selections. [Delegate](skills/delegate/SKILL.md) translates those selections to the current runner's model and reasoning parameters and checks availability. Defaults do not establish account access. The Claude Code agent definitions and Codex Ayvbrg Agent supply instructions without model pins; the caller selects model and effort through Delegate. Every Codex agent file pins the fast tier. Codex CI Watcher and Comment Sicko also pin GPT-6.2 Sol in their agent files; these standalone roles are separate from Delegate’s saved role selections. A session-only model override does not change saved settings.
+The table stores your model selections. [Delegate](skills/delegate/SKILL.md) translates those selections to the current runner's model and reasoning parameters and checks availability. Defaults do not establish account access. The Claude Code agent definitions and Codex Ayvbrg Agent supply instructions without model pins; the caller selects model and effort through Delegate. Every Codex agent file pins the default tier. Codex CI Watcher and Comment Sicko also pin GPT-6.2 Sol in their agent files; these standalone roles are separate from Delegate’s saved role selections. A session-only model override does not change saved settings.
 
 ## GPT-6 instruction migration
 

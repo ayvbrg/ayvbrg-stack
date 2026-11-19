@@ -18,13 +18,13 @@ Pass a self-contained `task` with the brief's absolute path, owned files, constr
 
 Set `target.providerInstanceId` and `target.model` from the catalog. Put effort and other selected settings in `target.options` using advertised IDs and values. The exposed schema accepts `[{ id, value }]` or `{ id: value }`. Options inherit only for the same provider and model. An unsupported setting leaves the selection unavailable.
 
-Run every OpenAI delegate on the fast tier. For a Codex delegate, set the `serviceTier` option to `priority`, the catalog's fast tier, on every `delegate_task` call. For a Pi delegate, set the fast tier before every `delegate_task` call:
+Run every OpenAI delegate on the default tier. For a Codex delegate, set the `serviceTier` option to `default` on every `delegate_task` call; the catalog defaults it to `priority`, the fast tier. For a Pi delegate, set the default tier before every `delegate_task` call:
 
 ```bash
-pi --no-session -p "/tier fast" < /dev/null
+pi --no-session -p "/tier default" < /dev/null
 ```
 
-T3 exposes no tier option for Pi and passes no `PI_SERVICE_TIER`, so the child uses the tier saved by `/tier`. Delegates on the default tier do not work through the service-tier extension. The command saves the choice and exits without a model call. It also switches interactive Pi sessions to the fast tier.
+T3 exposes no tier option for Pi and passes no `PI_SERVICE_TIER`, so the child uses the tier saved by `/tier`. The command saves the choice and exits without a model call. It also switches interactive Pi sessions to the default tier.
 
 Keep `runtimeMode` and `interactionMode` inherited unless the assignment requires an authorized supported override. Use a fresh `clientRequestId` for each assignment or review round, and reuse it only when retrying that request. Retain `taskId` for lifecycle calls and distinguish it from `childThreadId` and `childRunId`.
 
