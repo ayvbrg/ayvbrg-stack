@@ -1,6 +1,6 @@
 # Pstack for Codex and Claude Code
 
-This catalog ports [upstream pstack](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack) to Codex and Claude Code. Either main agent can call the other CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is the local name for `poteto-mode`. Core skill behavior follows the pinned upstream source. CLI adaptations live directly in the affected skills; Delegate owns model selection and subagent transport.
+This catalog ports [upstream pstack](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack) to Codex and Claude Code. Either main agent can call the other CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is the local name for `poteto-mode`. Core skill behavior follows the pinned upstream source. CLI adaptations live directly in the affected skills; Delegate owns model selection and subagent transport.
 
 ## Start a task
 
@@ -57,7 +57,7 @@ Behavioral rules remain Markdown instructions linked from `AGENTS.md` and the re
 
 The original baseline remains `53e579f1481697931fc44f5445171397cfa2b24b`. Selected workflow changes were imported from [pstack at 4e5b1cf2ccb0](https://github.com/cursor/plugins/tree/4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536/pstack): stack and Orchestrate, Swarm evidence, Babysit ownership, Shipping lane reuse, append-only decision trails, Architect red flags, measurement checks, and Reflect findings without quotas. The [upstream comparison](https://github.com/cursor/plugins/compare/53e579f1481697931fc44f5445171397cfa2b24b...4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536) records the source changes. This is a selective import, not a claim that the entire catalog matches that revision.
 
-Full-send and Full-stop follow Matt Pocock's [implement-spec](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/implement-spec/SKILL.md): a fresh implementer per ticket, a sol-loop per ticket, a merger subagent into one integration branch, then a swarm on the integration head. The merge rules come from [pstack at `e58dd0436005`](https://github.com/cursor/plugins/tree/e58dd043600587dbaf58ba315e7f2b38373eeb43/pstack/skills/poteto-mode/playbooks). [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md) delivers the verified integration PR for the user to land. [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) merges it under the user's grant. [Orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md) runs a standing program.
+Full-send and Full-stop follow Matt Pocock's [implement-spec](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/implement-spec/SKILL.md): a fresh implementer per ticket, a sol-loop per ticket, a merger subagent into one integration branch, then a swarm on the integration head. The merge rules come from [pstack at `e58dd0436005`](https://github.com/cursor/plugins/tree/e58dd043600587dbaf58ba315e7f2b38373eeb43/pstack/skills/poteto-mode/playbooks). [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md) delivers the verified integration PR for the user to land. [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) merges it under the user's grant.
 
 [Benchmark checklist](skills/benchmark-checklist/SKILL.md) and [Explain the Number](skills/principle-explain-the-number/SKILL.md) vet measured performance and eval claims. Cursor-hosted bot routines remain excluded.
 
@@ -71,9 +71,11 @@ Unattended work uses the task’s existing scope and reasonable reversible defau
 
 The catalog was compared skill by skill against [pstack at `bf0c7cd80abd`](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack). Every core skill (an entry with an `upstreamPath` in [the provenance file](pstack-provenance.json)) now carries the upstream text with the local renames and the adaptations that file lists. Ported from upstream: the one-file `how` and `why`, the retired `how` and `why` model roles, the new arena vendor rule for the cross-judge, Sharpen's prototype sentence, Reflect's model and example text, the Statechart script fixes, and the trimmed principle and workflow prose from upstream's cuts. Interrogate is the upstream adversarial review again; the local review modes and the code-review trigger are gone.
 
+The [`aaeb0ea3a058` update](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack) simplifies Architect and Reflect, shortens the principle and writing skills, and brings Windows support to Statechart.
+
 Kept local, and why:
 
-- `ayvbrg-mode` follows upstream wording, with Delegate in place of Cursor's `Task` tool. `control-ui` and `control-cli` are copied verbatim from `cursor-team-kit`, and UI work picks its browser per the local browser rules. Full-send and Full-stop follow implement-spec, with pstack's swarm verdict and merge rules. Orchestrate, Babysit, Shipping, Opening a PR, and Prototype carry local adaptations.
+- `ayvbrg-mode` follows upstream wording, with Delegate in place of Cursor's `Task` tool. `control-ui` and `control-cli` are copied verbatim from `cursor-team-kit`, and UI work picks its browser per the local browser rules. Full-send and Full-stop follow implement-spec, with pstack's swarm verdict and merge rules. Babysit, Shipping, Opening a PR, and Prototype carry local adaptations. Orchestrate is gone, as upstream removed it in `2f87c854fe`.
 - `setup-ayvbrg-skills` configures the workspace (`.plans`, domain documents, worktrees) and edits [the delegation table](skills/ayvbrg-mode/references/delegates.md) for models, because this catalog has no Cursor rules file.
 - `automate-me` writes a workspace playbook under `docs/agents/playbooks/`, with upstream's transcript mining as an optional step, because personal mode skills are not used here.
 - `show-me-your-work` keeps the tracker decision-log location when a workspace has `docs/agents/issue-tracker.md`.

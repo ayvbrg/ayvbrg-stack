@@ -40,7 +40,7 @@ The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude
 
 [Transcripts](rules/transcripts.md) owns scoped history access. [Browser tools](skills/ayvbrg-mode/references/browser-tools.md) supplies native browser and desktop verification. [Skill dispatch](rules/skills.md) resolves skill names. Installed plugin skills and system skills remain outside this repository catalog.
 
-The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/164ced10fa576ddf91e1f03b4fa9d1183c8272fe/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans; Cursor bot routines remain excluded. Transport helpers and the utilities below are local additions, not upstream copies.
+The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans; Cursor bot routines remain excluded. Transport helpers and the utilities below are local additions, not upstream copies.
 
 ## Skill catalog
 
@@ -50,7 +50,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/16
 | --- | --- |
 | [access-production-data](skills/access-production-data/SKILL.md) | Query databases and telemetry, inspect live schemas, or change production data, dashboards, flags, and migrations through the available backend tools. |
 | [agent-browser](skills/agent-browser/SKILL.md) | Use the agent-browser CLI for browser or Electron automation when selected by the user or the host's browser routing. |
-| [architect](skills/architect/SKILL.md) | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape. |
+| [architect](skills/architect/SKILL.md) | Compare two designs for types, signatures, and module boundaries before writing code. Use for /architect or when a change crosses a function boundary. |
 | [arena](skills/arena/SKILL.md) | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape. |
 | [automate-me](skills/automate-me/SKILL.md) | Use for automate me or requests to capture, create, update, or refresh a repeatable workflow as an agent playbook. Produces a discoverable playbook from the current task and user conventions. |
 | [ayvbrg-help](skills/ayvbrg-help/SKILL.md) | Guides users through pstack setup, /ayvbrg-mode, and picking the skill, playbook, or principle for a task. Type /ayvbrg-help with a question. |
@@ -118,7 +118,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/16
 | [principle-type-system-discipline](skills/principle-type-system-discipline/SKILL.md) | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas. |
 | [prototype](skills/prototype/SKILL.md) | Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like. |
 | [recall](skills/recall/SKILL.md) | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work. |
-| [reflect](skills/reflect/SKILL.md) | Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect. |
+| [reflect](skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. |
 | [research](skills/research/SKILL.md) | Investigate a question using high-trust primary sources and file reusable findings in the configured wiki. Use when the user wants a topic researched, documentation or API facts gathered, or reading legwork delegated. |
 | [rex](skills/rex/SKILL.md) | Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps. |
 | [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) | Configure or repair local planning, domain-document locations, and worktree preferences from the workspace and the user's choices. |
@@ -128,6 +128,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/16
 | [sol-loop](skills/sol-loop/SKILL.md) | Use when the user says "sol loop". |
 | [statechart](skills/statechart/SKILL.md) | Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states. |
 | [swarm](skills/swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration. |
+| [takeover](skills/takeover/SKILL.md) | Take over existing work. Use when the user asks to take over a PR, branch, or agent thread, or requests a takeover. |
 | [tdd](skills/tdd/SKILL.md) | Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested. |
 | [teach-me](skills/teach-me/SKILL.md) | Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'. |
 | [technical-writing](skills/technical-writing/SKILL.md) | Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages. |
@@ -151,7 +152,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/16
 - [autonomous-run](skills/ayvbrg-mode/playbooks/autonomous-run.md)
 - [full-send](skills/ayvbrg-mode/playbooks/full-send.md)
 - [full-stop](skills/ayvbrg-mode/playbooks/full-stop.md)
-- [orchestrate](skills/ayvbrg-mode/playbooks/orchestrate.md)
 - [babysit](skills/ayvbrg-mode/playbooks/babysit.md)
 - [bug-fix](skills/ayvbrg-mode/playbooks/bug-fix.md)
 - [eval](skills/ayvbrg-mode/playbooks/eval.md)

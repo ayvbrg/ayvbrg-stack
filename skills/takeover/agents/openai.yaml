@@ -1,0 +1,6 @@
+interface:
+  display_name: "Takeover"
+  short_description: "Continue a PR, branch, or agent thread"
+  default_prompt: "Use $takeover to finish the work from this PR, branch, or thread."
+policy:
+  allow_implicit_invocation: true

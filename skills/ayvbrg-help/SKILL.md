@@ -60,7 +60,7 @@ Close calls:
 - `/how` explains what the code does, `/why` the reasons, and `/teach-me` runs both and explains plainly.
 - `/arena` gives every worker the same brief and merges the best. `/swarm` splits work and returns one report.
 - `/interrogate` is a multi-model panel. `/sol-loop` is a few rounds with one Sol reviewer. `/blast-radius` looks outside the diff.
-- `/figure-it-out` designs one run. The Orchestrate playbook runs a multi-day program. Autonomous run drives one task to a finish condition.
+- `/figure-it-out` designs one run. Autonomous run drives one task to a finish condition.
 
 ## Playbooks and principles
 

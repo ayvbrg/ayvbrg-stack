@@ -82,9 +82,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use the `ayvbrg-agent` definition for any subagent you spawn directly inside a playbook step,** dispatched through [Delegate](../delegate/SKILL.md). The chat that receives `/ayvbrg-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `reflect`, `swarm`) set their own roles. Respect them.
+**Use the `ayvbrg-agent` definition for any subagent you spawn directly inside a playbook step,** dispatched through [Delegate](../delegate/SKILL.md). The chat that receives `/ayvbrg-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own roles. Respect them.
 
-**Defaults for every delegate.** Background completion, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role from the [shared model table](references/delegates.md), which `/setup-ayvbrg-skills` edits. Its rows override the role models in the routed skills (`arena`, `swarm`, `architect`, `interrogate`, `reflect`). A row of `inherit-parent` or `auto` runs the role on the parent model. Each code playbook reads its own row (`feature`, `refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), the hardest changes read `hardest tasks`, prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
+**Defaults for every delegate.** Background completion, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role from the [shared model table](references/delegates.md), which `/setup-ayvbrg-skills` edits. Its rows override the role models in the routed skills (`arena`, `swarm`, `interrogate`). A row of `inherit-parent` or `auto` runs the role on the parent model. Each code playbook reads its own row (`feature`, `refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), the hardest changes read `hardest tasks`, prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
 
 **Match the model to the job.** Start from the role's row, keep its family, and set the effort the job needs. Raise it one step for the hardest or subtlest work, lower it one step for judgment and two or more for routine work. Verification always stays on the `swarm workers` row. Fable (`claude-fable-*`) is its own family. Delegate validates each selection and owns fallback. Say so when a fallback ran.
 
@@ -102,4 +102,4 @@ Match the task to a playbook and open its steps at `playbooks/<title>.md`, with 
 
 `dispatch plan <plan-id>` or `implement <plan-id>` runs **Full-stop**, or **Full-send** when the request grants merges, per [local plan execution](../setup-ayvbrg-skills/issue-tracker-local.md#plan-execution).
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Orchestrate, Full-send, Full-stop, Session pickup, Pause safely, Worktree cleanup, Opening a PR.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Full-send, Full-stop, Session pickup, Pause safely, Worktree cleanup, Opening a PR.

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/cursor/plugins",
-  "revision": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+  "revision": "aaeb0ea3a0584995aa8f55ce44c6c5259414b896",
   "scope": "Core skills follow the pinned upstream with local renames and the adaptations below; local-only skills have upstreamPath null.",
   "excluded": {
     "skills/make-bot-ui": "Cursor hosted bot UI unavailable.",
@@ -9,10 +9,10 @@
   "adaptations": [
     "Local ayvbrg names and .plans tracker",
     "Full-send and Full-stop follow mattpocock/skills implement-spec at abeeaf95660ba9e8b7c753eb38f441ca707a8823, with per-ticket sol-loop on the feature role, a merger delegate, a swarm on the integration head, and the merge rules from pstack e58dd043600587dbaf58ba315e7f2b38373eeb43.",
-    "Saved model/effort choices in delegates.md and provider transport through Delegate; the how delegate runs on the parent model",
+    "Saved model/effort choices in delegates.md and provider transport through Delegate",
     "T3 delegate, PR watch, browser, and visualization contracts",
     "Task-scoped unattended authorization; host enforcement unchanged",
-    "Statechart macOS process-group lifecycle test retry; production runtime pinned unchanged",
+    "Statechart keeps the macOS process-group lifecycle test retry.",
     "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
     "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
     "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused.",
@@ -466,6 +466,11 @@
       "name": "tdd",
       "upstreamPath": "skills/tdd/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "takeover",
+      "upstreamPath": null,
+      "invocation": "automatic"
     },
     {
       "name": "teach-me",
