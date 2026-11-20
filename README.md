@@ -73,7 +73,7 @@ The catalog was compared skill by skill against [pstack at `bf0c7cd80abd`](https
 
 Kept local, and why:
 
-- `ayvbrg-mode` follows upstream wording, with Delegate in place of Cursor's `Task` tool and local browser and terminal controls. Full-send and Full-stop follow implement-spec, with pstack's swarm verdict and merge rules. Orchestrate, Babysit, Shipping, Opening a PR, and Prototype carry local adaptations.
+- `ayvbrg-mode` follows upstream wording, with Delegate in place of Cursor's `Task` tool. `control-ui` and `control-cli` are copied verbatim from `cursor-team-kit`, and UI work picks its browser per the local browser rules. Full-send and Full-stop follow implement-spec, with pstack's swarm verdict and merge rules. Orchestrate, Babysit, Shipping, Opening a PR, and Prototype carry local adaptations.
 - `setup-ayvbrg-skills` configures the workspace (`.plans`, domain documents, worktrees) and edits [the delegation table](skills/ayvbrg-mode/references/delegates.md) for models, because this catalog has no Cursor rules file.
 - `automate-me` writes a workspace playbook under `docs/agents/playbooks/`, with upstream's transcript mining as an optional step, because personal mode skills are not used here.
 - `show-me-your-work` keeps the tracker decision-log location when a workspace has `docs/agents/issue-tracker.md`.
@@ -81,8 +81,8 @@ Kept local, and why:
 - `watch-pr` and `worktree-audit.sh` keep their local fixes.
 - `typescript-best-practices` is removed from the catalog; [Type System Discipline](skills/principle-type-system-discipline/SKILL.md) stands alone.
 - Review loop is replaced by [Sol loop](skills/sol-loop/SKILL.md) from [tstack](https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-loop/SKILL.md), unchanged.
-- [file-pr](skills/file-pr/SKILL.md) and [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) come from the same tstack revision. Opening a PR, Babysit, Shipping, commit-push, and modernise point at them, so PR titles, bodies, and comment attribution no longer depend on an always-applied rule.
+- [file-pr](skills/file-pr/SKILL.md) and [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) come from the same tstack revision. Opening a PR, Babysit, Shipping, and modernise point at them, so PR titles, bodies, and comment attribution no longer depend on an always-applied rule.
 
 Run `uv run --no-project config/agents/check-catalog.py` to check metadata, invocation parity, local links, provenance coverage, and the generated catalog. Run with `--write-index` after changing skill descriptions. Shared metadata follows [Codex skills](https://learn.chatgpt.com/docs/build-skills); sandbox and approval configuration remain separate under [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security).
 
-The checker also verifies Markdown anchors, paired agent metadata, and known model/runner families. Its regression fixtures run with `uv run --no-project --with pyyaml python -m unittest discover -s config/agents/tests`.
+The checker also verifies Markdown anchors, paired agent metadata, and known model/runner families.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Control CLI"
+  short_description: "Drive and inspect an interactive CLI or TUI"
+  default_prompt: "Use $control-cli to drive the changed CLI locally and capture before/after transcripts."
+policy:
+  allow_implicit_invocation: true

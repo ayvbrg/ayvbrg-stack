@@ -1,0 +1,6 @@
+interface:
+  display_name: "Control UI"
+  short_description: "Drive and inspect a web, IDE, or Electron UI"
+  default_prompt: "Use $control-ui to drive the changed UI locally and capture before/after evidence."
+policy:
+  allow_implicit_invocation: true

@@ -21,7 +21,7 @@ The remaining triggers live only here:
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**. "sol loop" → **sol-loop**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**. Agent-facing prose → [Writing for agents](../writing-for-agents/SKILL.md).
 - Before commit → **deslop**. Before review → **no-comments**.
-- Shipping UI / IDE / CLI → native terminal and PTY tools, or [Browser tools](references/browser-tools.md) for browser, Electron, and desktop UIs.
+- Shipping UI / IDE / CLI → [control-ui](../control-ui/SKILL.md) or [control-cli](../control-cli/SKILL.md). Pick the browser per [Browser tools](references/browser-tools.md).
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits per `references/bugbot-triage.md`.
