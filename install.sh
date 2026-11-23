@@ -25,8 +25,8 @@ Usage:
 The checkout must already exist. Pull, then run this script. It does not
 install Nix, packages, or the rest of the Mac configuration.
 
-AGENTS.md is copied to $AGENTS_GLOBAL_STATE and Codex, Claude Code, and Pi link
-to that copy, matching bootstrap.sh and Home Manager. Codex agent roles are
+AGENTS.md is copied to $AGENTS_GLOBAL_STATE and Codex, Claude Code, Pi, and
+Antigravity link to that copy, matching bootstrap.sh and Home Manager. Codex agent roles are
 copied (not symlinked) because Codex rejects symlinks for those files. Rerun
 after editing AGENTS.md or a Codex role. Invoke \$ayvbrg-mode in Codex or
 /ayvbrg-mode in Claude Code when needed.
@@ -56,6 +56,8 @@ $ROOT/config/agents/skills|$HOME/.claude/skills
 $ROOT/config/agents/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
 $ROOT/config/agents/agents/claude-code/ci-watcher.md|$HOME/.claude/agents/ci-watcher.md
 $ROOT/config/agents/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
+$AGENTS_GLOBAL_STATE|$HOME/.gemini/config/AGENTS.md
+$ROOT/config/agents/skills|$HOME/.gemini/config/skills
 $AGENTS_GLOBAL_STATE|$HOME/.pi/agent/AGENTS.md
 $ROOT/config/pi/agent/models.json|$HOME/.pi/agent/models.json
 $ROOT/config/pi/agent/settings.json|$HOME/.pi/agent/settings.json

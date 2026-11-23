@@ -30,8 +30,8 @@ The saved runner picks the provider, not the transport. Take the first route tha
 1. **T3 Code:** [T3 Code delegation](references/t3-code.md). A rejection gets no unasked fallback.
 2. **Herdr** (`HERDR_ENV=1`): a visible pane per [Herdr](references/herdr.md), with no native or headless fallback.
 3. **Rex** (`REX_BLOCK` set): a visible pane per [Rex](references/rex.md), with no fallback.
-4. **Same harness:** the native tool, `spawn_agent` in Codex or `Agent` in Claude Code, per [Native subagents](references/native.md). `pi` has no native route.
-5. **Otherwise:** a [CLI task](references/cli-tasks.md) with the [Pi](references/pi-cli.md), [Codex](references/codex-cli.md), or [Claude Code](references/claude-cli.md) runner.
+4. **Same harness:** the native tool, `spawn_agent` in Codex or `Agent` in Claude Code, per [Native subagents](references/native.md). `pi` and `antigravity` have no model-selecting native route.
+5. **Otherwise:** a [CLI task](references/cli-tasks.md) with the [Pi](references/pi-cli.md), [Codex](references/codex-cli.md), [Claude Code](references/claude-cli.md), or [Antigravity](references/antigravity-cli.md) runner.
 
 Ordinary coding needs no delegation. When the selection is unavailable, follow [Failure diagnosis](references/failures.md), report the requested and actual settings, and leave the assignment unfilled when no permitted runner remains.
 

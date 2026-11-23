@@ -16,8 +16,10 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | research                   | —      | `openai/gpt-6.2-sol`   | effort `medium`                      | `pi`          |
 | arena runners              | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena runners              | B      | `openai/gpt-6.2-sol`   | effort `high`                        | `pi`          |
+| arena runners              | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
 | arena cross-judge pool     | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena cross-judge pool     | B      | `openai/gpt-6.2-sol`   | effort `high`                        | `pi`          |
+| arena cross-judge pool     | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
 | swarm workers              | —      | `openai/gpt-6.2-sol`   | effort `medium`                      | `pi`          |
 | interrogate reviewers      | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `openai/gpt-6.2-sol`   | effort `high`                        | `pi`          |
