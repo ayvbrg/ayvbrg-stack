@@ -32,6 +32,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 |---|---|
 | Check the agent understood the goal | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Rewrite a prompt deeper before sending it | [`/sharpen`](../sharpen/SKILL.md) |
+| Learn the expert words for what they are building | [`/reframe`](../reframe/SKILL.md) |
 | Know how code works, or where new code goes | [`/how`](../how/SKILL.md) |
 | Know why code is shaped this way | [`/why`](../why/SKILL.md) |
 | Have a change or subsystem explained plainly | [`/teach-me`](../teach-me/SKILL.md) |

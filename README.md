@@ -1,6 +1,6 @@
 # Pstack for Codex and Claude Code
 
-This catalog ports [upstream pstack](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack) to Codex and Claude Code. Either main agent can call the other CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is the local name for `poteto-mode`. Core skill behavior follows the pinned upstream source. CLI adaptations live directly in the affected skills; Delegate owns model selection and subagent transport.
+This catalog ports [upstream pstack](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack) to Codex and Claude Code. Either main agent can call the other CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is the local name for `poteto-mode`. Core skill behavior follows the pinned upstream source. CLI adaptations live directly in the affected skills; Delegate owns model selection and subagent transport.
 
 ## Start a task
 
@@ -72,6 +72,8 @@ Unattended work uses the task’s existing scope and reasonable reversible defau
 The catalog was compared skill by skill against [pstack at `bf0c7cd80abd`](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack). Every core skill (an entry with an `upstreamPath` in [the provenance file](pstack-provenance.json)) now carries the upstream text with the local renames and the adaptations that file lists. Ported from upstream: the one-file `how` and `why`, the retired `how` and `why` model roles, the new arena vendor rule for the cross-judge, Sharpen's prototype sentence, Reflect's model and example text, the Statechart script fixes, and the trimmed principle and workflow prose from upstream's cuts. Interrogate is the upstream adversarial review again; the local review modes and the code-review trigger are gone.
 
 The [`aaeb0ea3a058` update](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack) simplifies Architect and Reflect, shortens the principle and writing skills, and brings Windows support to Statechart.
+
+The [`ca782ed8b3c2` update](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack) adds `reframe`, which teaches the expert terms for what you are building and rewrites your description with them.
 
 Kept local, and why:
 

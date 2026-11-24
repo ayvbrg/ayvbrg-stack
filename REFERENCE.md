@@ -40,7 +40,7 @@ The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude
 
 [Transcripts](rules/transcripts.md) owns scoped history access. [Browser tools](skills/ayvbrg-mode/references/browser-tools.md) supplies native browser and desktop verification. [Skill dispatch](rules/skills.md) resolves skill names. Installed plugin skills and system skills remain outside this repository catalog.
 
-The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans; Cursor bot routines remain excluded. Transport helpers and the utilities below are local additions, not upstream copies.
+The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans; Cursor bot routines remain excluded. Transport helpers and the utilities below are local additions, not upstream copies.
 
 ## Skill catalog
 
@@ -119,6 +119,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/aa
 | [prototype](skills/prototype/SKILL.md) | Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like. |
 | [recall](skills/recall/SKILL.md) | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work. |
 | [reflect](skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. |
+| [reframe](skills/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe. |
 | [research](skills/research/SKILL.md) | Investigate a question using high-trust primary sources and file reusable findings in the configured wiki. Use when the user wants a topic researched, documentation or API facts gathered, or reading legwork delegated. |
 | [rex](skills/rex/SKILL.md) | Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps. |
 | [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) | Configure or repair local planning, domain-document locations, and worktree preferences from the workspace and the user's choices. |
