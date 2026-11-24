@@ -9,20 +9,20 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | feature                    | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | refactoring                | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | bug-fix                    | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| perf-issue                 | —      | `gpt-6.2-sol`          | effort `high`                        | `codex`       |
+| perf-issue                 | —      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | hillclimb                  | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | judgment and prose         | —      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
 | hardest tasks              | —      | `claude-fable-5-2`     | effort `high`, thinking `adaptive`   | `claude-code` |
-| research                   | —      | `gpt-6.2-sol`          | effort `medium`                      | `codex`       |
+| research                   | —      | `gpt-6.1-sol`          | effort `medium`                      | `codex`       |
 | arena runners              | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| arena runners              | B      | `gpt-6.2-sol`          | effort `high`                        | `codex`       |
+| arena runners              | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | arena runners              | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
 | arena cross-judge pool     | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| arena cross-judge pool     | B      | `gpt-6.2-sol`          | effort `high`                        | `codex`       |
+| arena cross-judge pool     | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | arena cross-judge pool     | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
-| swarm workers              | —      | `gpt-6.2-sol`          | effort `medium`                      | `codex`       |
+| swarm workers              | —      | `gpt-6.1-sol`          | effort `medium`                      | `codex`       |
 | interrogate reviewers      | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| interrogate reviewers      | B      | `gpt-6.2-sol`          | effort `high`                        | `codex`       |
+| interrogate reviewers      | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | merger                     | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
-| comment-sicko              | —      | `gpt-6.2-sol`          | effort `medium`                      | `codex`       |
+| comment-sicko              | —      | `gpt-6.1-sol`          | effort `medium`                      | `codex`       |
