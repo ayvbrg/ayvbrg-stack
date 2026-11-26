@@ -20,8 +20,8 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | arena cross-judge pool     | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | arena cross-judge pool     | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
 | swarm workers              | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| interrogate reviewers      | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| interrogate reviewers      | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
+| interrogate reviewers      | A      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
+| interrogate reviewers      | B      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
 | merger                     | —      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
 | ci-watcher                 | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
