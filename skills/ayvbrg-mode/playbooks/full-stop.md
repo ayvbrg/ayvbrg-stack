@@ -1,6 +1,8 @@
 ### Full-stop
 
-Do the same work as Full-send, but stop with the PR ready for the user to merge. Never merge it.
+Run the Full-send playbook, but do not merge.
+
+1. **In place of step 9's merge, stop at verified.** Stop when the integration PR is verified and green at its current head, then hand it to the operator. After the handoff, nobody pushes without the operator's go. Every audit loop tick prompt names `playbooks/full-stop.md`, so each tick sees the no-merge rule.
 
 #### No merging
 
@@ -8,4 +10,4 @@ You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on thi
 
 Disable existing auto-merge and remove the PR from any merge queue before work begins; check again before each push. Report these changes. If you cannot prevent automatic merging, report the blocker before proceeding.
 
-**Reply:** the integration PR with its verdict, in place of whether it merged.
+**Reply:** catch the operator up per the **ketchup** skill, listing the integration PR and its verdict in place of what merged.

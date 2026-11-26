@@ -11,7 +11,7 @@ $ayvbrg-mode Add resumable uploads. Verify recovery after an app restart
 and open a PR with the evidence. Leave it open for review.
 ```
 
-Use `$how` for a traced explanation, `$why` for rationale from the commit and PR record, `$architect` for design, and `$interrogate` for an adversarial multi-model review in which only findings proven by a run survive. Say "sol loop" to run [Sol loop](skills/sol-loop/SKILL.md) on your changes. `$teach-me` explains how the current change or subsystem works and why it was built that way. `$bro` restates the last response simply. Ask `$ayvbrg-help` which skill or playbook fits a task, or how to repair a run that went wrong.
+Use `$how` for a traced explanation, `$why` for rationale from the commit and PR record, `$architect` for design, and `$interrogate` for an adversarial multi-model review in which only findings proven by a run survive. `$teach-me` explains how the current change or subsystem works and why it was built that way. `$bro` restates the last response simply. Ask `$ayvbrg-help` which skill or playbook fits a task, or how to repair a run that went wrong.
 
 The mode selects investigation, feature, bug-fix, refactoring, performance, prototype, verification, and delivery playbooks. Read the selected playbook for its complete steps. State any narrower stopping point in the request.
 
@@ -57,7 +57,7 @@ Behavioral rules remain Markdown instructions linked from `AGENTS.md` and the re
 
 The original baseline remains `53e579f1481697931fc44f5445171397cfa2b24b`. Selected workflow changes were imported from [pstack at 4e5b1cf2ccb0](https://github.com/cursor/plugins/tree/4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536/pstack): stack and Orchestrate, Swarm evidence, Babysit ownership, Shipping lane reuse, append-only decision trails, Architect red flags, measurement checks, and Reflect findings without quotas. The [upstream comparison](https://github.com/cursor/plugins/compare/53e579f1481697931fc44f5445171397cfa2b24b...4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536) records the source changes. This is a selective import, not a claim that the entire catalog matches that revision.
 
-Full-send and Full-stop follow Matt Pocock's [implement-spec](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/implement-spec/SKILL.md): a fresh implementer per ticket, a sol-loop per ticket, a merger subagent into one integration branch, then a swarm on the integration head. The merge rules come from [pstack at `e58dd0436005`](https://github.com/cursor/plugins/tree/e58dd043600587dbaf58ba315e7f2b38373eeb43/pstack/skills/poteto-mode/playbooks). [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md) delivers the verified integration PR for the user to land. [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) merges it under the user's grant.
+Full-send and Full-stop follow upstream pstack's `autopilot-full` and `autopilot-stack` playbooks (operator gates, decision trails, self-proof, per-ticket swarm verification, root audit loop, and ketchup reporting) with Matt Pocock's [implement-spec](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/implement-spec/SKILL.md) ticket-queue topology: a fresh implementer and swarm check per frontier ticket, a serial merger into one integration branch, and a final integration-head verification on the single integration PR. [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md) stops at verified for the user to land. [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) merges under the user's grant.
 
 [Benchmark checklist](skills/benchmark-checklist/SKILL.md) and [Explain the Number](skills/principle-explain-the-number/SKILL.md) vet measured performance and eval claims. Cursor-hosted bot routines remain excluded.
 
@@ -84,7 +84,6 @@ Kept local, and why:
 - `bro` keeps the CONTEXT.md ubiquitous-language clause, which pairs with the local domain-modeling skill.
 - `watch-pr` and `worktree-audit.sh` keep their local fixes.
 - `typescript-best-practices` is removed from the catalog; [Type System Discipline](skills/principle-type-system-discipline/SKILL.md) stands alone.
-- Review loop is replaced by [Sol loop](skills/sol-loop/SKILL.md) from [tstack](https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-loop/SKILL.md), unchanged.
 - [file-pr](skills/file-pr/SKILL.md) and [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) come from the same tstack revision. Opening a PR, Babysit, Shipping, and modernize point at them, so PR titles, bodies, and comment attribution no longer depend on an always-applied rule.
 
 Run `uv run --no-project config/agents/check-catalog.py` to check metadata, invocation parity, local links, provenance coverage, and the generated catalog. Run with `--write-index` after changing skill descriptions. Shared metadata follows [Codex skills](https://learn.chatgpt.com/docs/build-skills); sandbox and approval configuration remain separate under [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security).

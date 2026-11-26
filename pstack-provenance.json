@@ -8,7 +8,7 @@
   },
   "adaptations": [
     "Local ayvbrg names and .plans tracker",
-    "Full-send and Full-stop follow mattpocock/skills implement-spec at abeeaf95660ba9e8b7c753eb38f441ca707a8823, with per-ticket sol-loop on the feature role, a merger delegate, a swarm on the integration head, and the merge rules from pstack e58dd043600587dbaf58ba315e7f2b38373eeb43.",
+    "Full-send and Full-stop follow upstream pstack autopilot-full and autopilot-stack (operator gates, decision trails, self-proof, per-ticket swarm verification, root audit loop, ketchup reporting) with implement-spec's ticket-queue frontier, serial merger into one integration branch, and final integration-head verification.",
     "Saved model/effort choices in delegates.md and provider transport through Delegate",
     "T3 delegate, PR watch, browser, and visualization contracts",
     "Task-scoped unattended authorization; host enforcement unchanged",
@@ -446,16 +446,6 @@
       "name": "show-me-your-work",
       "upstreamPath": "skills/show-me-your-work/SKILL.md",
       "invocation": "explicit"
-    },
-    {
-      "name": "sol-loop",
-      "upstreamPath": null,
-      "invocation": "automatic",
-      "source": {
-        "repository": "https://github.com/t3dotgg/tstack",
-        "revision": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
-        "path": "skills/sol-loop/SKILL.md"
-      }
     },
     {
       "name": "statechart",

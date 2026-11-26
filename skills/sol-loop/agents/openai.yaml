@@ -1,6 +1,0 @@
-interface:
-  display_name: "Sol loop"
-  short_description: "Review code changes in a loop with GPT Sol before a PR"
-  default_prompt: "Use $sol-loop to review these changes in a loop."
-policy:
-  allow_implicit_invocation: true

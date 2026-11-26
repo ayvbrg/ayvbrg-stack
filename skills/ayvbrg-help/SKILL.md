@@ -42,7 +42,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Settle types and module shape first | [`/architect`](../architect/SKILL.md) |
 | Run several attempts and merge the best | [`/arena`](../arena/SKILL.md) |
 | Fan out parallel checks or a race | [`/swarm`](../swarm/SKILL.md) |
-| Have other models try to break a diff | [`/interrogate`](../interrogate/SKILL.md), [`/sol-loop`](../sol-loop/SKILL.md) |
+| Have other models try to break a diff | [`/interrogate`](../interrogate/SKILL.md) |
 | Find what a diff could break elsewhere | [`/blast-radius`](../blast-radius/SKILL.md) |
 | Fix a bug test-first | [`/tdd`](../tdd/SKILL.md) |
 | Clean code, comments, or prose before review | [`/deslop`](../deslop/SKILL.md), [`/no-comments`](../no-comments/SKILL.md), [`/unslop`](../unslop/SKILL.md) |
@@ -60,7 +60,7 @@ Close calls:
 
 - `/how` explains what the code does, `/why` the reasons, and `/teach-me` runs both and explains plainly.
 - `/arena` gives every worker the same brief and merges the best. `/swarm` splits work and returns one report.
-- `/interrogate` is a multi-model panel. `/sol-loop` is a few rounds with one Sol reviewer. `/blast-radius` looks outside the diff.
+- `/interrogate` is a multi-model panel that proves findings by running code. `/blast-radius` looks outside the diff.
 - `/figure-it-out` designs one run. Autonomous run drives one task to a finish condition.
 
 ## Playbooks and principles
