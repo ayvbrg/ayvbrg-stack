@@ -11,7 +11,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | perf-issue                 | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | hillclimb                  | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | judgment and prose         | —      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
-| research                   | —      | `gpt-6.1-sol`          | effort `medium`                      | `codex`       |
+| research                   | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | arena runners              | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena runners              | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | arena runners              | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
@@ -19,7 +19,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | arena cross-judge pool     | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena cross-judge pool     | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | arena cross-judge pool     | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
-| swarm workers              | —      | `gpt-6.1-sol`          | effort `medium`                      | `codex`       |
+| swarm workers              | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
 | interrogate reviewers      | C      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
