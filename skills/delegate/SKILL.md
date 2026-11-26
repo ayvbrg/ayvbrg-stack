@@ -21,7 +21,7 @@ For a GPT-6 or unattended Opus 5.5 brief, read [Model prompting](references/prom
 
 ## Agent role
 
-Every delegate runs the `ayvbrg-agent` definition unless the orchestrator selects another, including where an upstream workflow says `generalPurpose`. A table role such as `feature` picks the model and effort, not the definition. Each runner reference says how to load it. A runner that cannot load one gets the definition's full text in the brief.
+Every delegate runs the `ayvbrg-agent` definition unless the orchestrator selects another, including where an upstream workflow says `generalPurpose`. A table role such as `feature, refactoring` picks the model and effort, not the definition. Each runner reference says how to load it. A runner that cannot load one gets the definition's full text in the brief.
 
 ## Choose the runner
 

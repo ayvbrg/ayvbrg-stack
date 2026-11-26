@@ -9,7 +9,7 @@ Start every subagent with a fresh context window, through [Delegate](../../deleg
 1. **Read the spec and tickets** to build the task graph.
 2. **(Optional) Explore.** Use one exploration subagent on the `research` role for codebase files or external documentation the tickets need. It saves its notes as Markdown in a directory outside the repo that every later subagent can read, and you record that path in `plan.md`. Implementers then focus on implementation.
 3. **Create the integration branch** from current trunk. Open no PR until every ticket is done.
-4. **Spawn a fresh implementer per frontier ticket,** each in its own worktree on its own branch, on the `feature` role. Mark the ticket `in-progress`. Each implementer:
+4. **Spawn a fresh implementer per frontier ticket,** each in its own worktree on its own branch, on the `feature, refactoring` role. Mark the ticket `in-progress`. Each implementer:
    - confirms its worktree is based on the integration branch tip before starting, and resets onto it if not;
    - builds the ticket and runs the repo's checks for the touched paths;
    - runs the `deslop` skill and the `/no-comments` pass, so review sees finished code;
