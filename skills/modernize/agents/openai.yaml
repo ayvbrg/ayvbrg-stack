@@ -1,0 +1,6 @@
+interface:
+  display_name: "Modernize"
+  short_description: "Update old PRs against current code and contracts"
+  default_prompt: "Use $modernize to check whether this PR still fits, then rebase and verify the authorized update."
+policy:
+  allow_implicit_invocation: true
