@@ -1,7 +1,6 @@
 interface:
   display_name: Blast Radius
-  short_description: Find what a change could break somewhere else before it ships,
-    b
+  short_description: Find what a change could break outside the diff and prove it
   default_prompt: Use $blast-radius for this task, following its complete workflow.
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

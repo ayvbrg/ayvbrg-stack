@@ -65,7 +65,7 @@
     {
       "name": "blast-radius",
       "upstreamPath": "skills/blast-radius/SKILL.md",
-      "invocation": "explicit"
+      "invocation": "automatic"
     },
     {
       "name": "bro",
