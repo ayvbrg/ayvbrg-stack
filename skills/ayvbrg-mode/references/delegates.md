@@ -24,6 +24,3 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | interrogate reviewers      | B      | `gemini-4-neon`        | effort `xhigh`                       | `antigravity` |
 | interrogate reviewers      | C      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
 | interrogate reviewers      | D      | `gpt-6.1-sol`          | effort `high`                        | `codex`       |
-| merger                     | —      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
-| ci-watcher                 | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
-| comment-sicko              | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |

@@ -22,7 +22,7 @@ The full Mac setup uses [bootstrap.sh](../../bootstrap.sh) and [Home Manager](..
 | [Global instruction map](AGENTS.md) | Copied to `~/.local/state/dotfiles/AGENTS.md`; `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.gemini/config/AGENTS.md`, `~/.pi/agent/AGENTS.md`, and the shared `~/.agents/AGENTS.md` path link to that copy. | Refresh through the link script or full activation after edits. |
 | [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. | Edits in the linked checkout are visible through the links. |
 | [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
-| [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent, CI Watcher, and Comment Sicko under `~/.claude/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
+| [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
 
 The script refuses to replace a regular file at a symlink destination. Its managed copy destinations are refreshed as regular files. The exact target list lives in the script.
 
@@ -36,7 +36,7 @@ This repository does not define a separate T3 Code installation target. T3's sel
 
 Affected skills contain their CLI adaptations in place. They call [Delegate](skills/delegate/SKILL.md) for subagent transport and read [the model table](skills/ayvbrg-mode/references/delegates.md). They preserve the upstream role counts, review criteria, and task stopping points.
 
-The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude-code) define Ayvbrg Agent, CI Watcher, and Comment Sicko. Claude Code's definitions leave model and effort to Delegate, as does Codex Ayvbrg Agent. Standalone Codex CI Watcher and Comment Sicko retain their explicit Luna settings. Delegate uses the saved role table, which may select a different provider. Playbook workers read ayvbrg-mode directly.
+The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude-code) define Ayvbrg Agent and Comment Sicko. Claude Code's definitions leave model and effort to Delegate, as does Codex Ayvbrg Agent. Standalone Codex Comment Sicko retains its explicit GPT-6.1 Sol setting. Delegate uses the saved role table, which may select a different provider. Playbook workers read ayvbrg-mode directly.
 
 [Transcripts](rules/transcripts.md) owns scoped history access. [Browser tools](skills/ayvbrg-mode/references/browser-tools.md) supplies native browser and desktop verification. [Skill dispatch](rules/skills.md) resolves skill names. Installed plugin skills and system skills remain outside this repository catalog.
 

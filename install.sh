@@ -40,7 +40,6 @@ agent_skill_copies() {
   cat <<EOF
 $ROOT/config/agents/AGENTS.md|$AGENTS_GLOBAL_STATE
 $ROOT/config/agents/agents/codex/ayvbrg-agent.toml|$HOME/.codex/agents/ayvbrg-agent.toml
-$ROOT/config/agents/agents/codex/ci-watcher.toml|$HOME/.codex/agents/ci-watcher.toml
 $ROOT/config/agents/agents/codex/comment-sicko.toml|$HOME/.codex/agents/comment-sicko.toml
 EOF
 }
@@ -54,7 +53,6 @@ $AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.claude/CLAUDE.md
 $ROOT/config/agents/skills|$HOME/.claude/skills
 $ROOT/config/agents/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
-$ROOT/config/agents/agents/claude-code/ci-watcher.md|$HOME/.claude/agents/ci-watcher.md
 $ROOT/config/agents/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 $AGENTS_GLOBAL_STATE|$HOME/.gemini/config/AGENTS.md
 $ROOT/config/agents/skills|$HOME/.gemini/config/skills
@@ -78,6 +76,7 @@ $HOME/.cursor/rules/authorization.mdc
 $HOME/.cursor/agents/ayvbrg-agent.md
 $HOME/.cursor/agents/ci-watcher.md
 $HOME/.cursor/agents/comment-sicko.md
+$HOME/.claude/agents/ci-watcher.md
 EOF
 }
 
@@ -87,7 +86,7 @@ require_checkout() {
   [[ -d "$ROOT/config/agents/skills" ]] || fail "agent skills are missing at $ROOT/config/agents/skills"
   [[ -f "$ROOT/config/agents/AGENTS.md" ]] || fail "global agent instructions are missing"
   [[ -d "$ROOT/config/agents/agents/codex" ]] || fail "codex agents are missing at $ROOT/config/agents/agents/codex"
-  for agent in ayvbrg-agent ci-watcher comment-sicko; do
+  for agent in ayvbrg-agent comment-sicko; do
     [[ -f "$ROOT/config/agents/agents/claude-code/$agent.md" ]] || fail "claude agent is missing: $agent"
   done
 }
