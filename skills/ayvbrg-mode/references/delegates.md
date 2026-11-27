@@ -22,4 +22,3 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | swarm workers              | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | interrogate reviewers      | B      | `gemini-4-neon`        | effort `xhigh`                       | `antigravity` |
-| interrogate reviewers      | C      | `claude-fable-5-2`     | effort `medium`, thinking `adaptive` | `claude-code` |
