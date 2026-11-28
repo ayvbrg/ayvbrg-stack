@@ -71,7 +71,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [domain-modeling](skills/domain-modeling/SKILL.md) | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. |
 | [exa-web-search](skills/exa-web-search/SKILL.md) | Use when a question needs current web evidence, a known page must be retrieved, or the user asks to search or fetch sources through Exa. |
 | [figure-it-out](skills/figure-it-out/SKILL.md) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'. |
-| [file-pr](skills/file-pr/SKILL.md) | File a concise pull request. Use when the user asks to file, open, or create a PR. |
+| [file-pr](skills/file-pr/SKILL.md) | Write and open a pull request, or rewrite an existing PR's title and description. Use when opening a PR. |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
 | [grilling](skills/grilling/SKILL.md) | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. |
 | [handoff](skills/handoff/SKILL.md) | Compact the current conversation into a handoff document for another agent to pick up. |

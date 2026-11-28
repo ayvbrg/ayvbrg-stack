@@ -84,7 +84,7 @@ Kept local, and why:
 - `bro` keeps the CONTEXT.md ubiquitous-language clause, which pairs with the local domain-modeling skill.
 - `watch-pr` and `worktree-audit.sh` keep their local fixes.
 - `typescript-best-practices` is removed from the catalog; [Type System Discipline](skills/principle-type-system-discipline/SKILL.md) stands alone.
-- [file-pr](skills/file-pr/SKILL.md) and [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) come from the same tstack revision. Opening a PR, Babysit, Shipping, and modernize point at them, so PR titles, bodies, and comment attribution no longer depend on an always-applied rule.
+- [file-pr](skills/file-pr/SKILL.md) and [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) come from the same tstack revision. File PR owns PR title, description, and filing rules, with the visual summary, door call, and before/after evidence from [mattpocock/skills `pr` at `bbadaa631c37`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md), so they apply outside ayvbrg-mode; playbooks reach it only through Opening a PR, which owns deslop, commits, and stacks. Opening a PR, Babysit, Shipping, and modernize point at them, so PR titles, bodies, and comment attribution no longer depend on an always-applied rule.
 
 Run `uv run --no-project config/agents/check-catalog.py` to check metadata, invocation parity, local links, provenance coverage, and the generated catalog. Run with `--write-index` after changing skill descriptions. Shared metadata follows [Codex skills](https://learn.chatgpt.com/docs/build-skills); sandbox and approval configuration remain separate under [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security).
 

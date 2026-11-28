@@ -1,45 +1,44 @@
 ---
 name: file-pr
-description: File a concise pull request. Use when the user asks to file, open, or create a PR.
+description: Write and open a pull request, or rewrite an existing PR's title and description. Use when opening a PR.
 ---
 
 # File PR
 
-Before filing, check whether a PR for this branch already exists. Review the diff locally against the base branch (usually `origin/main`) to make sure its contents match the goal.
+1. **Check.** Reuse the branch's open PR if one exists. Diff against the base (usually `origin/main`) and confirm it matches the goal.
+2. **Write** the title and body below with [technical-writing](../technical-writing/SKILL.md), then [unslop](../unslop/SKILL.md). Scan both, and any attachment, for secrets and private details.
+3. **Open** the PR ready for review with `draft: false`, through the host's PR tool or `gh pr create`. When the GraphQL rate limit is spent, use `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. A stack child targets its parent branch (`--base <parent-branch>`); the root targets trunk.
+4. **Link.** In T3, the next tool call is `link_pull_request` with the full URL, once per stack layer. Read the PR back before reporting its state.
 
-PR titles usually become commit messages, so follow the repository's title conventions. Look at recently merged PRs and Git history for examples. Prefer a concise, human-readable title that explains why the change matters:
+The work is done when every PR is open, ready, linked, and its body matches the pushed diff. Continue with the `ayvbrg-mode` Babysit playbook only when the user asked for a babysit. Post PR comments only through [leaving-pr-comments](../leaving-pr-comments/SKILL.md), and only when they serve the request.
 
-BAD
+## Title and body
+
+Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
+
+When the repository has its own title convention in recent merged PRs, follow it instead. When it has a PR template, fill the template and fit these sections under it.
+
+Three sections carry more, after Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md):
+
+- `## What changed`: lead with the smallest visual that shows the change's shape, usually one, picked from [show-me](../show-me/SKILL.md)'s views: pseudocode, call tree, component tree, file tree, Mermaid, or a shaped diff.
+- `## Blast Radius`: state the door first. **Two-way** when a revert undoes it; **one-way** when it deletes, migrates, or ships outward, such as sent email, a removed public API, or data written in a new format. Then name what could break.
+- `## Verification`: show before and after. Use a screenshot for a visual change; otherwise the exact test that failed and now passes, or the console output that changed. A green suite alone is a claim; pair it with the before.
 
 > ❌ perf(server): negotiate permessage-deflate on the websocket
-
-GOOD
-
+>
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
 
-Open the description with a simple explanation of the problem based on the user's original prompt, then briefly explain the solution. Do not lead with an implementation inventory:
+Open `## Why` with the user's problem:
 
-BAD
-
-> ❌ Removed implicit workspace carry-over from every "new thread" entry point (cmd+n / cmd+shift+o, sidebar v1/v2 buttons, command palette). New threads inherit only the project from context; branch, worktree, and env mode always come from the configured defaults. Deleted buildContextualThreadOptions, startNewThreadInProjectFromContext, and the v1 sidebar's seed-context machinery.
-
-GOOD
-
+> ❌ Removed implicit workspace carry-over from every "new thread" entry point (cmd+n / cmd+shift+o, sidebar v1/v2 buttons, command palette). Deleted buildContextualThreadOptions and the v1 sidebar's seed-context machinery.
+>
 > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-Write for a reader who did not see this conversation. State the problem, the result, and the evidence they need to assess it. Include technical detail when it explains a consequence or supports a claim. Omit internal task narration. Use verified links, paths, and revisions that the recipient can access. Explain local decisions when their source files are inaccessible instead of citing a local path or ADR number. Use the `unslop` skill for prose style. For a bounded status, risk, or required action in the body, use a GitHub alert as the `leaving-pr-comments` skill defines.
+Cite links and revisions the reader can open, and explain a local decision in words when its source is private. Attach screenshots or video when they prove a claim; link longer evidence. Mark a bounded status, risk, or required action with a GitHub alert as [leaving-pr-comments](../leaving-pr-comments/SKILL.md) defines.
 
-End the description with a GitHub note callout naming the public model name and harness that made the changes:
+End the body with this callout after one blank line, naming the harness-reported model of every agent that wrote the change, or only the harness when the model is unknown:
 
 ```md
 > [!NOTE]
 > 🤖 Created with <model> in <harness>.
 ```
-
-Include subagent models that wrote part of the change. Use the model name the harness reports. If model identity is unavailable, name the harness without guessing a model. Put the callout directly after the body with one blank line before it, and nothing after it.
-
-Before submission, check the title, description, quotes, and attachments for secrets and private details.
-
-Open a real PR rather than a draft so review bots run. If `gh pr create` fails because the GraphQL rate limit is used up, open it through REST with `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked to babysit it, continue with the Babysit playbook of the `ayvbrg-mode` skill.
-
-Do not post a follow-up PR comment unless it serves the user's request. When a comment is needed, use the `leaving-pr-comments` skill.

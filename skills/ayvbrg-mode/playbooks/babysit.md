@@ -5,6 +5,7 @@ Follow [Leaving PR comments](../../leaving-pr-comments/SKILL.md) for every comme
 **You own the merge frontier. Declare a mode, clear one PR at a time, stop where the human's call begins.**
 **Many repos have AI review bots. They're helpful, even if they are not always right.**
 
+- Start when the user asks after the whole stack exists, or when a Full-send or Full-stop run reaches its merge steps. Until then, post each PR's URL and keep building: an earlier babysit stalls the build and spends checks on commits later waves restart.
 - Declare the mode in your first line, before any poll. Modes: `drive` loops to merge-ready, `threads-only` touches only review threads, `check` is one status pass and a report.
 - Use `gh`. Never require Graphite (`gt`). Status comes from the mode's watcher at `scripts/watch-pr/watch-pr`. In `check` mode pass `--status-only`.
 - Waiting: never write your own watcher, poll, or `sleep` loop. One watcher per PR: `watch_pull_request` in T3, the watcher everywhere else, never both. Every watcher on a GitHub account shares one rate limit.
