@@ -73,6 +73,11 @@
       "invocation": "explicit"
     },
     {
+      "name": "codebase-design",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
       "name": "context7-docs",
       "upstreamPath": null,
       "invocation": "automatic"
@@ -170,6 +175,11 @@
     {
       "name": "how",
       "upstreamPath": "skills/how/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "upstreamPath": null,
       "invocation": "explicit"
     },
     {
