@@ -1,6 +1,6 @@
 ### Full-stop
 
-Run the Full-send playbook, but do not merge.
+**Before any other action, read [full-send.md](full-send.md) in full and copy its steps 1–12 into your todolist or checklist**, replacing step 9's merge with step 1 below. This file is only the no-merge delta on `full-send.md`; do not treat it as a standalone playbook or start task work until `full-send.md` is loaded.
 
 1. **In place of step 9's merge, stop at verified.** Stop when the integration PR is verified and green at its current head, then hand it to the operator. After the handoff, nobody pushes without the operator's go. Every audit loop tick prompt names `playbooks/full-stop.md`, so each tick sees the no-merge rule.
 
