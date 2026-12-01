@@ -158,6 +158,16 @@
       }
     },
     {
+      "name": "frontend-design",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/anthropics/skills",
+        "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "path": "skills/frontend-design/SKILL.md"
+      }
+    },
+    {
       "name": "grill-with-docs",
       "upstreamPath": null,
       "invocation": "automatic"
