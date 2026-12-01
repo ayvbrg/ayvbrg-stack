@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Relay Keys Round 2</title>
+<link rel="stylesheet" href="../runtime/htmlplan.css">
+<script src="../runtime/htmlplan.js" defer></script>
+<style data-mock-shared>
+  .ui { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1c1b19; background: #fff; border: 1px solid #ddd8cc; border-radius: 10px; overflow: hidden; }
+  .ui .hd { padding: 9px 14px; border-bottom: 1px solid #eee9dd; font-weight: 650; }
+  .ui .body { padding: 12px 14px; color: #5f5a4f; }
+  .ui .secret { margin: 10px 0 6px; padding: 8px 10px; border: 1px solid #ddd8cc; border-radius: 7px; background: #faf8f3; color: #1c1b19; font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; display: flex; justify-content: space-between; gap: 10px; }
+  .ui .warn { color: #b4541f; font-size: 12.5px; }
+  .ui .ft { display: flex; justify-content: flex-end; padding: 10px 14px; border-top: 1px solid #eee9dd; background: #faf8f3; }
+  .ui .btn { font-weight: 600; font-size: 13px; padding: 7px 12px; border-radius: 7px; border: 1px solid #1c1b19; background: #1c1b19; color: #fff; }
+  .ui .dim { color: #8a8578; }
+</style>
+<body>
+
+<header>
+  <h1>API Keys for Relay Workspaces</h1>
+  <p>Round 2. Two decisions are settled. Three are open. Three wait.</p>
+  <details class="thread"><summary>Why · 1 request</summary>
+    <doc-quote via="prompt" from="the user">grill me on api keys. teams want to call relay from ci without a person's login</doc-quote>
+  </details>
+</header>
+
+<main>
+<doc-plan open="needs">
+
+<!-- ═════ 1 · settled in round 1; two open decisions hang off it ═════ -->
+<doc-claim>
+  <p>A key belongs to a workspace, not to a person.</p>
+  <doc-schema lang="sql" title="api_keys · sketch" caption="The row has a workspace and no user.">
+<script type="text/plain">
+CREATE TABLE api_keys (
+  id            uuid PRIMARY KEY,
+  workspace_id  uuid NOT NULL REFERENCES workspaces(id),
+  name          text NOT NULL,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  revoked_at    timestamptz
+);
+</script>
+  </doc-schema>
+
+  <doc-claim>
+    <p>Relay shows the secret of a key one time.</p>
+    <doc-mock frame="none" w="420"><template>
+<div class="ui">
+  <div class="hd">Key “ci-deploy” created</div>
+  <div class="body">Copy the secret now.
+    <div class="secret" data-ref="secret"><span>rk_live_9f2c…e41a</span><span class="dim">Copy</span></div>
+    <span class="warn" data-ref="once">Relay does not show it again.</span>
+  </div>
+  <div class="ft"><span class="btn">Done</span></div>
+</div></template>
+      <doc-pin ref="once" anchor="r" title="The one time">A lost secret needs a new key.</doc-pin>
+    </doc-mock>
+    <doc-ask id="reveal">
+      <p>When can a person read the secret of a key?</p>
+      <label><input type="radio" name="reveal" value="once" checked> One time, when Relay creates the key</label>
+      <label><input type="radio" name="reveal" value="always"> At any time, as an owner <small>Relay must then keep the secret</small></label>
+      <textarea name="reveal.note" placeholder="Your own answer, or a condition on the option you picked"></textarea>
+    </doc-ask>
+    <div data-if="reveal=always"><doc-note tone="warn">Then Relay cannot store a hash only. The storage decision has one answer.</doc-note></div>
+  </doc-claim>
+
+  <doc-claim>
+    <p>A key carries scopes from a fixed list.</p>
+    <doc-code title="scopes.ts · sketch" lang="ts">
+<script type="text/plain">
+export const SCOPES = ['events:send', 'events:read', 'endpoints:write'] as const
+export type Scope = (typeof SCOPES)[number]
+
+export function allows(key: ApiKey, need: Scope) {
+  return key.scopes.includes(need)
+}
+</script>
+    </doc-code>
+    <doc-ask id="scopes">
+      <p>How much can one key do?</p>
+      <label><input type="radio" name="scopes" value="fixed" checked> The scopes its owner picks from a fixed list</label>
+      <label><input type="radio" name="scopes" value="full"> All that the workspace can do <small>the scope list goes</small></label>
+      <label><input type="radio" name="scopes" value="endpoint"> One scope for each API endpoint <small>approximately 40 scopes</small></label>
+      <textarea name="scopes.note" placeholder="Your own answer, or a condition on the option you picked"></textarea>
+    </doc-ask>
+  </doc-claim>
+</doc-claim>
+
+<!-- ═════ 2 · open ═════ -->
+<doc-claim>
+  <p>A revoked key stops in 60 seconds at most.</p>
+  <doc-code title="auth.ts · sketch" lang="ts" hl="3">
+<script type="text/plain">
+export async function keyFromRequest(req: Request) {
+  const id = parseKeyId(req.headers.get('authorization'))
+  const key = await cache.get(id, { ttl: 60 }) ?? await store.findKey(id)
+  if (!key || key.revokedAt) throw new Unauthorized()
+  return key
+}
+</script>
+    <doc-pin line="3" title="The cache sets the delay">With no cache, each request reads the database.</doc-pin>
+  </doc-code>
+  <doc-ask id="revoke">
+    <p>How fast must a revoked key stop?</p>
+    <div class="opts-row">
+      <label><input type="radio" name="revoke" value="0"> Immediately</label>
+      <label><input type="radio" name="revoke" value="60" checked> In 60 seconds</label>
+      <label><input type="radio" name="revoke" value="300"> In 5 minutes</label>
+    </div>
+    <textarea name="revoke.note" placeholder="Your own answer, or a condition on the option you picked"></textarea>
+  </doc-ask>
+  <div data-if="revoke=0"><doc-note tone="warn">Then each request reads the database. Line 3 loses the cache.</doc-note></div>
+</doc-claim>
+
+<!-- ═════ 3 · settled in round 1 ═════ -->
+<doc-claim>
+  <p>Only an owner can create or revoke a key.</p>
+  <doc-quote via="prompt" from="the user" at="round 1">owners only. admins can see the list but they do not make keys</doc-quote>
+</doc-claim>
+
+<!-- ═════ later ═════ -->
+<doc-claim aux="scope">
+  <p>Later: three decisions wait.</p>
+  <ul>
+    <li>The storage of the secret waits for 1.1.</li>
+    <li>The scopes at launch wait for 1.2.</li>
+    <li>The rate limit of a key waits for a lookup of the limiter.</li>
+  </ul>
+</doc-claim>
+
+</doc-plan>
+</main>
+</body>
+</html>
