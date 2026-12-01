@@ -15,6 +15,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. If the evidence rules out the asked-for change, show it and stop. Open each subagent brief, PR `## Why`, and final report with the goal.
+- Before exploring or editing code → match the task to `## Playbooks` (preferring a matching workspace playbook from `docs/agents/playbooks/TOC.md`), open `playbooks/<title>.md`, and copy its steps into the session's todo/plan list before any bespoke plan. Skipped step → `skip: <reason>`.
 - Starting any agent → the first line of its kickoff is `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.` The operator's rules live in skills that load only from a slash command, so they reach another agent no other way.
 - A fuzzy plan with the user present (two or more open product calls no experiment can settle) → **grill-with-docs** before code. A larger change then goes to **plan-add** and **plan-write**. With no user to answer, decide each call and report the defaults.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
