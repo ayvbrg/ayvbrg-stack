@@ -521,6 +521,16 @@
       "name": "writing-for-agents",
       "upstreamPath": null,
       "invocation": "automatic"
+    },
+    {
+      "name": "pr-review-canvas",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/cursor/plugins",
+        "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+        "path": "cursor-team-kit/skills/pr-review-canvas/SKILL.md"
+      }
     }
   ]
 }

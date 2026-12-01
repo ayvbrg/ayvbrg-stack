@@ -1,0 +1,6 @@
+interface:
+  display_name: PR review canvas
+  short_description: Render an interactive HTML walkthrough of a PR
+  default_prompt: Use $pr-review-canvas to walk me through this pull request.
+policy:
+  allow_implicit_invocation: false
