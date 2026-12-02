@@ -6,7 +6,7 @@ Use this only for authorized delegation in T3 Code, and read each tool's exposed
 
 1. **Native child:** same-provider work that finishes in this turn with settings the native tool supports. Claude Code's `Agent` runs with `run_in_background: false`.
 2. **`delegate_task`:** another provider, unsupported settings, background work, an isolated checkout, or an explicit request. Call `orchestrator_capabilities` once per thread first, and again only after an error or a user-named provider change.
-3. **Checkout:** `isolation: "worktree"` lets T3 create and bind the child's checkout, with no checkout setup in shell or the prompt. `isolation: "shared"` only when the write boundary allows it.
+3. **Checkout:** when the workspace's `docs/agents/worktrees.md` names a worktree script, create the child's worktree with that script, launch with `isolation: "shared"`, and give the absolute worktree path in the task. Otherwise, `isolation: "worktree"` lets T3 create and bind the child's checkout, with no checkout setup in shell or the prompt. Use `isolation: "shared"` without a worktree only when the write boundary allows it.
 
 If T3 cannot serve the requested provider, model, or settings, report it unavailable and continue other work. A rejection never authorizes another model, provider, native tool, Workflow, or CLI. `create_threads` and `t3_thread_launch` are only for a new thread the user asked for.
 

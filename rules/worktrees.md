@@ -18,7 +18,7 @@ Format is a path relative to Root. Substitute these placeholders:
 
 Normalize repo and task values to lowercase letters, digits, and hyphens. Format must include `{id}` and, for a root shared by repositories, `{repo}`. Reject unknown placeholders, absolute formats, and `..` path components. Check that the resolved destination stays beneath Root and does not already exist. Generate another id on collision. Directory format does not set the Git branch name or base revision; use the calling workflow's choices for those.
 
-For a new worktree, use the host's managed facility when required. In T3, `delegate_task` with `isolation: "worktree"` owns a child's checkout and location. Otherwise use a native tool that honors the configured directory or `git worktree add` at that path. If the host requires its own location, use it and report the actual path. Give concurrent writers separate worktrees and branches. Preserve existing worktrees in place.
+For a new worktree, use the script the workspace preferences name, for your own checkout and for every delegate's. Without a named script, use the host's managed facility when required. In T3, `delegate_task` with `isolation: "worktree"` then owns a child's checkout and location. Otherwise use a native tool that honors the configured directory or `git worktree add` at that path. If the host requires its own location, use it and report the actual path. Give concurrent writers separate worktrees and branches. Preserve existing worktrees in place.
 
 ## Inspect and clean up
 
