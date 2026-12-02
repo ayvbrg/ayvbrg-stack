@@ -9,6 +9,7 @@ About a quarter of my messages to agents are short: "status?", "continue", `/bro
 | [`/how`](../../skills/how/SKILL.md) | you want a traced walkthrough of how a subsystem works, with file and line references. |
 | [`/why`](../../skills/why/SKILL.md) | you want the reason a thing was built this way. It reads the commits and PR discussions that introduced it and marks its own guesses. |
 | [`/teach-me`](../../skills/teach-me/SKILL.md) | you want to understand a change or subsystem well enough to explain it. It runs how and why, then builds one explanation diagram by diagram. |
+| [`/socratic-tutor`](../../skills/socratic-tutor/SKILL.md) | you want to be quizzed on a topic until you can do it unaided. It asks one question at a time, tracks a level per subskill, and saves state to resume later. |
 | [`/recall`](../../skills/recall/SKILL.md) | you are resuming work and want your recent context on a topic rebuilt from your own session history. |
 
 ```text

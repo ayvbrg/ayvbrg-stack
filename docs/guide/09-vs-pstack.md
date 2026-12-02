@@ -31,7 +31,7 @@ ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/p
 - **Planning:** `plan-spec`, `plan-init`, `plan-add`, `plan-write`, `plan-status`, `plan-sync`, `plan-retro`, `to-spec`, `to-tickets`, and `setup-ayvbrg-skills`.
 - **Matt Pocock's skills:** `codebase-design`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, `handoff`, and `writing-for-agents`.
 - **PR work:** `file-pr` and `leaving-pr-comments` from tstack, plus `takeover`, `modernize`, `make-pr-easy-to-review`, and `pr-review-canvas`.
-- **Understanding:** `teach-me`, `show-me`, `diagram-design`, and `ketchup-video`.
+- **Understanding:** `teach-me`, `socratic-tutor` from Jane Street, `show-me`, `diagram-design`, and `ketchup-video`.
 - **Tools:** `agent-browser`, `control-cli`, `control-ui`, `context7-docs`, `exa-web-search`, `deslop`, `rex`, and `access-production-data`.
 
 [REFERENCE.md](../../REFERENCE.md) lists every skill with its description.
