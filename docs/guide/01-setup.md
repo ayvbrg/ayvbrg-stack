@@ -105,4 +105,22 @@ Root: workspaces
 Format: {task}/{repo}
 ```
 
+## Prompts to copy
+
+```text
+/setup-ayvbrg-skills set up this repo. put worktrees under workspaces/{task}/{repo}.
+```
+
+```text
+/setup-ayvbrg-skills switch the interrogate reviewers to Opus 5.5 and GPT-6.1 Sol, both at high effort.
+```
+
+```text
+/ayvbrg-help I just installed ayvbrg-stack. give me the prompt to check every runner in delegates.md is signed in.
+```
+
+```text
+use mcporter to list the tools on the signoz server, then find the error logs for this request id in the last hour.
+```
+
 Next: [Route work through `/ayvbrg-mode`](02-ayvbrg-mode.md).

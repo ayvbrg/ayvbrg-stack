@@ -77,4 +77,26 @@ Your own gates add to that list. "Don't merge any PRs yet" and "show me the plan
 
 I separate the two kinds of control on purpose. The agent owns how the work gets done. I own what gets built, and when it ships.
 
+## Prompts to copy
+
+```text
+/ayvbrg-mode users get two notifications after a retry. repro first, then fix and verify. don't merge.
+```
+
+```text
+/ayvbrg-mode add a resumable upload. done means an upload survives an app restart, shown in a recording. grill me only on product decisions.
+```
+
+```text
+/ayvbrg-mode how does a turn get billed end to end? answer only, don't change code.
+```
+
+```text
+/ayvbrg-mode the list page takes two seconds to load. measure first, find what limits it, and show the before and after numbers.
+```
+
+```text
+/automate-me turn what we just did into a workspace playbook for adding a new image model.
+```
+
 Next: [Understand before you change](03-understand.md).

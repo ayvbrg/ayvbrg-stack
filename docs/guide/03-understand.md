@@ -47,4 +47,34 @@ For a long, noisy report, make the restatement the first step:
 /ayvbrg-mode read this thread. restate the underlying issue in plain words. don't change any code yet.
 ```
 
+## Prompts to copy
+
+```text
+/why is this retry capped at three attempts? check the commits and PRs that set it.
+```
+
+```text
+/teach-me the change in this PR. build it up diagram by diagram.
+```
+
+```text
+/bro
+```
+
+```text
+/ketchup what is waiting on me?
+```
+
+```text
+/show-me the upload lifecycle as a state diagram, with the failure states marked.
+```
+
+```text
+/in-your-own-words what do you think I want here, and what problem are we solving?
+```
+
+```text
+/sharpen write a migration guide for the v2 config format.
+```
+
 Next: [Plan and grill](04-plan-and-grill.md).

@@ -50,4 +50,18 @@ Give the agent a goal and a check that can pass or fail:
 /ayvbrg-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix. done means the retry test passes and a real export has no duplicates.
 ```
 
+## Prompts to copy
+
+```text
+/ayvbrg-mode read this ticket and its thread. find the root cause, repro first, then fix. don't merge.
+```
+
+```text
+/plan-add <your idea>, then /grill-with-docs, then /plan-write, then /ayvbrg-mode dispatch plan <plan-id>
+```
+
+```text
+/ayvbrg-help which skill should I use to review this branch?
+```
+
 Next: [Set up ayvbrg-stack](01-setup.md).

@@ -111,4 +111,30 @@ take the decisions and run /architect. answer the open technical questions with 
 
 Each ticket names the tickets it is blocked by. Those edges form the ticket graph that dispatch runs. The spec names the delivery gate, such as "deployed and read back in production", and the exact commands that verify it.
 
+## Prompts to copy
+
+```text
+/plan-add let teams share a credit pool. capture it as a draft, with the related code and prior plans.
+```
+
+```text
+let's start a /grill-with-docs session on shared-credit-pool. look up every fact yourself. grill me only on product decisions.
+```
+
+```text
+split shared-credit-pool into its separate decision areas first. give me one grilling thread per area.
+```
+
+```text
+take the settled decisions and run /architect. answer the open technical questions with prototypes. show me the plan as a page. don't implement until I say go.
+```
+
+```text
+/arena should the pool live in the billing service or the gateway? cross-judge the answers and combine the best parts.
+```
+
+```text
+/plan-write shared-credit-pool
+```
+
 Next: [Build with delegates](05-build.md).

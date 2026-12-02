@@ -58,4 +58,26 @@ When the same premise fails review twice, the agent stops and brings it to you. 
 
 [`plan-sync`](../../skills/plan-sync/SKILL.md) takes a fresh snapshot of the PRs, CI, reviews, and rollout. It judges the snapshot against the delivery gate in the spec. It writes the resolution, and moves the plan to `done/` or leaves it in `open/` with what is still missing. "Merged" is not "rolled out", so a plan with a production gate waits in `open/` until the rollout has evidence.
 
+## Prompts to copy
+
+```text
+/ayvbrg-mode dispatch plan shared-credit-pool. done means green CI and a recording of the real flow. no merge. report with /ketchup-video.
+```
+
+```text
+/ayvbrg-mode pick up shared-credit-pool from its handoff file. full autopilot, one integration PR, no merge.
+```
+
+```text
+/ayvbrg-mode dispatch plan shared-credit-pool with full-send. merge once the swarm verifies it.
+```
+
+```text
+status? what is merged into the integration branch, and what is still running?
+```
+
+```text
+/plan-sync shared-credit-pool. is the rollout read back in production?
+```
+
 Next: [Remember and correct](08-memory-and-corrections.md).

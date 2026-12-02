@@ -60,4 +60,30 @@ A scheduled task, which I call Dreaming, runs once a night:
 
 It applies fixes only inside the home repo, and reports anything outside it as a follow-up.
 
+## Prompts to copy
+
+```text
+that's the second time you used a host-managed worktree. update your workspace memory, and add a correction rule with what enforces it.
+```
+
+```text
+/correct
+```
+
+```text
+/plan-retro the plans that closed this week. what repeated, and what should become a check?
+```
+
+```text
+/reflect that took too long. capture what we learned as an edit to the skill that ran.
+```
+
+```text
+what in my prompt would have prevented this? suggest the sentence to add to the playbook.
+```
+
+```text
+/recall what do we know about running the gateway locally?
+```
+
 Next: [How ayvbrg-stack differs from pstack](09-vs-pstack.md).

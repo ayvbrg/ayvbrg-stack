@@ -36,4 +36,14 @@ ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/p
 
 [REFERENCE.md](../../REFERENCE.md) lists every skill with its description.
 
+## Prompts to copy
+
+```text
+/ayvbrg-help I know pstack. which ayvbrg-stack skills replace /poteto-mode, /setup-pstack, and autopilot-stack?
+```
+
+```text
+/ayvbrg-mode compare skills/interrogate with the upstream pstack version at the pinned revision. list every difference and why it exists.
+```
+
 Next: [Recipes and pitfalls](10-recipes-and-pitfalls.md).

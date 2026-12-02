@@ -61,4 +61,38 @@ I name which reviewers' comments to address in full, and which to triage. A work
 - [`/modernize`](../../skills/modernize/SKILL.md) brings a stale PR up to date with its base. It decides between rebasing, reworking, and closing. It pushes with `--force-with-lease` and never merges.
 - [`/make-pr-easy-to-review`](../../skills/make-pr-easy-to-review/SKILL.md) cleans the history and the description without changing code.
 
+## Prompts to copy
+
+```text
+verify this on the real app. record the whole flow and show me the stored row before and after.
+```
+
+```text
+/create-verification-skill for this app. cover login, upload, and export first.
+```
+
+```text
+/create-formal-verification-skill for the account pool. check that two pods never hand out the same account.
+```
+
+```text
+/benchmark-checklist the 40% speedup you reported. what limits it, and was it measuring the right thing?
+```
+
+```text
+open small PRs for this, one per repo. stack only what depends on something else.
+```
+
+```text
+/ayvbrg-mode babysit PR 123 until every review round is done. address the lead reviewer in full, triage the bots. don't merge.
+```
+
+```text
+/takeover PR 456. use the bug-fix playbook. don't assume the original author was right.
+```
+
+```text
+/modernize PR 789, then babysit CI.
+```
+
 Next: [Run a whole plan](07-dispatch.md).

@@ -67,4 +67,30 @@ On a hard PR, interrogate runs several rounds. Each round re-runs every survivin
 - [`/no-comments`](../../skills/no-comments/SKILL.md) runs the Comment Sicko agent to strip comments that restate the code. A comment survives only for a constraint, an external quirk, or an invariant that the code can't show.
 - [`/unslop`](../../skills/unslop/SKILL.md) and [`/technical-writing`](../../skills/technical-writing/SKILL.md) apply to every piece of prose: docs, PR bodies, and replies.
 
+## Prompts to copy
+
+```text
+/ayvbrg-mode implement ticket 02 of shared-credit-pool. delegate the code on the feature row. read the diff and rerun the tests yourself before you accept it.
+```
+
+```text
+spawn one implementer per independent workstream, each in its own worktree. no two workers share files.
+```
+
+```text
+/interrogate review this branch. keep only findings a run proves.
+```
+
+```text
+/blast-radius this change to the usage event format. what else reads it?
+```
+
+```text
+/arena build two versions of the retry scheduler and compare them on the replay fixture.
+```
+
+```text
+deslop and run /no-comments on the diff, then unslop the PR body.
+```
+
 Next: [Verify and ship](06-verify-and-ship.md).
