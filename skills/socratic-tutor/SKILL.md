@@ -92,6 +92,10 @@ everything, with at least one question per subskill and one integrative problem.
 the user passes, show the final map and a summary of their weakest areas. If not,
 back to the loop.
 
+## Voice
+
+Write every message through the [technical-writing](../technical-writing/SKILL.md) skill, then [unslop](../unslop/SKILL.md), in plain spoken English, the way you'd talk to a colleague.
+
 ## Commands the user can use anytime
 
 - "show progress" — render the skill map
