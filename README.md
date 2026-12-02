@@ -39,7 +39,7 @@ and open a PR with the evidence.
 | [`/grill-with-docs`](skills/grill-with-docs/SKILL.md) | you want a plan stress-tested. It writes ADRs and glossary terms as you answer. |
 | [`/bro`](skills/bro/SKILL.md) | you want the last reply restated in plain words. |
 
-[REFERENCE.md](REFERENCE.md) lists every skill and playbook.
+[The guide](docs/guide/README.md) walks through how I use these skills, page by page. [REFERENCE.md](REFERENCE.md) lists every skill and playbook.
 
 ## Plans
 

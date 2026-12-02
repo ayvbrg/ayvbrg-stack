@@ -1,0 +1,49 @@
+# How ayvbrg-stack differs from pstack
+
+ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/pstack), pinned at revision `ca782ed8b3c2`. pstack is a Cursor plugin. I work in T3 Code, Claude Code, and Codex, with several model vendors, so I ported pstack to those tools. This page lists what I kept and what I changed.
+
+## What stayed the same
+
+- The core skills carry the upstream text with local names. `poteto-mode` is `ayvbrg-mode`, and `poteto-agent` is `ayvbrg-agent`.
+- The playbooks, principles, `worker.md`, and the review skills follow upstream: interrogate, arena, swarm, architect, how, why, and the rest.
+- The model roles keep upstream's names, such as `feature, refactoring`, `arena runners`, and `interrogate reviewers`.
+
+[`pstack-provenance.json`](../../pstack-provenance.json) maps every skill to its upstream path and lists every adaptation.
+
+## What changed, and why
+
+| pstack | ayvbrg-stack | Why |
+|---|---|---|
+| Cursor's `Task` tool runs subagents | [Delegate](../../skills/delegate/SKILL.md) sends work to T3 Code, Herdr or Rex panes, native subagents, or the `claude`, `codex`, `pi`, and Gemini CLIs | My agents run outside Cursor, and the review panels mix vendors. |
+| `/setup-pstack` writes a model rule | [`delegates.md`](../../skills/ayvbrg-mode/references/delegates.md) is the one table, and `/setup-ayvbrg-skills` edits it | There is no Cursor rules file to write. |
+| No planning skills. The best spec is code | A local `.plans/` tracker with `plan-add`, `grill-with-docs`, `plan-write`, `plan-sync`, and `plan-retro` | My work spans repos and weeks, and other people pick it up. A plan folder is the handoff. |
+| Multi-phase plan playbook | Replaced by the plan skills plus dispatch | Same job, with the state on disk. |
+| `autopilot-full` and `autopilot-stack` | Full-send and Full-stop, with Matt Pocock's implement-spec ticket queue: a fresh implementer per ticket, a serial merger, one integration PR | One verified PR per plan is easier for reviewers than a stack of partial PRs. |
+| Grilling is a chat interview | Each round is an HTML page with an exhibit and a recommended answer for every decision | I answer faster by clicking through decisions than by reading long chat messages. |
+| Upstream automatic checkpoint every few hours | Removed. Only your own checkpoints apply | An unattended run should not stop to ask. |
+| Personal `-mode` skills from `/automate-me` | `/automate-me` writes a workspace playbook under `docs/agents/playbooks/` | Shared workflows belong to the workspace, not to one person. |
+| `typescript-best-practices` | Removed. The type-system-discipline principle stands alone | Fewer overlapping skills. |
+| Babysit for Cursor and Bugbot | Babysit on `gh` and T3 PR watches, with review-scope rules from tstack | My PRs live on GitHub, with several review bots. |
+| `make-bot-ui`, Cursor automations | Not shipped | Cursor-hosted features are not available outside Cursor. |
+
+## What I added
+
+- **Planning:** `plan-spec`, `plan-init`, `plan-add`, `plan-write`, `plan-status`, `plan-sync`, `plan-retro`, `to-spec`, `to-tickets`, and `setup-ayvbrg-skills`.
+- **Matt Pocock's skills:** `codebase-design`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, `handoff`, and `writing-for-agents`.
+- **PR work:** `file-pr` and `leaving-pr-comments` from tstack, plus `takeover`, `modernize`, `make-pr-easy-to-review`, and `pr-review-canvas`.
+- **Understanding:** `teach-me`, `show-me`, `diagram-design`, and `ketchup-video`.
+- **Tools:** `agent-browser`, `control-cli`, `control-ui`, `context7-docs`, `exa-web-search`, `deslop`, `rex`, and `access-production-data`.
+
+[REFERENCE.md](../../REFERENCE.md) lists every skill with its description.
+
+## Prompts to copy
+
+```text
+/ayvbrg-help I know pstack. which ayvbrg-stack skills replace /poteto-mode, /setup-pstack, and autopilot-stack?
+```
+
+```text
+/ayvbrg-mode compare skills/interrogate with the upstream pstack version at the pinned revision. list every difference and why it exists.
+```
+
+Next: [Recipes and pitfalls](10-recipes-and-pitfalls.md).
