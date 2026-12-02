@@ -1,0 +1,6 @@
+interface:
+  display_name: "Socratic Tutor"
+  short_description: "Quiz you to mastery on a topic, one question at a time"
+  default_prompt: "Use $socratic-tutor to drill me on this topic until I master it."
+policy:
+  allow_implicit_invocation: false
