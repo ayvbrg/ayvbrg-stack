@@ -1,6 +1,6 @@
 # Agent configuration reference
 
-See [the usage guide](README.md) for task prompts and the editable model table.
+See [the README](README.md) to get started.
 
 ## Installation and updates
 
@@ -180,4 +180,4 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 Pstack is copied under [its MIT license](PSTACK-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
 
-Catalog reconciliation against `164ced10fa576ddf91e1f03b4fa9d1183c8272fe` and local adaptations are recorded in [the catalog provenance](README.md#selective-upstream-updates). Measurement workflows use [benchmark-checklist](skills/benchmark-checklist/SKILL.md) and [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md).
+The [provenance file](pstack-provenance.json) records each skill's upstream source and its local adaptations. Measurement workflows use [benchmark-checklist](skills/benchmark-checklist/SKILL.md) and [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md).
