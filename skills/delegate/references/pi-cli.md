@@ -2,7 +2,7 @@
 
 [Pi](https://pi.dev) runs `pi` rows. It routes OpenAI models through the hub in `~/.pi/agent/models.json` and loads `~/.agents/skills` and `~/.pi/agent/AGENTS.md`.
 
-**Check first:** `pi auth check --provider openai` succeeds, `pi --list-models <id>` lists the model, and `jq` is installed. Run `./link-agent-skills.sh` if a linked file is missing.
+**Check first:** `pi auth check --provider openai` succeeds, `pi --list-models <id>` lists the model, and `jq` is installed. Run `./install.sh` if a linked file is missing.
 
 | Row field | Pi argument |
 | --- | --- |

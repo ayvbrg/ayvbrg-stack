@@ -19,11 +19,10 @@ fail() { printf '%serror:%s %s\n' "$RED" "$RESET" "$*" >&2; exit 1; }
 usage() {
   cat <<EOF
 Usage:
-  ./link-agent-skills.sh         Link agent skills from this checkout.
-  ./link-agent-skills.sh check   Inspect those links.
+  ./install.sh         Link agent skills from this checkout.
+  ./install.sh check   Inspect those links.
 
-The checkout must already exist. Pull, then run this script. It does not
-install Nix, packages, or the rest of the Mac configuration.
+The checkout must already exist. Pull, then run this script.
 
 AGENTS.md is copied to $AGENTS_GLOBAL_STATE and Codex, Claude Code, Pi, and
 Antigravity link to that copy, matching bootstrap.sh and Home Manager. Codex agent roles are
@@ -38,28 +37,25 @@ EOF
 
 agent_skill_copies() {
   cat <<EOF
-$ROOT/config/agents/AGENTS.md|$AGENTS_GLOBAL_STATE
-$ROOT/config/agents/agents/codex/ayvbrg-agent.toml|$HOME/.codex/agents/ayvbrg-agent.toml
-$ROOT/config/agents/agents/codex/comment-sicko.toml|$HOME/.codex/agents/comment-sicko.toml
+$ROOT/AGENTS.md|$AGENTS_GLOBAL_STATE
+$ROOT/agents/codex/ayvbrg-agent.toml|$HOME/.codex/agents/ayvbrg-agent.toml
+$ROOT/agents/codex/comment-sicko.toml|$HOME/.codex/agents/comment-sicko.toml
 EOF
 }
 
 agent_skill_links() {
   cat <<EOF
 $AGENTS_GLOBAL_STATE|$HOME/.agents/AGENTS.md
-$ROOT/config/agents/rules|$HOME/.agents/rules
-$ROOT/config/agents/skills|$HOME/.agents/skills
+$ROOT/rules|$HOME/.agents/rules
+$ROOT/skills|$HOME/.agents/skills
 $AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.claude/CLAUDE.md
-$ROOT/config/agents/skills|$HOME/.claude/skills
-$ROOT/config/agents/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
-$ROOT/config/agents/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
+$ROOT/skills|$HOME/.claude/skills
+$ROOT/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
+$ROOT/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 $AGENTS_GLOBAL_STATE|$HOME/.gemini/config/AGENTS.md
-$ROOT/config/agents/skills|$HOME/.gemini/config/skills
+$ROOT/skills|$HOME/.gemini/config/skills
 $AGENTS_GLOBAL_STATE|$HOME/.pi/agent/AGENTS.md
-$ROOT/config/pi/agent/models.json|$HOME/.pi/agent/models.json
-$ROOT/config/pi/agent/settings.json|$HOME/.pi/agent/settings.json
-$ROOT/config/pi/agent/extensions/service-tier.ts|$HOME/.pi/agent/extensions/service-tier.ts
 EOF
 }
 
@@ -82,12 +78,12 @@ EOF
 
 require_checkout() {
   local agent
-  [[ -e "$ROOT/.git" ]] || fail "run this from a git checkout of the dotfiles"
-  [[ -d "$ROOT/config/agents/skills" ]] || fail "agent skills are missing at $ROOT/config/agents/skills"
-  [[ -f "$ROOT/config/agents/AGENTS.md" ]] || fail "global agent instructions are missing"
-  [[ -d "$ROOT/config/agents/agents/codex" ]] || fail "codex agents are missing at $ROOT/config/agents/agents/codex"
+  [[ -e "$ROOT/.git" ]] || fail "run this from a git checkout of ayvbrg-stack"
+  [[ -d "$ROOT/skills" ]] || fail "agent skills are missing at $ROOT/skills"
+  [[ -f "$ROOT/AGENTS.md" ]] || fail "global agent instructions are missing"
+  [[ -d "$ROOT/agents/codex" ]] || fail "codex agents are missing at $ROOT/agents/codex"
   for agent in ayvbrg-agent comment-sicko; do
-    [[ -f "$ROOT/config/agents/agents/claude-code/$agent.md" ]] || fail "claude agent is missing: $agent"
+    [[ -f "$ROOT/agents/claude-code/$agent.md" ]] || fail "claude agent is missing: $agent"
   done
 }
 

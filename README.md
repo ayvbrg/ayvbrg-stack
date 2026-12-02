@@ -47,7 +47,7 @@ The local planning skills are installed alongside the pstack port. Eleven skills
 
 ## Install and verify
 
-Run `./link-agent-skills.sh` from the checkout intended to provide your active configuration, then `./link-agent-skills.sh check`. See [installation details](REFERENCE.md#installation-and-updates). Publishing a PR does not activate that checkout.
+Clone this repository, run `./install.sh` from the checkout intended to provide your active configuration, then `./install.sh check`. See [installation details](REFERENCE.md#installation-and-updates). Publishing a PR does not activate that checkout.
 
 The installer configures Codex and Claude Code. Both load the shared skills, rules, and global instructions. [Delegate](skills/delegate/SKILL.md#choose-the-runner) applies the current host’s transport rules first, then uses native agents, T3 tasks, Herdr or Rex panes, or attached CLI tasks as supported. Delegates default to `ayvbrg-agent` unless the orchestrator selects another definition. Claude Code CLI loads it with `--agent`; Codex CLI receives its instructions in the brief.
 
@@ -86,6 +86,6 @@ Kept local, and why:
 - `typescript-best-practices` is removed from the catalog; [Type System Discipline](skills/principle-type-system-discipline/SKILL.md) stands alone.
 - [file-pr](skills/file-pr/SKILL.md) and [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) come from the same tstack revision. File PR owns PR title, description, and filing rules, with the visual summary, door call, and before/after evidence from [mattpocock/skills `pr` at `bbadaa631c37`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md), so they apply outside ayvbrg-mode; playbooks reach it only through Opening a PR, which owns deslop, commits, and stacks. Opening a PR, Babysit, Shipping, and modernize point at them, so PR titles, bodies, and comment attribution no longer depend on an always-applied rule.
 
-Run `uv run --no-project config/agents/check-catalog.py` to check metadata, invocation parity, local links, provenance coverage, and the generated catalog. Run with `--write-index` after changing skill descriptions. Shared metadata follows [Codex skills](https://learn.chatgpt.com/docs/build-skills); sandbox and approval configuration remain separate under [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security).
+Run `uv run --no-project check-catalog.py` to check metadata, invocation parity, local links, provenance coverage, and the generated catalog. Run with `--write-index` after changing skill descriptions. Shared metadata follows [Codex skills](https://learn.chatgpt.com/docs/build-skills); sandbox and approval configuration remain separate under [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security).
 
 The checker also verifies Markdown anchors, paired agent metadata, and known model/runner families.

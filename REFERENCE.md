@@ -4,18 +4,20 @@ See [the usage guide](README.md) for task prompts and the editable model table.
 
 ## Installation and updates
 
-The standalone [link script](../../link-agent-skills.sh) installs this catalog from the checkout that contains the script. It does not install Nix, packages, or the rest of the Mac configuration.
+The [install script](install.sh) installs this catalog from the checkout that contains the script.
 
-From the dotfiles checkout intended to supply the active configuration:
+From the checkout intended to supply the active configuration:
 
 ```bash
-./link-agent-skills.sh
-./link-agent-skills.sh check
+git clone https://github.com/ayvbrg/ayvbrg-stack.git
+cd ayvbrg-stack
+./install.sh
+./install.sh check
 ```
 
 The first command updates managed copies and links. `check` inspects them without changing them and exits with an error for missing, stale, or mismatched targets. Running the script from another worktree points the managed links at that worktree.
 
-The full Mac setup uses [bootstrap.sh](../../bootstrap.sh) and [Home Manager](../../home/dotfiles.nix). Home Manager sources agent configuration from `$HOME/dotfiles/config/agents`. A successful full activation already installs the catalog. `./bootstrap.sh check` performs broader repository and managed-link checks; it is not an agent-only check.
+The author's private dotfiles vendor this repository as a submodule at `config/agents`, and their Home Manager activation installs the same targets.
 
 | Source | Installed form | Update behavior |
 | --- | --- | --- |
