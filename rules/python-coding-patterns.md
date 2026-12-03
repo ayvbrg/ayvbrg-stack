@@ -8,10 +8,6 @@ alwaysApply: true
 
 Apply the rules below to all Python you write or review. A repository's own Python setup wins over them: a ruff, black, or other formatter config, or a Python style stated in its `AGENTS.md` or `CLAUDE.md`.
 
-The rules are copied word for word from Answer.AI's [`coding_patterns.py`](https://github.com/AnswerDotAI/aai-pyskills/blob/e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e/aai_pyskills/coding_patterns.py) at that commit, under the [Apache 2.0 license](../ANSWERAI-LICENSE).
-
-<!-- Begin verbatim copy of coding_patterns.py's module docstring. -->
-
 Jeremy's coding style and conventions: read before writing, reviewing, or assessing any code.
 
 notation: /why
@@ -72,4 +68,3 @@ for i in range(n): result[i] = 0
 
 - MUST read `testing` skill before writing, editing, or requesting any test or notebook assertion (dialogs without `testing` skill: test only substantive/uncertain logic or real external behavior; zero tests for trivial logic/wiring; never longer than implementation without agreement)
 - Rust: no inline `#[cfg(test)]`; set `test = false` (and `doctest = false` on libs) on `[lib]`/`[[bin]]`, put tests in `tests/`    /pushes internal testing, hides public APIs, clashes with fastws
-<!-- End verbatim copy. -->

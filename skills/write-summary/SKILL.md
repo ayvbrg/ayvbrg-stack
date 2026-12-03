@@ -5,10 +5,6 @@ description: "How to write summaries that stand alone: read before summarizing a
 
 # Write summary
 
-Copied word for word from the module docstring of Answer.AI's [`write_summary.py`](https://github.com/AnswerDotAI/aai-pyskills/blob/e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e/aai_pyskills/write_summary.py) at that commit, with the shared tells from [`_writing.py`](https://github.com/AnswerDotAI/aai-pyskills/blob/e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e/aai_pyskills/_writing.py) filled in, under the [Apache 2.0 license](../../ANSWERAI-LICENSE). The only edit links the names of the sibling writing skills to their local copies.
-
-<!-- Begin verbatim copy of write_summary.py's module docstring. -->
-
 How to write summaries that stand alone: read before summarizing a conversation, meeting, PR, paper, or repo change for a human reader.
 
 notation: /why
@@ -56,4 +52,3 @@ Coherence|reads as one situation, not fragments|1, 3, 9
 Fluency|[`write-docs`](../write-docs/SKILL.md)|—
 
 - standalone (tell 8): check separately    /no literature metric: evaluators keep source open beside summary and miss it
-<!-- End verbatim copy. -->
