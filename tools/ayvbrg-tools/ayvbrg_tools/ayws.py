@@ -36,6 +36,7 @@ def git_ok(repo, *args): return subprocess.run(['git', '-C', str(repo), *args], 
 class Repo:
     slug: str
     path: Path
+    local: bool = False
     @property
     def name(self): return self.path.name
 
@@ -49,14 +50,14 @@ def find_root(start=None):
 
 
 def listed(root):
-    "The repos `repos.txt` and `repos-local.txt` list, one `owner/name [path]` per line"
+    "The repos `repos.txt` and `repos-local.txt` list, one `owner/name [path]` per line; `local` marks the personal ones"
     out = {}
     for f in (root/'repos.txt', root/'repos-local.txt'):
         if not f.is_file(): continue
         for n, line in enumerate(f.read_text().splitlines(), 1):
             if not (parts := line.split('#', 1)[0].split()): continue
             if not SLUG.fullmatch(parts[0]) or len(parts) > 2: raise Fail(f'{f}:{n}: expected `owner/name [path]`, got {line.strip()!r}')
-            out[parts[0]] = Repo(parts[0], root/(parts[1] if len(parts) > 1 else 'repos/' + parts[0].split('/')[1]))
+            out[parts[0]] = Repo(parts[0], root/(parts[1] if len(parts) > 1 else 'repos/' + parts[0].split('/')[1]), f.name == 'repos-local.txt')
     return list(out.values())
 
 
@@ -297,7 +298,8 @@ def cmd_sync(a, root):
             if not (r.path/'.git').exists():
                 clone(r)
                 row['cloned'] = True
-            row['branch'], row['head'] = reset_anchor(r.path)
+            if r.local: git(r.path, 'fetch', '--quiet', '--prune', 'origin'); row['fetched'] = True
+            else: row['branch'], row['head'] = reset_anchor(r.path)
         except Fail as e: row['error'] = str(e)
         rows.append(row)
     known = {r.path.resolve() for r in repos}
@@ -306,7 +308,7 @@ def cmd_sync(a, root):
     if hooks: git(root, 'config', 'core.hooksPath', '.githooks')
     res = dict(ok=not any('error' in r for r in rows), repos=rows, unlisted=unlisted, hooks_path='.githooks' if hooks else None)
     def text(res):
-        out = [f"{r['path']}: " + (f"error: {r['error']}" if 'error' in r else f"{'cloned, ' if r.get('cloned') else ''}reset to origin/{r['branch']} at {r['head']}") for r in res['repos']]
+        out = [f"{r['path']}: " + (f"error: {r['error']}" if 'error' in r else f"{'cloned, ' if r.get('cloned') else ''}" + ('fetched; personal checkout left as is' if r.get('fetched') else f"reset to origin/{r['branch']} at {r['head']}")) for r in res['repos']]
         out += [f'unlisted anchor, left alone: {u} (list it with: ayws add OWNER/{Path(u).name})' for u in res['unlisted']]
         return '\n'.join(out + (['core.hooksPath = .githooks'] if res['hooks_path'] else []))
     return res, text
@@ -518,7 +520,7 @@ def cmd_env_run(a, root):
 
 COMMANDS = dict(
     sync=('clone missing listed repos and reset every anchor to origin', cmd_sync,
-          'Clone each repo repos.txt and repos-local.txt list into its anchor (repos/<name> unless a path is given), then reset every anchor to origin/<default branch>, discarding local commits, edits and untracked files; ignored files such as .env stay. Anchors nobody lists are reported, never deleted. When the root has .githooks/, sets core.hooksPath=.githooks on the root repo.',
+          'Clone each repo repos.txt and repos-local.txt list into its anchor (repos/<name> unless a path is given). Reset every repos.txt anchor to origin/<default branch>, discarding local commits, edits and untracked files; ignored files such as .env stay. repos-local.txt checkouts are personal working copies: sync only fetches them. Anchors nobody lists are reported, never deleted. When the root has .githooks/, sets core.hooksPath=.githooks on the root repo.',
           ['ayws sync', 'ayws sync --json | jq -r ".repos[] | select(.error) | .path"']),
     add=('list a repo in repos.txt and clone it', cmd_add,
          'Append OWNER/NAME to repos.txt (or repos-local.txt with --local) unless it is already listed, then clone it. Running it twice is a no-op. Clones from git@github.com:OWNER/NAME.git; set AYWS_GIT_URL (a template with {slug}) for another host.',

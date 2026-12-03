@@ -119,6 +119,17 @@ def test_sync_clones_resets_and_reports_unlisted(ws, seed):
     assert git(repo, 'rev-parse', 'HEAD') == head and not (repo/'scratch.txt').exists() and (repo/'.env').is_file()
     assert git(ws, 'config', 'core.hooksPath') == '.githooks'
 
+def test_sync_only_fetches_personal_checkouts(ws, seed):
+    (ws/'repos-local.txt').write_text('acme/frameo-pro repos/personal/frameo-pro\n')
+    ok('sync', cwd=ws)
+    mine = ws/'repos/personal/frameo-pro'
+    (mine/'notes.md').write_text('work in progress\n')
+    (mine/'app.txt').write_text('local edit\n')
+    commit(seed, 'remote\n')
+    out = ok('sync', cwd=ws)
+    assert 'personal checkout left as is' in out
+    assert (mine/'notes.md').is_file() and (mine/'app.txt').read_text() == 'local edit\n'
+
 def test_add_lists_and_clones_once(ws, tmp_path):
     bare = tmp_path/'remotes/acme/notes.git'
     subprocess.run(['git', 'clone', '-q', '--bare', str(tmp_path/'remotes/acme/studio-chat.git'), str(bare)], check=True)

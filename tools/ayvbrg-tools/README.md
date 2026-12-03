@@ -25,7 +25,7 @@ ayws rm [TASK [REPO...]] [--worktree PATH]... [--force] [--dry-run]
 ayws env run --keys K1,K2 [--file F] -- CMD...
 ```
 
-The workspace root is the nearest directory at or above the current one that holds `repos.txt`, or `--root DIR`. `repos.txt` (tracked) and `repos-local.txt` (gitignored) list one repo per line as `owner/name [path]`, with `#` comments. An anchor clone lives in `repos/<name>` unless the line gives a path. Anchors are read-only mirrors of `origin`. Task work happens in `workspaces/<task>/<repo>` on branch `sess/<task>`. Every command except `env run` takes `--json`, prints plain text otherwise, and exits 1 with a one-line `error:` that names the fix. Each `--help` ends with examples.
+The workspace root is the nearest directory at or above the current one that holds `repos.txt`, or `--root DIR`. `repos.txt` (tracked) and `repos-local.txt` (gitignored) list one repo per line as `owner/name [path]`, with `#` comments. An anchor clone lives in `repos/<name>` unless the line gives a path. `repos.txt` anchors are read-only mirrors of `origin`; `repos-local.txt` checkouts are personal working copies that `sync` only fetches. Task work happens in `workspaces/<task>/<repo>` on branch `sess/<task>`. Every command except `env run` takes `--json`, prints plain text otherwise, and exits 1 with a one-line `error:` that names the fix. Each `--help` ends with examples.
 
 | Command | Does |
 | --- | --- |
