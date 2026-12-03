@@ -1,43 +1,73 @@
-# ayvbrg-hooks
+# Hooks
 
-Runner hooks and prose scoring for ayvbrg-stack. `ayvbrg-hook` answers hook calls from Claude Code, Codex, Antigravity, and Pi. `slop-check` scores prose. The hooks port ideas from Answer.AI's [aai-coding harness](https://github.com/AnswerDotAI/aai-coding/blob/f858e0a2b228a91504bd211aa28a51903d0caa7f/aai_coding/harness.py), under the [Apache 2.0 license](../ANSWERAI-LICENSE).
+`ayvbrg-hook` adds text to an agent's context at fixed points in a session, and it can stop a tool call. Claude Code, Codex, Antigravity, and Pi each call it. This page says what runs at each point, what it reads, and what the agent gets.
 
-## Install
+This directory holds what the runners load: the global [`rules.toml`](rules.toml) and the [Pi extension](pi/ayvbrg-hooks.ts). The `ayvbrg-hook` and `slop-check` commands are the Python package in [`tools/ayvbrg-hooks`](../tools/ayvbrg-hooks). The hooks port ideas from Answer.AI's [aai-coding harness](https://github.com/AnswerDotAI/aai-coding/blob/f858e0a2b228a91504bd211aa28a51903d0caa7f/aai_coding/harness.py), under the [Apache 2.0 license](../ANSWERAI-LICENSE).
 
-[`install.sh`](../install.sh) runs `uv tool install --editable` on this directory with the `slop` extra, then `ayvbrg-hook wire` to register the hooks. Edits in the checkout take effect without a reinstall. To run a tool without installing it:
+## What runs when
 
-```bash
-uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=hooks' slop-check README.md
-```
+| Stage | Hook | Reads | The agent gets | Can block |
+| --- | --- | --- | --- | --- |
+| Session starts, resumes, or compacts | `session-start` | `context` rules whose `when` is `session-start`, `startup`, `resume`, or `compact`; the Claude transcript on a resume | The text of each matching rule, such as a memory index on every start and a reorientation note after a compaction. A Claude resume after a compaction counts as `compact`. | No |
+| User sends a prompt | `prompt` | `prompt` rules; notes saved by earlier hooks | The message of each `prompt` rule whose `pattern` matches the message, then the saved notes. | No |
+| Before a tool call | `guard` | `command`, `mcp`, `edit` (`when = "before"`), and `context` rules | The message of the first matching `block` rule, which denies the call. Otherwise each matching `note` message, and each `context` rule's text the first time the session touches its path. | Yes |
+| After a file write | `style` | `edit` rules with `when = "after"`; `style` rules | Each matching `edit` note. For each `style` rule whose `path` covers a written file, and whose `skip` files are absent, the rule's `run` command checks the files. The agent gets the rule's `message` and up to `max` new findings, each once per session. The hook never changes a file. | No |
+| After tool calls | `air` | The `air` rule; the transcript's last user request and last reply | After `after` tool rounds without a reply of 100 or more characters, and every `every` rounds after that, the rule's message with `{n}` and the quoted request filled in. | No |
+| Turn ends | `stop` | `stop` rules; the `slop` rule; the final reply | Nothing in this turn. Output from `stop` rules, and the `slop` rule's message when slopometer scores the final reply over its limits, wait for the next prompt. A `block` stop rule makes the agent continue once instead. | Continue once |
 
-Run the tests from this directory with `uv run pytest`.
+Every message comes from a rule. With no rules file, the hooks send nothing. The shipped [`rules.toml`](rules.toml) holds the default messages; edit or delete them there. Every hook lets the call through on any error. It writes the error to stderr and exits 0.
 
-## ayvbrg-hook
+### Runner events
 
-```text
-ayvbrg-hook EVENT --harness claude|codex|agy|pi    # hook JSON on stdin, the runner's reply on stdout
-ayvbrg-hook wire [--check]                          # register the hooks, or report drift and exit 1
-ayvbrg-hook rules [--format md|json] [-C DIR] [--check FILE | --write FILE]
-```
+| Hook | Claude Code | Codex | Antigravity | Pi extension |
+| --- | --- | --- | --- | --- |
+| `session-start` | `SessionStart` | `SessionStart` | `SessionStart`, startup only | `session_start`, `session_compact` |
+| `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `before_agent_start` |
+| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `tool_call`, every tool |
+| `style` | `PostToolUse`, matcher `Write\|Edit\|MultiEdit\|NotebookEdit` | `PostToolUse`, every tool | `PostToolUse`, matcher `write_file\|edit_file` | `tool_result` on `edit` and `write` |
+| `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `turn_end` with tool results |
+| `stop` | `Stop` | `Stop` | `Stop` | `agent_end` |
 
-Every event lets the call through on any error. It writes the error to stderr and exits 0.
+### Where the hooks are registered
 
-| Event | What it does |
+| Runner | User config, written by `install.sh` | Optional project config |
+| --- | --- | --- |
+| Claude Code | `~/.claude/settings.json`, by `ayvbrg-hook wire` | `.claude/settings.json` |
+| Codex | `~/.codex/hooks.json`, by `ayvbrg-hook wire` | `.codex/hooks.json` |
+| Antigravity | `~/.gemini/config/plugins/ayvbrg/`, by `ayvbrg-hook wire` | `.agents/hooks.json` |
+| Pi | `~/.pi/agent/extensions/ayvbrg-hooks.ts`, a link to [`pi/ayvbrg-hooks.ts`](pi/ayvbrg-hooks.ts) | `"packages": ["git:github.com/ayvbrg/ayvbrg-stack"]` in `.pi/settings.json` |
+
+`wire` keeps any other hooks in those files. T3 Code starts these runners, so the hooks also run under T3. With both a user and a project config, each event runs twice. `ayvbrg-hook` repeats only the first call's deny for a second call with the same parsed payload within 3 seconds, so notes, counters, and state change once. `AYVBRG_DEDUPE_SECONDS` sets the window.
+
+### Files the hooks keep
+
+| File under `$XDG_STATE_HOME/agents/` | Holds |
 | --- | --- |
-| `guard` | Before a tool runs, checks the `command`, `mcp`, and `edit` (`when = "before"`) rules from [`rules.toml`](#rulestoml). The first matching `block` rule denies the call with its message. Otherwise each matching `note` adds its message, and each `context` rule adds its text the first time the session touches one of its paths. With no rule files, the hook writes nothing. |
-| `session-start` | After a compaction, tells the agent to reread `worker.md` if it had it, reread the skills it needs, reopen its todo list, and wait when no task is open. A Claude resume whose transcript compacted after the last session start gets the same text, prefixed with a line that the context was rebuilt. A plain resume tells the agent to check the branch and pull request state. A startup adds nothing. A compaction also lets `context` rules inject again, since their text left the context. |
-| `prompt` | Adds a notice for a prompt that ends in `?`, contains `please read`, is a bare `go` or `ok`, starts with `BTW `, or is a bare `'`, `.`, `;`, or `,`. It also delivers notes that waited from earlier hooks, such as slop findings, and resets the air counter. |
-| `air` | Counts tool rounds per session in `$XDG_STATE_HOME/ayvbrg/air/<session>.json`. A new prompt or an assistant message of 100 or more characters resets the count. At 8 rounds, and every 5 rounds after, it asks the agent to write an update, quotes the last user request, and asks which recent tool call is most questionable. It skips subagents. |
-| `stop` | Runs each `stop` rule's check. A `block` rule whose check prints something asks the agent to continue and fix it, once per turn; a second stop in the same turn turns it into a note. A `note` rule's message and output wait for the next prompt. Then it scores the final assistant message with [slopometer](https://github.com/AnswerDotAI/slopometer) when it has 40 or more words. When the worst finding is 12 or more, or the density is 20 or more, the top 8 findings wait for the next prompt. Slop scoring skips subagents. |
-| `style` | After a file write, adds the message of each matching `edit` rule with `when = "after"`. Then, for a `.py` file, it runs `uvx --from fastaistyle chkstyle` on a copy of it and shows up to 20 findings as a hint. It skips the file when a `ruff.toml`, `.ruff.toml`, `pyproject.toml` with a `[tool.ruff` or `[tool.black` table, or `.pre-commit-config.yaml` that mentions ruff or black sits between the file and its git root. It never edits the file, and it skips the check when the user's chkstyle config sets `fix`. Without `uvx`, or when chkstyle fails, it adds nothing. The chkstyle hint skips subagents. |
+| `pending/<session>.json` | Notes a hook could not send at its event, delivered at the next prompt |
+| `context/<session>.json` | `context` rule ids already sent; a compaction clears it |
+| `air/<session>.json` | The tool-round count and the last nudge |
+| `style/<session>.json` | chkstyle findings already shown |
+| `seen/` | Recent calls, for the 3-second dedupe |
 
-State files live under `$XDG_STATE_HOME/ayvbrg/`, default `~/.local/state/ayvbrg/`. Each write goes to a temporary file that replaces the old one. Files idle for 24 hours are deleted.
+`$XDG_STATE_HOME` defaults to `~/.local/state`. Each write replaces the file through a temporary copy. Files idle for 24 hours are deleted.
 
-### rules.toml
+## rules.toml
 
-`guard`, `style`, and `stop` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first, then `$XDG_CONFIG_HOME/ayvbrg/rules.toml`. Rules in a project root therefore apply inside nested worktrees such as `workspaces/<task>/<repo>`. A relative glob or file resolves against the rules root, the directory that holds the `.agents/` folder. In the user file it resolves against the hook's working directory.
+Every hook reads every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first. Then they read `$XDG_CONFIG_HOME/agents/rules.toml`, which `install.sh` links to [`rules.toml`](rules.toml) here, so its rules apply in every project. Rules in a project root also apply inside nested worktrees such as `workspaces/<task>/<repo>`.
 
-Patterns are Python regexes. Globs match whole paths: `*` and `?` stay inside one path segment, `**` crosses segments, `dir/**` matches `dir` itself too, `{a,b}` matches either name, and `[...]` is a character class (`[!...]` negates). A relative glob matches only paths under the rules root. Every rule takes an optional `id` (stable, kebab-case, shown by `ayvbrg-hook rules`) and `source` (shown after the message). An unreadable file or a bad regex lets the call through.
+| Kind | Checked by | Fires on | Actions |
+| --- | --- | --- | --- |
+| `command` | `guard` | a shell command that matches `pattern`, optionally only in a `cwd` glob | `block`, `note` |
+| `mcp` | `guard` | a tool call whose name matches `tool`, optionally with a `field` that matches `match` or is missing | `block`, `note` |
+| `edit` | `guard` (`when = "before"`) or `style` (`when = "after"`) | a file write at a matching `path`, optionally with new text that matches `content` | `block`, `note` before; note after |
+| `stop` | `stop` | the end of a turn, when the `run` check prints something | `block` continues once; `note` waits for the next prompt |
+| `context` | `guard`, or `session-start` with `when` set to `session-start`, `startup`, `resume`, or `compact` | the first touch of a matching `path` in a session, or a session start of that kind | adds `message`, then the `file` text |
+| `prompt` | `prompt` | a user message that matches `pattern`, on the runners in the optional `harness` list | adds `message` |
+| `air` | `air` | `after` tool rounds without a reply, then every `every` rounds; the nearest `air` rule wins | adds `message`, with `{n}` and `{quote}` filled in |
+| `slop` | `stop` | a final reply of `min_words` or more (default 40) whose slopometer worst finding reaches `worst` or density reaches `density`; shows `top` findings (default 8) | adds `message` at the next prompt, with `{density}`, `{worst}`, `{density_limit}`, `{worst_limit}`, and `{rows}` filled in |
+| `style` | `style` | a write to a file under `path`, unless a `skip` file sits between it and its git root | runs `run` with `{files}` filled in, and adds `message` with up to `max` (default 20) output lines that match `match`, each once per session |
+
+Patterns are Python regexes. Globs match whole paths. `*` and `?` stay inside one path segment, `**` crosses segments, `dir/**` matches `dir` too, `{a,b}` matches either name, `[...]` is a character class (`[!...]` negates), and `~/` is the home directory. A relative glob or `file` resolves against the rules root, the directory that holds `.agents/`. In the user file it resolves against the hook's working directory. Every rule takes an optional `id`, stable and kebab-case, and an optional `source`, shown after the message. An unreadable file or a bad regex lets the call through.
 
 ```toml
 [[command]]            # before a shell command
@@ -75,47 +105,38 @@ message = "Commit memory/ before you stop."
 [[context]]            # once per session per id, the first time a tool touches a matching path
 id = "gateway-memory"
 path = 'workspaces/*/dashtoon-gateway/**'   # a file path in the tool input, or the shell command's directory
-file = "memory/gateway.md"                  # text to add; or `message`
+message = "Read /abs/path/memory/gateway.md before you change anything here."
+
+[[style]]              # after a write; any checker, each finding once per session
+id = "chkstyle-hint"
+path = '/**/*.py'
+skip = [{ file = "ruff.toml" }, { file = "pyproject.toml", content = '^\[tool\.(ruff|black)\b' }]   # skip when found up to the git root
+run = "uvx --quiet --from fastaistyle chkstyle {files}"   # sh -c from the temp directory, 30 second limit (timeout)
+match = '^# (.+)$'     # optional: output lines to show; group 1 when present
+max = 20
+message = "Style findings follow."
+
+[[context]]            # every session start, resume, and compaction; needs no path
+id = "memory-index"
+when = "session-start"
+message = "Workspace memory follows."
+file = "memory/MEMORY.md"                   # added after the message; a missing file keeps the message
 ```
 
-With a `field` and no `match`, an `mcp` rule fires when the field is present, unless `missing = true`, which makes it fire only when the field is absent. A failing or timed-out `stop` check counts as passing. A `context` rule records its `id` in `$XDG_STATE_HOME/ayvbrg/context/<session>.json`, so it fires once per session; a rule without an `id` uses its file and path.
+With a `field` and no `match`, an `mcp` rule fires when the field is present. With `missing = true` it fires only when the field is absent. A failing or timed-out `stop` check counts as passing. A rule without an `id` is tracked by its file and path.
 
-`ayvbrg-hook rules` prints every rule that applies in the current directory (`-C DIR` for another) as a Markdown table, in file order, or as JSON with `--format json`. It exits 1 and names each invalid rule: a missing required key, a bad regex, an unknown `action`, or a missing `context` file. `--write FILE` replaces the block between `<!-- rules:begin -->` and `<!-- rules:end -->` in FILE with the table, and `--check FILE` exits 1 when that block is stale, so a doc that lists the rules can be checked in CI.
+`ayvbrg-hook rules` prints every rule that applies in the current directory, or in `-C DIR`, as a Markdown table in file order, or as JSON with `--format json`. It exits 1 and names each invalid rule: a missing required key, a bad regex, an unknown `action` or `when`, or a missing `context` file. `--write FILE` replaces the block between `<!-- rules:begin -->` and `<!-- rules:end -->` in FILE with the table, and `--check FILE` exits 1 when that block is stale.
 
-```toml
-compact = "Reread memory/MEMORY.md."
-resume = "Run git fetch before you compare branches."
-startup = "Read docs/TOC.md first."
-```
+## Runner differences
 
-### Runner support
-
-`ayvbrg-hook wire` writes the hooks into `~/.claude/settings.json`, `~/.codex/hooks.json`, and an Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. It keeps other hooks in those files. Pi loads [`pi/ayvbrg-hooks.ts`](pi/ayvbrg-hooks.ts), which `install.sh` links into `~/.pi/agent/extensions/`. T3 Code starts these runners, so the hooks also run under T3.
-
-A project can register the same hooks in its own runner config, and pi can load this repo as a package (`"packages": ["git:github.com/ayvbrg/ayvbrg-stack"]` in `.pi/settings.json`; the root `package.json` exposes only the extension). When the global and project config both register a call, the second identical call within 3 seconds repeats only the first call's deny, so notes, counters and state change once. `AYVBRG_DEDUPE_SECONDS` sets the window.
-
-slopometer is the optional `slop` extra. `install.sh` installs it. Without it, slop scoring in `stop` and `slop-check` fail open, which keeps a plain `uvx --from ... ayvbrg-hook` install small.
-
-| Event | Claude Code | Codex | Antigravity | Pi extension |
-| --- | --- | --- | --- | --- |
-| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `tool_call`, every tool |
-| `session-start` | `SessionStart` | `SessionStart` | `SessionStart`, startup only | `session_start`, `session_compact` |
-| `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `before_agent_start` |
-| `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `turn_end` with tool results |
-| `stop` | `Stop` | `Stop` | `Stop` | `agent_end` |
-| `style` | `PostToolUse`, matcher `Write\|Edit\|MultiEdit\|NotebookEdit` | `PostToolUse`, every tool | `PostToolUse`, matcher `write_file\|edit_file` | `tool_result` on `edit` and `write` |
-
-Each runner has six registrations, one per event.
-
-Where a runner lacks an event, the hook does this instead:
-
-- Antigravity has no compact or resume source on `SessionStart`. `prompt` watches the transcript for a new `CHECKPOINT` step and sends the compaction message on the next model call. Its `PreInvocation` fires before every model call, so `prompt` sends notices only once per user turn.
-- Antigravity's `PreToolUse` and `PostToolUse` replies have no context field. A `note` rule's message, `context` text, and `style` findings wait and arrive on the next model call, after the tool ran. Its `Stop` hook continues the turn with `decision: "continue"` and reports `continuationActive`, which `stop` uses to ask only once. The name Antigravity gives an MCP tool call has not been seen in a live session, so `guard` runs on every tool there.
+- Antigravity has no compact or resume source on `SessionStart`. `prompt` watches the transcript for a new `CHECKPOINT` step and sends the compaction note on the next model call. Its `PreInvocation` fires before every model call, so `prompt` sends notices once per user turn.
+- Antigravity's `PreToolUse` and `PostToolUse` replies have no context field. `note` messages, `context` text, and `style` findings wait for the next model call. Its `Stop` hook continues the turn with `decision: "continue"` and reports `continuationActive`, which `stop` uses to ask once. No live session has shown the name Antigravity gives an MCP tool call, so `guard` runs on every tool there.
 - Codex has no `PostToolBatch`, so `air` counts each tool call as a round. Codex runs each hook only after you accept it at the hook trust prompt.
-- Codex code mode runs shell commands inside its JavaScript `exec` tool. `guard` checks only a tool input that has a `command` or `cmd` field, and never treats an `mcp*` tool's input as a shell command. No live Codex session has shown whether its `PreToolUse` fires for MCP tools; `mcp` rules match whatever tool name it sends. `style` reads file paths from a `file_path` or `path` field or from the `*** Add File:` and `*** Update File:` lines of an `apply_patch` body.
-- No runner shows context from a `Stop` hook without continuing the turn, so slop findings and `stop` notes wait for the next prompt. Pi queues them with `deliverAs: "nextTurn"`. A `stop` block continues the turn: Claude Code and Codex through `decision: "block"` with `stop_hook_active` on the repeat, Pi through a follow-up message with `triggerTurn`, which the extension marks so the next `agent_end` sends `stop_hook_active`.
-- Only Claude Code tells a resumed session that it compacted before, so only Claude gets the rebuilt-context message.
-- Antigravity and Pi hooks cannot tell a subagent's call from the main agent's, so `air`, slop scoring, and the chkstyle hint run for both.
+- Codex code mode runs shell commands inside its JavaScript `exec` tool. `guard` checks only a tool input with a `command` or `cmd` field, and never treats an `mcp*` tool's input as a shell command. No live Codex session has shown whether its `PreToolUse` fires for MCP tools. `style` reads paths from a `file_path` or `path` field, or from the `*** Add File:` and `*** Update File:` lines of an `apply_patch` body.
+- No runner shows context from a `Stop` hook without continuing the turn. Pi queues `stop` notes with `deliverAs: "nextTurn"`. A `stop` block continues the turn through `decision: "block"` in Claude Code and Codex, and through a follow-up message with `triggerTurn` in Pi.
+- Only Claude Code tells a resumed session that it compacted before, so only Claude treats that resume as `compact`.
+- `air` reads the arguments of a Claude Code slash command as the user's request, without T3 citation blocks.
+- Antigravity and Pi cannot tell a subagent's call from the main agent's, so `air`, slop scoring, and chkstyle findings run for both.
 
 The Pi extension runs `$AYVBRG_HOOK` when set, else `~/.local/bin/ayvbrg-hook`, else `ayvbrg-hook` from `PATH`. It sends this JSON on stdin and reads `{"deny": ..., "context": ...}` back:
 
@@ -123,12 +144,22 @@ The Pi extension runs `$AYVBRG_HOOK` when set, else `~/.local/bin/ayvbrg-hook`, 
 {"cwd": "...", "session_id": "...", "tool_name": "...", "tool_input": {}, "prompt": "...", "source": "startup|resume|compact", "request": "...", "reply": "...", "stop_hook_active": false}
 ```
 
-## slop-check
+## Install and run
+
+[`install.sh`](../install.sh) runs `uv tool install --editable` on `tools/ayvbrg-hooks` with the `slop` extra, then `ayvbrg-hook wire`. Edits in the checkout take effect without a reinstall. slopometer is the `slop` extra. Without it, slop scoring and `slop-check` let everything through.
+
+```text
+ayvbrg-hook EVENT --harness claude|codex|agy|pi    # hook JSON on stdin, the runner's reply on stdout
+ayvbrg-hook wire [--check]                          # register the hooks, or report drift and exit 1
+ayvbrg-hook rules [--format md|json] [-C DIR] [--check FILE | --write FILE]
+```
+
+`slop-check` scores prose with slopometer. It exits 1 when the worst finding reaches 12 or the density reaches 20, and 0 for text under 40 words. The first score on a machine downloads slopometer's 40 MB language model.
 
 ```bash
 slop-check PR_BODY.md
 gh pr view 12 --json body -q .body | slop-check -
+uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-hooks' slop-check README.md
 ```
 
-It prints the density, the worst finding, and every finding. It exits 1 when the text crosses the thresholds `stop` uses and 0 for text under 40 words. The first score on a machine downloads slopometer's 40 MB language model.
-
+Run the tests from `tools/ayvbrg-hooks` with `uv run --group dev pytest`.

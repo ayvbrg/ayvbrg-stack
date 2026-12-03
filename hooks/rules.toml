@@ -1,0 +1,112 @@
+# Global ayvbrg-hook rules. install.sh links this file to ~/.config/agents/rules.toml, and ayvbrg-hook applies it after each project's .agents/hooks/rules.toml.
+# Every message the hooks send comes from a rule here or in a project. Edit a message in place, or delete its rule to turn it off.
+
+[[command]]
+id = "pip-through-uv"
+pattern = '(^|[\s;&|(])(pip3?|python3?\s+-m\s+pip)\s+install\b'
+unless = '\buv\s+pip\b|\bdocker\b|<<|\bactivate\b|/bin/pip'
+action = "block"
+message = "Run Python through uv: `uv run --no-project --with <pkg> python script.py` for an ad hoc dependency, or `uv add <pkg>` in a uv project."
+source = "~/.agents/rules/python.md"
+
+[[context]]
+id = "python-coding-patterns"
+path = '/**/*.py'
+message = "Read ~/.agents/rules/python-coding-patterns.md before you write or review Python, unless this repository has a ruff or black config or states its own Python style."
+
+[[context]]
+id = "transcripts"
+path = '~/{.claude/projects,.codex/sessions}/**'
+message = "Read ~/.agents/rules/transcripts.md before you read agent chat history. Quote a transcript only into this session, and never echo a credential you find in one."
+
+[[context]]
+id = "transcripts-t3"
+path = '~/.t3/userdata/state*.sqlite'
+message = "Read ~/.agents/rules/transcripts.md before you read agent chat history. Quote a transcript only into this session, and never echo a credential you find in one."
+
+# Session notes, prompt notices, the update nudge, slop findings, and the chkstyle hint
+
+[[context]]
+id = "compact-note"
+when = "compact"
+message = "Your context was just compacted, and the summary is not the full text of anything you read before it. If ~/.agents/skills/ayvbrg-mode/worker.md was in your context, read it again now. Read again any skill whose exact text you need for the next step. Open your todo list again and continue from its first open item. The summary may tell you to resume the last task. Do that only when it records work that is still in progress. If the last user message was already answered and no task is open, reply in one line and wait for the next message."
+
+[[context]]
+id = "resume-note"
+when = "resume"
+message = "This session resumed. Your context is as it was, but the branch, the working tree and any pull request may have changed while the session was closed. Check the branch, git status and the pull request state before you act."
+
+[[prompt]]
+id = "question-claude"
+pattern = '\?\s*$'
+harness = ["claude"]
+message = "The prompt ends with a question mark, so it is probably a question. Answer it in this turn. Claude Code hides answer text that a tool call follows, so put the answer after your last tool call. Most questions need no tool call."
+
+[[prompt]]
+id = "question"
+pattern = '\?\s*$'
+harness = ["codex", "agy", "pi"]
+message = "The prompt ends with a question mark, so it is probably a question. Answer it before any other work. Use a tool call only when you need one to answer accurately."
+
+[[prompt]]
+id = "please-read"
+pattern = '(?i)please read'
+message = "The prompt asks you to read something. Read the whole target now, before you reply. Do not answer from memory or from an earlier read."
+
+[[prompt]]
+id = "one-word-approval"
+pattern = '(?i)^\s*(go|ok)[\s.!]*$'
+message = "The user approved with one word. The approval covers every item in your last proposal and the agreements made before it. It does not cover items you mentioned only in passing or earlier proposals that the user did not approve. Ask when you are unsure."
+
+[[prompt]]
+id = "btw"
+pattern = '^BTW '
+message = "The prompt starts with BTW, so it is a side request. Answer it first. Then continue the earlier task if it has open items. The side request does not replace or cancel that task unless the user says so."
+
+[[prompt]]
+id = "apostrophe"
+pattern = "^\\s*'\\s*$"
+message = "The user sent a single apostrophe. It means your last reply ended with a caveat that may not be needed. Decide what the caveat was. If it is an obstacle that needs the user's decision, state the obstacle, its effect and the decision you need. If it is routine work, say so and do not suggest that the plan may fail. If no evidence supports it, withdraw it. Do not invent a reason for having written it."
+
+[[prompt]]
+id = "period"
+pattern = '^\s*\.\s*$'
+message = "The user sent a single period. It means that you should continue with your current tasks."
+
+[[prompt]]
+id = "semicolon"
+pattern = '^\s*;\s*$'
+message = "The user sent a single semicolon. It means that the user did not understand your last reply. Say it again in plain English. Use short sentences, name who does what, and define each term. Use code, symbol names and file paths in place of descriptions. Remove everything the user does not need."
+
+[[prompt]]
+id = "comma"
+pattern = '^\s*,\s*$'
+message = "The user sent a single comma. It means that your last reply was long and did not end with a list of what the user needs to know or answer. Send that short list now, or say that there is nothing the user needs to know or answer."
+
+[[air]]
+id = "update-nudge"
+after = 8
+every = 5
+message = "You have made {n} rounds of tool calls without writing to the user. Long runs pull your attention onto the latest results. Write a short update now. Say what the recent results showed that you did not expect. Say which part of the request your next step serves.{quote} Name the most questionable of your recent tool calls, and fix it if it was wrong. Leave this note out of your final reply."
+
+[[slop]]
+id = "slop-findings"
+worst = 12
+density = 20
+min_words = 40
+top = 8
+message = "Slopometer scored your last final message at density {density} with a worst finding of {worst}. The limits are density {density_limit} and worst finding {worst_limit}. Write your next replies to the unslop skill. The top findings follow.\n{rows}"
+
+[[style]]
+id = "chkstyle-hint"
+path = '/**/*.py'
+skip = [
+  { file = "ruff.toml" },
+  { file = ".ruff.toml" },
+  { file = "pyproject.toml", content = '^\[tool\.(ruff|black)\b' },
+  { file = ".pre-commit-config.yaml", content = '\b(ruff|black)\b' },
+]
+run = "uvx --quiet --from fastaistyle chkstyle {files}"
+match = '^# (.+)$'
+max = 20
+message = "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel. Change only what reads clearer:"

@@ -1,12 +1,15 @@
 import json
 from pathlib import Path
 import pytest
+
+pytestmark = pytest.mark.usefixtures('shipped')
 from ayvbrg_hooks.hook import tool_paths
 
 FAKE_UVX = '''#!/bin/sh
 echo "$@" >> "$UVX_LOG"
 seen=
 for a in "$@"; do
+  case "$a" in -*) continue ;; esac
   if [ -n "$seen" ]; then
     i=1; while [ $i -le ${FINDINGS:-1} ]; do echo "# $a:$i: fake finding $i (hint: fake)"; echo "code line"; i=$((i+1)); done
   fi
@@ -67,11 +70,13 @@ def test_style_caps_findings_at_20(hook, uvx, proj, env):
     ctx = context(hook('style', 'claude', write(proj, proj/'pkg/mod.py'))[1])
     assert ctx.count('fake finding') == 20
 
-def test_style_skips_when_user_chkstyle_config_fixes(hook, uvx, proj, env):
-    cfg = Path(env['XDG_CONFIG_HOME'])/'chkstyle/config.toml'
-    cfg.parent.mkdir(parents=True)
-    cfg.write_text('fix = true\n')
-    assert hook('style', 'claude', write(proj, proj/'pkg/mod.py'))[1] is None and not uvx.exists()
+def test_style_shows_each_finding_once_per_session(hook, uvx, proj, env):
+    assert 'fake finding 1' in context(hook('style', 'claude', write(proj, proj/'pkg/mod.py'))[1])
+    assert hook('style', 'claude', write(proj, proj/'pkg/mod.py'))[1] is None
+    env['FINDINGS'] = '2'
+    ctx = context(hook('style', 'claude', write(proj, proj/'pkg/mod.py'))[1])
+    assert 'fake finding 2' in ctx and 'fake finding 1' not in ctx
+    assert 'fake finding 1' in context(hook('style', 'claude', {**write(proj, proj/'pkg/mod.py'), 'session_id': 's2'})[1])
 
 def test_style_is_silent_without_uvx(hook, proj, env):
     env['PATH'] = '/nonexistent'
@@ -107,3 +112,15 @@ def test_agy_style_note_waits_for_the_next_model_call(hook, uvx, proj):
 
 def test_pi_style_returns_context(hook, uvx, proj):
     assert 'fake finding' in hook('style', 'pi', dict(cwd=str(proj), session_id='p1', tool_name='edit', tool_input=dict(path='pkg/mod.py')))[1]['context']
+
+
+def test_style_rule_runs_any_checker(hook, tmp_path):
+    d = tmp_path/'web'
+    (d/'.git').mkdir(parents=True)
+    (d/'.agents/hooks').mkdir(parents=True)
+    (d/'.agents/hooks/rules.toml').write_text('''[[style]]\nid = "lint-js"\npath = '**/*.js'\nskip = [{ file = "package.json", content = '"eslint"' }]\nrun = 'for f in {files}; do echo "ISSUE $f:1: no semicolon"; done; echo done'\nmatch = '^ISSUE (.+)$'\nmessage = "Lint findings:"\n''')
+    (d/'app.js').write_text('x\n')
+    ctx = context(hook('style', 'claude', write(d, d/'app.js'))[1])
+    assert ctx == f'Lint findings:\n{d}/app.js:1: no semicolon'
+    (d/'package.json').write_text('{"devDependencies": {"eslint": "9"}}')
+    assert hook('style', 'claude', dict(write(d, d/'app.js'), session_id='s2'))[1] is None

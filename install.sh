@@ -4,6 +4,7 @@ set -euo pipefail
 readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly AGENTS_GLOBAL_STATE="$HOME/.local/state/dotfiles/AGENTS.md"
 readonly HOOKS="$ROOT/hooks"
+readonly HOOK_TOOL="$ROOT/tools/ayvbrg-hooks"
 readonly TOOLS="$ROOT/tools/ayvbrg-tools"
 
 if [[ -t 1 ]]; then
@@ -32,10 +33,11 @@ copied (not symlinked) because Codex rejects symlinks for those files. Rerun
 after editing AGENTS.md or a Codex role. Invoke \$ayvbrg-mode in Codex or
 /ayvbrg-mode in Claude Code when needed.
 
-It also installs hooks/ and tools/ayvbrg-tools with \`uv tool install --editable\`
+It also installs tools/ayvbrg-hooks and tools/ayvbrg-tools with \`uv tool install --editable\`
 and runs \`ayvbrg-hook wire\`, which adds the ayvbrg hooks to Claude Code, Codex,
 and Antigravity next to any hooks already there. Pi loads the linked
-extension in ~/.pi/agent/extensions.
+extension in ~/.pi/agent/extensions. hooks/rules.toml is linked to
+~/.config/agents/rules.toml, the hook's rules for every project.
 
 Paths left behind by the retired Cursor integration are removed when they
 still point into this checkout.
@@ -54,6 +56,7 @@ agent_skill_links() {
   cat <<EOF
 $AGENTS_GLOBAL_STATE|$HOME/.agents/AGENTS.md
 $ROOT/rules|$HOME/.agents/rules
+$HOOKS/rules.toml|${XDG_CONFIG_HOME:-$HOME/.config}/agents/rules.toml
 $ROOT/skills|$HOME/.agents/skills
 $AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.claude/CLAUDE.md
@@ -90,7 +93,7 @@ require_checkout() {
   [[ -d "$ROOT/skills" ]] || fail "agent skills are missing at $ROOT/skills"
   [[ -f "$ROOT/AGENTS.md" ]] || fail "global agent instructions are missing"
   [[ -d "$ROOT/agents/codex" ]] || fail "codex agents are missing at $ROOT/agents/codex"
-  [[ -f "$HOOKS/pyproject.toml" ]] || fail "ayvbrg-hooks is missing at $HOOKS"
+  [[ -f "$HOOK_TOOL/pyproject.toml" ]] || fail "ayvbrg-hooks is missing at $HOOK_TOOL"
   [[ -f "$TOOLS/pyproject.toml" ]] || fail "ayvbrg-tools is missing at $TOOLS"
   for agent in ayvbrg-agent comment-sicko; do
     [[ -f "$ROOT/agents/claude-code/$agent.md" ]] || fail "claude agent is missing: $agent"
@@ -146,17 +149,17 @@ hook_bin() {
 install_tools() {
   command -v uv >/dev/null || fail "uv is required to install ayvbrg-hooks and ayvbrg-tools"
   stage "Install ayvbrg-hooks and ayvbrg-tools, and wire runner hooks"
-  uv tool install --quiet --force --editable "$HOOKS[slop]"
+  uv tool install --quiet --force --editable "$HOOK_TOOL[slop]"
   uv tool install --quiet --force --editable "$TOOLS"
   "$(hook_bin)" wire
-  success "ayvbrg-hook runs from $HOOKS for Claude Code, Codex, Antigravity, and Pi."
+  success "ayvbrg-hook runs from $HOOK_TOOL for Claude Code, Codex, Antigravity, and Pi."
 }
 
 inspect_tools() {
   local name dir stale=0
   command -v uv >/dev/null || { printf '%b  %s\n' "${RED}missing${RESET}" "uv"; return 1; }
   for name in ayvbrg-hooks ayvbrg-tools; do
-    dir=$HOOKS; [[ $name == ayvbrg-tools ]] && dir=$TOOLS
+    dir=$HOOK_TOOL; [[ $name == ayvbrg-tools ]] && dir=$TOOLS
     if ! grep -qF "editable = \"$dir\"" "$(uv tool dir)/$name/uv-receipt.toml" 2>/dev/null; then
       printf '%b  %s (not an editable install of %s)\n' "${YELLOW}stale${RESET}" "$name" "$dir"
       stale=1

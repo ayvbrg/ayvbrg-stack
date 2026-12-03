@@ -2,10 +2,20 @@ import json, os, subprocess, sys
 import pytest
 
 
+SHIPPED_RULES = os.path.join(os.path.dirname(__file__), '../../../hooks/rules.toml')
+
 @pytest.fixture
 def env(tmp_path):
     "Process environment with private state and config directories"
     return {**os.environ, 'XDG_STATE_HOME': str(tmp_path/'state'), 'XDG_CONFIG_HOME': str(tmp_path/'config'), 'AYVBRG_DEDUPE_SECONDS': '0'}
+
+
+@pytest.fixture
+def shipped(env, tmp_path):
+    "Install the shipped hooks/rules.toml as the user rules file"
+    (tmp_path/'config/agents').mkdir(parents=True, exist_ok=True)
+    (tmp_path/'config/agents/rules.toml').write_text(open(SHIPPED_RULES).read())
+    return env
 
 
 @pytest.fixture

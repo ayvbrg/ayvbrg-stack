@@ -1,7 +1,10 @@
 import json, os, shutil, time
 from pathlib import Path
 import pytest
-from ayvbrg_hooks.hook import prompt_notices
+
+pytestmark = pytest.mark.usefixtures('shipped')
+from ayvbrg_hooks.hook import command_text, prompt_notices
+from ayvbrg_hooks.rules import load_rules
 
 SAMPLE_RULES = Path(os.environ.get('AYVBRG_SAMPLE_RULES', '/nonexistent'))
 RULES = '''
@@ -72,8 +75,8 @@ def test_guard_allows_silently_without_rules(hook, tmp_path):
 
 def test_guard_merges_every_ancestor_and_the_user_file(hook, nested, env):
     put(nested, 'rules.toml', '[[command]]\npattern = "gh pr"\naction = "note"\nmessage = "repo note"\n')
-    user = Path(env['XDG_CONFIG_HOME'])/'ayvbrg/rules.toml'
-    user.parent.mkdir(parents=True)
+    user = Path(env['XDG_CONFIG_HOME'])/'agents/rules.toml'
+    user.parent.mkdir(parents=True, exist_ok=True)
     user.write_text('[[command]]\npattern = "gh"\naction = "note"\nmessage = "user note"\n')
     ctx = hook('guard', 'codex', claude_pre(nested, GH_PR))[1]['hookSpecificOutput']['additionalContext']
     assert ctx.index('repo note') < ctx.index('six sections') < ctx.index('user note')
@@ -125,19 +128,38 @@ def test_compaction_lets_context_rules_inject_again(hook, project):
     hook('session-start', 'claude', session(project, 'compact'))
     assert seen()
 
+def test_session_start_context_rules_add_their_text_on_every_start(hook, tmp_path):
+    put(tmp_path, 'rules.toml', '[[context]]\nid = "memory"\nwhen = "session-start"\nmessage = "Memory follows."\nfile = "MEMORY.md"\n')
+    (tmp_path/'MEMORY.md').write_text('- remembered fact\n')
+    start = context(hook('session-start', 'claude', session(tmp_path, 'startup'))[1])
+    assert start == 'Memory follows.\n\n- remembered fact\n'
+    compact = context(hook('session-start', 'claude', session(tmp_path, 'compact'))[1])
+    assert compact.startswith('Memory follows.') and 'worker.md' in compact
+    assert 'remembered fact' in hook('session-start', 'pi', dict(cwd=str(tmp_path), session_id='p1', source='startup'))[1]['context']
+    assert hook('guard', 'claude', read(tmp_path, tmp_path/'a.txt'))[1] is None
+
+def test_context_message_survives_a_missing_file(hook, tmp_path):
+    put(tmp_path, 'rules.toml', '[[context]]\nid = "memory"\nwhen = "session-start"\nmessage = "Memory follows."\nfile = "gone.md"\n')
+    assert context(hook('session-start', 'claude', session(tmp_path, 'startup'))[1]) == 'Memory follows.'
+
 def test_claude_resume_after_compaction_rebuilds_context(hook, project, tmp_path):
     started = dict(type='attachment', attachment=dict(hookEvent='SessionStart'))
     after = jsonl(tmp_path/'a.jsonl', [started, dict(type='system', subtype='compact_boundary')])
     before = jsonl(tmp_path/'b.jsonl', [dict(type='system', subtype='compact_boundary'), started])
     rebuilt, plain = (context(hook('session-start', 'claude', session(project, 'resume', transcript=t))[1]) for t in (after, before))
-    assert 'rebuilt' in rebuilt and 'worker.md' in rebuilt and 'git status' in plain
+    assert 'worker.md' in rebuilt and 'git status' not in rebuilt and 'git status' in plain
 
 
 @pytest.mark.parametrize('prompt,n', [('fix the bug', 0), ('why does it fail?', 1), ('please read the spec?', 2), ('  OK. ', 1), ('go!', 1), ('going home', 0),
                                       ('BTW is CI green', 1), ("'", 1), ('.', 1), (';', 1), (',', 1), ('a,', 0)])
-def test_prompt_notices(prompt, n): assert len(prompt_notices(prompt)) == n
+def test_prompt_notices(prompt, n, shipped, monkeypatch):
+    monkeypatch.setenv('XDG_CONFIG_HOME', shipped['XDG_CONFIG_HOME'])
+    assert len(prompt_notices(prompt, 'claude', load_rules([], '/'))) == n
 
-def test_question_notice_differs_by_runner(): assert prompt_notices('why?', 'claude') != prompt_notices('why?', 'codex')
+def test_question_notice_differs_by_runner(shipped, monkeypatch):
+    monkeypatch.setenv('XDG_CONFIG_HOME', shipped['XDG_CONFIG_HOME'])
+    rules = load_rules([], '/')
+    assert prompt_notices('why?', 'claude', rules) != prompt_notices('why?', 'codex', rules)
 
 def test_prompt_output_per_harness(hook, tmp_path):
     assert hook('prompt', 'claude', dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd=str(tmp_path), prompt='plain'))[1] is None
@@ -169,6 +191,18 @@ def test_air_quotes_the_last_request(hook, claude_chat):
     ctx = hook('air', 'claude', batch(claude_chat))[1]['hookSpecificOutput']
     assert ctx['hookEventName'] == 'PostToolBatch' and 'Port the hooks to Codex' in ctx['additionalContext']
 
+def test_air_quotes_slash_command_arguments(hook, claude_chat):
+    cmd = '<command-message>unslop</command-message>\n<command-name>/unslop</command-name>\n<command-args>check the hook docs</command-args>'
+    with open(claude_chat, 'a') as f: f.write(json.dumps(dict(type='user', uuid='u2', message=dict(role='user', content=cmd))) + '\n')
+    for _ in range(7): hook('air', 'claude', batch(claude_chat))
+    assert 'The request was "check the hook docs"' in hook('air', 'claude', batch(claude_chat))[1]['hookSpecificOutput']['additionalContext']
+
+def test_command_text():
+    assert command_text('<command-message>x</command-message>\n<command-name>/x</command-name>\n<command-args></command-args>') == '/x'
+    assert command_text('<command-name>/x</command-name>\n<command-args>a</command-args>\nand b') == 'a and b'
+    assert command_text('<system-reminder>hi</system-reminder>') == '<system-reminder>hi</system-reminder>'
+    assert command_text('<command-name>/x</command-name><command-args>[q1] fix it\n<assistant_citations>[{}]</assistant_citations></command-args>') == '[q1] fix it'
+
 def test_prompt_resets_air(hook, claude_chat):
     for _ in range(7): hook('air', 'claude', batch(claude_chat))
     hook('prompt', 'claude', dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd='/', prompt='more'))
@@ -197,7 +231,7 @@ def test_air_per_harness(hook, tmp_path):
     assert 'do it' in hook('air', 'pi', pi)[1]['context']
 
 def test_air_sweeps_idle_state(hook, env, claude_chat):
-    stale = Path(env['XDG_STATE_HOME'])/'ayvbrg/air/old.json'
+    stale = Path(env['XDG_STATE_HOME'])/'agents/air/old.json'
     stale.parent.mkdir(parents=True)
     stale.write_text('{}')
     os.utime(stale, (time.time() - 90000,) * 2)
@@ -233,6 +267,9 @@ def test_a_call_registered_twice_runs_once(hook, nested, env):
     first, second = (hook('guard', 'claude', claude_pre(nested, WORKTREE)) for _ in range(2))
     assert first[1] == second[1] and 'deny' in json.dumps(first[1])
     notes = [hook('guard', 'claude', claude_pre(nested, GH_PR))[1] for _ in range(2)]
+    assert notes[0] and not notes[1]
+    raw = json.dumps({**claude_pre(nested, GH_PR), 'session_id': 's2'})
+    notes = [hook('guard', 'claude', None, raw=raw + end)[1] for end in ('\n', '')]
     assert notes[0] and not notes[1]
 
 

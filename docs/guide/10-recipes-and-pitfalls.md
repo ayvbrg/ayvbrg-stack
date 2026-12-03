@@ -39,4 +39,4 @@ after a correction:  update your workspace memory
 - **Correcting the same mistake twice.** The second time, run `/correct` and fix it with a check, a test, or a rule.
 - **Merging during a babysit.** Babysitting never grants a merge. Say "merge" when you mean it.
 
-Back to [the guide index](README.md).
+Next: [Pick a writing skill](11-writing.md).

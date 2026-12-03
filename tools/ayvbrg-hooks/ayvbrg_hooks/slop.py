@@ -3,10 +3,9 @@
 import argparse, json, subprocess, sys
 from pathlib import Path
 
-__all__ = ['main', 'score', 'slop_notes']
+__all__ = ['main', 'score', 'rows']
 
 WORST, DENSITY, MIN_WORDS, TOP = 12, 20, 40, 8
-SLOP_MSG = "Slopometer scored your last final message at density {density} with a worst finding of {worst}. The limits are density {d} and worst finding {w}. Write your next replies to the unslop skill. The top findings follow.\n{rows}"
 
 
 def score(text):
@@ -23,13 +22,6 @@ def _row(f):
     return f"[{f['weight']}] {f['rule']}{tell}: {f['text']!r}{fix}"
 
 def rows(res, top=TOP): return '\n'.join(_row(f) for f in res['findings'][:top])
-
-
-def slop_notes(text):
-    "One note listing the top findings when `text` has MIN_WORDS words or more and crosses a threshold, else none"
-    if len(text.split()) < MIN_WORDS: return []
-    res = score(text)
-    return [SLOP_MSG.format(density=res['density'], worst=res['worst'], d=DENSITY, w=WORST, rows=rows(res))] if flagged(res) else []
 
 
 def main(argv=None):

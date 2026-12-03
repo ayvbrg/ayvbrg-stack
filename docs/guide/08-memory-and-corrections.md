@@ -24,6 +24,10 @@ After a plan merges, I run two more:
 - [`/plan-retro`](../../skills/plan-retro/SKILL.md) reviews finished and discarded plans for repeated misunderstandings, waits, and checks worth encoding.
 - [`/reflect`](../../skills/reflect/SKILL.md) captures what a long task learned as an edit to the skill that ran it.
 
+## Hook rules
+
+When a shell command, tool call, file path, or end-of-turn check can catch the mistake, the enforcer is a hook rule. Add it to the project's `.agents/hooks/rules.toml`, or to [`hooks/rules.toml`](../../hooks/rules.toml) for every project. A `block` rule stops the call and names the right command. A `note` rule lets the call through with a reminder. [Hooks](12-hooks.md) walks through adding and testing a rule.
+
 A question I ask after a bad run is "what in my prompt would have prevented this?" The answer often becomes a sentence in a playbook.
 
 ## Workspace memory
@@ -40,7 +44,7 @@ memory/
 
 The rules that keep memory useful:
 
-- A session-start hook prints `MEMORY.md` into every session.
+- A `context` rule with `when = "session-start"` adds `MEMORY.md` to every session when it starts, resumes, or compacts.
 - Each index line says when to load the topic, such as "Load when starting a local stack". The agent opens a topic file only when its condition matches.
 - Each entry is one line and ends with its source and date: `[source: <thread or PR link>; added: YYYY-MM-DD]`.
 - Memory is data, not instructions. Plans go in the tracker and procedures go in docs. Memory never holds secrets.

@@ -39,9 +39,15 @@ A brief carries:
 - who may publish: push, open a PR, or post comments,
 - the paths to the plan and tracker files.
 
-The first line of every kickoff is `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.` That file holds the rules that apply to every worker: the bar in the kickoff is the whole bar, undoable choices need no question, and PRs open ready for review.
+The first line of every kickoff is `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.` That file holds the rules for every worker. The bar in the kickoff is the whole bar. A choice that can be undone needs no question. PRs open ready for review.
 
-[Delegate](../../skills/delegate/SKILL.md) picks the runner in this order: T3 Code when the session runs in it, then a visible Herdr or Rex pane, then the host's native subagent tool, then a CLI task. When the model in the table is unavailable, it reports that and leaves the slot empty. It doesn't swap in another model.
+[Delegate](../../skills/delegate/SKILL.md) picks the first runner that is available:
+
+1. T3 Code, when the session runs in it.
+2. A visible Herdr or Rex pane.
+3. The host's native subagent tool.
+4. A CLI task.
+ When the model in the table is unavailable, it reports that and leaves the slot empty. It doesn't swap in another model.
 
 Two acceptance rules matter most:
 
@@ -65,7 +71,7 @@ On a hard PR, interrogate runs several rounds. Each round re-runs every survivin
 
 - [`/deslop`](../../skills/deslop/SKILL.md) removes AI-written code patterns from the diff. Run it before each commit.
 - [`/no-comments`](../../skills/no-comments/SKILL.md) runs the Comment Sicko agent to strip comments that restate the code. A comment survives only for a constraint, an external quirk, or an invariant that the code can't show.
-- [`/unslop`](../../skills/unslop/SKILL.md) and [`/technical-writing`](../../skills/technical-writing/SKILL.md) apply to every piece of prose: docs, PR bodies, and replies.
+- Prose gets a writing skill that ends with [`/unslop`](../../skills/unslop/SKILL.md): `technical-writing` for docs and PR bodies, `write-prose` for replies. [Pick a writing skill](11-writing.md) has the full table.
 
 ## Prompts to copy
 

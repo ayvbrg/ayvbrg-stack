@@ -1,36 +1,22 @@
 "`ayvbrg-hook EVENT --harness HARNESS`: one hook command for Claude Code, Codex, Antigravity and Pi. It reads the runner's hook JSON on stdin and writes that runner's reply. Any error lets the call through."
 
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, tomllib
+import argparse, hashlib, json, os, re, shlex, subprocess, sys, tempfile, time
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from .slop import slop_notes
+from .slop import score, rows
 from . import rules as R
 
-__all__ = ['main', 'prompt_notices', 'tool_paths']
+__all__ = ['main', 'command_text', 'prompt_notices', 'tool_paths']
+
+
+def fill(text, **kw):
+    "`text` with each `{name}` replaced by `kw[name]`"
+    for k, v in kw.items(): text = text.replace('{' + k + '}', str(v))
+    return text
 
 HARNESSES = 'claude', 'codex', 'agy', 'pi'
 
-COMPACT_MSG = "Your context was just compacted, and the summary is not the full text of anything you read before it. If ~/.agents/skills/ayvbrg-mode/worker.md was in your context, read it again now. Read again any skill whose exact text you need for the next step. Open your todo list again and continue from its first open item. The summary may tell you to resume the last task. Do that only when it records work that is still in progress. If the last user message was already answered and no task is open, reply in one line and wait for the next message."
-REBUILT_MSG = "This session resumed after a compaction, so its context was rebuilt from a summary."
-RESUME_MSG = "This session resumed. Your context is as it was, but the branch, the working tree and any pull request may have changed while the session was closed. Check the branch, git status and the pull request state before you act."
-
-Q_CLAUDE = "The prompt ends with a question mark, so it is probably a question. Answer it in this turn. Claude Code hides answer text that a tool call follows, so put the answer after your last tool call. Most questions need no tool call."
-Q_OTHER = "The prompt ends with a question mark, so it is probably a question. Answer it before any other work. Use a tool call only when you need one to answer accurately."
-READ_MSG = "The prompt asks you to read something. Read the whole target now, before you reply. Do not answer from memory or from an earlier read."
-APPROVAL_MSG = "The user approved with one word. The approval covers every item in your last proposal and the agreements made before it. It does not cover items you mentioned only in passing or earlier proposals that the user did not approve. Ask when you are unsure."
-BTW_MSG = "The prompt starts with BTW, so it is a side request. Answer it first. Then continue the earlier task if it has open items. The side request does not replace or cancel that task unless the user says so."
-BARE_MSGS = {
-    "'": "The user sent a single apostrophe. It means your last reply ended with a caveat that may not be needed. Decide what the caveat was. If it is an obstacle that needs the user's decision, state the obstacle, its effect and the decision you need. If it is routine work, say so and do not suggest that the plan may fail. If no evidence supports it, withdraw it. Do not invent a reason for having written it.",
-    '.': "The user sent a single period. It means that you should continue with your current tasks.",
-    ';': "The user sent a single semicolon. It means that the user did not understand your last reply. Say it again in plain English. Use short sentences, name who does what, and define each term. Use code, symbol names and file paths in place of descriptions. Remove everything the user does not need.",
-    ',': "The user sent a single comma. It means that your last reply was long and did not end with a list of what the user needs to know or answer. Send that short list now, or say that there is nothing the user needs to know or answer.",
-}
-
-STYLE_MSG = "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel. Change only what reads clearer:"
-STYLE_MAX = 20
-
-AIR_ROUNDS, AIR_RENUDGE, AIR_SUBSTANCE, AIR_QUOTE = 8, 5, 100, 400
-AIR_MSG = "You have made {n} rounds of tool calls without writing to the user. Long runs pull your attention onto the latest results. Write a short update now. Say what the recent results showed that you did not expect. Say which part of the request your next step serves.{quote} Name the most questionable of your recent tool calls, and fix it if it was wrong. Leave this note out of your final reply."
+AIR_SUBSTANCE, AIR_QUOTE = 100, 400
 
 # Hook events whose reply cannot carry context for the model; their notes wait in the pending mailbox for the next prompt.
 NO_CONTEXT_EVENTS = dict(claude={'Stop', 'SubagentStop', 'MessageDisplay'}, codex={'Stop', 'SubagentStop'}, agy={'PreToolUse', 'PostToolUse', 'Stop'}, pi=set())
@@ -128,8 +114,8 @@ def render(harness, name, deny=None, notes=()):
 
 
 def state_dir(kind):
-    "Per-kind state directory under $XDG_STATE_HOME/ayvbrg, swept of files idle for 24 hours"
-    d = Path(os.environ.get('XDG_STATE_HOME') or Path.home()/'.local/state')/'ayvbrg'/kind
+    "Per-kind state directory under $XDG_STATE_HOME/agents, swept of files idle for 24 hours"
+    d = Path(os.environ.get('XDG_STATE_HOME') or Path.home()/'.local/state')/'agents'/kind
     d.mkdir(parents=True, exist_ok=True)
     old = time.time() - 86400
     for f in d.iterdir():
@@ -174,6 +160,14 @@ def _records(path):
 
 _NOT_PROMPT = ('<', 'Caveat:', '[Request interrupted', '# AGENTS.md')
 
+def command_text(text):
+    "What the user typed in a Claude Code slash-command message: its arguments and any text after the tags, else the command name; other text unchanged"
+    if '<command-name>' not in text: return text
+    text = re.sub(r'<assistant_citations>.*?</assistant_citations>', '', text, flags=re.S)
+    tag = lambda t: m[1].strip() if (m := re.search(rf'<command-{t}>(.*?)</command-{t}>', text, re.S)) else ''
+    rest = re.sub(r'<command-(message|name|args)>.*?</command-\1>', '', text, flags=re.S).strip()
+    return ' '.join(filter(None, [tag('args'), rest])) or tag('name')
+
 def chat(harness, path):
     "(role, key, text) for each user or assistant text message near the end of transcript `path`"
     for r in _records(path):
@@ -191,6 +185,7 @@ def chat(harness, path):
             role, key, blocks = r.get('type'), r.get('uuid'), (r.get('message') or {}).get('content')
             if role not in ('user', 'assistant') or r.get('isMeta'): continue
         text = blocks if isinstance(blocks, str) else '\n'.join(b.get('text') or '' for b in blocks or [] if isinstance(b, dict) and b.get('type') in ('text', 'input_text', 'output_text'))
+        if role == 'user': text = command_text(text)
         if text.strip() and not (role == 'user' and text.lstrip().startswith(_NOT_PROMPT)): yield role, key, text
 
 
@@ -247,25 +242,16 @@ def context(ev, rules, paths):
 
 
 def session_start(ev):
-    "Orient a session that starts, resumes or compacts; a compaction also lets `context` rules inject again, since their text left the context"
-    kind = ev.source
-    if kind in ('resume', 'fork') and ev.harness == 'claude' and compacted_since_start(ev.transcript): kind, msgs = 'compact', [REBUILT_MSG + ' ' + COMPACT_MSG]
-    elif kind == 'compact': msgs = [COMPACT_MSG]
-    elif kind in ('resume', 'fork'): msgs = [RESUME_MSG]
-    else: msgs = []
+    "Orient a session that starts, resumes or compacts: the text of each `context` rule whose `when` matches. A compaction also lets path `context` rules fire again, since their text left the context"
+    kind = {'fork': 'resume'}.get(ev.source, ev.source) or 'startup'
+    if kind == 'resume' and ev.harness == 'claude' and compacted_since_start(ev.transcript): kind = 'compact'
     if kind == 'compact': save('context', ev.session, [])
-    return None, msgs
+    return None, [t for r in R.start_hits(R.load_rules([ev.cwd], ev.cwd), kind) if (t := R.context_text(r))]
 
 
-def prompt_notices(prompt, harness='claude'):
-    "Notices for a question, a read request, a bare approval, a BTW side request, and the bare `'`, `.`, `;` and `,` shortcuts"
-    out = []
-    if prompt.rstrip().endswith('?'): out.append(Q_CLAUDE if harness == 'claude' else Q_OTHER)
-    if 'please read' in prompt.lower(): out.append(READ_MSG)
-    if re.sub(r'^\s+|[\s.!]+$', '', prompt.lower()) in ('go', 'ok'): out.append(APPROVAL_MSG)
-    if prompt.startswith('BTW '): out.append(BTW_MSG)
-    if msg := BARE_MSGS.get(prompt.strip()): out.append(msg)
-    return out
+def prompt_notices(prompt, harness, rules):
+    "The message of each `prompt` rule whose `pattern` matches `prompt` and whose `harness`, when set, names `harness`"
+    return [R.say(r) for r in R.prompt_hits(rules, prompt, harness)]
 
 
 def _agy_turn(ev):
@@ -290,71 +276,80 @@ def prompt(ev):
         if compacted: notes = session_start(replace(ev, source='compact'))[1] + notes
         if not new: return None, notes
     save('air', ev.session, {})
-    return None, prompt_notices(ev.prompt, ev.harness) + notes
+    return None, prompt_notices(ev.prompt, ev.harness, R.load_rules([ev.cwd], ev.cwd)) + notes
 
 
 def air(ev):
-    "Count tool rounds since the user last saw a reply; nudge at AIR_ROUNDS, then every AIR_RENUDGE rounds"
-    if ev.subagent: return None, []
+    "Count tool rounds since the user last saw a reply; the `air` rule nudges at `after` rounds, then every `every` rounds"
+    r = R.first(R.load_rules([ev.cwd], ev.cwd), 'air')
+    if ev.subagent or not r: return None, []
     st = load('air', ev.session, {})
     key, text = last_said(ev, 'assistant')
     if key and key != st.get('reply') and len(text) >= AIR_SUBSTANCE: st = dict(reply=key)
     st['rounds'] = n = st.get('rounds', 0) + 1
-    nudge = n >= AIR_ROUNDS and n - st.get('nudged', 0) >= AIR_RENUDGE
+    nudge = n >= r['after'] and n - st.get('nudged', 0) >= r['every']
     if nudge: st['nudged'] = n
     save('air', ev.session, st)
     if not nudge: return None, []
     asked = ' '.join((last_said(ev, 'user')[1] or '').split())
     if len(asked) > AIR_QUOTE: asked = asked[:AIR_QUOTE - 3] + '...'
-    return None, [AIR_MSG.format(n=n, quote=f' The request was "{asked}".' if asked else '')]
+    return None, [fill(r['message'], n=n, quote=f' The request was "{asked}".' if asked else '')]
+
+
+def slop_notes(r, text):
+    "The `slop` rule's message when slopometer scores `text` over its `worst` or `density` limit"
+    if not r or len(text.split()) < r.get('min_words', 40): return []
+    res = score(text)
+    if res['worst'] is None or (res['worst'] < r['worst'] and res['density'] < r['density']): return []
+    return [fill(r['message'], density=res['density'], worst=res['worst'], density_limit=r['density'], worst_limit=r['worst'], rows=rows(res, r.get('top', 8)))]
 
 
 def stop(ev):
-    "At the end of a turn: `stop` rules whose check prints something, and slopometer findings on the final reply. A `block` rule asks the agent to continue once per turn"
-    hits = R.stop_hits(R.load_rules([ev.cwd], ev.cwd))
+    "At the end of a turn: `stop` rules whose check prints something, and the `slop` rule on the final reply. A `block` rule asks the agent to continue once per turn"
+    rules = R.load_rules([ev.cwd], ev.cwd)
+    hits = R.stop_hits(rules)
     blocks, notes = [R.say(r, out) for r, out in hits if r.get('action') == 'block'], [R.say(r, out) for r, out in hits if r.get('action') != 'block']
     if ev.raw.get('stop_hook_active') or ev.raw.get('continuationActive'): blocks, notes = [], blocks + notes
-    if not ev.subagent: notes += slop_notes((ev.reply if ev.reply is not None else last_said(ev, 'assistant')[1]) or '')
+    if not ev.subagent: notes += slop_notes(R.first(rules, 'slop'), (ev.reply if ev.reply is not None else last_said(ev, 'assistant')[1]) or '')
     return '\n\n'.join(blocks) or None, notes
 
 
-def has_formatter(path):
-    "True when a ruff or black config sits between `path` and its git root"
+def skipped(r, path):
+    "True when one of style rule `r`'s `skip` files sits between `path` and its git root, and its text matches the entry's `content` regex when one is given"
     for d in path.parents:
-        if (d/'ruff.toml').is_file() or (d/'.ruff.toml').is_file(): return True
-        if (f := d/'pyproject.toml').is_file() and re.search(r'^\[tool\.(ruff|black)\b', f.read_text(errors='replace'), re.M): return True
-        if (f := d/'.pre-commit-config.yaml').is_file() and re.search(r'\b(ruff|black)\b', f.read_text(errors='replace')): return True
+        for k in r.get('skip', []):
+            f = d/k['file']
+            if f.is_file() and (not k.get('content') or re.search(k['content'], f.read_text(errors='replace'), re.M)): return True
         if (d/'.git').exists(): return False
     return False
 
 
-def chkstyle(paths):
-    "chkstyle's finding lines for `paths`, or [] when uvx is missing or the run fails"
-    # chkstyle fixes files when project or user config sets `fix`, so it checks copies outside the project and skips a user config that fixes.
-    user = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'chkstyle/config.toml'
-    if user.is_file() and tomllib.loads(user.read_text()).get('fix'): return []
-    with tempfile.TemporaryDirectory() as tmp:
-        copies = {}
-        for i, p in enumerate(paths):
-            (Path(tmp)/str(i)).mkdir()
-            copies[str(shutil.copy(p, Path(tmp)/str(i)/p.name))] = str(p)
-        try: r = subprocess.run(['uvx', '--quiet', '--from', 'fastaistyle', 'chkstyle', *copies], capture_output=True, text=True, timeout=30, cwd=tmp)
-        except (OSError, subprocess.TimeoutExpired): return []
-    out = []
-    for line in r.stdout.splitlines():
-        copy = next((c for c in copies if line.startswith(f'# {c}:')), None)
-        if copy: out.append(line[2:].replace(copy, copies[copy], 1))
-    return out
+def check(r, paths):
+    "Output lines of style rule `r`'s `run` command that match its `match` regex (group 1 when it has one), or [] when the command fails to start or times out"
+    cmd = r['run'].replace('{files}', ' '.join(map(shlex.quote, map(str, paths))))
+    # A neutral cwd: a mise shim for uvx fails inside a project whose mise config is untrusted
+    try: out = subprocess.run(['sh', '-c', cmd], capture_output=True, text=True, timeout=r.get('timeout', 30), cwd=tempfile.gettempdir()).stdout
+    except (OSError, subprocess.TimeoutExpired): return []
+    found = [m for line in out.splitlines() if line.strip() and (m := re.search(r.get('match', '.+'), line))]
+    return [m[1] if m.re.groups else m[0] for m in found]
 
 
 def style(ev):
-    "After a file write: each `edit` rule with `when = \"after\"`, then chkstyle findings as a hint for Python files in a project with no formatter config"
+    "After a file write: `edit` rules with `when = \"after\"`, then each `style` rule's checker on the written files it covers, showing each finding once per session"
     paths = _abs(ev, ev.paths)
-    notes = [R.say(r) for r in R.edit_hits(_rules(ev, paths, ev.cwd), 'after', paths, new_text(ev.input))] if paths else []
+    rules = _rules(ev, paths, ev.cwd)
+    notes = [R.say(r) for r in R.edit_hits(rules, 'after', paths, new_text(ev.input))] if paths else []
     if ev.subagent: return None, notes
-    files = [p for f in paths if (p := Path(f)).suffix == '.py' and p.is_file() and not has_formatter(p)]
-    found = chkstyle(files) if files else []
-    return None, notes + ([STYLE_MSG + '\n' + '\n'.join(found[:STYLE_MAX])] if found else [])
+    seen = load('style', ev.session, [])
+    for r in R.of(rules, 'style'):
+        files = [p for f in paths if (p := Path(f)).is_file() and R.glob_match(r['path'], f, r['_root']) and not skipped(r, p)]
+        # A finding's line number shifts with each edit, so it is left out of the key
+        new = [(k, line) for line in (check(r, files) if files else []) if (k := f"{R.rule_key(r)}\0{re.sub(r':[0-9]+:', ':', line, count=1)}") not in seen]
+        if not new: continue
+        seen += [k for k, _ in new]
+        notes.append(r['message'] + '\n' + '\n'.join(line for _, line in new[:r.get('max', 20)]))
+    save('style', ev.session, seen)
+    return None, notes
 
 
 EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'stop': stop, 'style': style}
@@ -374,13 +369,15 @@ def repeat_of(harness, event, raw):
     os.close(fd)
     return False
 
-def run(event, harness, payload, raw=''):
+def run(event, harness, payload):
     "The stdout reply for one hook call; notes the runner cannot show at this event wait for the next prompt"
     ev = view(harness, payload)
-    seen = repeat_of(harness, event, raw)
+    # Keyed on the parsed payload: the project wrapper's `$(cat)` drops the trailing newline the global call still has
+    key = json.dumps(payload, sort_keys=True)
+    seen = repeat_of(harness, event, key)
     if seen is not False: return render(harness, ev.name, seen, [])
     deny, notes = EVENTS[event](ev)
-    _seen(harness, event, raw).write_text(json.dumps(deny))
+    _seen(harness, event, key).write_text(json.dumps(deny))
     if notes and ev.name in NO_CONTEXT_EVENTS[harness]: stash(ev.session, notes); notes = []
     return render(harness, ev.name, deny, notes)
 
@@ -398,9 +395,7 @@ def main(argv=None):
         from .wire import wire
         return wire(Path(sys.argv[0]).absolute(), args.check)
     if not args.harness: ap.error('--harness is required for hook events')
-    try:
-        raw = sys.stdin.read()
-        out = run(args.event, args.harness, json.loads(raw), raw)
+    try: out = run(args.event, args.harness, json.loads(sys.stdin.read()))
     except Exception as e:
         print(f'ayvbrg-hook {args.event}: {e!r}', file=sys.stderr)
         out = (json.dumps(dict(decision='allow')) if args.event == 'guard' else '{}') if args.harness == 'agy' else ''

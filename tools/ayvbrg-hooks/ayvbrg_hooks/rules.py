@@ -3,9 +3,10 @@
 import argparse, json, os, re, subprocess, sys, tomllib
 from pathlib import Path
 
-__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'context_hits', 'context_text', 'main']
+__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'of', 'first', 'rule_key', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'prompt_hits', 'context_hits', 'start_hits', 'context_text', 'main']
 
-KINDS = 'command', 'mcp', 'edit', 'stop', 'context'
+KINDS = 'command', 'mcp', 'edit', 'stop', 'context', 'prompt', 'air', 'slop', 'style'
+STARTS = 'session-start', 'startup', 'resume', 'compact'
 STOP_TIMEOUT, STOP_LINES = 10, 20
 BEGIN, END = '<!-- rules:begin -->', '<!-- rules:end -->'
 
@@ -21,7 +22,7 @@ def project_files(cwd, name):
 def load_rules(starts, cwd):
     "Every rule from the `rules.toml` files above each directory in `starts`, nearest first, then the user's; each rule gains `_kind`, `_root` and `_file`"
     files = [f for s in starts for f in project_files(s, 'rules.toml')]
-    if (user := config_home()/'ayvbrg/rules.toml').is_file(): files.append(user)
+    if (user := config_home()/'agents/rules.toml').is_file(): files.append(user)
     out = []
     for f in dict.fromkeys(files):
         root = f.parents[2] if f.parent.parent.name == '.agents' else Path(cwd).absolute()
@@ -36,7 +37,8 @@ def load_rules(starts, cwd):
 _GLOB = {'**/': '(?:.*/)?', '/**': '(?:/.*)?', '**': '.*', '*': '[^/]*', '?': '[^/]'}
 
 def glob_match(pat, path, root):
-    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`. `**` crosses directories, `*` does not, `dir/**` matches `dir` too, and `{a,b}` and `[...]` work as in shells"
+    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`, and `~/` is the home directory. `**` crosses directories, `*` does not, `dir/**` matches `dir` too, and `{a,b}` and `[...]` work as in shells"
+    pat = os.path.expanduser(pat)
     if not os.path.isabs(pat):
         path = os.path.relpath(path, root)
         if path == '..' or path.startswith('../'): return False
@@ -55,7 +57,18 @@ def say(r, extra=''):
     "A rule's message, any `extra` output, then its source"
     return r['message'] + (f'\n\n{extra}' if extra else '') + (f"\nRule source: {r['source']}" if r.get('source') else '')
 
-def _of(rules, kind): return [r for r in rules if r['_kind'] == kind]
+def of(rules, kind): return [r for r in rules if r['_kind'] == kind]
+
+_of = of
+
+def first(rules, kind):
+    "The nearest rule of `kind`, or None; `air`, `slop` and `style` take one"
+    return next(iter(_of(rules, kind)), None)
+
+
+def prompt_hits(rules, prompt, harness):
+    "`prompt` rules whose `pattern` matches `prompt` and whose `harness`, when set, names `harness`"
+    return [r for r in _of(rules, 'prompt') if re.search(r['pattern'], prompt) and harness in r.get('harness', [harness])]
 
 
 def command_hits(rules, cmd, cwd):
@@ -102,30 +115,39 @@ def stop_hits(rules):
     return out
 
 
-def rule_key(r): return r.get('id') or f"{r['_file']}:{r['path']}"
+def rule_key(r): return r.get('id') or f"{r['_file']}:{r.get('path') or r.get('file')}"
+
+def _at_start(r): return r.get('when') in STARTS
 
 def context_hits(rules, paths, seen):
     "`context` rules not in `seen` whose `path` matches one of absolute `paths`"
-    return [r for r in _of(rules, 'context') if rule_key(r) not in seen and any(glob_match(r['path'], p, r['_root']) for p in paths)]
+    return [r for r in _of(rules, 'context') if not _at_start(r) and rule_key(r) not in seen and any(glob_match(r['path'], p, r['_root']) for p in paths)]
+
+def start_hits(rules, kind):
+    "`context` rules for a session start of `kind` (startup, resume or compact): `when` is that kind or `session-start`"
+    return [r for r in _of(rules, 'context') if r.get('when') in ('session-start', kind)]
 
 def context_text(r):
-    "A `context` rule's file text or message, or '' when its file is missing"
-    try: text = (r['_root']/r['file']).read_text() if r.get('file') else r['message']
-    except OSError: return ''
-    return text + (f"\nRule source: {r['source']}" if r.get('source') else '')
+    "A `context` rule's message, then its file text when the file exists"
+    try: body = (r['_root']/r['file']).read_text() if r.get('file') else ''
+    except OSError: body = ''
+    text = '\n\n'.join(filter(None, [r.get('message'), body]))
+    return text + (f"\nRule source: {r['source']}" if text and r.get('source') else '')
 
 
-REQUIRED = dict(command=('pattern', 'message'), mcp=('tool', 'message'), edit=('path', 'message'), stop=('run', 'message'), context=('path',))
-REGEXES = dict(command=('pattern', 'unless'), mcp=('tool', 'match'), edit=('content',), stop=(), context=())
+REQUIRED = dict(command=('pattern', 'message'), mcp=('tool', 'message'), edit=('path', 'message'), stop=('run', 'message'), context=('path',),
+                prompt=('pattern', 'message'), air=('after', 'every', 'message'), slop=('worst', 'density', 'message'), style=('path', 'run', 'message'))
+REGEXES = dict(command=('pattern', 'unless'), mcp=('tool', 'match'), edit=('content',), stop=(), context=(), prompt=('pattern',), air=(), slop=(), style=('match',))
 ACTIONS = ('block', 'note')
 
 def problems(r):
     "What is wrong with rule `r`, as short phrases"
     k, out = r['_kind'], []
-    out += [f'missing `{f}`' for f in REQUIRED[k] if not r.get(f)]
+    out += [f'missing `{f}`' for f in REQUIRED[k] if not r.get(f) and not (k == 'context' and _at_start(r))]
+    if k == 'context' and r.get('when', 'session-start') not in STARTS: out.append('`when` must be session-start, startup, resume, compact, or absent')
     if k == 'context' and not (r.get('file') or r.get('message')): out.append('needs `file` or `message`')
     if k == 'context' and r.get('file') and not (r['_root']/r['file']).is_file(): out.append(f"`file` not found: {r['_root']/r['file']}")
-    if k != 'context' and r.get('action') not in ACTIONS: out.append(f"`action` must be block or note, got {r.get('action')!r}")
+    if k in ('command', 'mcp', 'edit', 'stop') and r.get('action') not in ACTIONS: out.append(f"`action` must be block or note, got {r.get('action')!r}")
     if k == 'edit' and r.get('when', 'before') not in ('before', 'after'): out.append('`when` must be before or after')
     for f in REGEXES[k]:
         try:
@@ -145,9 +167,13 @@ def trigger(r):
         return ' '.join(filter(None, [_code(r['tool']), cond]))
     if k == 'edit': return ' '.join(filter(None, [r.get('when', 'before'), _code(r['path']), r.get('content') and f"with {_code(r['content'])}", r.get('exists') and 'existing files']))
     if k == 'stop': return _code(r['run'])
-    return _code(r['path'])
+    if k == 'prompt': return ' '.join(filter(None, [_code(r['pattern']), r.get('harness') and 'on ' + ', '.join(r['harness'])]))
+    if k == 'air': return f"{r['after']} rounds, then every {r['every']}"
+    if k == 'slop': return f"worst {r['worst']} or density {r['density']}"
+    if k == 'style': return f"write to {_code(r['path'])}: {_code(r['run'])}"
+    return {'session-start': 'every session start'}.get(r.get('when'), f"session {r.get('when')}") if _at_start(r) else _code(r['path'])
 
-def action(r): return dict(context='inject', edit='note' if r.get('when') == 'after' else None).get(r['_kind']) or r.get('action', '')
+def action(r): return dict(context='inject', prompt='note', air='note', slop='note', style='note', edit='note' if r.get('when') == 'after' else None).get(r['_kind']) or r.get('action', '')
 
 def row(r):
     message = f"file {_code(r['file'])}" if r['_kind'] == 'context' and r.get('file') else r.get('message', '')
@@ -178,7 +204,7 @@ EXAMPLES = '''examples:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='ayvbrg-hook rules', formatter_class=argparse.RawDescriptionHelpFormatter, epilog=EXAMPLES,
-                                 description=f'Print the merged rules.toml rules (nearest .agents/hooks/rules.toml first, then $XDG_CONFIG_HOME/ayvbrg/rules.toml), and keep a Markdown table of them between {BEGIN} and {END} in a doc. Exits 1 on an invalid rule.')
+                                 description=f'Print the merged rules.toml rules (nearest .agents/hooks/rules.toml first, then $XDG_CONFIG_HOME/agents/rules.toml), and keep a Markdown table of them between {BEGIN} and {END} in a doc. Exits 1 on an invalid rule.')
     ap.add_argument('--format', choices=('md', 'json'), default='md', help='output format (default: md)')
     ap.add_argument('-C', '--cwd', default='.', help='directory to read the rules from (default: current)')
     g = ap.add_mutually_exclusive_group()

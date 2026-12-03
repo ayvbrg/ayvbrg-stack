@@ -244,3 +244,34 @@ def test_rules_reports_invalid_rules(rules_cli, ws):
     (ws/'.agents/hooks/rules.toml').write_text('[[command]]\nid = "bad"\npattern = "("\naction = "deny"\n')
     code, _, err = rules_cli(cwd=ws)
     assert code == 1 and 'bad regex in `pattern`' in err and 'missing `message`' in err and '`action` must be block or note' in err
+
+def test_session_start_context_needs_no_path(rules_cli, ws):
+    (ws/'.agents/hooks/rules.toml').write_text('[[context]]\nid = "m"\nwhen = "session-start"\nmessage = "hi"\n\n[[context]]\nid = "x"\nwhen = "later"\npath = "a/**"\nmessage = "hi"\n')
+    code, out, err = rules_cli(cwd=ws)
+    assert code == 1 and '[[context]] x: `when` must be session-start, startup, resume, compact, or absent' in err and '[[context]] m' not in err
+
+def test_glob_match_expands_home(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path))
+    assert glob_match('~/{.claude/projects,.codex/sessions}/**', f'{tmp_path}/.codex/sessions/2026/a.jsonl', '/r')
+
+@pytest.mark.parametrize('cmd, blocked', [('pip install requests', True), ('cat > Dockerfile <<EOF\nRUN pip install x\nEOF', False), ('docker exec app pip install x', False), ('source .venv/bin/activate && pip install -e .', False), ('.venv/bin/pip install x', False), ('python3 -m pip install x', True), ('uv pip install x', False), ('uv run --with x python a.py', False)])
+def test_global_rules(cmd, blocked, monkeypatch, tmp_path):
+    import shutil
+    from pathlib import Path
+    from ayvbrg_hooks.rules import command_hits, load_rules
+    (tmp_path/'agents').mkdir()
+    shutil.copy(Path(__file__).parents[3]/'hooks/rules.toml', tmp_path/'agents/rules.toml')
+    monkeypatch.setenv('XDG_CONFIG_HOME', str(tmp_path))
+    assert any(r['action'] == 'block' for r in command_hits(load_rules([str(tmp_path)], str(tmp_path)), cmd, '/tmp')) is blocked
+
+def test_no_rules_means_no_hook_text(hook, tmp_path):
+    p = dict(session_id='s1', cwd=str(tmp_path))
+    assert hook('prompt', 'claude', dict(p, hook_event_name='UserPromptSubmit', prompt='.'))[1] is None
+    assert hook('session-start', 'claude', dict(p, hook_event_name='SessionStart', source='compact'))[1] is None
+
+def test_prompt_and_air_rules_come_from_config(hook, ws):
+    (ws/'.agents/hooks/rules.toml').write_text('[[prompt]]\nid = "ship"\npattern = "^ship it$"\nmessage = "SHIP"\n\n[[air]]\nafter = 2\nevery = 1\nmessage = "ROUND {n}"\n')
+    p = dict(session_id='s1', cwd=str(ws))
+    assert 'SHIP' in json.dumps(hook('prompt', 'claude', dict(p, hook_event_name='UserPromptSubmit', prompt='ship it'))[1])
+    rounds = [hook('air', 'claude', dict(p, hook_event_name='PostToolBatch'))[1] for _ in range(3)]
+    assert rounds[0] is None and 'ROUND 2' in json.dumps(rounds[1]) and 'ROUND 3' in json.dumps(rounds[2])

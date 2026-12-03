@@ -14,6 +14,8 @@ Read the pages in order the first time. After that, each page stands alone.
 8. [Remember and correct](08-memory-and-corrections.md). Turn each repeated mistake into memory, a rule, or a check.
 9. [How ayvbrg-stack differs from pstack](09-vs-pstack.md). What I kept from pstack, and what I changed and why.
 10. [Recipes and pitfalls](10-recipes-and-pitfalls.md). Prompts to copy and mistakes to skip.
+11. [Pick a writing skill](11-writing.md). Which of `technical-writing`, `write-docs`, `write-prose`, `write-summary`, and `unslop` fits the text you are writing.
+12. [Hooks](12-hooks.md). What each hook does in a session, the rules ayvbrg-stack configures, and how to add and test your own.
 
 When you can't tell which skill fits, ask [`/ayvbrg-help`](../../skills/ayvbrg-help/SKILL.md). It answers and hands you a prompt to send. It doesn't start the work.
 
