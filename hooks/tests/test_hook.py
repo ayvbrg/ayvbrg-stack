@@ -61,13 +61,13 @@ def test_guard_note_adds_context_without_denying(hook, nested):
     assert 'six sections' in hook('guard', 'pi', pi_bash(nested, GH_PR))[1]['context']
 
 def test_agy_note_waits_for_the_next_model_call(hook, nested):
-    assert hook('guard', 'agy', agy_pre(nested, GH_PR))[1] == {}
+    assert hook('guard', 'agy', agy_pre(nested, GH_PR))[1] == dict(decision='allow')
     out = hook('prompt', 'agy', dict(hookEventName='PreInvocation', conversationId='c1', cwd=str(nested), lastUserInput='hi', initialNumSteps=3))[1]
     assert 'six sections' in out['injectSteps'][0]['systemMessage']['systemMessage']
 
 def test_guard_allows_silently_without_rules(hook, tmp_path):
     assert hook('guard', 'claude', claude_pre(tmp_path, WORKTREE))[:2] == (0, None)
-    assert hook('guard', 'agy', agy_pre(tmp_path, WORKTREE))[1] == {}
+    assert hook('guard', 'agy', agy_pre(tmp_path, WORKTREE))[1] == dict(decision='allow')
     assert hook('guard', 'pi', pi_bash(tmp_path, WORKTREE))[1] == dict(deny=None, context=None)
 
 def test_guard_merges_every_ancestor_and_the_user_file(hook, nested, env):
@@ -234,3 +234,9 @@ def test_a_call_registered_twice_runs_once(hook, nested, env):
     assert first[1] == second[1] and 'deny' in json.dumps(first[1])
     notes = [hook('guard', 'claude', claude_pre(nested, GH_PR))[1] for _ in range(2)]
     assert notes[0] and not notes[1]
+
+
+def test_agy_guard_allows_when_it_has_no_objection_or_fails(hook, tmp_path):
+    "Antigravity reads a PreToolUse reply without `decision` as a deny"
+    assert hook('guard', 'agy', agy_pre(tmp_path, 'ls'))[1] == dict(decision='allow')
+    assert hook('guard', 'agy', None, raw='not json')[1] == dict(decision='allow')

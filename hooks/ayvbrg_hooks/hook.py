@@ -120,7 +120,8 @@ def render(harness, name, deny=None, notes=()):
         if not deny: return '{}' if harness == 'agy' else ''
         return json.dumps(dict(decision='continue' if harness == 'agy' else 'block', reason=deny))
     if harness == 'agy':
-        if name == 'PreToolUse': return json.dumps(dict(decision='deny', reason=deny) if deny else {})
+        # Antigravity treats a PreToolUse reply without `decision` as a deny
+        if name == 'PreToolUse': return json.dumps(dict(decision='deny', reason=deny) if deny else dict(decision='allow'))
         return json.dumps(dict(injectSteps=[dict(systemMessage=dict(systemMessage=ctx))]) if ctx else {})
     out = dict(permissionDecision='deny', permissionDecisionReason=deny) if deny else dict(additionalContext=ctx) if ctx else None
     return json.dumps(dict(hookSpecificOutput=dict(hookEventName=name, **out))) if out else ''
@@ -402,6 +403,6 @@ def main(argv=None):
         out = run(args.event, args.harness, json.loads(raw), raw)
     except Exception as e:
         print(f'ayvbrg-hook {args.event}: {e!r}', file=sys.stderr)
-        out = '{}' if args.harness == 'agy' else ''
+        out = (json.dumps(dict(decision='allow')) if args.event == 'guard' else '{}') if args.harness == 'agy' else ''
     if out: print(out)
     return 0
