@@ -234,6 +234,9 @@ def test_a_call_registered_twice_runs_once(hook, nested, env):
     assert first[1] == second[1] and 'deny' in json.dumps(first[1])
     notes = [hook('guard', 'claude', claude_pre(nested, GH_PR))[1] for _ in range(2)]
     assert notes[0] and not notes[1]
+    raw = json.dumps({**claude_pre(nested, GH_PR), 'session_id': 's2'})
+    notes = [hook('guard', 'claude', None, raw=raw + end)[1] for end in ('\n', '')]
+    assert notes[0] and not notes[1]
 
 
 def test_agy_guard_allows_when_it_has_no_objection_or_fails(hook, tmp_path):

@@ -1,6 +1,6 @@
 "`ayvbrg-hook EVENT --harness HARNESS`: one hook command for Claude Code, Codex, Antigravity and Pi. It reads the runner's hook JSON on stdin and writes that runner's reply. Any error lets the call through."
 
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, tomllib
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from .slop import slop_notes
@@ -28,6 +28,8 @@ BARE_MSGS = {
 
 STYLE_MSG = "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel. Change only what reads clearer:"
 STYLE_MAX = 20
+STYLE_FIX = 'single-statement-body', 'dict-literal'
+STYLE_FIXED_MSG = "chkstyle rewrote single-statement bodies and dict literals in {files}. Read the file again before you edit it."
 
 AIR_ROUNDS, AIR_RENUDGE, AIR_SUBSTANCE, AIR_QUOTE = 8, 5, 100, 400
 AIR_MSG = "You have made {n} rounds of tool calls without writing to the user. Long runs pull your attention onto the latest results. Write a short update now. Say what the recent results showed that you did not expect. Say which part of the request your next step serves.{quote} Name the most questionable of your recent tool calls, and fix it if it was wrong. Leave this note out of your final reply."
@@ -329,32 +331,36 @@ def has_formatter(path):
 
 
 def chkstyle(paths):
-    "chkstyle's finding lines for `paths`, or [] when uvx is missing or the run fails"
-    # chkstyle fixes files when project or user config sets `fix`, so it checks copies outside the project and skips a user config that fixes.
-    user = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'chkstyle/config.toml'
-    if user.is_file() and tomllib.loads(user.read_text()).get('fix'): return []
-    with tempfile.TemporaryDirectory() as tmp:
-        copies = {}
-        for i, p in enumerate(paths):
-            (Path(tmp)/str(i)).mkdir()
-            copies[str(shutil.copy(p, Path(tmp)/str(i)/p.name))] = str(p)
-        try: r = subprocess.run(['uvx', '--quiet', '--from', 'fastaistyle', 'chkstyle', *copies], capture_output=True, text=True, timeout=30, cwd=tmp)
-        except (OSError, subprocess.TimeoutExpired): return []
-    out = []
-    for line in r.stdout.splitlines():
-        copy = next((c for c in copies if line.startswith(f'# {c}:')), None)
-        if copy: out.append(line[2:].replace(copy, copies[copy], 1))
-    return out
+    "Fix STYLE_FIX in `paths` in place; return (fixed paths, [(key, line)] per remaining finding), or ([], []) when uvx is missing or times out"
+    before = {p: p.read_bytes() for p in paths}
+    cmd = ['uvx', '--quiet', '--from', 'fastaistyle', 'chkstyle', '--fix', '--fix-rule=' + ','.join(STYLE_FIX), *map(str, paths)]
+    # A neutral cwd: a mise shim for uvx fails inside a project whose mise config is untrusted
+    try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=30, cwd=tempfile.gettempdir())
+    except (OSError, subprocess.TimeoutExpired): return [], []
+    fixed = [p for p in paths if p.read_bytes() != before[p]]
+    found, lines = [], r.stdout.splitlines()
+    for i, line in enumerate(lines):
+        if not line.startswith('# ') or not any(line.startswith(f'# {p}:') for p in paths): continue
+        path, _, rest = line[2:].partition(':')
+        code = lines[i + 1].strip() if i + 1 < len(lines) else ''
+        found.append((f"{path}\0{rest.partition(':')[2]}\0{code}", line[2:]))
+    return fixed, found
 
 
 def style(ev):
-    "After a file write: each `edit` rule with `when = \"after\"`, then chkstyle findings as a hint for Python files in a project with no formatter config"
+    "After a file write: `edit` rules with `when = \"after\"`, then chkstyle fixes and once-per-session findings for Python files without a formatter config"
     paths = _abs(ev, ev.paths)
     notes = [R.say(r) for r in R.edit_hits(_rules(ev, paths, ev.cwd), 'after', paths, new_text(ev.input))] if paths else []
     if ev.subagent: return None, notes
     files = [p for f in paths if (p := Path(f)).suffix == '.py' and p.is_file() and not has_formatter(p)]
-    found = chkstyle(files) if files else []
-    return None, notes + ([STYLE_MSG + '\n' + '\n'.join(found[:STYLE_MAX])] if found else [])
+    if not files: return None, notes
+    fixed, found = chkstyle(files)
+    seen = load('style', ev.session, [])
+    new = [(k, line) for k, line in found if k not in seen]
+    if new: save('style', ev.session, seen + [k for k, _ in new])
+    if fixed: notes.append(STYLE_FIXED_MSG.format(files=', '.join(map(str, fixed))))
+    if new: notes.append(STYLE_MSG + '\n' + '\n'.join(line for _, line in new[:STYLE_MAX]))
+    return None, notes
 
 
 EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'stop': stop, 'style': style}
@@ -374,13 +380,15 @@ def repeat_of(harness, event, raw):
     os.close(fd)
     return False
 
-def run(event, harness, payload, raw=''):
+def run(event, harness, payload):
     "The stdout reply for one hook call; notes the runner cannot show at this event wait for the next prompt"
     ev = view(harness, payload)
-    seen = repeat_of(harness, event, raw)
+    # Keyed on the parsed payload: the project wrapper's `$(cat)` drops the trailing newline the global call still has
+    key = json.dumps(payload, sort_keys=True)
+    seen = repeat_of(harness, event, key)
     if seen is not False: return render(harness, ev.name, seen, [])
     deny, notes = EVENTS[event](ev)
-    _seen(harness, event, raw).write_text(json.dumps(deny))
+    _seen(harness, event, key).write_text(json.dumps(deny))
     if notes and ev.name in NO_CONTEXT_EVENTS[harness]: stash(ev.session, notes); notes = []
     return render(harness, ev.name, deny, notes)
 
@@ -398,9 +406,7 @@ def main(argv=None):
         from .wire import wire
         return wire(Path(sys.argv[0]).absolute(), args.check)
     if not args.harness: ap.error('--harness is required for hook events')
-    try:
-        raw = sys.stdin.read()
-        out = run(args.event, args.harness, json.loads(raw), raw)
+    try: out = run(args.event, args.harness, json.loads(sys.stdin.read()))
     except Exception as e:
         print(f'ayvbrg-hook {args.event}: {e!r}', file=sys.stderr)
         out = (json.dumps(dict(decision='allow')) if args.event == 'guard' else '{}') if args.harness == 'agy' else ''
