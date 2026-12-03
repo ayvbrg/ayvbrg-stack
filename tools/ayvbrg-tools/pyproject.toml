@@ -1,0 +1,21 @@
+[project]
+name = "ayvbrg-tools"
+version = "0.1.0"
+description = "Runner hooks, prose scoring, T3 thread export and net lines of code for ayvbrg-stack"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["slopometer>=0.0.8"]
+
+[project.scripts]
+ayvbrg-hook = "ayvbrg_tools.hook:main"
+slop-check = "ayvbrg_tools.slop:main"
+t3-thread = "ayvbrg_tools.t3thread:main"
+net-loc = "ayvbrg_tools.netloc:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

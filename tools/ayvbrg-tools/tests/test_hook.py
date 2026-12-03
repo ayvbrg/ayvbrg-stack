@@ -1,0 +1,223 @@
+import json, os, shutil, time
+from pathlib import Path
+import pytest
+from ayvbrg_tools.hook import prompt_notices
+
+SAMPLE_RULES = Path(os.environ.get('AYVBRG_SAMPLE_RULES', '/nonexistent'))
+RULES = '''
+[[rule]]
+pattern = '\\bgit\\b[^;&|\\n]*\\bworktree\\s+add\\b'
+action = "block"
+message = "Create worktrees with scripts/create-worktree.sh."
+source = "correction-rules.md"
+
+[[rule]]
+pattern = '\\bgh\\s+pr\\s+(create|edit)\\b'
+action = "note"
+message = "The PR body needs the six sections."
+'''
+WORKTREE = 'cd repo && git -C x worktree add ../y'
+GH_PR = 'gh pr create --fill'
+
+
+def jsonl(path, records):
+    path.write_text(''.join(json.dumps(r) + '\n' for r in records))
+    return str(path)
+
+def put(root, name, text):
+    f = root/'.agents/hooks'/name
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+
+@pytest.fixture
+def nested(tmp_path):
+    "A project with guard rules at its root and a worktree nested two levels down"
+    put(tmp_path/'proj', 'correction-guard.toml', RULES)
+    cwd = tmp_path/'proj/workspaces/task/repo'
+    cwd.mkdir(parents=True)
+    return cwd
+
+
+def claude_pre(cwd, command): return dict(hook_event_name='PreToolUse', session_id='s1', cwd=str(cwd), tool_name='Bash', tool_input=dict(command=command))
+def agy_pre(cwd, command): return dict(hookEventName='PreToolUse', conversationId='c1', cwd=str(cwd), toolCall=dict(name='run_command', args=dict(CommandLine=command)))
+def pi_payload(cwd, **kw): return dict(cwd=str(cwd), session_id='p1', **kw)
+
+
+@pytest.mark.parametrize('harness', ['claude', 'codex'])
+def test_guard_blocks_from_a_nested_worktree(hook, nested, harness):
+    code, out, _ = hook('guard', harness, claude_pre(nested, WORKTREE))
+    spec = out['hookSpecificOutput']
+    assert code == 0 and spec['hookEventName'] == 'PreToolUse' and spec['permissionDecision'] == 'deny'
+    assert 'create-worktree.sh' in spec['permissionDecisionReason'] and 'correction-rules.md' in spec['permissionDecisionReason']
+
+def test_guard_blocks_on_agy_and_pi(hook, nested):
+    assert hook('guard', 'agy', agy_pre(nested, WORKTREE))[1]['decision'] == 'deny'
+    assert 'create-worktree.sh' in hook('guard', 'pi', pi_payload(nested, command=WORKTREE))[1]['deny']
+
+def test_guard_note_adds_context_without_denying(hook, nested):
+    spec = hook('guard', 'claude', claude_pre(nested, GH_PR))[1]['hookSpecificOutput']
+    assert 'permissionDecision' not in spec and 'six sections' in spec['additionalContext']
+    assert 'six sections' in hook('guard', 'pi', pi_payload(nested, command=GH_PR))[1]['context']
+
+def test_agy_note_waits_for_the_next_model_call(hook, nested):
+    assert hook('guard', 'agy', agy_pre(nested, GH_PR))[1] == {}
+    out = hook('prompt', 'agy', dict(hookEventName='PreInvocation', conversationId='c1', cwd=str(nested), lastUserInput='hi', initialNumSteps=3))[1]
+    assert 'six sections' in out['injectSteps'][0]['systemMessage']['systemMessage']
+
+def test_guard_allows_silently_without_rules(hook, tmp_path):
+    assert hook('guard', 'claude', claude_pre(tmp_path, WORKTREE))[:2] == (0, None)
+    assert hook('guard', 'agy', agy_pre(tmp_path, WORKTREE))[1] == {}
+    assert hook('guard', 'pi', pi_payload(tmp_path, command=WORKTREE))[1] == dict(deny=None, context=None)
+
+def test_guard_merges_every_ancestor_and_the_user_file(hook, nested, env):
+    put(nested, 'correction-guard.toml', '[[rule]]\npattern = "gh pr"\naction = "note"\nmessage = "repo note"\n')
+    user = Path(env['XDG_CONFIG_HOME'])/'ayvbrg/correction-guard.toml'
+    user.parent.mkdir(parents=True)
+    user.write_text('[[rule]]\npattern = "gh"\naction = "note"\nmessage = "user note"\n')
+    ctx = hook('guard', 'codex', claude_pre(nested, GH_PR))[1]['hookSpecificOutput']['additionalContext']
+    assert ctx.index('repo note') < ctx.index('six sections') < ctx.index('user note')
+
+def test_guard_fails_open_on_a_broken_rule_file(hook, nested):
+    put(nested, 'correction-guard.toml', '[[rule]\nbroken')
+    code, out, err = hook('guard', 'claude', claude_pre(nested, WORKTREE))
+    assert (code, out) == (0, None) and 'ayvbrg-hook guard' in err
+    assert hook('guard', 'claude', None, raw='not json')[:2] == (0, None)
+
+@pytest.mark.skipif(not SAMPLE_RULES.is_file(), reason='set AYVBRG_SAMPLE_RULES to a workspace rule file')
+def test_sample_workspace_rules(hook, tmp_path):
+    hooks = tmp_path/'ws/.agents/hooks'
+    hooks.mkdir(parents=True)
+    shutil.copy(SAMPLE_RULES, hooks)
+    cwd = tmp_path/'ws/workspaces/task/repo'
+    cwd.mkdir(parents=True)
+    def decide(cmd): return (hook('guard', 'claude', claude_pre(cwd, cmd))[1] or {}).get('hookSpecificOutput', {})
+    for cmd in ('git worktree add ../x main', 'redis-server --port 7000', 'docker run -p 6379:6379 redis:7'): assert decide(cmd).get('permissionDecision') == 'deny', cmd
+    assert 'additionalContext' in decide('gh pr create --fill')
+    assert decide('git worktree list') == {} and decide('docker run -p 6390:6379 redis:7') == {}
+
+
+def session(cwd, source, harness='claude', transcript=''):
+    if harness == 'agy': return dict(hookEventName='SessionStart', conversationId='c1', cwd=str(cwd))
+    return dict(hook_event_name='SessionStart', session_id='s1', cwd=str(cwd), source=source, transcript_path=transcript)
+
+def context(out): return out['hookSpecificOutput']['additionalContext'] if out else None
+
+@pytest.fixture
+def project(tmp_path):
+    put(tmp_path, 'session-start.toml', 'compact = "PROJECT-COMPACT"\nresume = "PROJECT-RESUME"\nstartup = "PROJECT-STARTUP"\n')
+    (tmp_path/'repo').mkdir()
+    return tmp_path/'repo'
+
+def test_session_start_by_source(hook, project):
+    compact, resume, startup = (context(hook('session-start', 'claude', session(project, s))[1]) for s in ('compact', 'resume', 'startup'))
+    assert compact.endswith('PROJECT-COMPACT') and 'worker.md' in compact
+    assert resume.endswith('PROJECT-RESUME') and 'worker.md' not in resume
+    assert startup == 'PROJECT-STARTUP'
+
+def test_session_start_without_project_text(hook, tmp_path):
+    assert hook('session-start', 'claude', session(tmp_path, 'startup'))[1] is None
+    assert hook('session-start', 'codex', session(tmp_path, 'compact'))[1]['hookSpecificOutput']['hookEventName'] == 'SessionStart'
+
+def test_claude_resume_after_compaction_rebuilds_context(hook, project, tmp_path):
+    started = dict(type='attachment', attachment=dict(hookEvent='SessionStart'))
+    after = jsonl(tmp_path/'a.jsonl', [started, dict(type='system', subtype='compact_boundary')])
+    before = jsonl(tmp_path/'b.jsonl', [dict(type='system', subtype='compact_boundary'), started])
+    rebuilt, plain = (context(hook('session-start', 'claude', session(project, 'resume', transcript=t))[1]) for t in (after, before))
+    assert rebuilt.endswith('PROJECT-COMPACT') and plain.endswith('PROJECT-RESUME')
+
+def test_agy_session_start_injects_a_step(hook, project):
+    assert hook('session-start', 'agy', session(project, '', 'agy'))[1]['injectSteps'][0]['systemMessage']['systemMessage'] == 'PROJECT-STARTUP'
+
+
+@pytest.mark.parametrize('prompt,n', [('fix the bug', 0), ('why does it fail?', 1), ('please read the spec?', 2), ('  OK. ', 1), ('go!', 1), ('going home', 0),
+                                      ('BTW is CI green', 1), ("'", 1), ('.', 1), (';', 1), (',', 1), ('a,', 0)])
+def test_prompt_notices(prompt, n): assert len(prompt_notices(prompt)) == n
+
+def test_question_notice_differs_by_runner(): assert prompt_notices('why?', 'claude') != prompt_notices('why?', 'codex')
+
+def test_prompt_output_per_harness(hook, tmp_path):
+    assert hook('prompt', 'claude', dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd=str(tmp_path), prompt='plain'))[1] is None
+    assert hook('prompt', 'codex', dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd=str(tmp_path), prompt='ok'))[1]['hookSpecificOutput']['hookEventName'] == 'UserPromptSubmit'
+    assert hook('prompt', 'pi', pi_payload(tmp_path, prompt='why?'))[1]['context']
+
+def test_agy_prompt_notices_once_per_user_turn(hook, tmp_path):
+    t = jsonl(tmp_path/'t.jsonl', [dict(step_index=0, type='USER_INPUT', content='<USER_REQUEST>\nwhy?\n</USER_REQUEST>')])
+    p = dict(hookEventName='PreInvocation', conversationId='c1', cwd=str(tmp_path), lastUserInput='why?', transcriptPath=t)
+    assert hook('prompt', 'agy', p)[1]['injectSteps'] and hook('prompt', 'agy', p)[1] == {}
+    jsonl(tmp_path/'t.jsonl', [dict(step_index=0, type='USER_INPUT', content='x'), dict(step_index=5, type='CHECKPOINT')])
+    assert 'worker.md' in hook('prompt', 'agy', p)[1]['injectSteps'][0]['systemMessage']['systemMessage']
+
+
+def batch(transcript, **kw): return dict(hook_event_name='PostToolBatch', session_id='s1', cwd='/', transcript_path=transcript, **kw)
+
+def nudges(hook, harness, payload, n): return [i + 1 for i in range(n) if hook('air', harness, payload)[1] not in (None, {})]
+
+@pytest.fixture
+def claude_chat(tmp_path):
+    return jsonl(tmp_path/'c.jsonl', [dict(type='user', uuid='u1', message=dict(role='user', content='Port the hooks to Codex')),
+                                      dict(type='assistant', uuid='a1', message=dict(content=[dict(type='text', text='On it.')]))])
+
+def test_air_nudges_at_8_then_every_5(hook, claude_chat):
+    assert nudges(hook, 'claude', batch(claude_chat), 13) == [8, 13]
+
+def test_air_quotes_the_last_request(hook, claude_chat):
+    for _ in range(7): hook('air', 'claude', batch(claude_chat))
+    ctx = hook('air', 'claude', batch(claude_chat))[1]['hookSpecificOutput']
+    assert ctx['hookEventName'] == 'PostToolBatch' and 'Port the hooks to Codex' in ctx['additionalContext']
+
+def test_prompt_resets_air(hook, claude_chat):
+    for _ in range(7): hook('air', 'claude', batch(claude_chat))
+    hook('prompt', 'claude', dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd='/', prompt='more'))
+    assert nudges(hook, 'claude', batch(claude_chat), 7) == []
+
+def test_substantive_reply_resets_air(hook, claude_chat):
+    for _ in range(7): hook('air', 'claude', batch(claude_chat))
+    with open(claude_chat, 'a') as f: f.write(json.dumps(dict(type='assistant', uuid='a2', message=dict(content=[dict(type='text', text='x' * 120)]))) + '\n')
+    assert nudges(hook, 'claude', batch(claude_chat), 7) == []
+
+def test_short_reply_does_not_reset_air(hook, claude_chat):
+    for _ in range(7): hook('air', 'claude', batch(claude_chat))
+    with open(claude_chat, 'a') as f: f.write(json.dumps(dict(type='assistant', uuid='a2', message=dict(content=[dict(type='text', text='ok')]))) + '\n')
+    assert nudges(hook, 'claude', batch(claude_chat), 1) == [1]
+
+def test_air_skips_subagents(hook, claude_chat):
+    assert nudges(hook, 'claude', batch(claude_chat, agent_id='sub1'), 9) == []
+
+def test_air_per_harness(hook, tmp_path):
+    codex = dict(hook_event_name='PostToolUse', session_id='x1', cwd='/', transcript_path='')
+    agy = dict(hookEventName='PostInvocation', conversationId='g1', cwd='/', lastUserInput='do it')
+    pi = pi_payload(tmp_path, request='do it', reply='ok')
+    for _ in range(7): hook('air', 'codex', codex); hook('air', 'agy', agy); hook('air', 'pi', pi)
+    assert hook('air', 'codex', codex)[1]['hookSpecificOutput']['hookEventName'] == 'PostToolUse'
+    assert 'do it' in hook('air', 'agy', agy)[1]['injectSteps'][0]['systemMessage']['systemMessage']
+    assert 'do it' in hook('air', 'pi', pi)[1]['context']
+
+def test_air_sweeps_idle_state(hook, env, claude_chat):
+    stale = Path(env['XDG_STATE_HOME'])/'ayvbrg/air/old.json'
+    stale.parent.mkdir(parents=True)
+    stale.write_text('{}')
+    os.utime(stale, (time.time() - 90000,) * 2)
+    hook('air', 'claude', batch(claude_chat))
+    assert not stale.exists() and (stale.parent/'s1.json').exists()
+
+
+SLOP = ("This section describes our comprehensive approach. It isn't just a linter, it's a robust paradigm for quality. "
+        "We leverage synergies to foster a vibrant landscape. Additionally, it is crucial to delve into the pivotal tapestry of "
+        "innovation, ensuring seamless excellence across the ecosystem while showcasing a testament to our holistic journey.")
+CLEAN = "The guard reads every rule file from the current directory up to the root. " * 4
+
+def stop(reply, **kw): return dict(hook_event_name='Stop', session_id='s1', cwd='/', last_assistant_message=reply, **kw)
+def submit(): return dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd='/', prompt='next')
+
+def test_slop_findings_arrive_with_the_next_prompt(hook):
+    assert hook('slop', 'claude', stop(SLOP))[:2] == (0, None)
+    assert 'slopometer' in context(hook('prompt', 'claude', submit())[1]).lower()
+    assert hook('prompt', 'claude', submit())[1] is None
+
+def test_slop_passes_clean_or_short_replies(hook):
+    hook('slop', 'claude', stop(CLEAN))
+    hook('slop', 'claude', stop('Done.'))
+    assert hook('prompt', 'claude', submit())[1] is None
+
+def test_slop_on_pi_returns_context(hook, tmp_path):
+    assert hook('slop', 'pi', pi_payload(tmp_path, reply=SLOP))[1]['context']

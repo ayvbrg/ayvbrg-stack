@@ -1,3 +1,6 @@
 # Skills synced from claude.ai into the linked ~/.agents/skills directory.
 skills/synced/
 __pycache__/
+.venv/
+.pytest_cache/
+tools/ayvbrg-tools/uv.lock
