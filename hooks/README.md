@@ -37,7 +37,7 @@ State files live under `$XDG_STATE_HOME/ayvbrg/`, default `~/.local/state/ayvbrg
 
 `guard`, `style`, and `stop` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first, then `$XDG_CONFIG_HOME/ayvbrg/rules.toml`. Rules in a project root therefore apply inside nested worktrees such as `workspaces/<task>/<repo>`. A relative glob or file resolves against the rules root, the directory that holds the `.agents/` folder. In the user file it resolves against the hook's working directory.
 
-Patterns are Python regexes. Globs match whole paths: `*` and `?` stay inside one path segment, `**` crosses segments, and `dir/**` matches `dir` itself too. A relative glob matches only paths under the rules root. Every rule takes an optional `id` (stable, kebab-case, shown by `ayvbrg-hook rules`) and `source` (shown after the message). An unreadable file or a bad regex lets the call through.
+Patterns are Python regexes. Globs match whole paths: `*` and `?` stay inside one path segment, `**` crosses segments, `dir/**` matches `dir` itself too, `{a,b}` matches either name, and `[...]` is a character class (`[!...]` negates). A relative glob matches only paths under the rules root. Every rule takes an optional `id` (stable, kebab-case, shown by `ayvbrg-hook rules`) and `source` (shown after the message). An unreadable file or a bad regex lets the call through.
 
 ```toml
 [[command]]            # before a shell command

@@ -105,7 +105,9 @@ def ctx(out): return spec(out).get('additionalContext', '')
 
 @pytest.mark.parametrize('pat, path, hit', [('repos/**', '/r/repos/a/b.py', True), ('repos/**', '/r/repos', True), ('repos/**', '/r/reposx/a', False),
                                             ('workspaces/*/gw/**', '/r/workspaces/t/gw', True), ('workspaces/*/gw/**', '/r/workspaces/a/b/gw/x', False),
-                                            ('**/*.py', '/r/a/b/c.py', True), ('*.py', '/r/a/c.py', False), ('/abs/*.md', '/abs/x.md', True), ('repos/**', '/elsewhere/repos/a', False)])
+                                            ('**/*.py', '/r/a/b/c.py', True), ('*.py', '/r/a/c.py', False), ('/abs/*.md', '/abs/x.md', True), ('repos/**', '/elsewhere/repos/a', False),
+                                            ('repos/{infra,studio-chat}/**', '/r/repos/infra/x', True), ('repos/{infra,studio-chat}/**', '/r/repos/personal/x', False),
+                                            ('repos/[!p]*/**', '/r/repos/infra/x', True), ('repos/[!p]*/**', '/r/repos/personal/x', False)])
 def test_glob_match(pat, path, hit): assert glob_match(pat, path, '/r') is hit
 
 

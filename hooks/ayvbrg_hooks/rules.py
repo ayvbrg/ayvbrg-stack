@@ -36,12 +36,19 @@ def load_rules(starts, cwd):
 _GLOB = {'**/': '(?:.*/)?', '/**': '(?:/.*)?', '**': '.*', '*': '[^/]*', '?': '[^/]'}
 
 def glob_match(pat, path, root):
-    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`. `**` crosses directories, `*` does not, and `dir/**` matches `dir` too"
+    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`. `**` crosses directories, `*` does not, `dir/**` matches `dir` too, and `{a,b}` and `[...]` work as in shells"
     if not os.path.isabs(pat):
         path = os.path.relpath(path, root)
         if path == '..' or path.startswith('../'): return False
-    rx = ''.join(_GLOB.get(t) or re.escape(t) for t in re.split(r'(\*\*/|/\*\*$|\*\*|\*|\?)', pat))
+    rx = ''.join(_glob_rx(t) for t in re.split(r'(\*\*/|/\*\*$|\*\*|\*|\?|\{[^}]*\}|\[[^\]]*\])', pat))
     return re.fullmatch(rx, path) is not None
+
+def _glob_rx(t):
+    "Regex for one glob token: wildcards, `{a,b}` alternatives, `[...]` classes (`[!...]` negates), else literal text"
+    if t in _GLOB: return _GLOB[t]
+    if t[:1] == '{' and t[-1:] == '}': return '(?:' + '|'.join(map(re.escape, t[1:-1].split(','))) + ')'
+    if t[:1] == '[' and t[-1:] == ']' and len(t) > 2: return '[' + ('^' + t[2:-1] if t[1] == '!' else t[1:-1]) + ']'
+    return re.escape(t)
 
 
 def say(r, extra=''):
