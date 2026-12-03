@@ -36,7 +36,8 @@ def load_rules(starts, cwd):
 _GLOB = {'**/': '(?:.*/)?', '/**': '(?:/.*)?', '**': '.*', '*': '[^/]*', '?': '[^/]'}
 
 def glob_match(pat, path, root):
-    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`. `**` crosses directories, `*` does not, `dir/**` matches `dir` too, and `{a,b}` and `[...]` work as in shells"
+    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`, and `~/` is the home directory. `**` crosses directories, `*` does not, `dir/**` matches `dir` too, and `{a,b}` and `[...]` work as in shells"
+    pat = os.path.expanduser(pat)
     if not os.path.isabs(pat):
         path = os.path.relpath(path, root)
         if path == '..' or path.startswith('../'): return False

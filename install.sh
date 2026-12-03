@@ -35,7 +35,8 @@ after editing AGENTS.md or a Codex role. Invoke \$ayvbrg-mode in Codex or
 It also installs hooks/ and tools/ayvbrg-tools with \`uv tool install --editable\`
 and runs \`ayvbrg-hook wire\`, which adds the ayvbrg hooks to Claude Code, Codex,
 and Antigravity next to any hooks already there. Pi loads the linked
-extension in ~/.pi/agent/extensions.
+extension in ~/.pi/agent/extensions. rules/rules.toml is linked to
+~/.config/ayvbrg/rules.toml, the hook's rules for every project.
 
 Paths left behind by the retired Cursor integration are removed when they
 still point into this checkout.
@@ -54,6 +55,7 @@ agent_skill_links() {
   cat <<EOF
 $AGENTS_GLOBAL_STATE|$HOME/.agents/AGENTS.md
 $ROOT/rules|$HOME/.agents/rules
+$ROOT/rules/rules.toml|${XDG_CONFIG_HOME:-$HOME/.config}/ayvbrg/rules.toml
 $ROOT/skills|$HOME/.agents/skills
 $AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
 $AGENTS_GLOBAL_STATE|$HOME/.claude/CLAUDE.md

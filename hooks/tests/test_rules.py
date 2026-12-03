@@ -249,3 +249,18 @@ def test_session_start_context_needs_no_path(rules_cli, ws):
     (ws/'.agents/hooks/rules.toml').write_text('[[context]]\nid = "m"\nwhen = "session-start"\nmessage = "hi"\n\n[[context]]\nid = "x"\nwhen = "later"\npath = "a/**"\nmessage = "hi"\n')
     code, out, err = rules_cli(cwd=ws)
     assert code == 1 and '[[context]] x: `when` must be session-start or absent' in err and '[[context]] m' not in err
+
+def test_glob_match_expands_home(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path))
+    assert glob_match('~/.codex/sessions/**', f'{tmp_path}/.codex/sessions/2026/a.jsonl', '/r')
+
+@pytest.mark.parametrize('cmd, blocked', [('rm -rf build', True), ('cd x && rm -f a.txt', True), ('rm --force a', True), ('rm -r -- build', False), ('rm -- a.txt', False),
+                                          ('pip install requests', True), ('python3 -m pip install x', True), ('uv pip install x', False), ('uv run --with x python a.py', False)])
+def test_global_rules(cmd, blocked, monkeypatch, tmp_path):
+    import shutil
+    from pathlib import Path
+    from ayvbrg_hooks.rules import command_hits, load_rules
+    (tmp_path/'ayvbrg').mkdir()
+    shutil.copy(Path(__file__).parents[2]/'rules/rules.toml', tmp_path/'ayvbrg/rules.toml')
+    monkeypatch.setenv('XDG_CONFIG_HOME', str(tmp_path))
+    assert any(r['action'] == 'block' for r in command_hits(load_rules([str(tmp_path)], str(tmp_path)), cmd, '/tmp')) is blocked
