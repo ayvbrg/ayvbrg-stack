@@ -29,7 +29,7 @@ AIR_ROUNDS, AIR_RENUDGE, AIR_SUBSTANCE, AIR_QUOTE = 8, 5, 100, 400
 AIR_MSG = "You have made {n} rounds of tool calls without writing to the user. Long runs pull your attention onto the latest results. Write a short update now. Say what the recent results showed that you did not expect. Say which part of the request your next step serves.{quote} Name the most questionable of your recent tool calls, and fix it if it was wrong. Leave this note out of your final reply."
 
 # Hook events whose reply cannot carry context for the model; their notes wait in the pending mailbox for the next prompt.
-MUTE = dict(claude={'Stop', 'SubagentStop', 'MessageDisplay'}, codex={'Stop', 'SubagentStop'}, agy={'PreToolUse', 'PostToolUse', 'Stop'}, pi=set())
+NO_CONTEXT_EVENTS = dict(claude={'Stop', 'SubagentStop', 'MessageDisplay'}, codex={'Stop', 'SubagentStop'}, agy={'PreToolUse', 'PostToolUse', 'Stop'}, pi=set())
 
 
 @dataclass
@@ -259,7 +259,7 @@ def run(event, harness, payload):
     "The stdout reply for one hook call; notes the runner cannot show at this event wait for the next prompt"
     ev = view(harness, payload)
     deny, notes = EVENTS[event](ev)
-    if notes and ev.name in MUTE[harness]: stash(ev.session, notes); notes = []
+    if notes and ev.name in NO_CONTEXT_EVENTS[harness]: stash(ev.session, notes); notes = []
     return render(harness, ev.name, deny, notes)
 
 
