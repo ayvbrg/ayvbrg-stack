@@ -34,7 +34,7 @@ The agent's first message restates your goal and the smallest change that meets 
 
 The agent copies the playbook's steps into its todo list before it explores code. A step it skips appears as `skip: <reason>`, so you can see what it left out.
 
-There are 21 playbooks in [`skills/ayvbrg-mode/playbooks/`](../../skills/ayvbrg-mode/playbooks/). The ones I use most are Bug fix, Feature, Investigation, Babysit, and Full-stop.
+There are 23 playbooks in [`skills/ayvbrg-mode/playbooks/`](../../skills/ayvbrg-mode/playbooks/). The ones I use most are Bug fix, Feature, Investigation, Babysit, and Full-stop.
 
 ## Workspace playbooks extend global ones
 

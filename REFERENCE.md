@@ -162,6 +162,8 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 - [authoring-a-skill](skills/ayvbrg-mode/playbooks/authoring-a-skill.md)
 - [autonomous-run](skills/ayvbrg-mode/playbooks/autonomous-run.md)
+- [autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md)
+- [autopilot-stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md)
 - [full-send](skills/ayvbrg-mode/playbooks/full-send.md)
 - [full-stop](skills/ayvbrg-mode/playbooks/full-stop.md)
 - [babysit](skills/ayvbrg-mode/playbooks/babysit.md)
