@@ -1,0 +1,24 @@
+# Global ayvbrg-hook rules. install.sh links this file to ~/.config/ayvbrg/rules.toml, and ayvbrg-hook applies it after each project's .agents/hooks/rules.toml.
+
+[[command]]
+id = "pip-through-uv"
+pattern = '(^|[\s;&|(])(pip3?|python3?\s+-m\s+pip)\s+install\b'
+unless = '\buv\s+pip\b|\bdocker\b|<<|\bactivate\b|/bin/pip'
+action = "block"
+message = "Run Python through uv: `uv run --no-project --with <pkg> python script.py` for an ad hoc dependency, or `uv add <pkg>` in a uv project."
+source = "~/.agents/rules/python.md"
+
+[[context]]
+id = "python-coding-patterns"
+path = '/**/*.py'
+message = "Read ~/.agents/rules/python-coding-patterns.md before you write or review Python, unless this repository has a ruff or black config or states its own Python style."
+
+[[context]]
+id = "transcripts"
+path = '~/{.claude/projects,.codex/sessions}/**'
+message = "Read ~/.agents/rules/transcripts.md before you read agent chat history. Quote a transcript only into this session, and never echo a credential you find in one."
+
+[[context]]
+id = "transcripts-t3"
+path = '~/.t3/userdata/state*.sqlite'
+message = "Read ~/.agents/rules/transcripts.md before you read agent chat history. Quote a transcript only into this session, and never echo a credential you find in one."

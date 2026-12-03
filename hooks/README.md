@@ -25,7 +25,7 @@ Every event lets the call through on any error. It writes the error to stderr an
 | Event | What it does |
 | --- | --- |
 | `guard` | Before a tool runs, checks the `command`, `mcp`, and `edit` (`when = "before"`) rules from [`rules.toml`](#rulestoml). The first matching `block` rule denies the call with its message. Otherwise each matching `note` adds its message, and each `context` rule adds its text the first time the session touches one of its paths. With no rule files, the hook writes nothing. |
-| `session-start` | After a compaction, tells the agent to reread `worker.md` if it had it, reread the skills it needs, reopen its todo list, and wait when no task is open. A Claude resume whose transcript compacted after the last session start gets the same text, prefixed with a line that the context was rebuilt. A plain resume tells the agent to check the branch and pull request state. A startup adds nothing. A compaction also lets `context` rules inject again, since their text left the context. |
+| `session-start` | Adds the text of each `context` rule with `when = "session-start"` on every start, resume and compaction, such as a project's memory index. After a compaction, tells the agent to reread `worker.md` if it had it, reread the skills it needs, reopen its todo list, and wait when no task is open. A Claude resume whose transcript compacted after the last session start gets the same text, prefixed with a line that the context was rebuilt. A plain resume tells the agent to check the branch and pull request state. A startup adds nothing else. A compaction also lets `context` rules inject again, since their text left the context. |
 | `prompt` | Adds a notice for a prompt that ends in `?`, contains `please read`, is a bare `go` or `ok`, starts with `BTW `, or is a bare `'`, `.`, `;`, or `,`. It also delivers notes that waited from earlier hooks, such as slop findings, and resets the air counter. |
 | `air` | Counts tool rounds per session in `$XDG_STATE_HOME/ayvbrg/air/<session>.json`. A new prompt or an assistant message of 100 or more characters resets the count. At 8 rounds, and every 5 rounds after, it asks the agent to write an update, quotes the last user request, and asks which recent tool call is most questionable. It skips subagents. |
 | `stop` | Runs each `stop` rule's check. A `block` rule whose check prints something asks the agent to continue and fix it, once per turn; a second stop in the same turn turns it into a note. A `note` rule's message and output wait for the next prompt. Then it scores the final assistant message with [slopometer](https://github.com/AnswerDotAI/slopometer) when it has 40 or more words. When the worst finding is 12 or more, or the density is 20 or more, the top 8 findings wait for the next prompt. Slop scoring skips subagents. |
@@ -35,7 +35,7 @@ State files live under `$XDG_STATE_HOME/ayvbrg/`, default `~/.local/state/ayvbrg
 
 ### rules.toml
 
-`guard`, `style`, and `stop` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first, then `$XDG_CONFIG_HOME/ayvbrg/rules.toml`. Rules in a project root therefore apply inside nested worktrees such as `workspaces/<task>/<repo>`. A relative glob or file resolves against the rules root, the directory that holds the `.agents/` folder. In the user file it resolves against the hook's working directory.
+`guard`, `style`, and `stop` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first, then `$XDG_CONFIG_HOME/ayvbrg/rules.toml`. Rules in a project root therefore apply inside nested worktrees such as `workspaces/<task>/<repo>`. `install.sh` links [`rules/rules.toml`](../rules/rules.toml) to the user file, so its rules apply in every project. A relative glob or file resolves against the rules root, the directory that holds the `.agents/` folder. In the user file it resolves against the hook's working directory.
 
 Patterns are Python regexes. Globs match whole paths: `*` and `?` stay inside one path segment, `**` crosses segments, `dir/**` matches `dir` itself too, `{a,b}` matches either name, and `[...]` is a character class (`[!...]` negates). A relative glob matches only paths under the rules root. Every rule takes an optional `id` (stable, kebab-case, shown by `ayvbrg-hook rules`) and `source` (shown after the message). An unreadable file or a bad regex lets the call through.
 
@@ -75,7 +75,13 @@ message = "Commit memory/ before you stop."
 [[context]]            # once per session per id, the first time a tool touches a matching path
 id = "gateway-memory"
 path = 'workspaces/*/dashtoon-gateway/**'   # a file path in the tool input, or the shell command's directory
-file = "memory/gateway.md"                  # text to add; or `message`
+file = "memory/gateway.md"                  # text to add; or `message`, or both (message first)
+
+[[context]]            # every session start, resume and compaction; needs no `path`
+id = "memory-index"
+when = "session-start"
+message = "Workspace memory follows."
+file = "memory/MEMORY.md"
 ```
 
 With a `field` and no `match`, an `mcp` rule fires when the field is present, unless `missing = true`, which makes it fire only when the field is absent. A failing or timed-out `stop` check counts as passing. A `context` rule records its `id` in `$XDG_STATE_HOME/ayvbrg/context/<session>.json`, so it fires once per session; a rule without an `id` uses its file and path.

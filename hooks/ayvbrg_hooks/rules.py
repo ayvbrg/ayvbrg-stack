@@ -3,7 +3,7 @@
 import argparse, json, os, re, subprocess, sys, tomllib
 from pathlib import Path
 
-__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'context_hits', 'context_text', 'main']
+__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'context_hits', 'start_hits', 'context_text', 'main']
 
 KINDS = 'command', 'mcp', 'edit', 'stop', 'context'
 STOP_TIMEOUT, STOP_LINES = 10, 20
@@ -36,7 +36,8 @@ def load_rules(starts, cwd):
 _GLOB = {'**/': '(?:.*/)?', '/**': '(?:/.*)?', '**': '.*', '*': '[^/]*', '?': '[^/]'}
 
 def glob_match(pat, path, root):
-    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`. `**` crosses directories, `*` does not, `dir/**` matches `dir` too, and `{a,b}` and `[...]` work as in shells"
+    "True when absolute `path` matches glob `pat`; a relative `pat` matches only paths under `root`, and `~/` is the home directory. `**` crosses directories, `*` does not, `dir/**` matches `dir` too, and `{a,b}` and `[...]` work as in shells"
+    pat = os.path.expanduser(pat)
     if not os.path.isabs(pat):
         path = os.path.relpath(path, root)
         if path == '..' or path.startswith('../'): return False
@@ -102,17 +103,24 @@ def stop_hits(rules):
     return out
 
 
-def rule_key(r): return r.get('id') or f"{r['_file']}:{r['path']}"
+def rule_key(r): return r.get('id') or f"{r['_file']}:{r.get('path') or r.get('file')}"
+
+def _at_start(r): return r.get('when') == 'session-start'
 
 def context_hits(rules, paths, seen):
     "`context` rules not in `seen` whose `path` matches one of absolute `paths`"
-    return [r for r in _of(rules, 'context') if rule_key(r) not in seen and any(glob_match(r['path'], p, r['_root']) for p in paths)]
+    return [r for r in _of(rules, 'context') if not _at_start(r) and rule_key(r) not in seen and any(glob_match(r['path'], p, r['_root']) for p in paths)]
+
+def start_hits(rules):
+    "`context` rules with `when = \"session-start\"`"
+    return [r for r in _of(rules, 'context') if _at_start(r)]
 
 def context_text(r):
-    "A `context` rule's file text or message, or '' when its file is missing"
-    try: text = (r['_root']/r['file']).read_text() if r.get('file') else r['message']
-    except OSError: return ''
-    return text + (f"\nRule source: {r['source']}" if r.get('source') else '')
+    "A `context` rule's message, then its file text when the file exists"
+    try: body = (r['_root']/r['file']).read_text() if r.get('file') else ''
+    except OSError: body = ''
+    text = '\n\n'.join(filter(None, [r.get('message'), body]))
+    return text + (f"\nRule source: {r['source']}" if text and r.get('source') else '')
 
 
 REQUIRED = dict(command=('pattern', 'message'), mcp=('tool', 'message'), edit=('path', 'message'), stop=('run', 'message'), context=('path',))
@@ -122,7 +130,8 @@ ACTIONS = ('block', 'note')
 def problems(r):
     "What is wrong with rule `r`, as short phrases"
     k, out = r['_kind'], []
-    out += [f'missing `{f}`' for f in REQUIRED[k] if not r.get(f)]
+    out += [f'missing `{f}`' for f in REQUIRED[k] if not r.get(f) and not (k == 'context' and _at_start(r))]
+    if k == 'context' and r.get('when', 'session-start') != 'session-start': out.append('`when` must be session-start or absent')
     if k == 'context' and not (r.get('file') or r.get('message')): out.append('needs `file` or `message`')
     if k == 'context' and r.get('file') and not (r['_root']/r['file']).is_file(): out.append(f"`file` not found: {r['_root']/r['file']}")
     if k != 'context' and r.get('action') not in ACTIONS: out.append(f"`action` must be block or note, got {r.get('action')!r}")
@@ -145,7 +154,7 @@ def trigger(r):
         return ' '.join(filter(None, [_code(r['tool']), cond]))
     if k == 'edit': return ' '.join(filter(None, [r.get('when', 'before'), _code(r['path']), r.get('content') and f"with {_code(r['content'])}", r.get('exists') and 'existing files']))
     if k == 'stop': return _code(r['run'])
-    return _code(r['path'])
+    return 'session start' if _at_start(r) else _code(r['path'])
 
 def action(r): return dict(context='inject', edit='note' if r.get('when') == 'after' else None).get(r['_kind']) or r.get('action', '')
 
