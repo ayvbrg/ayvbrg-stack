@@ -172,8 +172,8 @@ def splice(text, table, name):
 EXAMPLES = '''examples:
   ayvbrg-hook rules                          # Markdown table of every rule that applies here
   ayvbrg-hook rules --format json | jq '.[] | select(.kind == "stop")'
-  ayvbrg-hook rules --check docs/agents/correction-rules.md   # exit 1 when the table there is stale
-  ayvbrg-hook rules --write docs/agents/correction-rules.md   # rewrite the block between the markers
+  ayvbrg-hook rules --check docs/hook-rules.md   # exit 1 when the table there is stale
+  ayvbrg-hook rules --write docs/hook-rules.md   # rewrite the block between the markers
   ayvbrg-hook rules -C ~/ws/workspaces/task/repo              # rules as seen from another directory'''
 
 def main(argv=None):
