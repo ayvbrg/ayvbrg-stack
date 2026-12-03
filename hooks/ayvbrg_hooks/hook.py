@@ -1,6 +1,6 @@
 "`ayvbrg-hook EVENT --harness HARNESS`: one hook command for Claude Code, Codex, Antigravity and Pi. It reads the runner's hook JSON on stdin and writes that runner's reply. Any error lets the call through."
 
-import argparse, hashlib, json, os, re, sys, time, tomllib
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, tomllib
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from .slop import slop_notes
@@ -25,6 +25,9 @@ BARE_MSGS = {
     ',': "The user sent a single comma. It means that your last reply was long and did not end with a list of what the user needs to know or answer. Send that short list now, or say that there is nothing the user needs to know or answer.",
 }
 
+STYLE_MSG = "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel. Change only what reads clearer:"
+STYLE_MAX = 20
+
 AIR_ROUNDS, AIR_RENUDGE, AIR_SUBSTANCE, AIR_QUOTE = 8, 5, 100, 400
 AIR_MSG = "You have made {n} rounds of tool calls without writing to the user. Long runs pull your attention onto the latest results. Write a short update now. Say what the recent results showed that you did not expect. Say which part of the request your next step serves.{quote} Name the most questionable of your recent tool calls, and fix it if it was wrong. Leave this note out of your final reply."
 
@@ -45,7 +48,18 @@ class Ev:
     source: str = ''
     reply: str | None = None
     request: str | None = None
+    paths: list = field(default_factory=list)
     raw: dict = field(default_factory=dict)
+
+
+def edited_paths(ti):
+    "Files a tool input names: `file_path`, `path`, or the Add and Update headers of an apply_patch body"
+    if not isinstance(ti, dict): return []
+    found = [v for k in ('file_path', 'path', 'Path', 'AbsolutePath', 'TargetFile') if isinstance(v := ti.get(k), str) and v]
+    for v in ti.values():
+        if isinstance(v, list): v = ' '.join(map(str, v))
+        if isinstance(v, str): found += re.findall(r'^\*\*\* (?:Add|Update) File: (.+?)\s*$', v, re.M)
+    return list(dict.fromkeys(found))
 
 
 def view(harness, o):
@@ -53,15 +67,16 @@ def view(harness, o):
     if harness == 'agy':
         args = (o.get('toolCall') or {}).get('args') or {}
         return Ev(harness, o.get('hookEventName', ''), o.get('cwd') or next(iter(o.get('workspacePaths') or []), ''), o.get('conversationId', ''),
-                  transcript=o.get('transcriptPath') or '', command=args.get('CommandLine') or '', prompt=o.get('lastUserInput') or '', request=o.get('lastUserInput'), raw=o)
+                  transcript=o.get('transcriptPath') or '', command=args.get('CommandLine') or '', prompt=o.get('lastUserInput') or '', request=o.get('lastUserInput'),
+                  paths=edited_paths(args), raw=o)
     if harness == 'pi':
         return Ev(harness, '', o.get('cwd', ''), o.get('session_id', ''), command=o.get('command') or '', prompt=o.get('prompt') or '',
-                  source=o.get('source') or '', reply=o.get('reply'), request=o.get('request'), raw=o)
+                  source=o.get('source') or '', reply=o.get('reply'), request=o.get('request'), paths=o.get('paths') or [], raw=o)
     ti = o.get('tool_input') or {}
     cmd = (ti.get('command') or ti.get('cmd') or '') if isinstance(ti, dict) else ''
     return Ev(harness, o.get('hook_event_name', ''), o.get('cwd') or os.getcwd(), o.get('session_id', ''), transcript=o.get('transcript_path') or '',
               subagent=bool(o.get('agent_id')), command=' '.join(cmd) if isinstance(cmd, list) else cmd, prompt=o.get('prompt') or '',
-              source=o.get('source') or '', reply=o.get('last_assistant_message'), raw=o)
+              source=o.get('source') or '', reply=o.get('last_assistant_message'), paths=edited_paths(ti), raw=o)
 
 
 def render(harness, name, deny=None, notes=()):
@@ -252,7 +267,44 @@ def slop(ev):
     return None, slop_notes(text or '')
 
 
-EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'slop': slop}
+def has_formatter(path):
+    "True when a ruff or black config sits between `path` and its git root"
+    for d in path.parents:
+        if (d/'ruff.toml').is_file() or (d/'.ruff.toml').is_file(): return True
+        if (f := d/'pyproject.toml').is_file() and re.search(r'^\[tool\.(ruff|black)\b', f.read_text(errors='replace'), re.M): return True
+        if (f := d/'.pre-commit-config.yaml').is_file() and re.search(r'\b(ruff|black)\b', f.read_text(errors='replace')): return True
+        if (d/'.git').exists(): return False
+    return False
+
+
+def chkstyle(paths):
+    "chkstyle's finding lines for `paths`, or [] when uvx is missing or the run fails"
+    # chkstyle fixes files when project or user config sets `fix`, so it checks copies outside the project and skips a user config that fixes.
+    user = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'chkstyle/config.toml'
+    if user.is_file() and tomllib.loads(user.read_text()).get('fix'): return []
+    with tempfile.TemporaryDirectory() as tmp:
+        copies = {}
+        for i, p in enumerate(paths):
+            (Path(tmp)/str(i)).mkdir()
+            copies[str(shutil.copy(p, Path(tmp)/str(i)/p.name))] = str(p)
+        try: r = subprocess.run(['uvx', '--quiet', '--from', 'fastaistyle', 'chkstyle', *copies], capture_output=True, text=True, timeout=30, cwd=tmp)
+        except (OSError, subprocess.TimeoutExpired): return []
+    out = []
+    for line in r.stdout.splitlines():
+        copy = next((c for c in copies if line.startswith(f'# {c}:')), None)
+        if copy: out.append(line[2:].replace(copy, copies[copy], 1))
+    return out
+
+
+def style(ev):
+    "Show chkstyle findings as a hint for edited Python files in a project with no formatter config"
+    if ev.subagent: return None, []
+    files = [p for f in ev.paths if (p := Path(ev.cwd or '.', f).absolute()).suffix == '.py' and p.is_file() and not has_formatter(p)]
+    found = chkstyle(files) if files else []
+    return None, [STYLE_MSG + '\n' + '\n'.join(found[:STYLE_MAX])] if found else []
+
+
+EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'slop': slop, 'style': style}
 
 
 def _seen(harness, event, raw): return state_dir('seen')/hashlib.sha256(f'{harness}\0{event}\0{raw}'.encode()).hexdigest()[:32]

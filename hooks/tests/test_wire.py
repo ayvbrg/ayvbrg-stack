@@ -47,3 +47,4 @@ def test_wire_writes_the_antigravity_plugin(tmp_path):
     assert json.loads((plugin/'plugin.json').read_text()) == dict(name='ayvbrg')
     assert spec['PreToolUse'][0]['matcher'] == 'run_command' and 'guard --harness agy' in spec['PreToolUse'][0]['hooks'][0]['command']
     assert {'SessionStart', 'PreInvocation', 'PostInvocation', 'Stop'} <= set(spec) and 'prompt --harness agy' in spec['PreInvocation'][0]['command']
+    assert spec['PostToolUse'][0]['matcher'] == 'write_file|edit_file' and 'style --harness agy' in spec['PostToolUse'][0]['hooks'][0]['command']

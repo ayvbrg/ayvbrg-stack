@@ -65,6 +65,12 @@ export default function (pi: ExtensionAPI) {
 		if (reply.context) note(reply.context, "steer");
 	});
 
+	pi.on("tool_result", async (event, ctx) => {
+		if (event.isError || (event.toolName !== "edit" && event.toolName !== "write")) return;
+		const reply = await hook("style", { ...base(ctx), paths: [event.input.path] });
+		if (reply.context) note(reply.context, "steer");
+	});
+
 	pi.on("turn_end", async (event, ctx) => {
 		if (!event.toolResults.length) return;
 		const reply = await hook("air", { ...base(ctx), request, reply: text(event.message) });

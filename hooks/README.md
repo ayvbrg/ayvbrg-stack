@@ -28,6 +28,7 @@ Every event lets the call through on any error. It writes the error to stderr an
 | `prompt` | Adds a notice for a prompt that ends in `?`, contains `please read`, is a bare `go` or `ok`, starts with `BTW `, or is a bare `'`, `.`, `;`, or `,`. It also delivers notes that waited from earlier hooks, such as slop findings, and resets the air counter. |
 | `air` | Counts tool rounds per session in `$XDG_STATE_HOME/ayvbrg/air/<session>.json`. A new prompt or an assistant message of 100 or more characters resets the count. At 8 rounds, and every 5 rounds after, it asks the agent to write an update, quotes the last user request, and asks which recent tool call is most questionable. It skips subagents. |
 | `slop` | Scores the final assistant message with [slopometer](https://github.com/AnswerDotAI/slopometer) when it has 40 or more words. When the worst finding is 12 or more, or the density is 20 or more, the top 8 findings wait for the next prompt. It skips subagents. |
+| `style` | After a tool writes or edits a `.py` file, runs `uvx --from fastaistyle chkstyle` on a copy of it and shows up to 20 findings as a hint. It skips the file when a `ruff.toml`, `.ruff.toml`, `pyproject.toml` with a `[tool.ruff` or `[tool.black` table, or `.pre-commit-config.yaml` that mentions ruff or black sits between the file and its git root. It never edits the file, and it skips the check when the user's chkstyle config sets `fix`. Without `uvx`, or when chkstyle fails, it adds nothing. It skips subagents. |
 
 State files live under `$XDG_STATE_HOME/ayvbrg/`, default `~/.local/state/ayvbrg/`. Each write goes to a temporary file that replaces the old one. Files idle for 24 hours are deleted.
 
@@ -68,21 +69,22 @@ slopometer is the optional `slop` extra. `install.sh` installs it. Without it, `
 | `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `before_agent_start` |
 | `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `turn_end` with tool results |
 | `slop` | `Stop` | `Stop` | `Stop` | `agent_end` |
+| `style` | `PostToolUse`, matcher `Write\|Edit\|MultiEdit` | `PostToolUse`, every tool | `PostToolUse`, matcher `write_file\|edit_file` | `tool_result` on `edit` and `write` |
 
 Where a runner lacks an event, the hook does this instead:
 
 - Antigravity has no compact or resume source on `SessionStart`. `prompt` watches the transcript for a new `CHECKPOINT` step and sends the compaction message on the next model call. Its `PreInvocation` fires before every model call, so `prompt` sends notices only once per user turn.
-- Antigravity's `PreToolUse` reply has no context field. A `note` rule's message waits and arrives on the next model call.
+- Antigravity's `PreToolUse` and `PostToolUse` replies have no context field. A `note` rule's message and `style` findings wait and arrive on the next model call.
 - Codex has no `PostToolBatch`, so `air` counts each tool call as a round. Codex runs each hook only after you accept it at the hook trust prompt.
-- Codex code mode runs shell commands inside its JavaScript `exec` tool. `guard` checks only a tool input that has a `command` or `cmd` field.
+- Codex code mode runs shell commands inside its JavaScript `exec` tool. `guard` checks only a tool input that has a `command` or `cmd` field. `style` reads file paths from a `file_path` or `path` field or from the `*** Add File:` and `*** Update File:` lines of an `apply_patch` body.
 - No runner shows context from a `Stop` hook without continuing the turn, so slop findings wait for the next prompt. Pi queues them with `deliverAs: "nextTurn"`.
 - Only Claude Code tells a resumed session that it compacted before, so only Claude gets the rebuilt-context message.
-- Antigravity and Pi hooks cannot tell a subagent's call from the main agent's, so `air` and `slop` run for both.
+- Antigravity and Pi hooks cannot tell a subagent's call from the main agent's, so `air`, `slop`, and `style` run for both.
 
 The Pi extension runs `$AYVBRG_HOOK` when set, else `~/.local/bin/ayvbrg-hook`, else `ayvbrg-hook` from `PATH`. It sends this JSON on stdin and reads `{"deny": ..., "context": ...}` back:
 
 ```json
-{"cwd": "...", "session_id": "...", "command": "...", "prompt": "...", "source": "startup|resume|compact", "request": "...", "reply": "..."}
+{"cwd": "...", "session_id": "...", "command": "...", "prompt": "...", "source": "startup|resume|compact", "request": "...", "reply": "...", "paths": ["..."]}
 ```
 
 ## slop-check
