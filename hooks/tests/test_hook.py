@@ -105,29 +105,32 @@ def context(out): return out['hookSpecificOutput']['additionalContext'] if out e
 
 @pytest.fixture
 def project(tmp_path):
-    put(tmp_path, 'session-start.toml', 'compact = "PROJECT-COMPACT"\nresume = "PROJECT-RESUME"\nstartup = "PROJECT-STARTUP"\n')
+    put(tmp_path, 'rules.toml', '[[context]]\nid = "repo-notes"\npath = "repo/**"\nmessage = "REPO-NOTES"\n')
     (tmp_path/'repo').mkdir()
     return tmp_path/'repo'
 
-def test_session_start_by_source(hook, project):
-    compact, resume, startup = (context(hook('session-start', 'claude', session(project, s))[1]) for s in ('compact', 'resume', 'startup'))
-    assert compact.endswith('PROJECT-COMPACT') and 'worker.md' in compact
-    assert resume.endswith('PROJECT-RESUME') and 'worker.md' not in resume
-    assert startup == 'PROJECT-STARTUP'
+def read(cwd, path): return dict(hook_event_name='PreToolUse', session_id='s1', cwd=str(cwd), tool_name='Read', tool_input=dict(file_path=str(path)))
 
-def test_session_start_without_project_text(hook, tmp_path):
-    assert hook('session-start', 'claude', session(tmp_path, 'startup'))[1] is None
-    assert hook('session-start', 'codex', session(tmp_path, 'compact'))[1]['hookSpecificOutput']['hookEventName'] == 'SessionStart'
+def test_session_start_by_source(hook, project):
+    compact, resume = (context(hook('session-start', 'claude', session(project, s))[1]) for s in ('compact', 'resume'))
+    assert 'worker.md' in compact and 'git status' in resume and 'worker.md' not in resume
+    assert hook('session-start', 'claude', session(project, 'startup'))[1] is None
+    assert hook('session-start', 'codex', session(project, 'compact'))[1]['hookSpecificOutput']['hookEventName'] == 'SessionStart'
+
+def test_compaction_lets_context_rules_inject_again(hook, project):
+    seen = lambda: 'REPO-NOTES' in json.dumps(hook('guard', 'claude', read(project, project/'a.py'))[1] or {})
+    assert seen() and not seen()
+    hook('session-start', 'claude', session(project, 'resume'))
+    assert not seen()
+    hook('session-start', 'claude', session(project, 'compact'))
+    assert seen()
 
 def test_claude_resume_after_compaction_rebuilds_context(hook, project, tmp_path):
     started = dict(type='attachment', attachment=dict(hookEvent='SessionStart'))
     after = jsonl(tmp_path/'a.jsonl', [started, dict(type='system', subtype='compact_boundary')])
     before = jsonl(tmp_path/'b.jsonl', [dict(type='system', subtype='compact_boundary'), started])
     rebuilt, plain = (context(hook('session-start', 'claude', session(project, 'resume', transcript=t))[1]) for t in (after, before))
-    assert rebuilt.endswith('PROJECT-COMPACT') and plain.endswith('PROJECT-RESUME')
-
-def test_agy_session_start_injects_a_step(hook, project):
-    assert hook('session-start', 'agy', session(project, '', 'agy'))[1]['injectSteps'][0]['systemMessage']['systemMessage'] == 'PROJECT-STARTUP'
+    assert 'rebuilt' in rebuilt and 'worker.md' in rebuilt and 'git status' in plain
 
 
 @pytest.mark.parametrize('prompt,n', [('fix the bug', 0), ('why does it fail?', 1), ('please read the spec?', 2), ('  OK. ', 1), ('go!', 1), ('going home', 0),

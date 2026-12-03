@@ -151,7 +151,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Local utilities
 
-[ayvbrg-hooks](hooks/README.md) holds the runner hooks and `slop-check`. Its README lists each hook, the runner events that carry it, and the `rules.toml` and `session-start.toml` formats. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `ayws`, `t3-thread`, and `net-loc`.
+[ayvbrg-hooks](hooks/README.md) holds the runner hooks and `slop-check`. Its README lists each hook, the runner events that carry it, and the `rules.toml` format. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `ayws`, `t3-thread`, and `net-loc`.
 
 [access-production-data](skills/access-production-data/SKILL.md), [agent-browser](skills/agent-browser/SKILL.md), [context7-docs](skills/context7-docs/SKILL.md), [delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [exa-web-search](skills/exa-web-search/SKILL.md), [handoff](skills/handoff/SKILL.md), [research](skills/research/SKILL.md), [show-me](skills/show-me/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 

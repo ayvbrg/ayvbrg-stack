@@ -1,6 +1,7 @@
 "`ayws`: keep a multi-repo workspace's anchor clones current, and create, inspect and remove task worktrees under `workspaces/<task>/<repo>`."
 
 import argparse, json, os, random, re, shutil, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -36,7 +37,6 @@ def git_ok(repo, *args): return subprocess.run(['git', '-C', str(repo), *args], 
 class Repo:
     slug: str
     path: Path
-    local: bool = False
     @property
     def name(self): return self.path.name
 
@@ -50,14 +50,14 @@ def find_root(start=None):
 
 
 def listed(root):
-    "The repos `repos.txt` and `repos-local.txt` list, one `owner/name [path]` per line; `local` marks the personal ones"
+    "The repos `repos.txt` and `repos-local.txt` list, one `owner/name [path]` per line"
     out = {}
     for f in (root/'repos.txt', root/'repos-local.txt'):
         if not f.is_file(): continue
         for n, line in enumerate(f.read_text().splitlines(), 1):
             if not (parts := line.split('#', 1)[0].split()): continue
             if not SLUG.fullmatch(parts[0]) or len(parts) > 2: raise Fail(f'{f}:{n}: expected `owner/name [path]`, got {line.strip()!r}')
-            out[parts[0]] = Repo(parts[0], root/(parts[1] if len(parts) > 1 else 'repos/' + parts[0].split('/')[1]), f.name == 'repos-local.txt')
+            out[parts[0]] = Repo(parts[0], root/(parts[1] if len(parts) > 1 else 'repos/' + parts[0].split('/')[1]))
     return list(out.values())
 
 
@@ -87,17 +87,6 @@ def default_branch(path):
     return git(path, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD', check=False).removeprefix('origin/') or 'main'
 
 
-def reset_anchor(path):
-    "Point the anchor at `origin/<default>`, discarding local commits, edits and untracked files; ignored files stay"
-    git(path, 'fetch', '--quiet', '--prune', 'origin')
-    b = default_branch(path)
-    git(path, 'switch', '--quiet', '--force-create', b, f'origin/{b}', '--discard-changes')
-    git(path, 'branch', '--quiet', f'--set-upstream-to=origin/{b}', b)
-    git(path, 'reset', '--quiet', '--hard', f'origin/{b}')
-    git(path, 'clean', '-fdq')
-    return b, git(path, 'rev-parse', '--short', 'HEAD')
-
-
 def check_anchor(repo):
     "Fail unless `repo` is a real primary checkout"
     p = repo.path
@@ -108,10 +97,10 @@ def check_anchor(repo):
 def update_anchor(repo):
     "Fast-forward a clean, attached anchor to its origin upstream; returns the upstream ref"
     p, n = repo.path, repo.name
-    if git(p, 'status', '--porcelain'): raise Fail(f'{n}: anchor {p} has local changes; move them to a task worktree, or discard them with: ayws sync')
-    if not git_ok(p, 'symbolic-ref', '-q', 'HEAD'): raise Fail(f'{n}: anchor is detached; reattach it with: ayws sync')
+    if git(p, 'status', '--porcelain'): raise Fail(f'{n}: anchor {p} has local changes; commit, stash or move them to a task worktree first')
+    if not git_ok(p, 'symbolic-ref', '-q', 'HEAD'): raise Fail(f'{n}: anchor is detached; reattach it with: git -C {p} switch <default branch>')
     up = git(p, 'rev-parse', '--symbolic-full-name', '@{upstream}', check=False)
-    if not up.startswith('refs/remotes/origin/'): raise Fail(f'{n}: anchor branch does not track origin; fix it with: ayws sync')
+    if not up.startswith('refs/remotes/origin/'): raise Fail(f'{n}: anchor branch does not track origin; fix it with: git -C {p} branch -u origin/<branch>')
     git(p, 'fetch', '--quiet', '--prune', 'origin')
     if git(p, 'rev-list', '--count', f'{up}..HEAD') != '0': raise Fail(f'{n}: anchor branch is ahead of or diverged from {up}; it was left unchanged')
     git(p, 'pull', '--quiet', '--ff-only')
@@ -290,26 +279,83 @@ def cmd_review(a, root):
     return make_task(root, [repo], task, build), new_text
 
 
+GITHUB = re.compile(r'github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$')
+
+def remote_state(repos):
+    "{path: (moved, merged_pr)} from one batched GitHub query on each checkout's current branch; {} when gh or the query fails, so every repo gets pulled"
+    parts, keys = [], {}
+    for i, r in enumerate(repos):
+        b = git(r.path, 'branch', '--show-current', check=False)
+        m = GITHUB.search(git(r.path, 'remote', 'get-url', 'origin', check=False))
+        if not (b and m): continue
+        owner, name = m.group(1).split('/')
+        q = json.dumps
+        parts.append(f'r{i}: repository(owner: {q(owner)}, name: {q(name)}) {{ defaultBranchRef {{ name }} ref(qualifiedName: {q("refs/heads/" + b)}) {{ target {{ oid }} }} '
+                     f'pullRequests(headRefName: {q(b)}, states: [MERGED], last: 1) {{ nodes {{ number baseRefName }} }} }}')
+        keys[f'r{i}'] = r, b
+    if not parts: return {}
+    try: data = json.loads(sh('gh', 'api', 'graphql', '-f', f"query={{ {' '.join(parts)} }}"))['data']
+    except (Fail, ValueError, KeyError, TypeError): return {}
+    out = {}
+    for k, (r, b) in keys.items():
+        d = data.get(k) or {}
+        oid = ((d.get('ref') or {}).get('target') or {}).get('oid')
+        nodes = (d.get('pullRequests') or {}).get('nodes') or []
+        merged = nodes[0] if nodes and b != (d.get('defaultBranchRef') or {}).get('name') else None
+        local = git(r.path, 'rev-parse', f'origin/{b}', check=False)
+        out[r.path] = (oid != local) and not (merged and oid is None), merged
+    return out
+
+
+def adopt_unlisted(root, repos):
+    "Append checkouts under repos/ that no list names to repos-local.txt; returns the lines added. Nothing is ever deleted"
+    known, added = {r.path.resolve() for r in repos}, []
+    for d in sorted((root/'repos').glob('*')) + sorted((root/'repos').glob('*/*')):
+        if not (d/'.git').exists() or d.resolve() in known or any(d.resolve().is_relative_to(k) for k in known): continue
+        if not (m := GITHUB.search(git(d, 'remote', 'get-url', 'origin', check=False))): continue
+        rel = str(d.relative_to(root))
+        added.append(m.group(1) + ('' if rel == f"repos/{m.group(1).split('/')[1]}" else f' {rel}'))
+        known.add(d.resolve())
+    if added:
+        f = root/'repos-local.txt'
+        old = f.read_text() if f.is_file() else ''
+        f.write_text(old + ('\n' if old and not old.endswith('\n') else '') + '\n'.join(added) + '\n')
+    return added
+
+
+def pull(r):
+    try: return dict(pulled=True, out=git(r.path, 'pull', '--quiet', '--stat'))
+    except Fail as e: return dict(error=str(e))
+
+
 def cmd_sync(a, root):
-    repos, rows = listed(root), []
+    if git_ok(root, 'rev-parse', '--abbrev-ref', '@{upstream}'):
+        try: git(root, 'pull', '--quiet')
+        except Fail as e: raise Fail(f'pulling the workspace repo failed, so nothing else was synced: {e}')
+    repos, rows = listed(root), {}
     for r in repos:
-        row = dict(repo=r.slug, path=str(r.path.relative_to(root)))
-        try:
-            if not (r.path/'.git').exists():
-                clone(r)
-                row['cloned'] = True
-            if r.local: git(r.path, 'fetch', '--quiet', '--prune', 'origin'); row['fetched'] = True
-            else: row['branch'], row['head'] = reset_anchor(r.path)
-        except Fail as e: row['error'] = str(e)
-        rows.append(row)
-    known = {r.path.resolve() for r in repos}
-    unlisted = [str(p.relative_to(root)) for p in sorted((root/'repos').glob('*')) if (p/'.git').exists() and p.resolve() not in known]
+        rows[r.path] = dict(repo=r.slug, path=str(r.path.relative_to(root)))
+        if (r.path/'.git').exists(): continue
+        try: clone(r); rows[r.path]['cloned'] = True
+        except Fail as e: rows[r.path]['error'] = str(e)
+    have = [r for r in repos if not rows[r.path].keys() & {'cloned', 'error'}]
+    state = remote_state(have)
+    todo = [r for r in have if state.get(r.path, (True, None))[0]]
+    with ThreadPoolExecutor(8) as ex:
+        for r, res in zip(todo, ex.map(pull, todo)): rows[r.path].update(res)
+    for r in have:
+        if (pr := state.get(r.path, (True, None))[1]): rows[r.path]['merged_pr'] = dict(number=pr['number'], base=pr['baseRefName'], branch=git(r.path, 'branch', '--show-current'))
+    added = adopt_unlisted(root, repos)
     hooks = (root/'.githooks').is_dir() and git_ok(root, 'rev-parse', '--git-dir')
     if hooks: git(root, 'config', 'core.hooksPath', '.githooks')
-    res = dict(ok=not any('error' in r for r in rows), repos=rows, unlisted=unlisted, hooks_path='.githooks' if hooks else None)
+    res = dict(ok=not any('error' in r for r in rows.values()), repos=list(rows.values()), added_local=added, hooks_path='.githooks' if hooks else None)
+    def line(r):
+        if 'error' in r: return f"✗ {r['path']}: {r['error']}"
+        state = 'cloned' if r.get('cloned') else 'pulled' if r.get('pulled') else 'up to date'
+        warn = f" (on '{r['merged_pr']['branch']}', PR #{r['merged_pr']['number']} merged into {r['merged_pr']['base']})" if r.get('merged_pr') else ''
+        return f"✓ {r['path']}: {state}{warn}"
     def text(res):
-        out = [f"{r['path']}: " + (f"error: {r['error']}" if 'error' in r else f"{'cloned, ' if r.get('cloned') else ''}" + ('fetched; personal checkout left as is' if r.get('fetched') else f"reset to origin/{r['branch']} at {r['head']}")) for r in res['repos']]
-        out += [f'unlisted anchor, left alone: {u} (list it with: ayws add OWNER/{Path(u).name})' for u in res['unlisted']]
+        out = [line(r) for r in res['repos']] + [f'added to repos-local.txt: {l}' for l in res['added_local']]
         return '\n'.join(out + (['core.hooksPath = .githooks'] if res['hooks_path'] else []))
     return res, text
 
@@ -519,8 +565,8 @@ def cmd_env_run(a, root):
 
 
 COMMANDS = dict(
-    sync=('clone missing listed repos and reset every anchor to origin', cmd_sync,
-          'Clone each repo repos.txt and repos-local.txt list into its anchor (repos/<name> unless a path is given). Reset every repos.txt anchor to origin/<default branch>, discarding local commits, edits and untracked files; ignored files such as .env stay. repos-local.txt checkouts are personal working copies: sync only fetches them. Anchors nobody lists are reported, never deleted. When the root has .githooks/, sets core.hooksPath=.githooks on the root repo.',
+    sync=('pull the workspace, clone missing repos and pull the rest', cmd_sync,
+          'Like fastws ws-sync: pull the workspace repo first and stop if that fails; clone every repo repos.txt and repos-local.txt list that is missing (repos/<name> unless a path is given); then run `git pull` on each checkout whose current branch moved on GitHub (all of them when gh cannot tell), in parallel. Nothing is reset, stashed or discarded: a pull that fails is reported and left alone. Warns when a checkout sits on a branch whose PR merged. Checkouts under repos/ that no list names are added to repos-local.txt, never deleted. When the root has .githooks/, sets core.hooksPath=.githooks on the root repo.',
           ['ayws sync', 'ayws sync --json | jq -r ".repos[] | select(.error) | .path"']),
     add=('list a repo in repos.txt and clone it', cmd_add,
          'Append OWNER/NAME to repos.txt (or repos-local.txt with --local) unless it is already listed, then clone it. Running it twice is a no-op. Clones from git@github.com:OWNER/NAME.git; set AYWS_GIT_URL (a template with {slug}) for another host.',

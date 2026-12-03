@@ -105,30 +105,29 @@ def test_invalid_arguments(ws):
     assert 'no repos.txt' in fails('status', cwd=ws.parent)
 
 
-def test_sync_clones_resets_and_reports_unlisted(ws, seed):
+def test_sync_pulls_keeps_local_work_and_adopts_unlisted(ws, seed):
     repo = ws/'repos/studio-chat'
-    (repo/'app.txt').write_text('local edit\n')
     (repo/'scratch.txt').write_text('untracked\n')
-    git(repo, 'commit', '-qam', 'local commit')
     head = commit(seed, 'remote\n')
-    subprocess.run(['git', 'clone', '-q', str(ws.parent/'remotes/acme/studio-chat.git'), str(ws/'repos/stray')], check=True)
+    stray = ws/'repos/stray'
+    subprocess.run(['git', 'clone', '-q', str(ws.parent/'remotes/acme/studio-chat.git'), str(stray)], check=True)
+    git(stray, 'remote', 'set-url', 'origin', 'git@github.com:acme/stray.git')
     (ws/'.githooks').mkdir()
     subprocess.run(['git', 'init', '-q', str(ws)], check=True)
     res = json.loads(ok('sync', '--json', cwd=ws))
-    assert res['ok'] and [r['repo'] for r in res['repos']] == ['acme/studio-chat', 'acme/frameo-pro'] and res['unlisted'] == ['repos/stray']
-    assert git(repo, 'rev-parse', 'HEAD') == head and not (repo/'scratch.txt').exists() and (repo/'.env').is_file()
-    assert git(ws, 'config', 'core.hooksPath') == '.githooks'
+    assert res['ok'] and [r['repo'] for r in res['repos']] == ['acme/studio-chat', 'acme/frameo-pro'] and res['added_local'] == ['acme/stray']
+    assert git(repo, 'rev-parse', 'HEAD') == head and (repo/'scratch.txt').is_file() and (repo/'.env').is_file()
+    assert 'acme/stray' in (ws/'repos-local.txt').read_text() and git(ws, 'config', 'core.hooksPath') == '.githooks'
 
-def test_sync_only_fetches_personal_checkouts(ws, seed):
-    (ws/'repos-local.txt').write_text('acme/frameo-pro repos/personal/frameo-pro\n')
-    ok('sync', cwd=ws)
-    mine = ws/'repos/personal/frameo-pro'
-    (mine/'notes.md').write_text('work in progress\n')
-    (mine/'app.txt').write_text('local edit\n')
+def test_sync_reports_a_failed_pull_and_discards_nothing(ws, seed):
+    repo = ws/'repos/studio-chat'
+    (repo/'app.txt').write_text('local edit\n')
+    git(repo, 'commit', '-qam', 'local commit')
+    mine = git(repo, 'rev-parse', 'HEAD')
     commit(seed, 'remote\n')
-    out = ok('sync', cwd=ws)
-    assert 'personal checkout left as is' in out
-    assert (mine/'notes.md').is_file() and (mine/'app.txt').read_text() == 'local edit\n'
+    code, out, _ = run('sync', cwd=ws)
+    assert code == 1 and '✗ repos/studio-chat' in out and '✓ repos/frameo-pro' in out
+    assert git(repo, 'rev-parse', 'HEAD') == mine and (repo/'app.txt').read_text() == 'local edit\n'
 
 def test_add_lists_and_clones_once(ws, tmp_path):
     bare = tmp_path/'remotes/acme/notes.git'

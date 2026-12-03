@@ -247,14 +247,14 @@ def context(ev, rules, paths):
 
 
 def session_start(ev):
-    "Orient a session that starts, resumes or compacts, then add the project's session-start.toml text"
-    kind, msgs = ev.source, []
-    if kind == 'compact': msgs = [COMPACT_MSG]
-    elif kind in ('resume', 'fork') and ev.harness == 'claude' and compacted_since_start(ev.transcript): kind, msgs = 'compact', [REBUILT_MSG + ' ' + COMPACT_MSG]
-    elif kind in ('resume', 'fork'): kind, msgs = 'resume', [RESUME_MSG]
-    else: kind = 'startup'
-    extra = [t for f in project_files(ev.cwd, 'session-start.toml') if (t := tomllib.loads(f.read_text()).get(kind))]
-    return None, msgs + extra
+    "Orient a session that starts, resumes or compacts; a compaction also lets `context` rules inject again, since their text left the context"
+    kind = ev.source
+    if kind in ('resume', 'fork') and ev.harness == 'claude' and compacted_since_start(ev.transcript): kind, msgs = 'compact', [REBUILT_MSG + ' ' + COMPACT_MSG]
+    elif kind == 'compact': msgs = [COMPACT_MSG]
+    elif kind in ('resume', 'fork'): msgs = [RESUME_MSG]
+    else: msgs = []
+    if kind == 'compact': save('context', ev.session, [])
+    return None, msgs
 
 
 def prompt_notices(prompt, harness='claude'):
