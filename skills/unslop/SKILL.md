@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
-`technical-writing`, `write-docs`, `write-prose`, and `write-summary` each end with this list. It links to no other skill.
-
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
