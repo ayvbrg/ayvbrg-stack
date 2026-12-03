@@ -205,7 +205,7 @@ def test_context_from_shell_cwd_and_message(hook, ws):
     assert hook('guard', 'claude', pre(ws/'workspaces/t/studio-chat', 'Bash', dict(command='ls'), session='s3'))[1] is None
 
 def test_context_waits_on_agy_and_returns_on_pi(hook, ws):
-    assert hook('guard', 'agy', agy(ws, 'read_file', dict(Path=str(ws/GW))))[1] == {}
+    assert hook('guard', 'agy', agy(ws, 'read_file', dict(Path=str(ws/GW))))[1] == dict(decision='allow')
     out = hook('prompt', 'agy', dict(hookEventName='PreInvocation', conversationId='c1', cwd=str(ws), lastUserInput='hi', initialNumSteps=3))[1]
     assert 'GATEWAY MEMORY' in json.dumps(out)
     assert hook('guard', 'pi', pi(ws, 'read', dict(path=GW)))[1]['context'] == 'GATEWAY MEMORY'
