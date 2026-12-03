@@ -1,6 +1,6 @@
 # ayvbrg-stack
 
-My agent skills for Codex, Claude Code, Gemini, and Pi. They are a port of poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), with Matt Pocock's [planning skills](https://github.com/mattpocock/skills) and a few local tools added.
+My agent skills for Codex, Claude Code, Gemini, and Pi. They are a port of poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), with Matt Pocock's [planning skills](https://github.com/mattpocock/skills), runner hooks, and local command line tools added.
 
 pstack is built for Cursor. This port runs on the other CLIs. One agent can call another agent's CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is pstack's `poteto-mode` under my name.
 
@@ -15,7 +15,14 @@ cd ayvbrg-stack
 
 `install.sh` links the skills and rules into `~/.agents`, `~/.claude`, and `~/.gemini/config`. It also links `AGENTS.md` for every harness and installs the Codex and Claude Code agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit `AGENTS.md` or a Codex role, because the script copies those files.
 
-The script also installs [ayvbrg-hooks](tools/ayvbrg-hooks) and [ayvbrg-tools](tools/ayvbrg-tools/README.md) with `uv tool install --editable` and adds the hooks to Claude Code, Codex, Antigravity, and Pi. The hooks enforce a project's `.agents/hooks/rules.toml`. They block shell commands, MCP tool calls, and file edits it forbids, ask the agent to keep going while a stop check fails, and load a memory file the first time the agent touches a matching path. They also reorient the agent after a compaction or resume, flag question prompts and one-character shortcuts, nudge an agent that has run many tool rounds without writing to you, score final replies with slopometer, and show Answer.AI's chkstyle findings as a hint after Python edits in projects with no formatter config, each finding once per session. `hooks/` also ships `slop-check`. `tools/ayvbrg-tools` ships `ayws` for multi-repo workspaces and their task worktrees, `t3-thread`, and `net-loc`.
+The script also installs two command packages with `uv tool install --editable`:
+
+| Package | Commands |
+|---|---|
+| [`tools/ayvbrg-hooks`](tools/ayvbrg-hooks) | `ayvbrg-hook`, which answers runner hooks, and `slop-check`, which scores prose |
+| [`tools/ayvbrg-tools`](tools/ayvbrg-tools/README.md) | `ayws` for multi-repo workspaces and their task worktrees, `t3-thread`, and `net-loc` |
+
+`ayvbrg-hook wire` then registers the hooks with Claude Code, Codex, and Antigravity, and Pi loads [`hooks/pi/ayvbrg-hooks.ts`](hooks/pi/ayvbrg-hooks.ts). The hooks enforce each project's `.agents/hooks/rules.toml` and the global [`hooks/rules.toml`](hooks/rules.toml). They also load project text at session start and nudge the agent at fixed points in a session. [hooks/README.md](hooks/README.md) has a table of each hook, when it runs, and what the agent gets.
 
 ## Get started
 
