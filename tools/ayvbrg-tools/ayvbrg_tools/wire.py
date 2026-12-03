@@ -5,7 +5,6 @@ from pathlib import Path
 
 __all__ = ['wire', 'WIRING']
 
-# (ayvbrg-hook event, runner hook event, tool matcher) per runner
 WIRING = dict(
     claude=[('guard', 'PreToolUse', 'Bash'), ('session-start', 'SessionStart', None), ('prompt', 'UserPromptSubmit', None), ('air', 'PostToolBatch', None), ('slop', 'Stop', None)],
     codex=[('guard', 'PreToolUse', None), ('session-start', 'SessionStart', None), ('prompt', 'UserPromptSubmit', None), ('air', 'PostToolUse', None), ('slop', 'Stop', None)],

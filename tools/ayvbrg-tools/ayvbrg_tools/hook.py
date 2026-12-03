@@ -83,7 +83,7 @@ def state_dir(kind):
     for f in d.iterdir():
         try:
             if f.stat().st_mtime < old: f.unlink()
-        except FileNotFoundError: pass  # a concurrent sweep removed it first
+        except FileNotFoundError: pass
     return d
 
 def _state_file(kind, sid): return state_dir(kind)/(re.sub(r'[^\w.-]', '_', sid or 'none') + '.json')
