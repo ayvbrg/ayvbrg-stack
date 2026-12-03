@@ -1,13 +1,13 @@
 # ayvbrg-hooks
 
-Runner hooks and prose scoring for ayvbrg-stack. `ayvbrg-hook` answers hook calls from Claude Code, Codex, Antigravity, and Pi. `slop-check` scores prose. The hooks port ideas from Answer.AI's [aai-coding harness](https://github.com/AnswerDotAI/aai-coding/blob/f858e0a2b228a91504bd211aa28a51903d0caa7f/aai_coding/harness.py), under the [Apache 2.0 license](../ANSWERAI-LICENSE).
+Runner hooks and prose scoring for ayvbrg-stack. `ayvbrg-hook` answers hook calls from Claude Code, Codex, Antigravity, and Pi. `slop-check` scores prose. This directory holds what the runners load: the global [`rules.toml`](rules.toml) and the [Pi extension](pi/ayvbrg-hooks.ts). Both commands are the Python package in [`tools/ayvbrg-hooks`](../tools/ayvbrg-hooks). The hooks port ideas from Answer.AI's [aai-coding harness](https://github.com/AnswerDotAI/aai-coding/blob/f858e0a2b228a91504bd211aa28a51903d0caa7f/aai_coding/harness.py), under the [Apache 2.0 license](../ANSWERAI-LICENSE).
 
 ## Install
 
-[`install.sh`](../install.sh) runs `uv tool install --editable` on this directory with the `slop` extra, then `ayvbrg-hook wire` to register the hooks. Edits in the checkout take effect without a reinstall. To run a tool without installing it:
+[`install.sh`](../install.sh) runs `uv tool install --editable` on `tools/ayvbrg-hooks` with the `slop` extra, then `ayvbrg-hook wire` to register the hooks. Edits in the checkout take effect without a reinstall. To run a tool without installing it:
 
 ```bash
-uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=hooks' slop-check README.md
+uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-hooks' slop-check README.md
 ```
 
 Run the tests from this directory with `uv run pytest`.
@@ -35,7 +35,7 @@ State files live under `$XDG_STATE_HOME/ayvbrg/`, default `~/.local/state/ayvbrg
 
 ### rules.toml
 
-`guard`, `style`, and `stop` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first, then `$XDG_CONFIG_HOME/ayvbrg/rules.toml`. Rules in a project root therefore apply inside nested worktrees such as `workspaces/<task>/<repo>`. `install.sh` links [`rules/rules.toml`](../rules/rules.toml) to the user file, so its rules apply in every project. A relative glob or file resolves against the rules root, the directory that holds the `.agents/` folder. In the user file it resolves against the hook's working directory.
+`guard`, `style`, and `stop` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first, then `$XDG_CONFIG_HOME/ayvbrg/rules.toml`. Rules in a project root therefore apply inside nested worktrees such as `workspaces/<task>/<repo>`. `install.sh` links [`rules.toml`](rules.toml) to the user file, so its rules apply in every project. A relative glob or file resolves against the rules root, the directory that holds the `.agents/` folder. In the user file it resolves against the hook's working directory.
 
 Patterns are Python regexes. Globs match whole paths: `*` and `?` stay inside one path segment, `**` crosses segments, `dir/**` matches `dir` itself too, `{a,b}` matches either name, and `[...]` is a character class (`[!...]` negates). A relative glob matches only paths under the rules root. Every rule takes an optional `id` (stable, kebab-case, shown by `ayvbrg-hook rules`) and `source` (shown after the message). An unreadable file or a bad regex lets the call through.
 

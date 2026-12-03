@@ -4,4 +4,4 @@ __pycache__/
 .venv/
 .pytest_cache/
 tools/ayvbrg-tools/uv.lock
-hooks/uv.lock
+tools/ayvbrg-hooks/uv.lock
