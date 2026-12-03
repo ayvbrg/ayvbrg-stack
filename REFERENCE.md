@@ -25,6 +25,7 @@ The author's private dotfiles vendor this repository as a submodule at `config/a
 | [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. | Edits in the linked checkout are visible through the links. |
 | [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
 | [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
+| [ayvbrg-tools](tools/ayvbrg-tools) | `uv tool install --editable`, with `ayvbrg-hook`, `slop-check`, `t3-thread`, and `net-loc` in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json` and `~/.codex/hooks.json` and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. The Pi extension links to `~/.pi/agent/extensions/ayvbrg-hooks.ts`. | Python edits take effect through the editable install. Rerun installation after the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
 
 The script refuses to replace a regular file at a symlink destination. Its managed copy destinations are refreshed as regular files. The exact target list lives in the script.
 
@@ -147,6 +148,8 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Local utilities
 
+[ayvbrg-tools](tools/ayvbrg-tools/README.md) holds the runner hooks, `slop-check`, `t3-thread`, and `net-loc`. Its README lists each hook, the runner events that carry it, and the rule file formats.
+
 [access-production-data](skills/access-production-data/SKILL.md), [agent-browser](skills/agent-browser/SKILL.md), [context7-docs](skills/context7-docs/SKILL.md), [delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [exa-web-search](skills/exa-web-search/SKILL.md), [handoff](skills/handoff/SKILL.md), [research](skills/research/SKILL.md), [show-me](skills/show-me/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 
 ## Local planning skills
@@ -179,6 +182,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Attribution
 
-Pstack is copied under [its MIT license](PSTACK-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
+Pstack is copied under [its MIT license](PSTACK-LICENSE). The [Python coding patterns rule](rules/python-coding-patterns.md) is copied from Answer.AI's aai-pyskills, and `ayvbrg-hook` adapts Answer.AI's aai-coding hooks, under [the Apache 2.0 license](ANSWERAI-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
 
 The [provenance file](pstack-provenance.json) records each skill's upstream source and its local adaptations. Measurement workflows use [benchmark-checklist](skills/benchmark-checklist/SKILL.md) and [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md).

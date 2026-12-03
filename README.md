@@ -15,6 +15,8 @@ cd ayvbrg-stack
 
 `install.sh` links the skills and rules into `~/.agents`, `~/.claude`, and `~/.gemini/config`. It also links `AGENTS.md` for every harness and installs the Codex and Claude Code agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit `AGENTS.md` or a Codex role, because the script copies those files.
 
+The script also installs [ayvbrg-tools](tools/ayvbrg-tools/README.md) with `uv tool install --editable` and adds its hooks to Claude Code, Codex, Antigravity, and Pi. The hooks block shell commands that a project's `.agents/hooks/correction-guard.toml` forbids, reorient the agent after a compaction or resume, flag question prompts and one-character shortcuts, nudge an agent that has run many tool rounds without writing to you, and score final replies with slopometer. The package also ships `slop-check`, `t3-thread`, and `net-loc`.
+
 ## Get started
 
 1. Run [`/setup-ayvbrg-skills`](skills/setup-ayvbrg-skills/SKILL.md) once per workspace. It writes defaults for plans, domain docs, and worktrees under `docs/agents/`.
@@ -69,5 +71,6 @@ The checker validates skill metadata, links, provenance, and the catalog in `REF
 - The `grilling` page runtime from [html-plan](https://github.com/anthropics/claude-plugins-community/tree/main/html-plan), under the [Apache 2.0 license](HTML-PLAN-LICENSE).
 - `frontend-design` from [anthropics/skills](https://github.com/anthropics/skills), under the Apache 2.0 license in its directory.
 - `socratic-tutor` from [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), under the MIT license in its directory.
+- The [Python coding patterns rule](rules/python-coding-patterns.md) from Answer.AI's [aai-pyskills](https://github.com/AnswerDotAI/aai-pyskills), and the hook ideas in `ayvbrg-hook` from Answer.AI's [aai-coding](https://github.com/AnswerDotAI/aai-coding), under the [Apache 2.0 license](ANSWERAI-LICENSE).
 
 [`pstack-provenance.json`](pstack-provenance.json) maps each skill to its upstream source and lists the local changes.

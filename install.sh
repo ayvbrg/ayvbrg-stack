@@ -3,6 +3,7 @@ set -euo pipefail
 
 readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly AGENTS_GLOBAL_STATE="$HOME/.local/state/dotfiles/AGENTS.md"
+readonly TOOLS="$ROOT/tools/ayvbrg-tools"
 
 if [[ -t 1 ]]; then
   readonly BOLD=$'\033[1m' BLUE=$'\033[34m' CYAN=$'\033[36m'
@@ -30,6 +31,11 @@ copied (not symlinked) because Codex rejects symlinks for those files. Rerun
 after editing AGENTS.md or a Codex role. Invoke \$ayvbrg-mode in Codex or
 /ayvbrg-mode in Claude Code when needed.
 
+It also installs tools/ayvbrg-tools with \`uv tool install --editable\` and
+runs \`ayvbrg-hook wire\`, which adds the ayvbrg hooks to Claude Code, Codex,
+and Antigravity next to any hooks already there. Pi loads the linked
+extension in ~/.pi/agent/extensions.
+
 Paths left behind by the retired Cursor integration are removed when they
 still point into this checkout.
 EOF
@@ -56,6 +62,7 @@ $ROOT/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 $AGENTS_GLOBAL_STATE|$HOME/.gemini/config/AGENTS.md
 $ROOT/skills|$HOME/.gemini/config/skills
 $AGENTS_GLOBAL_STATE|$HOME/.pi/agent/AGENTS.md
+$TOOLS/pi/ayvbrg-hooks.ts|$HOME/.pi/agent/extensions/ayvbrg-hooks.ts
 EOF
 }
 
@@ -82,6 +89,7 @@ require_checkout() {
   [[ -d "$ROOT/skills" ]] || fail "agent skills are missing at $ROOT/skills"
   [[ -f "$ROOT/AGENTS.md" ]] || fail "global agent instructions are missing"
   [[ -d "$ROOT/agents/codex" ]] || fail "codex agents are missing at $ROOT/agents/codex"
+  [[ -f "$TOOLS/pyproject.toml" ]] || fail "ayvbrg-tools is missing at $TOOLS"
   for agent in ayvbrg-agent comment-sicko; do
     [[ -f "$ROOT/agents/claude-code/$agent.md" ]] || fail "claude agent is missing: $agent"
   done
@@ -129,6 +137,29 @@ remove_legacy_agents() {
   done < <(legacy_agent_links)
 }
 
+hook_bin() {
+  printf '%s/ayvbrg-hook' "$(uv tool dir --bin)"
+}
+
+install_tools() {
+  command -v uv >/dev/null || fail "uv is required to install ayvbrg-tools"
+  stage "Install ayvbrg-tools and wire runner hooks"
+  uv tool install --quiet --force --editable "$TOOLS"
+  "$(hook_bin)" wire
+  success "ayvbrg-hook runs from $TOOLS for Claude Code, Codex, Antigravity, and Pi."
+}
+
+inspect_tools() {
+  local receipt
+  command -v uv >/dev/null || { printf '%b  %s\n' "${RED}missing${RESET}" "uv"; return 1; }
+  receipt="$(uv tool dir)/ayvbrg-tools/uv-receipt.toml"
+  if ! grep -qF "editable = \"$TOOLS\"" "$receipt" 2>/dev/null; then
+    printf '%b  %s (not an editable install of %s)\n' "${YELLOW}stale${RESET}" "$(hook_bin)" "$TOOLS"
+    return 1
+  fi
+  "$(hook_bin)" wire --check
+}
+
 apply_links() {
   local source target
   require_checkout
@@ -142,6 +173,7 @@ apply_links() {
   done < <(agent_skill_links)
   remove_legacy_agents
   success "Agent skills are linked from this checkout."
+  install_tools
 }
 
 inspect_links() {
@@ -179,7 +211,8 @@ inspect_links() {
       drift=1
     fi
   done < <(legacy_agent_links)
-  ((drift == 0)) || fail "one or more agent skill links differ from this checkout"
+  inspect_tools || drift=1
+  ((drift == 0)) || fail "one or more agent skill links or hooks differ from this checkout"
   success "Every agent skill link matches this checkout."
 }
 
