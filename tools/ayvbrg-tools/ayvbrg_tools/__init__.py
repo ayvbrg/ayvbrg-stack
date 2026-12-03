@@ -1,1 +1,1 @@
-"Command line tools for ayvbrg-stack: runner hooks, slop-check, t3-thread and net-loc"
+"Command line tools for ayvbrg-stack: t3-thread and net-loc"

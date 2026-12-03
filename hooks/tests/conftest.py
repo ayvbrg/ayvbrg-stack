@@ -12,7 +12,7 @@ def env(tmp_path):
 def hook(env):
     "Run `ayvbrg-hook EVENT --harness H` on a payload; returns (exit code, parsed stdout or None, stderr)"
     def call(event, harness, payload, raw=None):
-        r = subprocess.run([sys.executable, '-c', 'import sys; from ayvbrg_tools.hook import main; sys.exit(main())', event, '--harness', harness],
+        r = subprocess.run([sys.executable, '-c', 'import sys; from ayvbrg_hooks.hook import main; sys.exit(main())', event, '--harness', harness],
                            input=raw if raw is not None else json.dumps(payload), capture_output=True, text=True, env=env)
         return r.returncode, json.loads(r.stdout) if r.stdout.strip() else None, r.stderr
     return call

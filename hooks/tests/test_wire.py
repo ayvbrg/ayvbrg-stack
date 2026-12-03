@@ -1,6 +1,6 @@
 import json, os, stat
 from pathlib import Path
-from ayvbrg_tools.wire import WIRING, wire
+from ayvbrg_hooks.wire import WIRING, wire
 
 BIN = Path('/opt/bin/ayvbrg-hook')
 HERDR = dict(matcher='*', hooks=[dict(type='command', command="bash '/h/herdr-agent-state.sh' session", timeout=10)])

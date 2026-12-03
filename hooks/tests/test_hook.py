@@ -1,7 +1,7 @@
 import json, os, shutil, time
 from pathlib import Path
 import pytest
-from ayvbrg_tools.hook import prompt_notices
+from ayvbrg_hooks.hook import prompt_notices
 
 SAMPLE_RULES = Path(os.environ.get('AYVBRG_SAMPLE_RULES', '/nonexistent'))
 RULES = '''

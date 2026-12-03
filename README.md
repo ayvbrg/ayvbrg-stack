@@ -15,7 +15,7 @@ cd ayvbrg-stack
 
 `install.sh` links the skills and rules into `~/.agents`, `~/.claude`, and `~/.gemini/config`. It also links `AGENTS.md` for every harness and installs the Codex and Claude Code agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit `AGENTS.md` or a Codex role, because the script copies those files.
 
-The script also installs [ayvbrg-tools](tools/ayvbrg-tools/README.md) with `uv tool install --editable` and adds its hooks to Claude Code, Codex, Antigravity, and Pi. The hooks block shell commands that a project's `.agents/hooks/correction-guard.toml` forbids, reorient the agent after a compaction or resume, flag question prompts and one-character shortcuts, nudge an agent that has run many tool rounds without writing to you, and score final replies with slopometer. The package also ships `slop-check`, `t3-thread`, and `net-loc`.
+The script also installs [ayvbrg-hooks](hooks/README.md) and [ayvbrg-tools](tools/ayvbrg-tools/README.md) with `uv tool install --editable` and adds the hooks to Claude Code, Codex, Antigravity, and Pi. The hooks block shell commands that a project's `.agents/hooks/correction-guard.toml` forbids, reorient the agent after a compaction or resume, flag question prompts and one-character shortcuts, nudge an agent that has run many tool rounds without writing to you, and score final replies with slopometer. `hooks/` also ships `slop-check`. `tools/ayvbrg-tools` ships `t3-thread` and `net-loc`.
 
 ## Get started
 
