@@ -1,13 +1,6 @@
 # Global ayvbrg-hook rules. install.sh links this file to ~/.config/ayvbrg/rules.toml, and ayvbrg-hook applies it after each project's .agents/hooks/rules.toml.
 
 [[command]]
-id = "no-rm-force"
-pattern = '(^|[\s;&|(])rm\s+(-[a-zA-Z]*f[a-zA-Z]*|--force)(\s|$)'
-action = "block"
-message = "Codex asks for approval on `rm -f` and `rm -rf` even with full access. Remove a path you know exists with `rm -- <path>` or `rm -r -- <dir>`. For a forced removal that repeats, put it in a script and call the script."
-source = "~/.agents/rules/shell-commands.md"
-
-[[command]]
 id = "pip-through-uv"
 pattern = '(^|[\s;&|(])(pip3?|python3?\s+-m\s+pip)\s+install\b'
 unless = '\buv\s+pip\b'

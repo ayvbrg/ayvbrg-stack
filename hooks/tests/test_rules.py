@@ -254,8 +254,7 @@ def test_glob_match_expands_home(monkeypatch, tmp_path):
     monkeypatch.setenv('HOME', str(tmp_path))
     assert glob_match('~/.codex/sessions/**', f'{tmp_path}/.codex/sessions/2026/a.jsonl', '/r')
 
-@pytest.mark.parametrize('cmd, blocked', [('rm -rf build', True), ('cd x && rm -f a.txt', True), ('rm --force a', True), ('rm -r -- build', False), ('rm -- a.txt', False),
-                                          ('pip install requests', True), ('python3 -m pip install x', True), ('uv pip install x', False), ('uv run --with x python a.py', False)])
+@pytest.mark.parametrize('cmd, blocked', [('pip install requests', True), ('python3 -m pip install x', True), ('uv pip install x', False), ('uv run --with x python a.py', False)])
 def test_global_rules(cmd, blocked, monkeypatch, tmp_path):
     import shutil
     from pathlib import Path
