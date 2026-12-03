@@ -247,14 +247,14 @@ def context(ev, rules, paths):
 
 
 def session_start(ev):
-    "Orient a session that starts, resumes or compacts; a compaction also lets `context` rules inject again, since their text left the context"
+    "Orient a session that starts, resumes or compacts: each `session-start` context rule's text, then a resume or compaction note. A compaction also lets path `context` rules fire again, since their text left the context"
     kind = ev.source
     if kind in ('resume', 'fork') and ev.harness == 'claude' and compacted_since_start(ev.transcript): kind, msgs = 'compact', [REBUILT_MSG + ' ' + COMPACT_MSG]
     elif kind == 'compact': msgs = [COMPACT_MSG]
     elif kind in ('resume', 'fork'): msgs = [RESUME_MSG]
     else: msgs = []
     if kind == 'compact': save('context', ev.session, [])
-    return None, msgs
+    return None, [t for r in R.start_hits(R.load_rules([ev.cwd], ev.cwd)) if (t := R.context_text(r))] + msgs
 
 
 def prompt_notices(prompt, harness='claude'):

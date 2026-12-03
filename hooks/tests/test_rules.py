@@ -244,3 +244,8 @@ def test_rules_reports_invalid_rules(rules_cli, ws):
     (ws/'.agents/hooks/rules.toml').write_text('[[command]]\nid = "bad"\npattern = "("\naction = "deny"\n')
     code, _, err = rules_cli(cwd=ws)
     assert code == 1 and 'bad regex in `pattern`' in err and 'missing `message`' in err and '`action` must be block or note' in err
+
+def test_session_start_context_needs_no_path(rules_cli, ws):
+    (ws/'.agents/hooks/rules.toml').write_text('[[context]]\nid = "m"\nwhen = "session-start"\nmessage = "hi"\n\n[[context]]\nid = "x"\nwhen = "later"\npath = "a/**"\nmessage = "hi"\n')
+    code, out, err = rules_cli(cwd=ws)
+    assert code == 1 and '[[context]] x: `when` must be session-start or absent' in err and '[[context]] m' not in err
