@@ -1,6 +1,6 @@
 # Pick a writing skill
 
-Five skills cover writing, and each fits a different kind of text. Load the one that matches what you are writing, then run `unslop` last.
+Five skills cover writing. `unslop` is the core: a numbered list of AI tells that the other four apply as their last pass. Load the skill that matches what you are writing, and it brings `unslop` with it.
 
 | You are writing | Load | It adds |
 | --- | --- | --- |
@@ -8,16 +8,17 @@ Five skills cover writing, and each fits a different kind of text. Load the one 
 | Reference prose that needs its tells checked | [`write-docs`](../../skills/write-docs/SKILL.md) | Answer.AI's list of reference-prose tells, banned words, and rules per doc type. |
 | A message to a person, a post, an announcement, or a tutorial | [`write-prose`](../../skills/write-prose/SKILL.md) | The narrative tells, banned words, and voice rules for messages. |
 | A summary of a conversation, meeting, PR, paper, or diff | [`write-summary`](../../skills/write-summary/SKILL.md) | What a summary must keep: who holds each position, the status of each thread, and the reasons. Pair it with `write-docs` or `write-prose` for the sentences. |
-| Any of the above, as a last pass | [`unslop`](../../skills/unslop/SKILL.md) | The AI tells the other skills do not name, such as "serves as", vague attributions, and curly quotes. |
+| Any text, alone or as the last pass of the skills above | [`unslop`](../../skills/unslop/SKILL.md) | The core list of AI tells: dashes, filler, hedging, AI vocabulary, forced threes, and passive voice. |
 
-The links run one way. `technical-writing` pulls in `write-docs` and `unslop`, and `unslop` points to `write-docs` and `write-prose`. The `write-*` skills are exact copies of Answer.AI's [aai-pyskills](https://github.com/AnswerDotAI/aai-pyskills) and link only to each other.
+Every writing skill ends with `unslop`, and `unslop` links to nothing, so the chain never loops. `technical-writing` also pulls in `write-docs`. The `write-*` skills come from Answer.AI's [aai-pyskills](https://github.com/AnswerDotAI/aai-pyskills) and keep their own lists of tells, so some rules appear in both places.
 
 ## Examples
 
 ```text
 /technical-writing write the README for hooks/
-/write-prose /unslop draft the Slack reply to the reviewer
-/write-summary /unslop summarize this thread for the PR description
+/write-prose draft the Slack reply to the reviewer
+/write-summary summarize this thread for the PR description
+/unslop tighten this paragraph
 ```
 
 ## Code and comments

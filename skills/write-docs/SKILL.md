@@ -3,6 +3,8 @@ name: write-docs
 description: "How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use write-prose for messages to users or colleagues."
 ---
 
+Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
+
 # Write docs
 
 How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use [write-prose](../write-prose/SKILL.md) for messages to users or colleagues.

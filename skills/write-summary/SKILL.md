@@ -3,6 +3,8 @@ name: write-summary
 description: "How to write summaries that stand alone: read before summarizing a conversation, meeting, PR, paper, or repo change for a human reader."
 ---
 
+Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
+
 # Write summary
 
 How to write summaries that stand alone: read before summarizing a conversation, meeting, PR, paper, or repo change for a human reader.
