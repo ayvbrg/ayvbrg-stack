@@ -21,7 +21,6 @@ The author's private dotfiles vendor this repository as a submodule at `config/a
 
 | Source | Installed form | Update behavior |
 | --- | --- | --- |
-| [Global instruction map](AGENTS.md) | Copied to `~/.local/state/dotfiles/AGENTS.md`; `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.gemini/config/AGENTS.md`, `~/.pi/agent/AGENTS.md`, and the shared `~/.agents/AGENTS.md` path link to that copy. | Refresh through the link script or full activation after edits. |
 | [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. | Edits in the linked checkout are visible through the links. |
 | [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
 | [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |

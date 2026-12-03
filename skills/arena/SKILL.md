@@ -15,7 +15,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
 3. Pick the runners from the `arena runners` panel in the [shared model table](../ayvbrg-mode/references/delegates.md) through [Delegate](../delegate/SKILL.md). An `auto` or `inherit-parent` entry is the parent model. If the runner rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, `gpt-*` (with an `openai/` prefix dropped), and `gemini-*`. Any other slug's family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **ayvbrg-mode** skill.
-4. Give each candidate its own output location (a git worktree allocated under [Worktree preferences](../../rules/worktrees.md) where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
+4. Give each candidate its own output location (a git worktree allocated under the workspace's worktree preferences in `docs/agents/worktrees.md` where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
 
