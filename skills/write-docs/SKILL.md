@@ -3,11 +3,9 @@ name: write-docs
 description: "How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use write-prose for messages to users or colleagues."
 ---
 
+Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
+
 # Write docs
-
-Copied word for word from the module docstring of Answer.AI's [`write_docs.py`](https://github.com/AnswerDotAI/aai-pyskills/blob/e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e/aai_pyskills/write_docs.py) at that commit, with the shared tells from [`_writing.py`](https://github.com/AnswerDotAI/aai-pyskills/blob/e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e/aai_pyskills/_writing.py) filled in, under the [Apache 2.0 license](../../ANSWERAI-LICENSE). The only edit links the names of the sibling writing skills to their local copies.
-
-<!-- Begin verbatim copy of write_docs.py's module docstring. -->
 
 How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use [write-prose](../write-prose/SKILL.md) for messages to users or colleagues.
 
@@ -82,4 +80,3 @@ Order:
 - Delegated: give rules+bounded slice; require corrections, omissions, verification, final score; review against original+code (<4 != review).
 
 `check_docs` checks text via separate model; run only if asked.
-<!-- End verbatim copy. -->

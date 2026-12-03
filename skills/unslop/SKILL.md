@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
+description: The core list of AI tells. Every writing skill applies it as its last pass, and it works alone on any text.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
-For narrative prose (messages, posts, essays, tutorials), also apply [write-prose](../write-prose/SKILL.md).
+`technical-writing`, `write-docs`, `write-prose`, and `write-summary` each end with this list. It links to no other skill.
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 

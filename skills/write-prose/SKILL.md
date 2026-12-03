@@ -3,11 +3,9 @@ name: write-prose
 description: "How to write narrative prose that reads as though a person wrote it: read before writing messages to users or colleagues, blog posts, essays, announcements, tutorials and explanatory guides, or anything else with the author's voice. write-docs covers reference prose."
 ---
 
+Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
+
 # Write prose
-
-Copied word for word from the module docstring of Answer.AI's [`write_prose.py`](https://github.com/AnswerDotAI/aai-pyskills/blob/e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e/aai_pyskills/write_prose.py) at that commit, with the shared tells from [`_writing.py`](https://github.com/AnswerDotAI/aai-pyskills/blob/e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e/aai_pyskills/_writing.py) filled in, under the [Apache 2.0 license](../../ANSWERAI-LICENSE). The only edit links the names of the sibling writing skills to their local copies.
-
-<!-- Begin verbatim copy of write_prose.py's module docstring. -->
 
 How to write narrative prose that reads as though a person wrote it: read before writing messages to users or colleagues, blog posts, essays, announcements, tutorials and explanatory guides, or anything else with the author's voice. [write-docs](../write-docs/SKILL.md) covers reference prose.
 
@@ -63,4 +61,3 @@ Formatting: 1 line/para (soft-wrap). Backtick code: functions, params, paths, pa
 - Messages: answer/change first, support after; no softening opener or "happy to help" closer; "I" sparingly for main change/choice ("I added/changed/decided"), not every sentence; direct UI actions ("Clicking `Chat` opens...", not "Chat mode scopes..."); plain UI names ("status circle at top", "unique folders", not "header readiness indicator", "deduplicated parent folders"); no `, and` stacks (7).
 
 `check_prose` checks text via separate model; run only if asked.
-<!-- End verbatim copy. -->
