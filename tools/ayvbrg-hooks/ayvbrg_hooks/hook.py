@@ -1,6 +1,6 @@
 "`ayvbrg-hook EVENT --harness HARNESS`: one hook command for Claude Code, Codex, Antigravity and Pi. It reads the runner's hook JSON on stdin and writes that runner's reply. Any error lets the call through."
 
-import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
+import argparse, hashlib, json, os, re, shlex, subprocess, sys, tempfile, time
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from .slop import score, rows
@@ -314,45 +314,41 @@ def stop(ev):
     return '\n\n'.join(blocks) or None, notes
 
 
-def has_formatter(path):
-    "True when a ruff or black config sits between `path` and its git root"
+def skipped(r, path):
+    "True when one of style rule `r`'s `skip` files sits between `path` and its git root, and its text matches the entry's `content` regex when one is given"
     for d in path.parents:
-        if (d/'ruff.toml').is_file() or (d/'.ruff.toml').is_file(): return True
-        if (f := d/'pyproject.toml').is_file() and re.search(r'^\[tool\.(ruff|black)\b', f.read_text(errors='replace'), re.M): return True
-        if (f := d/'.pre-commit-config.yaml').is_file() and re.search(r'\b(ruff|black)\b', f.read_text(errors='replace')): return True
+        for k in r.get('skip', []):
+            f = d/k['file']
+            if f.is_file() and (not k.get('content') or re.search(k['content'], f.read_text(errors='replace'), re.M)): return True
         if (d/'.git').exists(): return False
     return False
 
 
-def chkstyle(paths):
-    "chkstyle's findings for `paths` under their project config, as (key, line) pairs, or [] when uvx is missing or times out"
-    cmd = ['uvx', '--quiet', '--from', 'fastaistyle', 'chkstyle', *map(str, paths)]
+def check(r, paths):
+    "Output lines of style rule `r`'s `run` command that match its `match` regex (group 1 when it has one), or [] when the command fails to start or times out"
+    cmd = r['run'].replace('{files}', ' '.join(map(shlex.quote, map(str, paths))))
     # A neutral cwd: a mise shim for uvx fails inside a project whose mise config is untrusted
-    try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=30, cwd=tempfile.gettempdir())
+    try: out = subprocess.run(['sh', '-c', cmd], capture_output=True, text=True, timeout=r.get('timeout', 30), cwd=tempfile.gettempdir()).stdout
     except (OSError, subprocess.TimeoutExpired): return []
-    found, lines = [], r.stdout.splitlines()
-    for i, line in enumerate(lines):
-        if not line.startswith('# ') or not any(line.startswith(f'# {p}:') for p in paths): continue
-        path, _, rest = line[2:].partition(':')
-        code = lines[i + 1].strip() if i + 1 < len(lines) else ''
-        found.append((f"{path}\0{rest.partition(':')[2]}\0{code}", line[2:]))
-    return found
+    found = [m for line in out.splitlines() if line.strip() and (m := re.search(r.get('match', '.+'), line))]
+    return [m[1] if m.re.groups else m[0] for m in found]
 
 
 def style(ev):
-    "After a file write: `edit` rules with `when = \"after\"`, then, with a `style` rule, chkstyle findings, each once per session, for Python files without a formatter config"
+    "After a file write: `edit` rules with `when = \"after\"`, then each `style` rule's checker on the written files it covers, showing each finding once per session"
     paths = _abs(ev, ev.paths)
     rules = _rules(ev, paths, ev.cwd)
     notes = [R.say(r) for r in R.edit_hits(rules, 'after', paths, new_text(ev.input))] if paths else []
-    r = R.first(rules, 'style')
-    if ev.subagent or not r: return None, notes
-    files = [p for f in paths if (p := Path(f)).suffix == '.py' and p.is_file() and not has_formatter(p)]
-    if not files: return None, notes
-    found = chkstyle(files)
+    if ev.subagent: return None, notes
     seen = load('style', ev.session, [])
-    new = [(k, line) for k, line in found if k not in seen]
-    if new: save('style', ev.session, seen + [k for k, _ in new])
-    if new: notes.append(r['message'] + '\n' + '\n'.join(line for _, line in new[:r.get('max', 20)]))
+    for r in R.of(rules, 'style'):
+        files = [p for f in paths if (p := Path(f)).is_file() and R.glob_match(r['path'], f, r['_root']) and not skipped(r, p)]
+        # A finding's line number shifts with each edit, so it is left out of the key
+        new = [(k, line) for line in (check(r, files) if files else []) if (k := f"{R.rule_key(r)}\0{re.sub(r':[0-9]+:', ':', line, count=1)}") not in seen]
+        if not new: continue
+        seen += [k for k, _ in new]
+        notes.append(r['message'] + '\n' + '\n'.join(line for _, line in new[:r.get('max', 20)]))
+    save('style', ev.session, seen)
     return None, notes
 
 

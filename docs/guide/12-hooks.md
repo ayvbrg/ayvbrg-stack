@@ -60,7 +60,7 @@ Every message the hooks send comes from a rule. ayvbrg-stack ships its defaults 
 | `compact-note` | `context`, `when = "compact"` | A compaction, or a Claude resume after one | Reread `worker.md` and the skills it needs, reopen the todo list, and wait when no task is open. |
 | `resume-note` | `context`, `when = "resume"` | A plain resume | Check the branch, `git status`, and the pull request before acting. |
 | `update-nudge` | `air` | 8 tool rounds without a reply of 100 or more characters, then every 5 | Write a short update, say which part of the request the next step serves, and name the most questionable recent tool call. |
-| `chkstyle-hint` | `style` | A Python write in a repo with no ruff or black config | Up to 20 chkstyle findings, each once per session, under the repo's `[tool.chkstyle]` config. The hook never edits the file. |
+| `chkstyle-hint` | `style` | A Python write in a repo with no ruff or black config | Up to 20 chkstyle findings, each once per session, under the repo's `[tool.chkstyle]` config. The hook never edits the file. The rule names the files, the configs that skip it, and the command, so you can point it at another checker. |
 | `slop-findings` | `slop` | A final reply of 40 or more words whose worst finding reaches 12 or density reaches 20 | The top 8 slopometer findings, with your next message. |
 
 ### Other default rules

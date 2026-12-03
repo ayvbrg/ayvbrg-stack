@@ -3,7 +3,7 @@
 import argparse, json, os, re, subprocess, sys, tomllib
 from pathlib import Path
 
-__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'first', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'prompt_hits', 'context_hits', 'start_hits', 'context_text', 'main']
+__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'of', 'first', 'rule_key', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'prompt_hits', 'context_hits', 'start_hits', 'context_text', 'main']
 
 KINDS = 'command', 'mcp', 'edit', 'stop', 'context', 'prompt', 'air', 'slop', 'style'
 STARTS = 'session-start', 'startup', 'resume', 'compact'
@@ -57,7 +57,9 @@ def say(r, extra=''):
     "A rule's message, any `extra` output, then its source"
     return r['message'] + (f'\n\n{extra}' if extra else '') + (f"\nRule source: {r['source']}" if r.get('source') else '')
 
-def _of(rules, kind): return [r for r in rules if r['_kind'] == kind]
+def of(rules, kind): return [r for r in rules if r['_kind'] == kind]
+
+_of = of
 
 def first(rules, kind):
     "The nearest rule of `kind`, or None; `air`, `slop` and `style` take one"
@@ -134,8 +136,8 @@ def context_text(r):
 
 
 REQUIRED = dict(command=('pattern', 'message'), mcp=('tool', 'message'), edit=('path', 'message'), stop=('run', 'message'), context=('path',),
-                prompt=('pattern', 'message'), air=('after', 'every', 'message'), slop=('worst', 'density', 'message'), style=('message',))
-REGEXES = dict(command=('pattern', 'unless'), mcp=('tool', 'match'), edit=('content',), stop=(), context=(), prompt=('pattern',), air=(), slop=(), style=())
+                prompt=('pattern', 'message'), air=('after', 'every', 'message'), slop=('worst', 'density', 'message'), style=('path', 'run', 'message'))
+REGEXES = dict(command=('pattern', 'unless'), mcp=('tool', 'match'), edit=('content',), stop=(), context=(), prompt=('pattern',), air=(), slop=(), style=('match',))
 ACTIONS = ('block', 'note')
 
 def problems(r):
@@ -168,7 +170,7 @@ def trigger(r):
     if k == 'prompt': return ' '.join(filter(None, [_code(r['pattern']), r.get('harness') and 'on ' + ', '.join(r['harness'])]))
     if k == 'air': return f"{r['after']} rounds, then every {r['every']}"
     if k == 'slop': return f"worst {r['worst']} or density {r['density']}"
-    if k == 'style': return 'Python write, no formatter config'
+    if k == 'style': return f"write to {_code(r['path'])}: {_code(r['run'])}"
     return {'session-start': 'every session start'}.get(r.get('when'), f"session {r.get('when')}") if _at_start(r) else _code(r['path'])
 
 def action(r): return dict(context='inject', prompt='note', air='note', slop='note', style='note', edit='note' if r.get('when') == 'after' else None).get(r['_kind']) or r.get('action', '')

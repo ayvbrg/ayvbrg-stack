@@ -113,3 +113,14 @@ def test_agy_style_note_waits_for_the_next_model_call(hook, uvx, proj):
 def test_pi_style_returns_context(hook, uvx, proj):
     assert 'fake finding' in hook('style', 'pi', dict(cwd=str(proj), session_id='p1', tool_name='edit', tool_input=dict(path='pkg/mod.py')))[1]['context']
 
+
+def test_style_rule_runs_any_checker(hook, tmp_path):
+    d = tmp_path/'web'
+    (d/'.git').mkdir(parents=True)
+    (d/'.agents/hooks').mkdir(parents=True)
+    (d/'.agents/hooks/rules.toml').write_text('''[[style]]\nid = "lint-js"\npath = '**/*.js'\nskip = [{ file = "package.json", content = '"eslint"' }]\nrun = 'for f in {files}; do echo "ISSUE $f:1: no semicolon"; done; echo done'\nmatch = '^ISSUE (.+)$'\nmessage = "Lint findings:"\n''')
+    (d/'app.js').write_text('x\n')
+    ctx = context(hook('style', 'claude', write(d, d/'app.js'))[1])
+    assert ctx == f'Lint findings:\n{d}/app.js:1: no semicolon'
+    (d/'package.json').write_text('{"devDependencies": {"eslint": "9"}}')
+    assert hook('style', 'claude', dict(write(d, d/'app.js'), session_id='s2'))[1] is None

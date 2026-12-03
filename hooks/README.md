@@ -11,7 +11,7 @@ This directory holds what the runners load: the global [`rules.toml`](rules.toml
 | Session starts, resumes, or compacts | `session-start` | `context` rules whose `when` is `session-start`, `startup`, `resume`, or `compact`; the Claude transcript on a resume | The text of each matching rule, such as a memory index on every start and a reorientation note after a compaction. A Claude resume after a compaction counts as `compact`. | No |
 | User sends a prompt | `prompt` | `prompt` rules; notes saved by earlier hooks | The message of each `prompt` rule whose `pattern` matches the message, then the saved notes. | No |
 | Before a tool call | `guard` | `command`, `mcp`, `edit` (`when = "before"`), and `context` rules | The message of the first matching `block` rule, which denies the call. Otherwise each matching `note` message, and each `context` rule's text the first time the session touches its path. | Yes |
-| After a file write | `style` | `edit` rules with `when = "after"`; the `style` rule; chkstyle under the project's `[tool.chkstyle]` config | Each matching `edit` note. With a `style` rule, for a `.py` file in a project with no ruff or black config, the rule's message and up to `max` chkstyle findings, each once per session. It never changes the file. | No |
+| After a file write | `style` | `edit` rules with `when = "after"`; `style` rules | Each matching `edit` note. For each `style` rule whose `path` covers a written file, and whose `skip` files are absent, the rule's `run` command checks the files. The agent gets the rule's `message` and up to `max` new findings, each once per session. The hook never changes a file. | No |
 | After tool calls | `air` | The `air` rule; the transcript's last user request and last reply | After `after` tool rounds without a reply of 100 or more characters, and every `every` rounds after that, the rule's message with `{n}` and the quoted request filled in. | No |
 | Turn ends | `stop` | `stop` rules; the `slop` rule; the final reply | Nothing in this turn. Output from `stop` rules, and the `slop` rule's message when slopometer scores the final reply over its limits, wait for the next prompt. A `block` stop rule makes the agent continue once instead. | Continue once |
 
@@ -65,7 +65,7 @@ Every hook reads every `.agents/hooks/rules.toml` from the hook's working direct
 | `prompt` | `prompt` | a user message that matches `pattern`, on the runners in the optional `harness` list | adds `message` |
 | `air` | `air` | `after` tool rounds without a reply, then every `every` rounds; the nearest `air` rule wins | adds `message`, with `{n}` and `{quote}` filled in |
 | `slop` | `stop` | a final reply of `min_words` or more (default 40) whose slopometer worst finding reaches `worst` or density reaches `density`; shows `top` findings (default 8) | adds `message` at the next prompt, with `{density}`, `{worst}`, `{density_limit}`, `{worst_limit}`, and `{rows}` filled in |
-| `style` | `style` | a Python write in a project with no formatter config | adds `message` and up to `max` chkstyle findings (default 20) |
+| `style` | `style` | a write to a file under `path`, unless a `skip` file sits between it and its git root | runs `run` with `{files}` filled in, and adds `message` with up to `max` (default 20) output lines that match `match`, each once per session |
 
 Patterns are Python regexes. Globs match whole paths. `*` and `?` stay inside one path segment, `**` crosses segments, `dir/**` matches `dir` too, `{a,b}` matches either name, `[...]` is a character class (`[!...]` negates), and `~/` is the home directory. A relative glob or `file` resolves against the rules root, the directory that holds `.agents/`. In the user file it resolves against the hook's working directory. Every rule takes an optional `id`, stable and kebab-case, and an optional `source`, shown after the message. An unreadable file or a bad regex lets the call through.
 
@@ -106,6 +106,15 @@ message = "Commit memory/ before you stop."
 id = "gateway-memory"
 path = 'workspaces/*/dashtoon-gateway/**'   # a file path in the tool input, or the shell command's directory
 message = "Read /abs/path/memory/gateway.md before you change anything here."
+
+[[style]]              # after a write; any checker, each finding once per session
+id = "chkstyle-hint"
+path = '/**/*.py'
+skip = [{ file = "ruff.toml" }, { file = "pyproject.toml", content = '^\[tool\.(ruff|black)\b' }]   # skip when found up to the git root
+run = "uvx --quiet --from fastaistyle chkstyle {files}"   # sh -c from the temp directory, 30 second limit (timeout)
+match = '^# (.+)$'     # optional: output lines to show; group 1 when present
+max = 20
+message = "Style findings follow."
 
 [[context]]            # every session start, resume, and compaction; needs no path
 id = "memory-index"

@@ -99,5 +99,14 @@ message = "Slopometer scored your last final message at density {density} with a
 
 [[style]]
 id = "chkstyle-hint"
+path = '/**/*.py'
+skip = [
+  { file = "ruff.toml" },
+  { file = ".ruff.toml" },
+  { file = "pyproject.toml", content = '^\[tool\.(ruff|black)\b' },
+  { file = ".pre-commit-config.yaml", content = '\b(ruff|black)\b' },
+]
+run = "uvx --quiet --from fastaistyle chkstyle {files}"
+match = '^# (.+)$'
 max = 20
 message = "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel. Change only what reads clearer:"
