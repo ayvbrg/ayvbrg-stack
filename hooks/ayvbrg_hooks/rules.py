@@ -115,10 +115,11 @@ def start_hits(rules):
     return [r for r in _of(rules, 'context') if _at_start(r)]
 
 def context_text(r):
-    "A `context` rule's message, then its file text, or '' when its file is missing"
-    try: text = '\n\n'.join(filter(None, [r.get('message'), (r['_root']/r['file']).read_text() if r.get('file') else '']))
-    except OSError: return ''
-    return text + (f"\nRule source: {r['source']}" if r.get('source') else '')
+    "A `context` rule's message, then its file text when the file exists"
+    try: body = (r['_root']/r['file']).read_text() if r.get('file') else ''
+    except OSError: body = ''
+    text = '\n\n'.join(filter(None, [r.get('message'), body]))
+    return text + (f"\nRule source: {r['source']}" if text and r.get('source') else '')
 
 
 REQUIRED = dict(command=('pattern', 'message'), mcp=('tool', 'message'), edit=('path', 'message'), stop=('run', 'message'), context=('path',))

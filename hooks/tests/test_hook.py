@@ -135,6 +135,10 @@ def test_session_start_context_rules_add_their_text_on_every_start(hook, tmp_pat
     assert 'remembered fact' in hook('session-start', 'pi', dict(cwd=str(tmp_path), session_id='p1', source='startup'))[1]['context']
     assert hook('guard', 'claude', read(tmp_path, tmp_path/'a.py'))[1] is None
 
+def test_context_message_survives_a_missing_file(hook, tmp_path):
+    put(tmp_path, 'rules.toml', '[[context]]\nid = "memory"\nwhen = "session-start"\nmessage = "Memory follows."\nfile = "gone.md"\n')
+    assert context(hook('session-start', 'claude', session(tmp_path, 'startup'))[1]) == 'Memory follows.'
+
 def test_claude_resume_after_compaction_rebuilds_context(hook, project, tmp_path):
     started = dict(type='attachment', attachment=dict(hookEvent='SessionStart'))
     after = jsonl(tmp_path/'a.jsonl', [started, dict(type='system', subtype='compact_boundary')])
