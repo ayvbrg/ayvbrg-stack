@@ -2,7 +2,7 @@
 
 Invoked when a playbook produces repository changes for delivery. Read-only work ends with its findings. Honor an explicit commit-only, push-only, or no-PR request.
 
-**Worktree.** Work in a worktree off trunk per [Worktree preferences](../../../rules/worktrees.md): one per concurrent writer, with unrelated and uncommitted work preserved.
+**Worktree.** Work in a worktree off trunk per the workspace's worktree preferences in `docs/agents/worktrees.md`: one per concurrent writer, with unrelated and uncommitted work preserved.
 
 **Commits.** Run `/deslop` over the diff before each commit. Commit liberally, then rebase into small, ordered, landable commits; each is a future PR, ordered to tell the story. Amend a fix into the commit it belongs to; make a new commit when it is separable. Write the subject in the PR title form from [File PR](../../file-pr/SKILL.md#title-and-body), and the body with `/technical-writing`, then `/unslop`. The body adds what the subject leaves out.
 

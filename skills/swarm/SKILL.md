@@ -24,7 +24,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers together through Delegate with the step 3 model, each isolated, with separate worktrees for writers allocated under [Worktree preferences](../../rules/worktrees.md). Use a remote environment when the runner provides one. Use local execution only when the worker needs access to something on the user's computer, and report the gap when a required remote environment is unavailable.
+Spawn all N workers together through Delegate with the step 3 model, each isolated, with separate worktrees for writers allocated under the workspace's worktree preferences in `docs/agents/worktrees.md`. Use a remote environment when the runner provides one. Use local execution only when the worker needs access to something on the user's computer, and report the gap when a required remote environment is unavailable.
 
 When a worker must start from a non-default pushed branch, start its checkout at that branch.
 

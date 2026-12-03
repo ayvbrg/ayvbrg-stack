@@ -18,7 +18,6 @@ cd ayvbrg-stack
 | `skills/` | `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/config/skills` | symlink |
 | `rules/` | `~/.agents/rules` | symlink |
 | `hooks/rules.toml` | `~/.config/agents/rules.toml` | symlink |
-| `AGENTS.md` | `~/.local/state/dotfiles/AGENTS.md`, linked from `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.gemini/config/AGENTS.md`, and `~/.agents/AGENTS.md` | copy plus symlinks |
 | `agents/claude-code/*.md` | `~/.claude/agents/` | symlink |
 | `agents/codex/*.toml` | `~/.codex/agents/` | copy |
 | `tools/ayvbrg-hooks/` | `uv tool install --editable`, which puts `ayvbrg-hook` and `slop-check` in `~/.local/bin` | editable install |
@@ -28,7 +27,7 @@ cd ayvbrg-stack
 
 The [hooks reference](../../hooks/README.md) says what each hook does, when each runner calls it, and what the agent gets. Codex asks you to trust its new hooks the next time it starts.
 
-Edits to skills take effect through the links. Run `./install.sh` again after you edit `AGENTS.md` or a Codex role, because the script copies those files. Codex rejects symlinked role files, so the script copies them.
+Edits to skills take effect through the links. Run `./install.sh` again after you edit a Codex role, because the script copies those files. Codex rejects symlinked role files, so the script copies them.
 
 `./install.sh check` exits with an error when a link is missing or points somewhere else.
 

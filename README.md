@@ -13,7 +13,7 @@ cd ayvbrg-stack
 ./install.sh check
 ```
 
-`install.sh` links the skills and rules into `~/.agents`, `~/.claude`, and `~/.gemini/config`. It also links `AGENTS.md` for every harness and installs the Codex and Claude Code agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit `AGENTS.md` or a Codex role, because the script copies those files.
+`install.sh` links the skills and rules into `~/.agents`, `~/.claude`, and `~/.gemini/config`, and installs the Codex and Claude Code agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit a Codex role, because the script copies those files.
 
 The script also installs two command packages with `uv tool install --editable`:
 

@@ -27,10 +27,9 @@ Usage:
 
 The checkout must already exist. Pull, then run this script.
 
-AGENTS.md is copied to $AGENTS_GLOBAL_STATE and Codex, Claude Code, Pi, and
-Antigravity link to that copy, matching bootstrap.sh and Home Manager. Codex agent roles are
+Codex agent roles are
 copied (not symlinked) because Codex rejects symlinks for those files. Rerun
-after editing AGENTS.md or a Codex role. Invoke \$ayvbrg-mode in Codex or
+after editing a Codex role. Invoke \$ayvbrg-mode in Codex or
 /ayvbrg-mode in Claude Code when needed.
 
 It also installs tools/ayvbrg-hooks and tools/ayvbrg-tools with \`uv tool install --editable\`
@@ -39,14 +38,14 @@ and Antigravity next to any hooks already there. Pi loads the linked
 extension in ~/.pi/agent/extensions. hooks/rules.toml is linked to
 ~/.config/agents/rules.toml, the hook's rules for every project.
 
-Paths left behind by the retired Cursor integration are removed when they
-still point into this checkout.
+Links left behind by the retired Cursor integration and the old global
+AGENTS.md copy are removed when they still point into this checkout or at
+that copy.
 EOF
 }
 
 agent_skill_copies() {
   cat <<EOF
-$ROOT/AGENTS.md|$AGENTS_GLOBAL_STATE
 $ROOT/agents/codex/ayvbrg-agent.toml|$HOME/.codex/agents/ayvbrg-agent.toml
 $ROOT/agents/codex/comment-sicko.toml|$HOME/.codex/agents/comment-sicko.toml
 EOF
@@ -54,24 +53,24 @@ EOF
 
 agent_skill_links() {
   cat <<EOF
-$AGENTS_GLOBAL_STATE|$HOME/.agents/AGENTS.md
 $ROOT/rules|$HOME/.agents/rules
 $HOOKS/rules.toml|${XDG_CONFIG_HOME:-$HOME/.config}/agents/rules.toml
 $ROOT/skills|$HOME/.agents/skills
-$AGENTS_GLOBAL_STATE|$HOME/.codex/AGENTS.md
-$AGENTS_GLOBAL_STATE|$HOME/.claude/CLAUDE.md
 $ROOT/skills|$HOME/.claude/skills
 $ROOT/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
 $ROOT/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
-$AGENTS_GLOBAL_STATE|$HOME/.gemini/config/AGENTS.md
 $ROOT/skills|$HOME/.gemini/config/skills
-$AGENTS_GLOBAL_STATE|$HOME/.pi/agent/AGENTS.md
 $HOOKS/pi/ayvbrg-hooks.ts|$HOME/.pi/agent/extensions/ayvbrg-hooks.ts
 EOF
 }
 
 legacy_agent_links() {
   cat <<EOF
+$HOME/.agents/AGENTS.md
+$HOME/.codex/AGENTS.md
+$HOME/.claude/CLAUDE.md
+$HOME/.gemini/config/AGENTS.md
+$HOME/.pi/agent/AGENTS.md
 $HOME/.cursor/rules/agents.mdc
 $HOME/.cursor/rules/connectors.mdc
 $HOME/.cursor/rules/communication.mdc
@@ -91,7 +90,6 @@ require_checkout() {
   local agent
   [[ -e "$ROOT/.git" ]] || fail "run this from a git checkout of ayvbrg-stack"
   [[ -d "$ROOT/skills" ]] || fail "agent skills are missing at $ROOT/skills"
-  [[ -f "$ROOT/AGENTS.md" ]] || fail "global agent instructions are missing"
   [[ -d "$ROOT/agents/codex" ]] || fail "codex agents are missing at $ROOT/agents/codex"
   [[ -f "$HOOK_TOOL/pyproject.toml" ]] || fail "ayvbrg-hooks is missing at $HOOK_TOOL"
   [[ -f "$TOOLS/pyproject.toml" ]] || fail "ayvbrg-tools is missing at $TOOLS"
@@ -140,6 +138,7 @@ remove_legacy_agents() {
     [[ -n "$target" ]] || continue
     if is_owned_legacy_link "$target"; then rm -f "$target"; fi
   done < <(legacy_agent_links)
+  if [[ -f "$AGENTS_GLOBAL_STATE" && ! -L "$AGENTS_GLOBAL_STATE" ]]; then rm -- "$AGENTS_GLOBAL_STATE"; fi
 }
 
 hook_bin() {
