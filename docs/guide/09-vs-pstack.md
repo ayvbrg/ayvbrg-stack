@@ -18,7 +18,7 @@ ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/p
 | `/setup-pstack` writes a model rule | [`delegates.md`](../../skills/ayvbrg-mode/references/delegates.md) is the one table, and `/setup-ayvbrg-skills` edits it | There is no Cursor rules file to write. |
 | No planning skills. The best spec is code | A local `.plans/` tracker with `plan-add`, `grill-with-docs`, `plan-write`, `plan-sync`, and `plan-retro` | My work spans repos and weeks, and other people pick it up. A plan folder is the handoff. |
 | Multi-phase plan playbook | Replaced by the plan skills plus dispatch | Same job, with the state on disk. |
-| `autopilot-full` and `autopilot-stack` | Full-send and Full-stop, with Matt Pocock's implement-spec ticket queue: a fresh implementer per ticket, a serial merger, one integration PR | One verified PR per plan is easier for reviewers than a stack of partial PRs. |
+| `autopilot-full` and `autopilot-stack` | Kept word for word for a queue of independent PRs. Full-send and Full-stop add Matt Pocock's implement-spec ticket queue for a written plan: a fresh implementer per ticket, a serial merger, one integration PR | One verified PR per plan is easier for reviewers than a stack of partial PRs. |
 | Grilling is a chat interview | Each round is an HTML page with an exhibit and a recommended answer for every decision | I answer faster by clicking through decisions than by reading long chat messages. |
 | Upstream automatic checkpoint every few hours | Removed. Only your own checkpoints apply | An unattended run should not stop to ask. |
 | Personal `-mode` skills from `/automate-me` | `/automate-me` writes a workspace playbook under `docs/agents/playbooks/` | Shared workflows belong to the workspace, not to one person. |

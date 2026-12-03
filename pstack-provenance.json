@@ -19,7 +19,8 @@
     "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present. The upstream Multi-phase plan playbook is replaced by plan-add, grill-with-docs, and plan-write.",
     "Babysit follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 on gh only, with leaving-pr-comments, T3 PR watches, and the review-scope rules from t3dotgg/tstack babysit-pr at 6efae364201abc9d9f07443e9caa461f42e51090.",
     "worker.md follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 with the installed absolute path, a write-boundary rule, and a link to Opening a PR; Delegate opens every brief with it.",
-    "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules."
+    "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules.",
+    "The Autopilot-full and Autopilot-stack playbooks are copied word for word from upstream pstack at the pinned revision, next to Full-send and Full-stop."
   ],
   "skills": [
     {

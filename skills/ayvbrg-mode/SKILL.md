@@ -103,4 +103,4 @@ Match the task to a playbook and open its steps at `playbooks/<title>.md`, with 
 
 `dispatch plan <plan-id>` or `implement <plan-id>` runs **Full-stop**, or **Full-send** when the request grants merges, per [local plan execution](../setup-ayvbrg-skills/issue-tracker-local.md#plan-execution).
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Full-send, Full-stop, Session pickup, Pause safely, Worktree cleanup, Opening a PR.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Full-send, Full-stop, Session pickup, Pause safely, Worktree cleanup, Opening a PR.
