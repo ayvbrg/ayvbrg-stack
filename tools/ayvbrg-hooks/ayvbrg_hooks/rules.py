@@ -21,7 +21,7 @@ def project_files(cwd, name):
 def load_rules(starts, cwd):
     "Every rule from the `rules.toml` files above each directory in `starts`, nearest first, then the user's; each rule gains `_kind`, `_root` and `_file`"
     files = [f for s in starts for f in project_files(s, 'rules.toml')]
-    if (user := config_home()/'ayvbrg/rules.toml').is_file(): files.append(user)
+    if (user := config_home()/'agents/rules.toml').is_file(): files.append(user)
     out = []
     for f in dict.fromkeys(files):
         root = f.parents[2] if f.parent.parent.name == '.agents' else Path(cwd).absolute()
@@ -187,7 +187,7 @@ EXAMPLES = '''examples:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='ayvbrg-hook rules', formatter_class=argparse.RawDescriptionHelpFormatter, epilog=EXAMPLES,
-                                 description=f'Print the merged rules.toml rules (nearest .agents/hooks/rules.toml first, then $XDG_CONFIG_HOME/ayvbrg/rules.toml), and keep a Markdown table of them between {BEGIN} and {END} in a doc. Exits 1 on an invalid rule.')
+                                 description=f'Print the merged rules.toml rules (nearest .agents/hooks/rules.toml first, then $XDG_CONFIG_HOME/agents/rules.toml), and keep a Markdown table of them between {BEGIN} and {END} in a doc. Exits 1 on an invalid rule.')
     ap.add_argument('--format', choices=('md', 'json'), default='md', help='output format (default: md)')
     ap.add_argument('-C', '--cwd', default='.', help='directory to read the rules from (default: current)')
     g = ap.add_mutually_exclusive_group()

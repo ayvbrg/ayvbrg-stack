@@ -17,7 +17,7 @@ cd ayvbrg-stack
 |---|---|---|
 | `skills/` | `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/config/skills` | symlink |
 | `rules/` | `~/.agents/rules` | symlink |
-| `hooks/rules.toml` | `~/.config/ayvbrg/rules.toml` | symlink |
+| `hooks/rules.toml` | `~/.config/agents/rules.toml` | symlink |
 | `AGENTS.md` | `~/.local/state/dotfiles/AGENTS.md`, linked from `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.gemini/config/AGENTS.md`, and `~/.agents/AGENTS.md` | copy plus symlinks |
 | `agents/claude-code/*.md` | `~/.claude/agents/` | symlink |
 | `agents/codex/*.toml` | `~/.codex/agents/` | copy |

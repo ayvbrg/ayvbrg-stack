@@ -53,7 +53,7 @@ Every hook lets the call through on any error. It writes the error to stderr and
 
 ## rules.toml
 
-`guard`, `style`, `stop`, and `session-start` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first. Then they read `$XDG_CONFIG_HOME/ayvbrg/rules.toml`, which `install.sh` links to [`rules.toml`](rules.toml) here, so its rules apply in every project. Rules in a project root also apply inside nested worktrees such as `workspaces/<task>/<repo>`.
+`guard`, `style`, `stop`, and `session-start` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first. Then they read `$XDG_CONFIG_HOME/agents/rules.toml`, which `install.sh` links to [`rules.toml`](rules.toml) here, so its rules apply in every project. Rules in a project root also apply inside nested worktrees such as `workspaces/<task>/<repo>`.
 
 | Kind | Checked by | Fires on | Actions |
 | --- | --- | --- | --- |

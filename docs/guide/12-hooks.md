@@ -43,7 +43,7 @@ Every hook lets the call through on any error. A broken hook never stops your ag
 
 ## What ayvbrg-stack configures
 
-Two kinds of behavior come with the stack. Some are built into `ayvbrg-hook` and need no config. The rest live in [`hooks/rules.toml`](../../hooks/rules.toml), which `install.sh` links to `~/.config/ayvbrg/rules.toml` so they apply in every project.
+Two kinds of behavior come with the stack. Some are built into `ayvbrg-hook` and need no config. The rest live in [`hooks/rules.toml`](../../hooks/rules.toml), which `install.sh` links to `~/.config/agents/rules.toml` so they apply in every project.
 
 ### Built in
 

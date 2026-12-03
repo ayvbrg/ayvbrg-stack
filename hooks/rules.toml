@@ -1,4 +1,4 @@
-# Global ayvbrg-hook rules. install.sh links this file to ~/.config/ayvbrg/rules.toml, and ayvbrg-hook applies it after each project's .agents/hooks/rules.toml.
+# Global ayvbrg-hook rules. install.sh links this file to ~/.config/agents/rules.toml, and ayvbrg-hook applies it after each project's .agents/hooks/rules.toml.
 
 [[command]]
 id = "pip-through-uv"

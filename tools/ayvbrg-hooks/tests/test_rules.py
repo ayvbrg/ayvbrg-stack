@@ -259,7 +259,7 @@ def test_global_rules(cmd, blocked, monkeypatch, tmp_path):
     import shutil
     from pathlib import Path
     from ayvbrg_hooks.rules import command_hits, load_rules
-    (tmp_path/'ayvbrg').mkdir()
-    shutil.copy(Path(__file__).parents[3]/'hooks/rules.toml', tmp_path/'ayvbrg/rules.toml')
+    (tmp_path/'agents').mkdir()
+    shutil.copy(Path(__file__).parents[3]/'hooks/rules.toml', tmp_path/'agents/rules.toml')
     monkeypatch.setenv('XDG_CONFIG_HOME', str(tmp_path))
     assert any(r['action'] == 'block' for r in command_hits(load_rules([str(tmp_path)], str(tmp_path)), cmd, '/tmp')) is blocked

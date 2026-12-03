@@ -72,7 +72,7 @@ def test_guard_allows_silently_without_rules(hook, tmp_path):
 
 def test_guard_merges_every_ancestor_and_the_user_file(hook, nested, env):
     put(nested, 'rules.toml', '[[command]]\npattern = "gh pr"\naction = "note"\nmessage = "repo note"\n')
-    user = Path(env['XDG_CONFIG_HOME'])/'ayvbrg/rules.toml'
+    user = Path(env['XDG_CONFIG_HOME'])/'agents/rules.toml'
     user.parent.mkdir(parents=True)
     user.write_text('[[command]]\npattern = "gh"\naction = "note"\nmessage = "user note"\n')
     ctx = hook('guard', 'codex', claude_pre(nested, GH_PR))[1]['hookSpecificOutput']['additionalContext']
