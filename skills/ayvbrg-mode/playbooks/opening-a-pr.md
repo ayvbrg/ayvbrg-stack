@@ -8,6 +8,6 @@ Invoked when a playbook produces repository changes for delivery. Read-only work
 
 **Stacks.** Prefer five narrow PRs to one large one. Stack dependent work by base branch, each child rebased onto its parent's exact tip; branch from trunk only for independent work, and rebase on trunk before substantial stack work.
 
-**File.** Run [File PR](../../file-pr/SKILL.md) for each PR: it writes the title and body, opens the PR ready, and links it.
+**File.** Run [File PR](../../file-pr/SKILL.md) for each PR: it writes the title and body, opens the PR ready, and links it. In the body's `## Scope`, report the net lines of code that `net-loc` measures from the diff against the base. It leaves out tests, comments, docstrings, notebooks, and docs. Report the number without gating on it. `install.sh` installs `net-loc`. Without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-tools' net-loc`.
 
 **Babysit.** Opening a PR does not start a babysit; [Babysit](babysit.md) says when one runs. A subagent that opens a PR posts the URL and returns to the parent.

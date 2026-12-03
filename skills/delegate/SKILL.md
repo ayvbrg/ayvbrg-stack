@@ -14,6 +14,7 @@ A delegate starts with no parent context, so every fact it needs is in the brief
 - Open with `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.`
 - Give the goal, owned files, constraints, completion criteria, and exact verification commands.
 - Name the target branches or PRs, any user-reserved boundary, and who owns publication. The publication owner follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md).
+- For work inside one Python package, you may attach a list of its public symbols. Run `uv run --with pysym2md pysym2md <package> --output-file <brief-dir>/symbols.md` in the project, or `uvx pysym2md <package>` for an installed library, and name the file in the brief.
 - With a local tracker, pass the absolute tracker and plan paths. Tracked work follows [Progress tracking](../ayvbrg-mode/references/progress-tracking.md).
 - Each file has one writer, and concurrent writers get separate worktrees per [Worktree preferences](../../rules/worktrees.md).
 
