@@ -144,7 +144,7 @@ hook_bin() {
 install_tools() {
   command -v uv >/dev/null || fail "uv is required to install ayvbrg-tools"
   stage "Install ayvbrg-tools and wire runner hooks"
-  uv tool install --quiet --force --editable "$TOOLS"
+  uv tool install --quiet --force --editable "$TOOLS[slop]"
   "$(hook_bin)" wire
   success "ayvbrg-hook runs from $TOOLS for Claude Code, Codex, Antigravity, and Pi."
 }

@@ -221,3 +221,12 @@ def test_slop_passes_clean_or_short_replies(hook):
 
 def test_slop_on_pi_returns_context(hook, tmp_path):
     assert hook('slop', 'pi', pi_payload(tmp_path, reply=SLOP))[1]['context']
+
+
+def test_a_call_registered_twice_runs_once(hook, nested, env):
+    "Global and project config can both register ayvbrg-hook; the second identical call only repeats the deny"
+    env['AYVBRG_DEDUPE_SECONDS'] = '30'
+    first, second = (hook('guard', 'claude', claude_pre(nested, WORKTREE)) for _ in range(2))
+    assert first[1] == second[1] and 'deny' in json.dumps(first[1])
+    notes = [hook('guard', 'claude', claude_pre(nested, GH_PR))[1] for _ in range(2)]
+    assert notes[0] and not notes[1]

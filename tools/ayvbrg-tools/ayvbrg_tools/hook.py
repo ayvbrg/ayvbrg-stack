@@ -255,10 +255,27 @@ def slop(ev):
 EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'slop': slop}
 
 
-def run(event, harness, payload):
+def _seen(harness, event, raw): return state_dir('seen')/hashlib.sha256(f'{harness}\0{event}\0{raw}'.encode()).hexdigest()[:32]
+
+def repeat_of(harness, event, raw):
+    "The deny recorded for an identical call in the last few seconds, or False when this call is the first"
+    window = float(os.environ.get('AYVBRG_DEDUPE_SECONDS', 3))
+    f = _seen(harness, event, raw)
+    try: fd = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        if time.time() - f.stat().st_mtime < window: return json.loads(f.read_text() or 'null')
+        f.unlink(missing_ok=True)
+        return repeat_of(harness, event, raw)
+    os.close(fd)
+    return False
+
+def run(event, harness, payload, raw=''):
     "The stdout reply for one hook call; notes the runner cannot show at this event wait for the next prompt"
     ev = view(harness, payload)
+    seen = repeat_of(harness, event, raw)
+    if seen is not False: return render(harness, ev.name, seen, [])
     deny, notes = EVENTS[event](ev)
+    _seen(harness, event, raw).write_text(json.dumps(deny))
     if notes and ev.name in NO_CONTEXT_EVENTS[harness]: stash(ev.session, notes); notes = []
     return render(harness, ev.name, deny, notes)
 
@@ -273,7 +290,9 @@ def main(argv=None):
         from .wire import wire
         return wire(Path(sys.argv[0]).absolute(), args.check)
     if not args.harness: ap.error('--harness is required for hook events')
-    try: out = run(args.event, args.harness, json.load(sys.stdin))
+    try:
+        raw = sys.stdin.read()
+        out = run(args.event, args.harness, json.loads(raw), raw)
     except Exception as e:
         print(f'ayvbrg-hook {args.event}: {e!r}', file=sys.stderr)
         out = '{}' if args.harness == 'agy' else ''

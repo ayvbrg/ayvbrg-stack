@@ -5,7 +5,7 @@ import pytest
 @pytest.fixture
 def env(tmp_path):
     "Process environment with private state and config directories"
-    return {**os.environ, 'XDG_STATE_HOME': str(tmp_path/'state'), 'XDG_CONFIG_HOME': str(tmp_path/'config')}
+    return {**os.environ, 'XDG_STATE_HOME': str(tmp_path/'state'), 'XDG_CONFIG_HOME': str(tmp_path/'config'), 'AYVBRG_DEDUPE_SECONDS': '0'}
 
 
 @pytest.fixture

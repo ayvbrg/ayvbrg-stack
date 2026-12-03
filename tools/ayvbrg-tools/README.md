@@ -57,6 +57,10 @@ startup = "Read docs/TOC.md first."
 
 `ayvbrg-hook wire` writes the hooks into `~/.claude/settings.json`, `~/.codex/hooks.json`, and an Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. It keeps other hooks in those files. Pi loads [`pi/ayvbrg-hooks.ts`](pi/ayvbrg-hooks.ts), which `install.sh` links into `~/.pi/agent/extensions/`. T3 Code starts these runners, so the hooks also run under T3.
 
+A project can register the same hooks in its own runner config, and pi can load this repo as a package (`"packages": ["git:github.com/ayvbrg/ayvbrg-stack"]` in `.pi/settings.json`; the root `package.json` exposes only the extension). When the global and project config both register a call, the second identical call within 3 seconds repeats only the first call's deny, so notes, counters and state change once. `AYVBRG_DEDUPE_SECONDS` sets the window.
+
+slopometer is the optional `slop` extra. `install.sh` installs it. Without it, `slop` and `slop-check` fail open, which keeps a plain `uvx --from ... ayvbrg-hook` install small.
+
 | Event | Claude Code | Codex | Antigravity | Pi extension |
 | --- | --- | --- | --- | --- |
 | `guard` | `PreToolUse`, matcher `Bash` | `PreToolUse`, every tool | `PreToolUse`, matcher `run_command` | `tool_call` on `bash` |

@@ -5,7 +5,10 @@ description = "Runner hooks, prose scoring, T3 thread export and net lines of co
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
-dependencies = ["slopometer>=0.0.8"]
+dependencies = []
+
+[project.optional-dependencies]
+slop = ["slopometer>=0.0.8"]
 
 [project.scripts]
 ayvbrg-hook = "ayvbrg_tools.hook:main"
