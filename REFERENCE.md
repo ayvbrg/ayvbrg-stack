@@ -144,6 +144,9 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [to-tickets](skills/to-tickets/SKILL.md) | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). |
 | [unslop](skills/unslop/SKILL.md) | Cut AI tells from any writing. |
 | [why](skills/why/SKILL.md) | Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior. |
+| [write-docs](skills/write-docs/SKILL.md) | How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use write-prose for messages to users or colleagues. |
+| [write-prose](skills/write-prose/SKILL.md) | How to write narrative prose that reads as though a person wrote it: read before writing messages to users or colleagues, blog posts, essays, announcements, tutorials and explanatory guides, or anything else with the author's voice. write-docs covers reference prose. |
+| [write-summary](skills/write-summary/SKILL.md) | How to write summaries that stand alone: read before summarizing a conversation, meeting, PR, paper, or repo change for a human reader. |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. |
 
 ## Local utilities
@@ -182,6 +185,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Attribution
 
-Pstack is copied under [its MIT license](PSTACK-LICENSE). The [Python coding patterns rule](rules/python-coding-patterns.md) is copied from Answer.AI's aai-pyskills, and `ayvbrg-hook` adapts Answer.AI's aai-coding hooks, under [the Apache 2.0 license](ANSWERAI-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
+Pstack is copied under [its MIT license](PSTACK-LICENSE). The [Python coding patterns rule](rules/python-coding-patterns.md) and the `write-summary`, `write-docs`, and `write-prose` skills are copied from Answer.AI's aai-pyskills, and `ayvbrg-hook` adapts Answer.AI's aai-coding hooks, under [the Apache 2.0 license](ANSWERAI-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
 
 The [provenance file](pstack-provenance.json) records each skill's upstream source and its local adaptations. Measurement workflows use [benchmark-checklist](skills/benchmark-checklist/SKILL.md) and [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md).

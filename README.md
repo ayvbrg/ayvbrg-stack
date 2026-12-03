@@ -71,6 +71,6 @@ The checker validates skill metadata, links, provenance, and the catalog in `REF
 - The `grilling` page runtime from [html-plan](https://github.com/anthropics/claude-plugins-community/tree/main/html-plan), under the [Apache 2.0 license](HTML-PLAN-LICENSE).
 - `frontend-design` from [anthropics/skills](https://github.com/anthropics/skills), under the Apache 2.0 license in its directory.
 - `socratic-tutor` from [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), under the MIT license in its directory.
-- The [Python coding patterns rule](rules/python-coding-patterns.md) from Answer.AI's [aai-pyskills](https://github.com/AnswerDotAI/aai-pyskills), and the hook ideas in `ayvbrg-hook` from Answer.AI's [aai-coding](https://github.com/AnswerDotAI/aai-coding), under the [Apache 2.0 license](ANSWERAI-LICENSE).
+- The [Python coding patterns rule](rules/python-coding-patterns.md) and the [write-summary](skills/write-summary/SKILL.md), [write-docs](skills/write-docs/SKILL.md), and [write-prose](skills/write-prose/SKILL.md) skills from Answer.AI's [aai-pyskills](https://github.com/AnswerDotAI/aai-pyskills), and the hook ideas in `ayvbrg-hook` from Answer.AI's [aai-coding](https://github.com/AnswerDotAI/aai-coding), under the [Apache 2.0 license](ANSWERAI-LICENSE).
 
 [`pstack-provenance.json`](pstack-provenance.json) maps each skill to its upstream source and lists the local changes.

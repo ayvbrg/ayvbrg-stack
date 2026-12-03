@@ -541,6 +541,36 @@
         "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
         "path": "cursor-team-kit/skills/pr-review-canvas/SKILL.md"
       }
+    },
+    {
+      "name": "write-summary",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/AnswerDotAI/aai-pyskills",
+        "revision": "e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e",
+        "path": "aai_pyskills/write_summary.py"
+      }
+    },
+    {
+      "name": "write-docs",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/AnswerDotAI/aai-pyskills",
+        "revision": "e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e",
+        "path": "aai_pyskills/write_docs.py"
+      }
+    },
+    {
+      "name": "write-prose",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/AnswerDotAI/aai-pyskills",
+        "revision": "e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e",
+        "path": "aai_pyskills/write_prose.py"
+      }
     }
   ]
 }
