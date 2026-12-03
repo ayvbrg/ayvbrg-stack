@@ -10,6 +10,8 @@ Catch the user up on what changed in this chat since the last message they wrote
 
 Use [`/bro`](../bro/SKILL.md)'s voice, not its task: plain words, short sentences, no jargon, like one person catching up another. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Call each PR, branch, or agent by a name the user would know, not by a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
 
+Check what you report against the tells in [write-summary](../write-summary/SKILL.md).
+
 ## Gather what changed
 
 Keep this turn read-only. Make visuals only from what you already have: do not change code, start an app or a job, or post anything. Use the current conversation already in context, your work since that message, delivered subagent reports, and messages in this chat. If history is needed, follow [Transcripts](../../rules/transcripts.md), scoped to this conversation and workspace; use a session digest if no active transcript resolves. Check PR and test state only through available read-only tools when needed for a claim. Under T3, use already-delivered child results and completion notifications; do not poll running children, start watchers, or wait for them during catch-up. Mark an undelivered result as still running or unknown. Check each number you will show against the facts it comes from, and say so when you correct one.

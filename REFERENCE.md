@@ -25,6 +25,7 @@ The author's private dotfiles vendor this repository as a submodule at `config/a
 | [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. | Edits in the linked checkout are visible through the links. |
 | [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
 | [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
+| [ayvbrg-hooks](hooks) and [ayvbrg-tools](tools/ayvbrg-tools) | `uv tool install --editable` for each, with `ayvbrg-hook` and `slop-check` from hooks and `ayws`, `t3-thread`, and `net-loc` from tools in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json` and `~/.codex/hooks.json` and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. The Pi extension links to `~/.pi/agent/extensions/ayvbrg-hooks.ts`. | Python edits take effect through the editable install. Rerun installation after the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
 
 The script refuses to replace a regular file at a symlink destination. Its managed copy destinations are refreshed as regular files. The exact target list lives in the script.
 
@@ -143,9 +144,14 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [to-tickets](skills/to-tickets/SKILL.md) | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). |
 | [unslop](skills/unslop/SKILL.md) | Cut AI tells from any writing. |
 | [why](skills/why/SKILL.md) | Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior. |
+| [write-docs](skills/write-docs/SKILL.md) | How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use write-prose for messages to users or colleagues. |
+| [write-prose](skills/write-prose/SKILL.md) | How to write narrative prose that reads as though a person wrote it: read before writing messages to users or colleagues, blog posts, essays, announcements, tutorials and explanatory guides, or anything else with the author's voice. write-docs covers reference prose. |
+| [write-summary](skills/write-summary/SKILL.md) | How to write summaries that stand alone: read before summarizing a conversation, meeting, PR, paper, or repo change for a human reader. |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. |
 
 ## Local utilities
+
+[ayvbrg-hooks](hooks/README.md) holds the runner hooks and `slop-check`. Its README lists each hook, the runner events that carry it, and the `rules.toml` format. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `ayws`, `t3-thread`, and `net-loc`.
 
 [access-production-data](skills/access-production-data/SKILL.md), [agent-browser](skills/agent-browser/SKILL.md), [context7-docs](skills/context7-docs/SKILL.md), [delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [exa-web-search](skills/exa-web-search/SKILL.md), [handoff](skills/handoff/SKILL.md), [research](skills/research/SKILL.md), [show-me](skills/show-me/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 
@@ -179,6 +185,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Attribution
 
-Pstack is copied under [its MIT license](PSTACK-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
+Pstack is copied under [its MIT license](PSTACK-LICENSE). The [Python coding patterns rule](rules/python-coding-patterns.md) and the `write-summary`, `write-docs`, and `write-prose` skills are copied from Answer.AI's aai-pyskills, and `ayvbrg-hook` adapts Answer.AI's aai-coding hooks, under [the Apache 2.0 license](ANSWERAI-LICENSE). `show-me` retains its HumanLayer attribution and license in its directory. The manifest distinguishes source identity from transport adaptations.
 
 The [provenance file](pstack-provenance.json) records each skill's upstream source and its local adaptations. Measurement workflows use [benchmark-checklist](skills/benchmark-checklist/SKILL.md) and [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md).

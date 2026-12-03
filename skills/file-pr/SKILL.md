@@ -18,9 +18,10 @@ Title: `type(scope): subject`, naming a real symbol when one carries the change.
 
 When the repository has its own title convention in recent merged PRs, follow it instead. When it has a PR template, fill the template and fit these sections under it.
 
-Three sections carry more, after Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md):
+Four sections carry more, after Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md):
 
 - `## What changed`: lead with the smallest visual that shows the change's shape, usually one, picked from [show-me](../show-me/SKILL.md)'s views: pseudocode, call tree, component tree, file tree, Mermaid, or a shaped diff.
+- `## Scope`: report the net lines of code that `net-loc` measures from the diff against the base. It leaves out tests, comments, docstrings, notebooks, and docs. Report the number without gating on it. `install.sh` installs `net-loc`. Without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-tools' net-loc`.
 - `## Blast Radius`: state the door first. **Two-way** when a revert undoes it; **one-way** when it deletes, migrates, or ships outward, such as sent email, a removed public API, or data written in a new format. Then name what could break.
 - `## Verification`: show before and after. Use a screenshot for a visual change; otherwise the exact test that failed and now passes, or the console output that changed. A green suite alone is a claim; pair it with the before.
 

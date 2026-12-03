@@ -1,0 +1,3 @@
+interface:
+  display_name: "Write Docs"
+  short_description: "Write plain, direct reference prose and docstrings"

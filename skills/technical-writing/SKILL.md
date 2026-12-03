@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Write so a tired engineer understands on the first read.
 
+For reference prose (docstrings, READMEs, API docs, PR descriptions, commit messages), also apply [write-docs](../write-docs/SKILL.md).
+
 - Cut every word that does no work.
 - Use the short, everyday word: "use", not "utilize".
 - When a rule makes a sentence worse, fix the sentence another way or leave it alone.

@@ -15,6 +15,8 @@ cd ayvbrg-stack
 
 `install.sh` links the skills and rules into `~/.agents`, `~/.claude`, and `~/.gemini/config`. It also links `AGENTS.md` for every harness and installs the Codex and Claude Code agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit `AGENTS.md` or a Codex role, because the script copies those files.
 
+The script also installs [ayvbrg-hooks](hooks/README.md) and [ayvbrg-tools](tools/ayvbrg-tools/README.md) with `uv tool install --editable` and adds the hooks to Claude Code, Codex, Antigravity, and Pi. The hooks enforce a project's `.agents/hooks/rules.toml`. They block shell commands, MCP tool calls, and file edits it forbids, ask the agent to keep going while a stop check fails, and load a memory file the first time the agent touches a matching path. They also reorient the agent after a compaction or resume, flag question prompts and one-character shortcuts, nudge an agent that has run many tool rounds without writing to you, score final replies with slopometer, and show Answer.AI's chkstyle findings as a hint after Python edits in projects with no formatter config. `hooks/` also ships `slop-check`. `tools/ayvbrg-tools` ships `ayws` for multi-repo workspaces and their task worktrees, `t3-thread`, and `net-loc`.
+
 ## Get started
 
 1. Run [`/setup-ayvbrg-skills`](skills/setup-ayvbrg-skills/SKILL.md) once per workspace. It writes defaults for plans, domain docs, and worktrees under `docs/agents/`.
@@ -69,5 +71,6 @@ The checker validates skill metadata, links, provenance, and the catalog in `REF
 - The `grilling` page runtime from [html-plan](https://github.com/anthropics/claude-plugins-community/tree/main/html-plan), under the [Apache 2.0 license](HTML-PLAN-LICENSE).
 - `frontend-design` from [anthropics/skills](https://github.com/anthropics/skills), under the Apache 2.0 license in its directory.
 - `socratic-tutor` from [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), under the MIT license in its directory.
+- The [Python coding patterns rule](rules/python-coding-patterns.md) and the [write-summary](skills/write-summary/SKILL.md), [write-docs](skills/write-docs/SKILL.md), and [write-prose](skills/write-prose/SKILL.md) skills from Answer.AI's [aai-pyskills](https://github.com/AnswerDotAI/aai-pyskills), and the hook ideas in `ayvbrg-hook` from Answer.AI's [aai-coding](https://github.com/AnswerDotAI/aai-coding), under the [Apache 2.0 license](ANSWERAI-LICENSE).
 
 [`pstack-provenance.json`](pstack-provenance.json) maps each skill to its upstream source and lists the local changes.

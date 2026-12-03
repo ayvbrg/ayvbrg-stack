@@ -1,0 +1,3 @@
+interface:
+  display_name: "Write Summary"
+  short_description: "Write summaries that stand alone without the source"

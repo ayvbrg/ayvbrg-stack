@@ -1,0 +1,12 @@
+{
+  "name": "ayvbrg-stack",
+  "private": true,
+  "description": "Pi package for ayvbrg-stack: loads only the ayvbrg-hook extension. Skills are installed by install.sh.",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./hooks/pi/ayvbrg-hooks.ts"],
+    "skills": [],
+    "prompts": [],
+    "themes": []
+  }
+}
