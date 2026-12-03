@@ -1,6 +1,6 @@
 # Hooks
 
-Prose rules drift. An agent reads "never run `pip install`" at the start of a session and runs it forty tool calls later. Hooks catch the mistake at the tool call instead. In this page you follow one session through every hook, see what ayvbrg-stack configures out of the box, add your own rules, and check what a hook sends.
+Prose rules drift. An agent reads "never run `pip install`" at the start of a session and runs it forty tool calls later. Hooks catch the mistake at the tool call instead. In this page you follow one session through every hook, see the default rules, add your own, and check what a hook sends.
 
 The [hooks reference](../../hooks/README.md) holds the full tables: runner events, registrations, state files, and the `rules.toml` format. This page is the tour.
 
@@ -43,27 +43,27 @@ Every hook lets the call through on any error. A broken hook never stops your ag
 
 ## What ayvbrg-stack configures
 
-Two kinds of behavior come with the stack. Some are built into `ayvbrg-hook` and need no config. The rest live in [`hooks/rules.toml`](../../hooks/rules.toml), which `install.sh` links to `~/.config/agents/rules.toml` so they apply in every project.
+Every message the hooks send comes from a rule. ayvbrg-stack ships its defaults in [`hooks/rules.toml`](../../hooks/rules.toml), which `install.sh` links to `~/.config/agents/rules.toml`, so they apply in every project. To change a message, edit its rule there. To turn one off, delete its rule. With no rules at all, the hooks send nothing.
 
-### Built in
+### Default messages
 
-| Behavior | Fires on | Agent gets |
-| --- | --- | --- |
-| Question notice | A message that ends in `?` | Answer in this turn. In Claude Code, put the answer after the last tool call, because text before a tool call is hidden. |
-| Read notice | A message that contains "please read" | Read the whole target now, not from memory. |
-| Approval notice | A message that is exactly `go` or `ok` | The approval covers the last proposal, not items mentioned in passing. |
-| Side request | A message that starts with `BTW ` | Answer it, then continue the earlier task. |
-| `'` | A single apostrophe | Your last caveat may be unneeded. State it as a decision, call it routine, or withdraw it. |
-| `.` | A single period | Continue the current tasks. |
-| `;` | A single semicolon | Say the last reply again in plain English. |
-| `,` | A single comma | Send the short list of what you need to know or answer. |
-| Compaction note | A compaction, or a Claude resume after one | Reread `worker.md` and the skills it needs, reopen the todo list, and wait when no task is open. |
-| Resume note | A plain resume | Check the branch, `git status`, and the pull request before acting. |
-| Update request | 8 tool rounds without a reply of 100 or more characters, then every 5 | Write a short update, say which part of the request the next step serves, and name the most questionable recent tool call. |
-| chkstyle findings | A Python write in a repo with no ruff or black config | Each finding once per session, under the repo's `[tool.chkstyle]` config. The hook never edits the file. |
-| Slop findings | A final reply of 40 or more words whose worst finding reaches 12 or density reaches 20 | The top 8 slopometer findings, with your next message. |
+| Rule | Kind | Fires on | Agent gets |
+| --- | --- | --- | --- |
+| `question-claude`, `question` | `prompt` | A message that ends in `?` | Answer in this turn. The Claude Code version adds that text before a tool call is hidden, so the answer goes after the last tool call. |
+| `please-read` | `prompt` | A message that contains "please read" | Read the whole target now, not from memory. |
+| `one-word-approval` | `prompt` | A message that is exactly `go` or `ok` | The approval covers the last proposal, not items mentioned in passing. |
+| `btw` | `prompt` | A message that starts with `BTW ` | Answer it, then continue the earlier task. |
+| `apostrophe` | `prompt` | A single `'` | Your last caveat may be unneeded. State it as a decision, call it routine, or withdraw it. |
+| `period` | `prompt` | A single `.` | Continue the current tasks. |
+| `semicolon` | `prompt` | A single `;` | Say the last reply again in plain English. |
+| `comma` | `prompt` | A single `,` | Send the short list of what you need to know or answer. |
+| `compact-note` | `context`, `when = "compact"` | A compaction, or a Claude resume after one | Reread `worker.md` and the skills it needs, reopen the todo list, and wait when no task is open. |
+| `resume-note` | `context`, `when = "resume"` | A plain resume | Check the branch, `git status`, and the pull request before acting. |
+| `update-nudge` | `air` | 8 tool rounds without a reply of 100 or more characters, then every 5 | Write a short update, say which part of the request the next step serves, and name the most questionable recent tool call. |
+| `chkstyle-hint` | `style` | A Python write in a repo with no ruff or black config | Up to 20 chkstyle findings, each once per session, under the repo's `[tool.chkstyle]` config. The hook never edits the file. |
+| `slop-findings` | `slop` | A final reply of 40 or more words whose worst finding reaches 12 or density reaches 20 | The top 8 slopometer findings, with your next message. |
 
-### Global rules in `hooks/rules.toml`
+### Other default rules
 
 | Rule | Kind | Fires on | Agent gets |
 | --- | --- | --- | --- |

@@ -8,14 +8,14 @@ This directory holds what the runners load: the global [`rules.toml`](rules.toml
 
 | Stage | Hook | Reads | The agent gets | Can block |
 | --- | --- | --- | --- | --- |
-| Session starts, resumes, or compacts | `session-start` | `context` rules with `when = "session-start"`; the Claude transcript on a resume | Each session-start rule's message and file, such as a memory index. After a compaction, a note to reread `worker.md` and the skills it needs and to reopen its todo list. After a resume, a note to check the branch, `git status`, and the pull request. A fresh start gets only the rule text. | No |
-| User sends a prompt | `prompt` | The prompt; notes saved by earlier hooks | A notice when the prompt ends in `?`, contains `please read`, is a bare `go` or `ok`, starts with `BTW `, or is a bare `'`, `.`, `;`, or `,`. Then the saved notes. | No |
+| Session starts, resumes, or compacts | `session-start` | `context` rules whose `when` is `session-start`, `startup`, `resume`, or `compact`; the Claude transcript on a resume | The text of each matching rule, such as a memory index on every start and a reorientation note after a compaction. A Claude resume after a compaction counts as `compact`. | No |
+| User sends a prompt | `prompt` | `prompt` rules; notes saved by earlier hooks | The message of each `prompt` rule whose `pattern` matches the message, then the saved notes. | No |
 | Before a tool call | `guard` | `command`, `mcp`, `edit` (`when = "before"`), and `context` rules | The message of the first matching `block` rule, which denies the call. Otherwise each matching `note` message, and each `context` rule's text the first time the session touches its path. | Yes |
-| After a file write | `style` | `edit` rules with `when = "after"`; chkstyle under the project's `[tool.chkstyle]` config | Each matching `edit` note. For a `.py` file in a project with no ruff or black config, up to 20 chkstyle findings, each once per session. It never changes the file. | No |
-| After tool calls | `air` | The transcript's last user request and last reply | After 8 tool rounds without a reply of 100 or more characters, and every 5 rounds after that, a request to write a short update that quotes the user's request. | No |
-| Turn ends | `stop` | `stop` rules; the final reply | Nothing in this turn. Output from `stop` rules and slopometer findings on the final reply wait for the next prompt. A `block` stop rule makes the agent continue once instead. | Continue once |
+| After a file write | `style` | `edit` rules with `when = "after"`; the `style` rule; chkstyle under the project's `[tool.chkstyle]` config | Each matching `edit` note. With a `style` rule, for a `.py` file in a project with no ruff or black config, the rule's message and up to `max` chkstyle findings, each once per session. It never changes the file. | No |
+| After tool calls | `air` | The `air` rule; the transcript's last user request and last reply | After `after` tool rounds without a reply of 100 or more characters, and every `every` rounds after that, the rule's message with `{n}` and the quoted request filled in. | No |
+| Turn ends | `stop` | `stop` rules; the `slop` rule; the final reply | Nothing in this turn. Output from `stop` rules, and the `slop` rule's message when slopometer scores the final reply over its limits, wait for the next prompt. A `block` stop rule makes the agent continue once instead. | Continue once |
 
-Every hook lets the call through on any error. It writes the error to stderr and exits 0.
+Every message comes from a rule. With no rules file, the hooks send nothing. The shipped [`rules.toml`](rules.toml) holds the default messages; edit or delete them there. Every hook lets the call through on any error. It writes the error to stderr and exits 0.
 
 ### Runner events
 
@@ -41,7 +41,7 @@ Every hook lets the call through on any error. It writes the error to stderr and
 
 ### Files the hooks keep
 
-| File under `$XDG_STATE_HOME/ayvbrg/` | Holds |
+| File under `$XDG_STATE_HOME/agents/` | Holds |
 | --- | --- |
 | `pending/<session>.json` | Notes a hook could not send at its event, delivered at the next prompt |
 | `context/<session>.json` | `context` rule ids already sent; a compaction clears it |
@@ -53,7 +53,7 @@ Every hook lets the call through on any error. It writes the error to stderr and
 
 ## rules.toml
 
-`guard`, `style`, `stop`, and `session-start` read every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first. Then they read `$XDG_CONFIG_HOME/agents/rules.toml`, which `install.sh` links to [`rules.toml`](rules.toml) here, so its rules apply in every project. Rules in a project root also apply inside nested worktrees such as `workspaces/<task>/<repo>`.
+Every hook reads every `.agents/hooks/rules.toml` from the hook's working directory, and from the directory of each file the tool touches, up to the file system root, nearest first. Then they read `$XDG_CONFIG_HOME/agents/rules.toml`, which `install.sh` links to [`rules.toml`](rules.toml) here, so its rules apply in every project. Rules in a project root also apply inside nested worktrees such as `workspaces/<task>/<repo>`.
 
 | Kind | Checked by | Fires on | Actions |
 | --- | --- | --- | --- |
@@ -61,7 +61,11 @@ Every hook lets the call through on any error. It writes the error to stderr and
 | `mcp` | `guard` | a tool call whose name matches `tool`, optionally with a `field` that matches `match` or is missing | `block`, `note` |
 | `edit` | `guard` (`when = "before"`) or `style` (`when = "after"`) | a file write at a matching `path`, optionally with new text that matches `content` | `block`, `note` before; note after |
 | `stop` | `stop` | the end of a turn, when the `run` check prints something | `block` continues once; `note` waits for the next prompt |
-| `context` | `guard`, or `session-start` with `when = "session-start"` | the first touch of a matching `path` in a session, or every session start | adds `message`, then the `file` text |
+| `context` | `guard`, or `session-start` with `when` set to `session-start`, `startup`, `resume`, or `compact` | the first touch of a matching `path` in a session, or a session start of that kind | adds `message`, then the `file` text |
+| `prompt` | `prompt` | a user message that matches `pattern`, on the runners in the optional `harness` list | adds `message` |
+| `air` | `air` | `after` tool rounds without a reply, then every `every` rounds; the nearest `air` rule wins | adds `message`, with `{n}` and `{quote}` filled in |
+| `slop` | `stop` | a final reply of `min_words` or more (default 40) whose slopometer worst finding reaches `worst` or density reaches `density`; shows `top` findings (default 8) | adds `message` at the next prompt, with `{density}`, `{worst}`, `{density_limit}`, `{worst_limit}`, and `{rows}` filled in |
+| `style` | `style` | a Python write in a project with no formatter config | adds `message` and up to `max` chkstyle findings (default 20) |
 
 Patterns are Python regexes. Globs match whole paths. `*` and `?` stay inside one path segment, `**` crosses segments, `dir/**` matches `dir` too, `{a,b}` matches either name, `[...]` is a character class (`[!...]` negates), and `~/` is the home directory. A relative glob or `file` resolves against the rules root, the directory that holds `.agents/`. In the user file it resolves against the hook's working directory. Every rule takes an optional `id`, stable and kebab-case, and an optional `source`, shown after the message. An unreadable file or a bad regex lets the call through.
 
@@ -121,7 +125,7 @@ With a `field` and no `match`, an `mcp` rule fires when the field is present. Wi
 - Codex has no `PostToolBatch`, so `air` counts each tool call as a round. Codex runs each hook only after you accept it at the hook trust prompt.
 - Codex code mode runs shell commands inside its JavaScript `exec` tool. `guard` checks only a tool input with a `command` or `cmd` field, and never treats an `mcp*` tool's input as a shell command. No live Codex session has shown whether its `PreToolUse` fires for MCP tools. `style` reads paths from a `file_path` or `path` field, or from the `*** Add File:` and `*** Update File:` lines of an `apply_patch` body.
 - No runner shows context from a `Stop` hook without continuing the turn. Pi queues `stop` notes with `deliverAs: "nextTurn"`. A `stop` block continues the turn through `decision: "block"` in Claude Code and Codex, and through a follow-up message with `triggerTurn` in Pi.
-- Only Claude Code tells a resumed session that it compacted before, so only Claude gets the rebuilt-context note.
+- Only Claude Code tells a resumed session that it compacted before, so only Claude treats that resume as `compact`.
 - `air` reads the arguments of a Claude Code slash command as the user's request, without T3 citation blocks.
 - Antigravity and Pi cannot tell a subagent's call from the main agent's, so `air`, slop scoring, and chkstyle findings run for both.
 

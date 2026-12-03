@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 import pytest
+
+pytestmark = pytest.mark.usefixtures('shipped')
 from ayvbrg_hooks.hook import tool_paths
 
 FAKE_UVX = '''#!/bin/sh
