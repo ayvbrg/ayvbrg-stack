@@ -252,9 +252,9 @@ def test_session_start_context_needs_no_path(rules_cli, ws):
 
 def test_glob_match_expands_home(monkeypatch, tmp_path):
     monkeypatch.setenv('HOME', str(tmp_path))
-    assert glob_match('~/.codex/sessions/**', f'{tmp_path}/.codex/sessions/2026/a.jsonl', '/r')
+    assert glob_match('~/{.claude/projects,.codex/sessions}/**', f'{tmp_path}/.codex/sessions/2026/a.jsonl', '/r')
 
-@pytest.mark.parametrize('cmd, blocked', [('pip install requests', True), ('python3 -m pip install x', True), ('uv pip install x', False), ('uv run --with x python a.py', False)])
+@pytest.mark.parametrize('cmd, blocked', [('pip install requests', True), ('cat > Dockerfile <<EOF\nRUN pip install x\nEOF', False), ('docker exec app pip install x', False), ('source .venv/bin/activate && pip install -e .', False), ('.venv/bin/pip install x', False), ('python3 -m pip install x', True), ('uv pip install x', False), ('uv run --with x python a.py', False)])
 def test_global_rules(cmd, blocked, monkeypatch, tmp_path):
     import shutil
     from pathlib import Path
