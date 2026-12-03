@@ -5,7 +5,6 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from .slop import slop_notes
 from . import rules as R
-from .rules import project_files
 
 __all__ = ['main', 'prompt_notices', 'tool_paths']
 
