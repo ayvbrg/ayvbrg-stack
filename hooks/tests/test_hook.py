@@ -1,7 +1,7 @@
 import json, os, shutil, time
 from pathlib import Path
 import pytest
-from ayvbrg_hooks.hook import prompt_notices
+from ayvbrg_hooks.hook import command_text, prompt_notices
 
 SAMPLE_RULES = Path(os.environ.get('AYVBRG_SAMPLE_RULES', '/nonexistent'))
 RULES = '''
@@ -168,6 +168,17 @@ def test_air_quotes_the_last_request(hook, claude_chat):
     for _ in range(7): hook('air', 'claude', batch(claude_chat))
     ctx = hook('air', 'claude', batch(claude_chat))[1]['hookSpecificOutput']
     assert ctx['hookEventName'] == 'PostToolBatch' and 'Port the hooks to Codex' in ctx['additionalContext']
+
+def test_air_quotes_slash_command_arguments(hook, claude_chat):
+    cmd = '<command-message>unslop</command-message>\n<command-name>/unslop</command-name>\n<command-args>check the hook docs</command-args>'
+    with open(claude_chat, 'a') as f: f.write(json.dumps(dict(type='user', uuid='u2', message=dict(role='user', content=cmd))) + '\n')
+    for _ in range(7): hook('air', 'claude', batch(claude_chat))
+    assert 'The request was "check the hook docs"' in hook('air', 'claude', batch(claude_chat))[1]['hookSpecificOutput']['additionalContext']
+
+def test_command_text():
+    assert command_text('<command-message>x</command-message>\n<command-name>/x</command-name>\n<command-args></command-args>') == '/x'
+    assert command_text('<command-name>/x</command-name>\n<command-args>a</command-args>\nand b') == 'a and b'
+    assert command_text('<system-reminder>hi</system-reminder>') == '<system-reminder>hi</system-reminder>'
 
 def test_prompt_resets_air(hook, claude_chat):
     for _ in range(7): hook('air', 'claude', batch(claude_chat))

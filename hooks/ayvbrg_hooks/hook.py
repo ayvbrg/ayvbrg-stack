@@ -6,7 +6,7 @@ from pathlib import Path
 from .slop import slop_notes
 from . import rules as R
 
-__all__ = ['main', 'prompt_notices', 'tool_paths']
+__all__ = ['main', 'command_text', 'prompt_notices', 'tool_paths']
 
 HARNESSES = 'claude', 'codex', 'agy', 'pi'
 
@@ -176,6 +176,13 @@ def _records(path):
 
 _NOT_PROMPT = ('<', 'Caveat:', '[Request interrupted', '# AGENTS.md')
 
+def command_text(text):
+    "What the user typed in a Claude Code slash-command message: its arguments and any text after the tags, else the command name; other text unchanged"
+    if '<command-name>' not in text: return text
+    tag = lambda t: m[1].strip() if (m := re.search(rf'<command-{t}>(.*?)</command-{t}>', text, re.S)) else ''
+    rest = re.sub(r'<command-(message|name|args)>.*?</command-\1>', '', text, flags=re.S).strip()
+    return ' '.join(filter(None, [tag('args'), rest])) or tag('name')
+
 def chat(harness, path):
     "(role, key, text) for each user or assistant text message near the end of transcript `path`"
     for r in _records(path):
@@ -193,6 +200,7 @@ def chat(harness, path):
             role, key, blocks = r.get('type'), r.get('uuid'), (r.get('message') or {}).get('content')
             if role not in ('user', 'assistant') or r.get('isMeta'): continue
         text = blocks if isinstance(blocks, str) else '\n'.join(b.get('text') or '' for b in blocks or [] if isinstance(b, dict) and b.get('type') in ('text', 'input_text', 'output_text'))
+        if role == 'user': text = command_text(text)
         if text.strip() and not (role == 'user' and text.lstrip().startswith(_NOT_PROMPT)): yield role, key, text
 
 
