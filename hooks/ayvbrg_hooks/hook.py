@@ -28,8 +28,6 @@ BARE_MSGS = {
 
 STYLE_MSG = "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel. Change only what reads clearer:"
 STYLE_MAX = 20
-STYLE_FIX = 'single-statement-body', 'dict-literal'
-STYLE_FIXED_MSG = "chkstyle rewrote single-statement bodies and dict literals in {files}. Read the file again before you edit it."
 
 AIR_ROUNDS, AIR_RENUDGE, AIR_SUBSTANCE, AIR_QUOTE = 8, 5, 100, 400
 AIR_MSG = "You have made {n} rounds of tool calls without writing to the user. Long runs pull your attention onto the latest results. Write a short update now. Say what the recent results showed that you did not expect. Say which part of the request your next step serves.{quote} Name the most questionable of your recent tool calls, and fix it if it was wrong. Leave this note out of your final reply."
@@ -179,6 +177,7 @@ _NOT_PROMPT = ('<', 'Caveat:', '[Request interrupted', '# AGENTS.md')
 def command_text(text):
     "What the user typed in a Claude Code slash-command message: its arguments and any text after the tags, else the command name; other text unchanged"
     if '<command-name>' not in text: return text
+    text = re.sub(r'<assistant_citations>.*?</assistant_citations>', '', text, flags=re.S)
     tag = lambda t: m[1].strip() if (m := re.search(rf'<command-{t}>(.*?)</command-{t}>', text, re.S)) else ''
     rest = re.sub(r'<command-(message|name|args)>.*?</command-\1>', '', text, flags=re.S).strip()
     return ' '.join(filter(None, [tag('args'), rest])) or tag('name')
@@ -339,34 +338,31 @@ def has_formatter(path):
 
 
 def chkstyle(paths):
-    "Fix STYLE_FIX in `paths` in place; return (fixed paths, [(key, line)] per remaining finding), or ([], []) when uvx is missing or times out"
-    before = {p: p.read_bytes() for p in paths}
-    cmd = ['uvx', '--quiet', '--from', 'fastaistyle', 'chkstyle', '--fix', '--fix-rule=' + ','.join(STYLE_FIX), *map(str, paths)]
+    "chkstyle's findings for `paths` under their project config, as (key, line) pairs, or [] when uvx is missing or times out"
+    cmd = ['uvx', '--quiet', '--from', 'fastaistyle', 'chkstyle', *map(str, paths)]
     # A neutral cwd: a mise shim for uvx fails inside a project whose mise config is untrusted
     try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=30, cwd=tempfile.gettempdir())
-    except (OSError, subprocess.TimeoutExpired): return [], []
-    fixed = [p for p in paths if p.read_bytes() != before[p]]
+    except (OSError, subprocess.TimeoutExpired): return []
     found, lines = [], r.stdout.splitlines()
     for i, line in enumerate(lines):
         if not line.startswith('# ') or not any(line.startswith(f'# {p}:') for p in paths): continue
         path, _, rest = line[2:].partition(':')
         code = lines[i + 1].strip() if i + 1 < len(lines) else ''
         found.append((f"{path}\0{rest.partition(':')[2]}\0{code}", line[2:]))
-    return fixed, found
+    return found
 
 
 def style(ev):
-    "After a file write: `edit` rules with `when = \"after\"`, then chkstyle fixes and once-per-session findings for Python files without a formatter config"
+    "After a file write: `edit` rules with `when = \"after\"`, then chkstyle findings, each once per session, for Python files without a formatter config"
     paths = _abs(ev, ev.paths)
     notes = [R.say(r) for r in R.edit_hits(_rules(ev, paths, ev.cwd), 'after', paths, new_text(ev.input))] if paths else []
     if ev.subagent: return None, notes
     files = [p for f in paths if (p := Path(f)).suffix == '.py' and p.is_file() and not has_formatter(p)]
     if not files: return None, notes
-    fixed, found = chkstyle(files)
+    found = chkstyle(files)
     seen = load('style', ev.session, [])
     new = [(k, line) for k, line in found if k not in seen]
     if new: save('style', ev.session, seen + [k for k, _ in new])
-    if fixed: notes.append(STYLE_FIXED_MSG.format(files=', '.join(map(str, fixed))))
     if new: notes.append(STYLE_MSG + '\n' + '\n'.join(line for _, line in new[:STYLE_MAX]))
     return None, notes
 

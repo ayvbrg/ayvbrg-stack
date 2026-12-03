@@ -179,6 +179,7 @@ def test_command_text():
     assert command_text('<command-message>x</command-message>\n<command-name>/x</command-name>\n<command-args></command-args>') == '/x'
     assert command_text('<command-name>/x</command-name>\n<command-args>a</command-args>\nand b') == 'a and b'
     assert command_text('<system-reminder>hi</system-reminder>') == '<system-reminder>hi</system-reminder>'
+    assert command_text('<command-name>/x</command-name><command-args>[q1] fix it\n<assistant_citations>[{}]</assistant_citations></command-args>') == '[q1] fix it'
 
 def test_prompt_resets_air(hook, claude_chat):
     for _ in range(7): hook('air', 'claude', batch(claude_chat))
