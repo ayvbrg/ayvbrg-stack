@@ -4,8 +4,10 @@ import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time,
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from .slop import slop_notes
+from . import rules as R
+from .rules import project_files
 
-__all__ = ['main', 'prompt_notices', 'project_files']
+__all__ = ['main', 'prompt_notices', 'tool_paths']
 
 HARNESSES = 'claude', 'codex', 'agy', 'pi'
 
@@ -48,41 +50,76 @@ class Ev:
     source: str = ''
     reply: str | None = None
     request: str | None = None
+    tool: str = ''
+    input: dict = field(default_factory=dict)
     paths: list = field(default_factory=list)
     raw: dict = field(default_factory=dict)
 
 
-def edited_paths(ti):
+def _unquote(v):
+    "Antigravity can send each argument JSON-encoded a second time"
+    if isinstance(v, str) and len(v) > 1 and v[0] == v[-1] == '"':
+        try: return json.loads(v)
+        except ValueError: pass
+    return v
+
+def tool_paths(ti):
     "Files a tool input names: `file_path`, `path`, or the Add and Update headers of an apply_patch body"
     if not isinstance(ti, dict): return []
-    found = [v for k in ('file_path', 'path', 'Path', 'AbsolutePath', 'TargetFile') if isinstance(v := ti.get(k), str) and v]
+    found = [v for k in ('file_path', 'notebook_path', 'path', 'Path', 'AbsolutePath', 'TargetFile') if isinstance(v := _unquote(ti.get(k)), str) and v]
     for v in ti.values():
         if isinstance(v, list): v = ' '.join(map(str, v))
         if isinstance(v, str): found += re.findall(r'^\*\*\* (?:Add|Update) File: (.+?)\s*$', v, re.M)
     return list(dict.fromkeys(found))
 
 
+NEW_TEXT_KEYS = 'content', 'new_string', 'new_source', 'newText', 'CodeContent', 'Content', 'Replacement', 'ReplacementContent'
+WRITE_TOOLS = {'Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'apply_patch', 'write', 'edit', 'write_file', 'edit_file'}
+
+def new_text(ti):
+    "The text a write tool adds: whole-file content, replacement strings, or the `+` lines of a patch"
+    out = []
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in NEW_TEXT_KEYS and isinstance(v := _unquote(v), str): out.append(v)
+                else: walk(v)
+        elif isinstance(o, list): [walk(v) for v in o]
+        elif isinstance(o, str) and '*** Begin Patch' in o: out.extend(l[1:] for l in o.splitlines() if l.startswith('+'))
+    walk(ti)
+    return '\n'.join(out)
+
+def is_write(ev): return ev.tool in WRITE_TOOLS or '*** Begin Patch' in json.dumps(ev.input)
+
+
 def view(harness, o):
     "The fields the handlers use, read from runner `harness`'s hook payload `o`"
     if harness == 'agy':
-        args = (o.get('toolCall') or {}).get('args') or {}
+        call = o.get('toolCall') or {}
+        args = call.get('args') or {}
         return Ev(harness, o.get('hookEventName', ''), o.get('cwd') or next(iter(o.get('workspacePaths') or []), ''), o.get('conversationId', ''),
-                  transcript=o.get('transcriptPath') or '', command=args.get('CommandLine') or '', prompt=o.get('lastUserInput') or '', request=o.get('lastUserInput'),
-                  paths=edited_paths(args), raw=o)
-    if harness == 'pi':
-        return Ev(harness, '', o.get('cwd', ''), o.get('session_id', ''), command=o.get('command') or '', prompt=o.get('prompt') or '',
-                  source=o.get('source') or '', reply=o.get('reply'), request=o.get('request'), paths=o.get('paths') or [], raw=o)
+                  transcript=o.get('transcriptPath') or '', command=_unquote(args.get('CommandLine')) or '', prompt=o.get('lastUserInput') or '', request=o.get('lastUserInput'),
+                  tool=call.get('name') or '', input=args, paths=tool_paths(args), raw=o)
     ti = o.get('tool_input') or {}
-    cmd = (ti.get('command') or ti.get('cmd') or '') if isinstance(ti, dict) else ''
+    if not isinstance(ti, dict): ti = {}
+    tool = o.get('tool_name') or ''
+    cmd = '' if tool.startswith('mcp') else ti.get('command') or ti.get('cmd') or ''
+    cmd = ' '.join(cmd) if isinstance(cmd, list) else cmd
+    if harness == 'pi':
+        return Ev(harness, '', o.get('cwd', ''), o.get('session_id', ''), command=cmd, prompt=o.get('prompt') or '', source=o.get('source') or '',
+                  reply=o.get('reply'), request=o.get('request'), tool=tool, input=ti, paths=tool_paths(ti), raw=o)
     return Ev(harness, o.get('hook_event_name', ''), o.get('cwd') or os.getcwd(), o.get('session_id', ''), transcript=o.get('transcript_path') or '',
-              subagent=bool(o.get('agent_id')), command=' '.join(cmd) if isinstance(cmd, list) else cmd, prompt=o.get('prompt') or '',
-              source=o.get('source') or '', reply=o.get('last_assistant_message'), paths=edited_paths(ti), raw=o)
+              subagent=bool(o.get('agent_id')), command=cmd, prompt=o.get('prompt') or '', source=o.get('source') or '', reply=o.get('last_assistant_message'),
+              tool=tool, input=ti, paths=tool_paths(ti), raw=o)
 
 
 def render(harness, name, deny=None, notes=()):
     "The stdout reply runner `harness` expects for hook event `name`"
     ctx = '\n\n'.join(notes)
     if harness == 'pi': return json.dumps(dict(deny=deny, context=ctx or None))
+    if name == 'Stop':
+        if not deny: return '{}' if harness == 'agy' else ''
+        return json.dumps(dict(decision='continue' if harness == 'agy' else 'block', reason=deny))
     if harness == 'agy':
         if name == 'PreToolUse': return json.dumps(dict(decision='deny', reason=deny) if deny else {})
         return json.dumps(dict(injectSteps=[dict(systemMessage=dict(systemMessage=ctx))]) if ctx else {})
@@ -119,12 +156,6 @@ def drain(sid):
     notes = load('pending', sid, [])
     if notes: save('pending', sid, [])
     return notes
-
-
-def project_files(cwd, name):
-    "Every `.agents/hooks/<name>` from `cwd` up to the root, nearest first"
-    d = Path(cwd or '.').absolute()
-    return [f for p in (d, *d.parents) if (f := p/'.agents/hooks'/name).is_file()]
 
 
 def _tail(path, size=1 << 21):
@@ -186,15 +217,33 @@ def compacted_since_start(path):
     return boundary > start
 
 
+def shell_cwd(ev):
+    "Where a shell command runs: the hook cwd, or the directory of a leading `cd DIR &&`"
+    m = re.match(r'\s*cd\s+("[^"]+"|\'[^\']+\'|[^\s;&|]+)\s*(?:&&|;)', ev.command)
+    return os.path.normpath(os.path.join(ev.cwd, os.path.expanduser(m[1].strip('\'"')))) if m else ev.cwd
+
+def _abs(ev, paths): return [os.path.normpath(os.path.join(ev.cwd, os.path.expanduser(p))) for p in paths]
+
+def _rules(ev, paths, cwd): return R.load_rules([*(os.path.dirname(p) for p in paths), cwd, ev.cwd], ev.cwd)
+
+
 def guard(ev):
-    "Deny a shell command that a `block` rule matches; add the message of each matching `note` rule"
-    if not ev.command: return None, []
-    user = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'ayvbrg/correction-guard.toml'
-    files = project_files(ev.cwd, 'correction-guard.toml') + ([user] if user.is_file() else [])
-    hits = [r for f in files for r in tomllib.loads(f.read_text()).get('rule', []) if re.search(r['pattern'], ev.command)]
-    def say(r): return r['message'] + (f"\nRule source: {r['source']}" if r.get('source') else '')
-    block = next((say(r) for r in hits if r.get('action') == 'block'), None)
-    return block, [] if block else [say(r) for r in hits if r.get('action') == 'note']
+    "Before a tool runs: the first matching `block` rule of kind `command`, `mcp` or `edit` (before) denies it; otherwise each `note` and each new `context` text is added"
+    paths, cwd = _abs(ev, ev.paths), shell_cwd(ev) if ev.command else ev.cwd
+    rules = _rules(ev, paths, cwd)
+    hits = R.command_hits(rules, ev.command, cwd) if ev.command else []
+    if ev.tool: hits += R.mcp_hits(rules, ev.tool, ev.input)
+    if is_write(ev): hits += R.edit_hits(rules, 'before', paths, new_text(ev.input))
+    if block := next((R.say(r) for r in hits if r.get('action') == 'block'), None): return block, []
+    return None, [R.say(r) for r in hits if r.get('action') == 'note'] + context(ev, rules, paths + ([cwd] if ev.command else []))
+
+
+def context(ev, rules, paths):
+    "Each `context` rule's text the first time this session touches one of its paths"
+    seen = load('context', ev.session, [])
+    hits = R.context_hits(rules, paths, set(seen))
+    if hits: save('context', ev.session, seen + [R.rule_key(r) for r in hits])
+    return [t for r in hits if (t := R.context_text(r))]
 
 
 def session_start(ev):
@@ -260,11 +309,13 @@ def air(ev):
     return None, [AIR_MSG.format(n=n, quote=f' The request was "{asked}".' if asked else '')]
 
 
-def slop(ev):
-    "Score the final reply with slopometer and return its findings when it crosses the thresholds"
-    if ev.subagent: return None, []
-    text = ev.reply if ev.reply is not None else last_said(ev, 'assistant')[1]
-    return None, slop_notes(text or '')
+def stop(ev):
+    "At the end of a turn: `stop` rules whose check prints something, and slopometer findings on the final reply. A `block` rule asks the agent to continue once per turn"
+    hits = R.stop_hits(R.load_rules([ev.cwd], ev.cwd))
+    blocks, notes = [R.say(r, out) for r, out in hits if r.get('action') == 'block'], [R.say(r, out) for r, out in hits if r.get('action') != 'block']
+    if ev.raw.get('stop_hook_active') or ev.raw.get('continuationActive'): blocks, notes = [], blocks + notes
+    if not ev.subagent: notes += slop_notes((ev.reply if ev.reply is not None else last_said(ev, 'assistant')[1]) or '')
+    return '\n\n'.join(blocks) or None, notes
 
 
 def has_formatter(path):
@@ -297,14 +348,16 @@ def chkstyle(paths):
 
 
 def style(ev):
-    "Show chkstyle findings as a hint for edited Python files in a project with no formatter config"
-    if ev.subagent: return None, []
-    files = [p for f in ev.paths if (p := Path(ev.cwd or '.', f).absolute()).suffix == '.py' and p.is_file() and not has_formatter(p)]
+    "After a file write: each `edit` rule with `when = \"after\"`, then chkstyle findings as a hint for Python files in a project with no formatter config"
+    paths = _abs(ev, ev.paths)
+    notes = [R.say(r) for r in R.edit_hits(_rules(ev, paths, ev.cwd), 'after', paths, new_text(ev.input))] if paths else []
+    if ev.subagent: return None, notes
+    files = [p for f in paths if (p := Path(f)).suffix == '.py' and p.is_file() and not has_formatter(p)]
     found = chkstyle(files) if files else []
-    return None, [STYLE_MSG + '\n' + '\n'.join(found[:STYLE_MAX])] if found else []
+    return None, notes + ([STYLE_MSG + '\n' + '\n'.join(found[:STYLE_MAX])] if found else [])
 
 
-EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'slop': slop, 'style': style}
+EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'stop': stop, 'style': style}
 
 
 def _seen(harness, event, raw): return state_dir('seen')/hashlib.sha256(f'{harness}\0{event}\0{raw}'.encode()).hexdigest()[:32]
@@ -333,8 +386,11 @@ def run(event, harness, payload, raw=''):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='ayvbrg-hook', description=__doc__)
-    ap.add_argument('event', choices=[*EVENTS, 'wire'], help='hook event to answer, or `wire` to register the hooks in each runner')
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ['rules']: return R.main(argv[1:])
+    ap = argparse.ArgumentParser(prog='ayvbrg-hook', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 epilog='examples:\n  ayvbrg-hook rules --help\n  ayvbrg-hook wire --check\n  echo \'{"tool_name":"Bash","tool_input":{"command":"ls"}}\' | ayvbrg-hook guard --harness claude')
+    ap.add_argument('event', choices=[*EVENTS, 'wire', 'rules'], help='hook event to answer, `wire` to register the hooks in each runner, or `rules` to print the rules')
     ap.add_argument('--harness', choices=HARNESSES, help='runner whose hook JSON is on stdin')
     ap.add_argument('--check', action='store_true', help='with `wire`: report drift and exit 1 instead of writing')
     args = ap.parse_args(argv)

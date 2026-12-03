@@ -1,6 +1,6 @@
 import json, os, stat
 from pathlib import Path
-from ayvbrg_hooks.wire import WIRING, wire
+from ayvbrg_hooks.wire import CLAUDE_TOOLS, WIRING, wire
 
 BIN = Path('/opt/bin/ayvbrg-hook')
 HERDR = dict(matcher='*', hooks=[dict(type='command', command="bash '/h/herdr-agent-state.sh' session", timeout=10)])
@@ -26,7 +26,7 @@ def test_wire_keeps_other_hooks_and_adds_every_event(tmp_path):
     assert commands(x, 'SessionStart')[0] == REX['hooks'][0]['command']
     for harness, cfg in (('claude', c), ('codex', x)):
         for event, name, _ in WIRING[harness]: assert f'{BIN} {event} --harness {harness}' in commands(cfg, name)
-    assert c['hooks']['PreToolUse'][-1]['matcher'] == 'Bash' and 'matcher' not in x['hooks']['PreToolUse'][-1]
+    assert c['hooks']['PreToolUse'][-1]['matcher'] == CLAUDE_TOOLS and 'matcher' not in x['hooks']['PreToolUse'][-1]
     assert stat.S_IMODE(claude.stat().st_mode) == 0o600
 
 def test_wire_is_idempotent_and_check_reports_drift(tmp_path, capsys):
@@ -45,6 +45,6 @@ def test_wire_writes_the_antigravity_plugin(tmp_path):
     plugin = tmp_path/'.gemini/config/plugins/ayvbrg'
     spec = json.loads((plugin/'hooks.json').read_text())['ayvbrg']
     assert json.loads((plugin/'plugin.json').read_text()) == dict(name='ayvbrg')
-    assert spec['PreToolUse'][0]['matcher'] == 'run_command' and 'guard --harness agy' in spec['PreToolUse'][0]['hooks'][0]['command']
+    assert spec['PreToolUse'][0]['matcher'] == '*' and 'guard --harness agy' in spec['PreToolUse'][0]['hooks'][0]['command']
     assert {'SessionStart', 'PreInvocation', 'PostInvocation', 'Stop'} <= set(spec) and 'prompt --harness agy' in spec['PreInvocation'][0]['command']
     assert spec['PostToolUse'][0]['matcher'] == 'write_file|edit_file' and 'style --harness agy' in spec['PostToolUse'][0]['hooks'][0]['command']

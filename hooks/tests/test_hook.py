@@ -5,13 +5,13 @@ from ayvbrg_hooks.hook import prompt_notices
 
 SAMPLE_RULES = Path(os.environ.get('AYVBRG_SAMPLE_RULES', '/nonexistent'))
 RULES = '''
-[[rule]]
+[[command]]
 pattern = '\\bgit\\b[^;&|\\n]*\\bworktree\\s+add\\b'
 action = "block"
 message = "Create worktrees with scripts/create-worktree.sh."
 source = "correction-rules.md"
 
-[[rule]]
+[[command]]
 pattern = '\\bgh\\s+pr\\s+(create|edit)\\b'
 action = "note"
 message = "The PR body needs the six sections."
@@ -32,7 +32,7 @@ def put(root, name, text):
 @pytest.fixture
 def nested(tmp_path):
     "A project with guard rules at its root and a worktree nested two levels down"
-    put(tmp_path/'proj', 'correction-guard.toml', RULES)
+    put(tmp_path/'proj', 'rules.toml', RULES)
     cwd = tmp_path/'proj/workspaces/task/repo'
     cwd.mkdir(parents=True)
     return cwd
@@ -41,6 +41,7 @@ def nested(tmp_path):
 def claude_pre(cwd, command): return dict(hook_event_name='PreToolUse', session_id='s1', cwd=str(cwd), tool_name='Bash', tool_input=dict(command=command))
 def agy_pre(cwd, command): return dict(hookEventName='PreToolUse', conversationId='c1', cwd=str(cwd), toolCall=dict(name='run_command', args=dict(CommandLine=command)))
 def pi_payload(cwd, **kw): return dict(cwd=str(cwd), session_id='p1', **kw)
+def pi_bash(cwd, command): return pi_payload(cwd, tool_name='bash', tool_input=dict(command=command))
 
 
 @pytest.mark.parametrize('harness', ['claude', 'codex'])
@@ -52,12 +53,12 @@ def test_guard_blocks_from_a_nested_worktree(hook, nested, harness):
 
 def test_guard_blocks_on_agy_and_pi(hook, nested):
     assert hook('guard', 'agy', agy_pre(nested, WORKTREE))[1]['decision'] == 'deny'
-    assert 'create-worktree.sh' in hook('guard', 'pi', pi_payload(nested, command=WORKTREE))[1]['deny']
+    assert 'create-worktree.sh' in hook('guard', 'pi', pi_bash(nested, WORKTREE))[1]['deny']
 
 def test_guard_note_adds_context_without_denying(hook, nested):
     spec = hook('guard', 'claude', claude_pre(nested, GH_PR))[1]['hookSpecificOutput']
     assert 'permissionDecision' not in spec and 'six sections' in spec['additionalContext']
-    assert 'six sections' in hook('guard', 'pi', pi_payload(nested, command=GH_PR))[1]['context']
+    assert 'six sections' in hook('guard', 'pi', pi_bash(nested, GH_PR))[1]['context']
 
 def test_agy_note_waits_for_the_next_model_call(hook, nested):
     assert hook('guard', 'agy', agy_pre(nested, GH_PR))[1] == {}
@@ -67,18 +68,18 @@ def test_agy_note_waits_for_the_next_model_call(hook, nested):
 def test_guard_allows_silently_without_rules(hook, tmp_path):
     assert hook('guard', 'claude', claude_pre(tmp_path, WORKTREE))[:2] == (0, None)
     assert hook('guard', 'agy', agy_pre(tmp_path, WORKTREE))[1] == {}
-    assert hook('guard', 'pi', pi_payload(tmp_path, command=WORKTREE))[1] == dict(deny=None, context=None)
+    assert hook('guard', 'pi', pi_bash(tmp_path, WORKTREE))[1] == dict(deny=None, context=None)
 
 def test_guard_merges_every_ancestor_and_the_user_file(hook, nested, env):
-    put(nested, 'correction-guard.toml', '[[rule]]\npattern = "gh pr"\naction = "note"\nmessage = "repo note"\n')
-    user = Path(env['XDG_CONFIG_HOME'])/'ayvbrg/correction-guard.toml'
+    put(nested, 'rules.toml', '[[command]]\npattern = "gh pr"\naction = "note"\nmessage = "repo note"\n')
+    user = Path(env['XDG_CONFIG_HOME'])/'ayvbrg/rules.toml'
     user.parent.mkdir(parents=True)
-    user.write_text('[[rule]]\npattern = "gh"\naction = "note"\nmessage = "user note"\n')
+    user.write_text('[[command]]\npattern = "gh"\naction = "note"\nmessage = "user note"\n')
     ctx = hook('guard', 'codex', claude_pre(nested, GH_PR))[1]['hookSpecificOutput']['additionalContext']
     assert ctx.index('repo note') < ctx.index('six sections') < ctx.index('user note')
 
 def test_guard_fails_open_on_a_broken_rule_file(hook, nested):
-    put(nested, 'correction-guard.toml', '[[rule]\nbroken')
+    put(nested, 'rules.toml', '[[rule]\nbroken')
     code, out, err = hook('guard', 'claude', claude_pre(nested, WORKTREE))
     assert (code, out) == (0, None) and 'ayvbrg-hook guard' in err
     assert hook('guard', 'claude', None, raw='not json')[:2] == (0, None)
@@ -87,7 +88,7 @@ def test_guard_fails_open_on_a_broken_rule_file(hook, nested):
 def test_sample_workspace_rules(hook, tmp_path):
     hooks = tmp_path/'ws/.agents/hooks'
     hooks.mkdir(parents=True)
-    shutil.copy(SAMPLE_RULES, hooks)
+    shutil.copy(SAMPLE_RULES, hooks/'rules.toml')
     cwd = tmp_path/'ws/workspaces/task/repo'
     cwd.mkdir(parents=True)
     def decide(cmd): return (hook('guard', 'claude', claude_pre(cwd, cmd))[1] or {}).get('hookSpecificOutput', {})
@@ -210,17 +211,17 @@ def stop(reply, **kw): return dict(hook_event_name='Stop', session_id='s1', cwd=
 def submit(): return dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd='/', prompt='next')
 
 def test_slop_findings_arrive_with_the_next_prompt(hook):
-    assert hook('slop', 'claude', stop(SLOP))[:2] == (0, None)
+    assert hook('stop', 'claude', stop(SLOP))[:2] == (0, None)
     assert 'slopometer' in context(hook('prompt', 'claude', submit())[1]).lower()
     assert hook('prompt', 'claude', submit())[1] is None
 
 def test_slop_passes_clean_or_short_replies(hook):
-    hook('slop', 'claude', stop(CLEAN))
-    hook('slop', 'claude', stop('Done.'))
+    hook('stop', 'claude', stop(CLEAN))
+    hook('stop', 'claude', stop('Done.'))
     assert hook('prompt', 'claude', submit())[1] is None
 
 def test_slop_on_pi_returns_context(hook, tmp_path):
-    assert hook('slop', 'pi', pi_payload(tmp_path, reply=SLOP))[1]['context']
+    assert hook('stop', 'pi', pi_payload(tmp_path, reply=SLOP))[1]['context']
 
 
 def test_a_call_registered_twice_runs_once(hook, nested, env):

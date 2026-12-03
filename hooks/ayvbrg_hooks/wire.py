@@ -5,12 +5,13 @@ from pathlib import Path
 
 __all__ = ['wire', 'WIRING']
 
+CLAUDE_TOOLS = 'Bash|Read|Write|Edit|MultiEdit|NotebookEdit|Glob|Grep|mcp__.*'
 WIRING = dict(
-    claude=[('guard', 'PreToolUse', 'Bash'), ('session-start', 'SessionStart', None), ('prompt', 'UserPromptSubmit', None), ('air', 'PostToolBatch', None), ('slop', 'Stop', None), ('style', 'PostToolUse', 'Write|Edit|MultiEdit')],
-    codex=[('guard', 'PreToolUse', None), ('session-start', 'SessionStart', None), ('prompt', 'UserPromptSubmit', None), ('air', 'PostToolUse', None), ('slop', 'Stop', None), ('style', 'PostToolUse', None)],
-    agy=[('guard', 'PreToolUse', 'run_command'), ('session-start', 'SessionStart', None), ('prompt', 'PreInvocation', None), ('air', 'PostInvocation', None), ('slop', 'Stop', None), ('style', 'PostToolUse', 'write_file|edit_file')],
+    claude=[('guard', 'PreToolUse', CLAUDE_TOOLS), ('session-start', 'SessionStart', None), ('prompt', 'UserPromptSubmit', None), ('air', 'PostToolBatch', None), ('stop', 'Stop', None), ('style', 'PostToolUse', 'Write|Edit|MultiEdit|NotebookEdit')],
+    codex=[('guard', 'PreToolUse', None), ('session-start', 'SessionStart', None), ('prompt', 'UserPromptSubmit', None), ('air', 'PostToolUse', None), ('stop', 'Stop', None), ('style', 'PostToolUse', None)],
+    agy=[('guard', 'PreToolUse', '*'), ('session-start', 'SessionStart', None), ('prompt', 'PreInvocation', None), ('air', 'PostInvocation', None), ('stop', 'Stop', None), ('style', 'PostToolUse', 'write_file|edit_file')],
 )
-TIMEOUTS = dict(slop=120, style=45)
+TIMEOUTS = dict(stop=120, style=45)
 
 
 def _handler(bin, harness, event): return dict(type='command', command=f'{shlex.quote(str(bin))} {event} --harness {harness}', timeout=TIMEOUTS.get(event, 10))

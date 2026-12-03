@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from ayvbrg_hooks.hook import edited_paths
+from ayvbrg_hooks.hook import tool_paths
 
 FAKE_UVX = '''#!/bin/sh
 echo "$@" >> "$UVX_LOG"
@@ -89,9 +89,9 @@ PATCH = '''*** Begin Patch
 *** End Patch'''
 
 def test_codex_apply_patch_paths():
-    assert edited_paths(dict(command=PATCH)) == ['pkg/new.py', 'pkg/mod.py', 'README.md']
-    assert edited_paths(dict(input=PATCH)) == ['pkg/new.py', 'pkg/mod.py', 'README.md']
-    assert edited_paths(dict(command=['apply_patch', PATCH])) == ['pkg/new.py', 'pkg/mod.py', 'README.md']
+    assert tool_paths(dict(command=PATCH)) == ['pkg/new.py', 'pkg/mod.py', 'README.md']
+    assert tool_paths(dict(input=PATCH)) == ['pkg/new.py', 'pkg/mod.py', 'README.md']
+    assert tool_paths(dict(command=['apply_patch', PATCH])) == ['pkg/new.py', 'pkg/mod.py', 'README.md']
 
 def test_codex_apply_patch_runs_once_for_every_python_file(hook, uvx, proj):
     (proj/'pkg/new.py').write_text('y=2\n')
@@ -106,4 +106,4 @@ def test_agy_style_note_waits_for_the_next_model_call(hook, uvx, proj):
     assert 'fake finding' in json.dumps(out)
 
 def test_pi_style_returns_context(hook, uvx, proj):
-    assert 'fake finding' in hook('style', 'pi', dict(cwd=str(proj), session_id='p1', paths=['pkg/mod.py']))[1]['context']
+    assert 'fake finding' in hook('style', 'pi', dict(cwd=str(proj), session_id='p1', tool_name='edit', tool_input=dict(path='pkg/mod.py')))[1]['context']
