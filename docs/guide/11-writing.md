@@ -35,4 +35,4 @@ slop-check README.md
 
 It exits 1 when the worst finding reaches 12 or the density reaches 20. The `stop` hook runs the same scoring on every final reply of 40 or more words.
 
-Back to [the guide index](README.md).
+Next: [Hooks](12-hooks.md).

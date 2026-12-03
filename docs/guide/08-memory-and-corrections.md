@@ -26,7 +26,7 @@ After a plan merges, I run two more:
 
 ## Hook rules
 
-When a shell command, tool call, file path, or end-of-turn check can catch the mistake, the enforcer is a hook rule. Add it to the project's `.agents/hooks/rules.toml`, or to [`hooks/rules.toml`](../../hooks/rules.toml) for every project. A `block` rule stops the call and names the right command. A `note` rule lets the call through with a reminder. The [hooks reference](../../hooks/README.md) lists the rule kinds and the hook that checks each one.
+When a shell command, tool call, file path, or end-of-turn check can catch the mistake, the enforcer is a hook rule. Add it to the project's `.agents/hooks/rules.toml`, or to [`hooks/rules.toml`](../../hooks/rules.toml) for every project. A `block` rule stops the call and names the right command. A `note` rule lets the call through with a reminder. [Hooks](12-hooks.md) walks through adding and testing a rule.
 
 A question I ask after a bad run is "what in my prompt would have prevented this?" The answer often becomes a sentence in a playbook.
 
