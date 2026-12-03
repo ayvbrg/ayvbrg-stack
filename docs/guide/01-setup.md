@@ -21,7 +21,7 @@ cd ayvbrg-stack
 | `agents/claude-code/*.md` | `~/.claude/agents/` | symlink |
 | `agents/codex/*.toml` | `~/.codex/agents/` | copy |
 | `hooks/` | `uv tool install --editable`, which puts `ayvbrg-hook` and `slop-check` in `~/.local/bin` | editable install |
-| `tools/ayvbrg-tools/` | `uv tool install --editable`, which puts `t3-thread` and `net-loc` in `~/.local/bin` | editable install |
+| `tools/ayvbrg-tools/` | `uv tool install --editable`, which puts `ayws`, `t3-thread`, and `net-loc` in `~/.local/bin` | editable install |
 | `ayvbrg-hook` hooks | `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.gemini/config/plugins/ayvbrg/` | merged into existing hooks |
 | `hooks/pi/ayvbrg-hooks.ts` | `~/.pi/agent/extensions/` | symlink |
 

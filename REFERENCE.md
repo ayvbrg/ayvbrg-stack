@@ -25,7 +25,7 @@ The author's private dotfiles vendor this repository as a submodule at `config/a
 | [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. | Edits in the linked checkout are visible through the links. |
 | [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
 | [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
-| [ayvbrg-hooks](hooks) and [ayvbrg-tools](tools/ayvbrg-tools) | `uv tool install --editable` for each, with `ayvbrg-hook` and `slop-check` from hooks and `t3-thread` and `net-loc` from tools in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json` and `~/.codex/hooks.json` and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. The Pi extension links to `~/.pi/agent/extensions/ayvbrg-hooks.ts`. | Python edits take effect through the editable install. Rerun installation after the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
+| [ayvbrg-hooks](hooks) and [ayvbrg-tools](tools/ayvbrg-tools) | `uv tool install --editable` for each, with `ayvbrg-hook` and `slop-check` from hooks and `ayws`, `t3-thread`, and `net-loc` from tools in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json` and `~/.codex/hooks.json` and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. The Pi extension links to `~/.pi/agent/extensions/ayvbrg-hooks.ts`. | Python edits take effect through the editable install. Rerun installation after the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
 
 The script refuses to replace a regular file at a symlink destination. Its managed copy destinations are refreshed as regular files. The exact target list lives in the script.
 
@@ -151,7 +151,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Local utilities
 
-[ayvbrg-hooks](hooks/README.md) holds the runner hooks and `slop-check`. Its README lists each hook, the runner events that carry it, and the rule file formats. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `t3-thread` and `net-loc`.
+[ayvbrg-hooks](hooks/README.md) holds the runner hooks and `slop-check`. Its README lists each hook, the runner events that carry it, and the `rules.toml` and `session-start.toml` formats. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `ayws`, `t3-thread`, and `net-loc`.
 
 [access-production-data](skills/access-production-data/SKILL.md), [agent-browser](skills/agent-browser/SKILL.md), [context7-docs](skills/context7-docs/SKILL.md), [delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [exa-web-search](skills/exa-web-search/SKILL.md), [handoff](skills/handoff/SKILL.md), [research](skills/research/SKILL.md), [show-me](skills/show-me/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 
