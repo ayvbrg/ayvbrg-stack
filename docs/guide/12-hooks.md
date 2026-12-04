@@ -32,7 +32,7 @@ sequenceDiagram
 
 | Event | When | What it does | Example of what the agent reads |
 | --- | --- | --- | --- |
-| `session-start` | A session starts, resumes, or compacts | Adds each `context` rule with `when = "session-start"`. After a compaction or resume, adds a reorientation note. | "This session resumed. Your context is as it was, but the branch, the working tree and any pull request may have changed while the session was closed." |
+| `session-start` | A session starts, resumes, or compacts | Adds each `context` rule with `when = "session-start"`. After a compaction or resume, adds a reorientation note. | "Session resumed. The branch, working tree and pull request may have changed since. Check them before you act." |
 | `prompt` | You send a message | Matches the message's shape, then delivers notes that waited from the last turn. | "The user sent a single period. It means that you should continue with your current tasks." |
 | `guard` | Before every tool call | Checks `command`, `mcp`, `edit`, and `context` rules. The first `block` wins. | "Run Python through uv: `uv run --no-project --with <pkg> python script.py` for an ad hoc dependency, or `uv add <pkg>` in a uv project." |
 | `style` | After a file write | Adds `edit` notes with `when = "after"`. For Python in a repo with no ruff or black config, shows chkstyle findings once per session. | "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel." followed by up to 20 findings |

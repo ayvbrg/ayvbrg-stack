@@ -29,12 +29,12 @@ message = "Read ~/.agents/rules/transcripts.md before you read agent chat histor
 [[context]]
 id = "compact-note"
 when = "compact"
-message = "Your context was just compacted, and the summary is not the full text of anything you read before it. If ~/.agents/skills/ayvbrg-mode/worker.md was in your context, read it again now. Read again any skill whose exact text you need for the next step. Open your todo list again and continue from its first open item. The summary may tell you to resume the last task. Do that only when it records work that is still in progress. If the last user message was already answered and no task is open, reply in one line and wait for the next message."
+message = "Context compacted. The summary paraphrases what you read. Reread `~/.agents/skills/ayvbrg-mode/worker.md` if you had loaded it, and any skill whose exact text your next step needs. Continue from the first open item on your todo list. With no open task and the last message answered, reply in one line and wait."
 
 [[context]]
 id = "resume-note"
 when = "resume"
-message = "This session resumed. Your context is as it was, but the branch, the working tree and any pull request may have changed while the session was closed. Check the branch, git status and the pull request state before you act."
+message = "Session resumed. The branch, working tree and pull request may have changed since. Check them before you act."
 
 [[prompt]]
 id = "question-claude"
