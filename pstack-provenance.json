@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/cursor/plugins",
-  "revision": "ca782ed8b3c2c521cead8e1720d55c3a5dbf2347",
+  "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
   "scope": "Core skills follow the pinned upstream with local renames and the adaptations below; local-only skills have upstreamPath null.",
   "excluded": {
     "skills/make-bot-ui": "Cursor hosted bot UI unavailable.",
@@ -17,7 +17,7 @@
     "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
     "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused.",
     "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present. The upstream Multi-phase plan playbook is replaced by plan-add, grill-with-docs, and plan-write.",
-    "Babysit follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 on gh only, with leaving-pr-comments, T3 PR watches, and the review-scope rules from t3dotgg/tstack babysit-pr at 6efae364201abc9d9f07443e9caa461f42e51090.",
+    "Babysit follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 on gh only, with leaving-pr-comments, T3 PR watches, and the review-scope and proof-vs-CI-test rules from t3dotgg/tstack at 1a1d7b076a633d31a33b2f3b984b7f9a9351246d.",
     "worker.md follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 with the installed absolute path, a write-boundary rule, and a link to Opening a PR; Delegate opens every brief with it.",
     "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules.",
     "The Autopilot-full and Autopilot-stack playbooks follow upstream pstack at the pinned revision, with Delegate owners in workspace worktrees, gh only, the local deslop and control skills, a show-me-your-work trail, a harness audit loop, and project-local verify-* and formal-verify-* skills in the live lane."
@@ -72,6 +72,16 @@
       "name": "bro",
       "upstreamPath": "skills/bro/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "catch-up",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/t3dotgg/tstack",
+        "revision": "2b470e969b7a34a56a1c602d30539fcecba0efa5",
+        "path": "skills/catch-up/SKILL.md"
+      }
     },
     {
       "name": "codebase-design",
@@ -154,7 +164,7 @@
       "invocation": "automatic",
       "source": {
         "repository": "https://github.com/t3dotgg/tstack",
-        "revision": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "revision": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
         "path": "skills/file-pr/SKILL.md"
       }
     },
@@ -177,11 +187,6 @@
       "name": "grilling",
       "upstreamPath": null,
       "invocation": "automatic"
-    },
-    {
-      "name": "handoff",
-      "upstreamPath": null,
-      "invocation": "explicit"
     },
     {
       "name": "how",
@@ -224,7 +229,7 @@
       "invocation": "automatic",
       "source": {
         "repository": "https://github.com/t3dotgg/tstack",
-        "revision": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+        "revision": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
         "path": "skills/leaving-pr-comments/SKILL.md"
       }
     },
@@ -261,6 +266,11 @@
     {
       "name": "no-comments",
       "upstreamPath": "skills/no-comments/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "no-prose",
+      "upstreamPath": "skills/no-prose/SKILL.md",
       "invocation": "explicit"
     },
     {
