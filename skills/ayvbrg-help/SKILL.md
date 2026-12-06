@@ -53,6 +53,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Vet a measured number | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or unattended change | [`/figure-it-out`](../figure-it-out/SKILL.md), [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
 | Stop agents repeating a mistake | [`/correct`](../correct/SKILL.md), [`/reflect`](../reflect/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/no-prose`](../no-prose/SKILL.md) |
 
 For a skill missing here, read its frontmatter and route by its description.
 
@@ -62,6 +63,7 @@ Close calls:
 - `/arena` gives every worker the same brief and merges the best. `/swarm` splits work and returns one report.
 - `/interrogate` is a multi-model panel that proves findings by running code. `/blast-radius` looks outside the diff.
 - `/figure-it-out` designs one run. Autonomous run drives one task to a finish condition.
+- `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 ## Playbooks and principles
 

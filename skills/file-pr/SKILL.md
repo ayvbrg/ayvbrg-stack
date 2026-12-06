@@ -23,7 +23,7 @@ Four sections carry more, after Matt Pocock's [`pr`](https://github.com/mattpoco
 - `## What changed`: lead with the smallest visual that shows the change's shape, usually one, picked from [show-me](../show-me/SKILL.md)'s views: pseudocode, call tree, component tree, file tree, Mermaid, or a shaped diff.
 - `## Scope`: report the net lines of code that `net-loc` measures from the diff against the base. It leaves out tests, comments, docstrings, notebooks, and docs. Report the number without gating on it. `install.sh` installs `net-loc`. Without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-tools' net-loc`.
 - `## Blast Radius`: state the door first. **Two-way** when a revert undoes it; **one-way** when it deletes, migrates, or ships outward, such as sent email, a removed public API, or data written in a new format. Then name what could break.
-- `## Verification`: show before and after. Use a screenshot for a visual change; otherwise the exact test that failed and now passes, or the console output that changed. A green suite alone is a claim; pair it with the before.
+- `## Verification`: show before and after. Use a screenshot for a visual change; otherwise the exact test that failed and now passes, or the console output that changed. A green suite alone is a claim; pair it with the before. State how you proved the change (repro command output, temporary test run before cleanup, scenario run, or before/after captures). When no permanent test cleared the repo's bar, write `Tests kept: none` and show the proof instead.
 
 > ❌ perf(server): negotiate permessage-deflate on the websocket
 >
@@ -37,9 +37,4 @@ Open `## Why` with the user's problem:
 
 Cite links and revisions the reader can open, and explain a local decision in words when its source is private. Attach screenshots or video when they prove a claim; link longer evidence. Mark a bounded status, risk, or required action with a GitHub alert as [leaving-pr-comments](../leaving-pr-comments/SKILL.md) defines.
 
-End the body with this callout after one blank line, naming the harness-reported model of every agent that wrote the change, or only the harness when the model is unknown:
-
-```md
-> [!NOTE]
-> 🤖 Created with <model> in <harness>.
-```
+End the description with the model name and harness that made the changes, for example `Created with <model> in <harness>.` Include subagent models that wrote part of the change. Use the human-readable model name reported by the harness, runtime info, or model catalog rather than a raw slug. Treat models reported by the harness as public by default; do not omit or replace a known model name because it is newer than your training cutoff or unfamiliar. Use the harness name alone only when the harness does not expose a model identity, and never substitute another model's name.
