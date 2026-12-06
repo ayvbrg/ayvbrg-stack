@@ -1,0 +1,6 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Resume or drop a stale thread cleanly"
+  default_prompt: "Use $catch-up to check if this thread's work is still needed, then drop or modernize it."
+policy:
+  allow_implicit_invocation: true
