@@ -74,16 +74,6 @@
       "invocation": "explicit"
     },
     {
-      "name": "catch-up",
-      "upstreamPath": null,
-      "invocation": "automatic",
-      "source": {
-        "repository": "https://github.com/t3dotgg/tstack",
-        "revision": "2b470e969b7a34a56a1c602d30539fcecba0efa5",
-        "path": "skills/catch-up/SKILL.md"
-      }
-    },
-    {
       "name": "codebase-design",
       "upstreamPath": null,
       "invocation": "automatic"
