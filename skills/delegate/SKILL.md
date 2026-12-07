@@ -12,13 +12,13 @@ The caller names a role from the [model table](../ayvbrg-mode/references/delegat
 A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer. Write the brief to a file and pass its path.
 
 - Open with `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.`
-- Give the goal, owned files, constraints, completion criteria, and exact verification commands.
+- Word it per [Word the prompt](../ayvbrg-help/references/prompting.md): the goal, the done check, the proof to show, what is already known, and the real constraints, such as owned files and the verification commands. Pass review comments as links with their text, unsorted. Leave out the how, a list of steps, and your theory of the cause.
 - Name the target branches or PRs, any user-reserved boundary, and who owns publication. The publication owner follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md).
 - For work inside one Python package, you may attach a list of its public symbols. Run `uv run --with pysym2md pysym2md <package> --output-file <brief-dir>/symbols.md` in the project, or `uvx pysym2md <package>` for an installed library, and name the file in the brief.
 - With a local tracker, pass the absolute tracker and plan paths. Tracked work follows [Progress tracking](../ayvbrg-mode/references/progress-tracking.md).
 - Each file has one writer, and concurrent writers get separate worktrees per the workspace's worktree preferences in `docs/agents/worktrees.md`.
 
-For a GPT-6 or unattended Opus 5.5 brief, read [Model prompting](references/prompting.md). An upstream `Task` call is a delegate dispatched here: `readonly` is its write boundary, and `run_in_background` means dispatch now and collect the same child later.
+An upstream `Task` call is a delegate dispatched here: `readonly` is its write boundary, and `run_in_background` means dispatch now and collect the same child later.
 
 ## Agent role
 

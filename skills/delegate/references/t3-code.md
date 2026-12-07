@@ -22,6 +22,6 @@ Use a fresh `clientRequestId` per assignment, reused only to retry that request.
 
 When completion wakes the parent, read `task_status` for the `taskId` and collect its `summary`. A turn with `workState: "waiting_for_children"` or `hasPendingChildRuns: true` is unfinished.
 
-Each review or re-check is a new `delegate_task` carrying the brief, prior findings, and open objections, never a `t3_thread_send`. Fix small findings in the parent once ownership is released.
+Each review or re-check is a new `delegate_task` carrying the brief, prior findings, and open objections, never a `t3_thread_send`. Once ownership is released, the parent may fix a small finding from its own review; a reviewer's comments go to the worker untriaged.
 
 Stop a replaced or unneeded task with `task_cancel`, never `t3_thread_interrupt` on a `childThreadId`. `cancel_requested` is not termination, so wait for completion delivery. Before another writer edits the scope, confirm a terminal state with no pending child runs and inspect partial edits.
