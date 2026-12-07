@@ -1,16 +1,17 @@
 # Bugbot triage
 
-Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles Bugbot or review-automation comments. The goal is not to ignore Bugbot by default. The goal is to stop treating every comment as a required code change.
+Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles review comments, from Bugbot, other review automation, or people. The goal is not to ignore Bugbot by default. The goal is to stop treating every comment as a required code change.
 
 ## Decision rubric
 
-Classify each Bugbot thread before acting:
+Classify each review thread before acting:
 
-- `fix`: The comment identifies a plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread.
-- `dismiss`: The comment matches a documented low-risk noisy pattern, and the current code/context proves the concern does not need a code change. Reply with a short reason and resolve the thread.
+- `fix`: The comment identifies a plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue in the intended case. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread.
+- `decline`: The concern is real but a nit: another path, a rare edge case, a guard for a case that does not matter, polish, a small performance cost, extra integration or compatibility, or a test ask that does not clear the repo's testing bar. Reply with the reason, list it as a follow-up, resolve the thread, and change no code.
+- `dismiss`: The comment matches a documented low-risk noisy pattern, or a run at the head disproves it. Reply with a short reason and resolve the thread.
 - `ask`: The comment is novel, high-severity, security/privacy/data-related, or ambiguous. Ask the user instead of guessing.
 
-When in doubt, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not.
+When in doubt between `fix` and `ask`, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not. A reviewer's own label does not set the class: a `should-fix` that is a nit by this rubric is `decline`.
 
 ## Learned pattern format
 

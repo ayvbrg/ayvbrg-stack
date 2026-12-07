@@ -5,20 +5,16 @@ description: "Use when the user or an applicable workflow explicitly assigns a b
 
 # Delegate
 
-The caller names a role from the [model table](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Resolve its settings under [Role values](references/role-values.md), pick the transport under [Choose the runner](#choose-the-runner), write the brief, dispatch, and accept.
+The caller names a role from the [model table](../ayvbrg-mode/references/delegates.md), or a model with its parameters. Resolve its settings under [Role values](references/role-values.md), pick the transport under [Choose the runner](#choose-the-runner), hand off the brief, dispatch, and accept.
 
-## Write the brief
+## Hand off the brief
 
-A delegate starts with no parent context, so every fact it needs is in the brief or behind a file pointer. Write the brief to a file and pass its path.
+Write the brief to a file and pass its path. Its first line is `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.` What else goes in it is the caller's call.
 
-- Open with `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.`
-- Give the goal, owned files, constraints, completion criteria, and exact verification commands.
-- Name the target branches or PRs, any user-reserved boundary, and who owns publication. The publication owner follows [Opening a PR](../ayvbrg-mode/playbooks/opening-a-pr.md).
-- For work inside one Python package, you may attach a list of its public symbols. Run `uv run --with pysym2md pysym2md <package> --output-file <brief-dir>/symbols.md` in the project, or `uvx pysym2md <package>` for an installed library, and name the file in the brief.
 - With a local tracker, pass the absolute tracker and plan paths. Tracked work follows [Progress tracking](../ayvbrg-mode/references/progress-tracking.md).
 - Each file has one writer, and concurrent writers get separate worktrees per the workspace's worktree preferences in `docs/agents/worktrees.md`.
 
-For a GPT-6 or unattended Opus 5.5 brief, read [Model prompting](references/prompting.md). An upstream `Task` call is a delegate dispatched here: `readonly` is its write boundary, and `run_in_background` means dispatch now and collect the same child later.
+An upstream `Task` call is a delegate dispatched here: `readonly` is its write boundary, and `run_in_background` means dispatch now and collect the same child later.
 
 ## Agent role
 
