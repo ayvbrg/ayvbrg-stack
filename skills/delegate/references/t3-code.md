@@ -12,7 +12,7 @@ If T3 cannot serve the requested provider, model, or settings, report it unavail
 
 ## Dispatch
 
-Pass a self-contained `task` with the brief's path, owned files, constraints, verification, and the `ayvbrg-agent` instructions, since T3 copies no history and `role` loads no definition. Set `target.providerInstanceId` and `target.model` from the catalog, and put effort and other settings in `target.options` using advertised IDs.
+Pass a `task` with the brief's path and the `ayvbrg-agent` instructions, since T3 copies no history and `role` loads no definition. Set `target.providerInstanceId` and `target.model` from the catalog, and put effort and other settings in `target.options` using advertised IDs.
 
 OpenAI delegates run on the default tier. For Codex, set the `serviceTier` option to `default` on every call, because the catalog defaults to `priority`. For Pi, which has no tier option, run `pi --no-session -p "/tier default" < /dev/null` before every call.
 
@@ -22,6 +22,6 @@ Use a fresh `clientRequestId` per assignment, reused only to retry that request.
 
 When completion wakes the parent, read `task_status` for the `taskId` and collect its `summary`. A turn with `workState: "waiting_for_children"` or `hasPendingChildRuns: true` is unfinished.
 
-Each review or re-check is a new `delegate_task` carrying the brief, prior findings, and open objections, never a `t3_thread_send`. Once ownership is released, the parent may fix a small finding from its own review; a reviewer's comments go to the worker untriaged.
+Each review or re-check is a new `delegate_task` carrying the brief, prior findings, and open objections, never a `t3_thread_send`.
 
 Stop a replaced or unneeded task with `task_cancel`, never `t3_thread_interrupt` on a `childThreadId`. `cancel_requested` is not termination, so wait for completion delivery. Before another writer edits the scope, confirm a terminal state with no pending child runs and inspect partial edits.
