@@ -2,8 +2,6 @@
 
 Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles review comments, from Bugbot, other review automation, or people. The goal is not to ignore Bugbot by default. The goal is to stop treating every comment as a required code change.
 
-The PR's owner triages: the agent that wrote the code, or the subagent that owns the fix round. It reads the code each claim points at, so it decides. When a subagent triages, it returns each item's class with a drafted reply, and the agent watching the PR checks that list, posts the replies, and takes `ask` items to the user.
-
 ## Decision rubric
 
 Classify each review thread before acting:
@@ -14,8 +12,6 @@ Classify each review thread before acting:
 - `ask`: The comment is novel, high-severity, security/privacy/data-related, or ambiguous. Ask the user instead of guessing.
 
 When in doubt between `fix` and `ask`, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not. A reviewer's own label does not set the class: a `should-fix` that is a nit by this rubric is `decline`.
-
-A round whose items are all `decline` or `dismiss` ends with replies and no commit, and asks for no re-review.
 
 ## Learned pattern format
 
