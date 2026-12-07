@@ -91,7 +91,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
 
-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. Delegate's [Writer handoff](../delegate/SKILL.md#writer-handoff) governs taking over another writer's branch.
+**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Check the original brief's test lines against the repo's testing bar before you reuse them: ask for proof per fix, never a committed test per fix. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. Delegate's [Writer handoff](../delegate/SKILL.md#writer-handoff) governs taking over another writer's branch.
 
 ## Writing the reply
 
