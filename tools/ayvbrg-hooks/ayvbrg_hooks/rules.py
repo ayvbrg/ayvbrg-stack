@@ -3,7 +3,7 @@
 import argparse, json, os, re, subprocess, sys, tomllib
 from pathlib import Path
 
-__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'of', 'first', 'rule_key', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'prompt_hits', 'context_hits', 'start_hits', 'context_text', 'main']
+__all__ = ['KINDS', 'project_files', 'load_rules', 'glob_match', 'say', 'fired', 'of', 'first', 'rule_key', 'without_heredocs', 'command_hits', 'mcp_hits', 'edit_hits', 'stop_hits', 'prompt_hits', 'context_hits', 'start_hits', 'context_text', 'main']
 
 KINDS = 'command', 'mcp', 'edit', 'stop', 'context', 'prompt', 'air', 'slop', 'style'
 STARTS = 'session-start', 'startup', 'resume', 'compact'
@@ -53,8 +53,11 @@ def _glob_rx(t):
     return re.escape(t)
 
 
+fired = []
+
 def say(r, extra=''):
-    "A rule's message, any `extra` output, then its source"
+    "A rule's message, any `extra` output, then its source; the rule joins `fired`, which the hook writes to its fire log"
+    fired.append(r)
     return r['message'] + (f'\n\n{extra}' if extra else '') + (f"\nRule source: {r['source']}" if r.get('source') else '')
 
 def of(rules, kind): return [r for r in rules if r['_kind'] == kind]
@@ -71,10 +74,20 @@ def prompt_hits(rules, prompt, harness):
     return [r for r in _of(rules, 'prompt') if re.search(r['pattern'], prompt) and harness in r.get('harness', [harness])]
 
 
+_HEREDOC = re.compile(r'''(?m)^(?P<open>.*?(?<!<)<<-?[ \t]*(?P<q>['"]?)(?P<tag>\w+)(?P=q).*)\n(?s:.*?)^[ \t]*(?P=tag)[ \t]*$\n?''')
+_SHELL = re.compile(r'(^|[\s;&|(/])((ba|z|da|k)?sh|ssh)(\s|$)')
+
+def without_heredocs(cmd):
+    "`cmd` with each heredoc body cut out, keeping the line that opens it; a body fed to a shell is code and stays"
+    return _HEREDOC.sub(lambda m: m[0] if _SHELL.search(m['open']) else m['open'] + '\n', cmd)
+
 def command_hits(rules, cmd, cwd):
-    "`command` rules whose `pattern` matches shell command `cmd`, run in `cwd`"
-    return [r for r in _of(rules, 'command') if re.search(r['pattern'], cmd) and not (r.get('unless') and re.search(r['unless'], cmd))
-            and (not r.get('cwd') or glob_match(r['cwd'], cwd, r['_root']))]
+    "`command` rules whose `pattern` matches shell command `cmd`, run in `cwd`; a rule with `heredocs = false` reads `cmd` without heredoc bodies"
+    bare = without_heredocs(cmd)
+    def hit(r):
+        text = cmd if r.get('heredocs', True) else bare
+        return re.search(r['pattern'], text) and not (r.get('unless') and re.search(r['unless'], text))
+    return [r for r in _of(rules, 'command') if hit(r) and (not r.get('cwd') or glob_match(r['cwd'], cwd, r['_root']))]
 
 
 _MISSING = object()
@@ -132,6 +145,7 @@ def context_text(r):
     try: body = (r['_root']/r['file']).read_text() if r.get('file') else ''
     except OSError: body = ''
     text = '\n\n'.join(filter(None, [r.get('message'), body]))
+    if text: fired.append(r)
     return text + (f"\nRule source: {r['source']}" if text and r.get('source') else '')
 
 

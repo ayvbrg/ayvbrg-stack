@@ -48,8 +48,11 @@ Every message comes from a rule. With no rules file, the hooks send nothing. The
 | `air/<session>.json` | The tool-round count and the last nudge |
 | `style/<session>.json` | chkstyle findings already shown |
 | `seen/` | Recent calls, for the 3-second dedupe |
+| `fires/<UTC date>.jsonl` | One line for each rule that sent its text: time, runner, event, session, working directory, rule id, kind, action, and rules file. No command text and no file content |
 
-`$XDG_STATE_HOME` defaults to `~/.local/state`. Each write replaces the file through a temporary copy. Files idle for 24 hours are deleted.
+`$XDG_STATE_HOME` defaults to `~/.local/state`. Each write replaces the file through a temporary copy. Files idle for 24 hours are deleted. Fire logs are kept for 90 days.
+
+To count how often a rule fired, read `fires/`. A transcript is a worse source: only some runners record hook output, and two rules can share a message.
 
 ## rules.toml
 
@@ -57,7 +60,7 @@ Every hook reads every `.agents/hooks/rules.toml` from the hook's working direct
 
 | Kind | Checked by | Fires on | Actions |
 | --- | --- | --- | --- |
-| `command` | `guard` | a shell command that matches `pattern`, optionally only in a `cwd` glob | `block`, `note` |
+| `command` | `guard` | a shell command that matches `pattern`, optionally only in a `cwd` glob and optionally without its heredoc bodies | `block`, `note` |
 | `mcp` | `guard` | a tool call whose name matches `tool`, optionally with a `field` that matches `match` or is missing | `block`, `note` |
 | `edit` | `guard` (`when = "before"`) or `style` (`when = "after"`) | a file write at a matching `path`, optionally with new text that matches `content` | `block`, `note` before; note after |
 | `stop` | `stop` | the end of a turn, when the `run` check prints something | `block` continues once; `note` waits for the next prompt |
@@ -74,6 +77,7 @@ Patterns are Python regexes. Globs match whole paths. `*` and `?` stay inside on
 id = "no-pkill-f"
 pattern = '\bp(kill|grep)\b[^;&|]*\s-f\b'   # re.search on the full command
 unless = '--dry-run'   # optional: skip when this also matches
+heredocs = false       # optional: match the command with its heredoc bodies cut out; a body fed to sh, bash, zsh or ssh stays
 cwd = 'workspaces/**'  # optional: only when the command runs here (a leading `cd DIR &&` counts)
 action = "block"       # block denies the call, note adds context
 message = "Kill by PID."

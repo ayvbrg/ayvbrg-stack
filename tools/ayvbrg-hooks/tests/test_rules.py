@@ -1,4 +1,5 @@
 import json, subprocess, sys
+from pathlib import Path
 import pytest
 from ayvbrg_hooks.rules import glob_match
 
@@ -275,3 +276,42 @@ def test_prompt_and_air_rules_come_from_config(hook, ws):
     assert 'SHIP' in json.dumps(hook('prompt', 'claude', dict(p, hook_event_name='UserPromptSubmit', prompt='ship it'))[1])
     rounds = [hook('air', 'claude', dict(p, hook_event_name='PostToolBatch'))[1] for _ in range(3)]
     assert rounds[0] is None and 'ROUND 2' in json.dumps(rounds[1]) and 'ROUND 3' in json.dumps(rounds[2])
+
+
+HEREDOC_RULES = r'''
+[[command]]
+id = "no-killall"
+pattern = '\bkillall\b'
+heredocs = false
+action = "block"
+message = "Kill one PID."
+
+[[command]]
+id = "no-at-bot"
+pattern = '@bot\b'
+action = "block"
+message = "Leave the bot out."
+'''
+
+@pytest.mark.parametrize('cmd, blocked', [
+    ("cat > notes.md <<'EOF'\nnever run killall\nEOF", False),
+    ('git commit -m "$(cat <<\'EOF\'\ndocs: killall is banned\nEOF\n)"', False),
+    ("cat > notes.md <<'EOF'\ntext\nEOF\nkillall node", True),
+    ('killall node <<EOF\ntext\nEOF', True),
+    ("bash <<'EOF'\nkillall node\nEOF", True),
+    ("cat <<'EOF' | ssh host sh\nkillall node\nEOF", True),
+    ("cat <<EOF\nnever closed killall", True),
+    ("grep x <<< 'killall'", True),
+    ('gh pr comment 1 --body "$(cat <<\'EOF\'\n@bot review\nEOF\n)"', True)])
+def test_heredocs_false_reads_the_command_without_heredoc_bodies(hook, ws, cmd, blocked):
+    (ws/'.agents/hooks/rules.toml').write_text(HEREDOC_RULES)
+    assert denied(hook('guard', 'claude', pre(ws, 'Bash', dict(command=cmd)))[1]) is blocked
+
+def test_each_fired_rule_is_logged_once_without_the_command(hook, ws, env):
+    hook('guard', 'claude', pre(ws, 'Bash', dict(command='pkill -f gateway-secret')))
+    hook('guard', 'claude', pre(ws, 'Bash', dict(command='ls')))
+    hook('guard', 'claude', pre(ws, 'Read', dict(file_path=str(ws/'repos/infra/a.tf'))))
+    logs = list((Path(env['XDG_STATE_HOME'])/'agents/fires').glob('*.jsonl'))
+    rows = [json.loads(l) for l in logs[0].read_text().splitlines()]
+    assert len(logs) == 1 and [(r['rule'], r['action'], r['event'], r['session']) for r in rows] == [('no-pkill-f', 'block', 'guard', 's1'), ('infra-note', 'inject', 'guard', 's1')]
+    assert rows[0]['file'] == str(ws/'.agents/hooks/rules.toml') and 'gateway-secret' not in logs[0].read_text()

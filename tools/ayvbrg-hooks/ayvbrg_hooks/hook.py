@@ -113,11 +113,11 @@ def render(harness, name, deny=None, notes=()):
     return json.dumps(dict(hookSpecificOutput=dict(hookEventName=name, **out))) if out else ''
 
 
-def state_dir(kind):
-    "Per-kind state directory under $XDG_STATE_HOME/agents, swept of files idle for 24 hours"
+def state_dir(kind, keep=86400):
+    "Per-kind state directory under $XDG_STATE_HOME/agents, swept of files idle for `keep` seconds"
     d = Path(os.environ.get('XDG_STATE_HOME') or Path.home()/'.local/state')/'agents'/kind
     d.mkdir(parents=True, exist_ok=True)
-    old = time.time() - 86400
+    old = time.time() - keep
     for f in d.iterdir():
         try:
             if f.stat().st_mtime < old: f.unlink()
@@ -346,6 +346,7 @@ def style(ev):
         # A finding's line number shifts with each edit, so it is left out of the key
         new = [(k, line) for line in (check(r, files) if files else []) if (k := f"{R.rule_key(r)}\0{re.sub(r':[0-9]+:', ':', line, count=1)}") not in seen]
         if not new: continue
+        R.fired.append(r)
         seen += [k for k, _ in new]
         notes.append(r['message'] + '\n' + '\n'.join(line for _, line in new[:r.get('max', 20)]))
     save('style', ev.session, seen)
@@ -369,6 +370,18 @@ def repeat_of(harness, event, raw):
     os.close(fd)
     return False
 
+FIRE_DAYS = 90
+
+def log_fires(ev, event):
+    "Append one line per rule whose text this call sent to `fires/<UTC date>.jsonl`, kept FIRE_DAYS days; a line names the rule and the call, never the command"
+    if not R.fired: return
+    now = time.gmtime()
+    rows = [dict(ts=time.strftime('%Y-%m-%dT%H:%M:%SZ', now), harness=ev.harness, event=event, session=ev.session, cwd=ev.cwd,
+                 rule=R.rule_key(r), kind=r['_kind'], action=R.action(r), file=str(r['_file'])) for r in R.fired]
+    try:
+        with (state_dir('fires', FIRE_DAYS * 86400)/time.strftime('%Y-%m-%d.jsonl', now)).open('a') as f: f.write(''.join(json.dumps(row) + '\n' for row in rows))
+    except OSError as e: print(f'ayvbrg-hook fire log: {e!r}', file=sys.stderr)
+
 def run(event, harness, payload):
     "The stdout reply for one hook call; notes the runner cannot show at this event wait for the next prompt"
     ev = view(harness, payload)
@@ -377,6 +390,7 @@ def run(event, harness, payload):
     seen = repeat_of(harness, event, key)
     if seen is not False: return render(harness, ev.name, seen, [])
     deny, notes = EVENTS[event](ev)
+    log_fires(ev, event)
     _seen(harness, event, key).write_text(json.dumps(deny))
     if notes and ev.name in NO_CONTEXT_EVENTS[harness]: stash(ev.session, notes); notes = []
     return render(harness, ev.name, deny, notes)
