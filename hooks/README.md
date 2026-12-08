@@ -48,9 +48,11 @@ Every message comes from a rule. With no rules file, the hooks send nothing. The
 | `air/<session>.json` | The tool-round count and the last nudge |
 | `style/<session>.json` | chkstyle findings already shown |
 | `seen/` | Recent calls, for the 3-second dedupe |
-| `fires/<UTC date>.jsonl` | One line per rule that sent its text: time, runner, event, session, working directory, rule id, kind, action, and rules file. It holds no command or file content |
+| `fires/<UTC date>.jsonl` | One line for each rule that sent its text: time, runner, event, session, working directory, rule id, kind, action, and rules file. No command text and no file content |
 
-`$XDG_STATE_HOME` defaults to `~/.local/state`. Each write replaces the file through a temporary copy. Files idle for 24 hours are deleted, and fire logs after 90 days. Count how often a rule fired from `fires/`: a transcript shows a rule's message only on runners that record hook output, and two rules can share a message.
+`$XDG_STATE_HOME` defaults to `~/.local/state`. Each write replaces the file through a temporary copy. Files idle for 24 hours are deleted. Fire logs are kept for 90 days.
+
+To count how often a rule fired, read `fires/`. A transcript is a worse source: only some runners record hook output, and two rules can share a message.
 
 ## rules.toml
 
@@ -75,7 +77,7 @@ Patterns are Python regexes. Globs match whole paths. `*` and `?` stay inside on
 id = "no-pkill-f"
 pattern = '\bp(kill|grep)\b[^;&|]*\s-f\b'   # re.search on the full command
 unless = '--dry-run'   # optional: skip when this also matches
-heredocs = false       # optional: match with heredoc bodies cut out, so text a command only writes cannot trip the rule; a body fed to sh, bash, zsh or ssh stays
+heredocs = false       # optional: match the command with its heredoc bodies cut out; a body fed to sh, bash, zsh or ssh stays
 cwd = 'workspaces/**'  # optional: only when the command runs here (a leading `cd DIR &&` counts)
 action = "block"       # block denies the call, note adds context
 message = "Kill by PID."
