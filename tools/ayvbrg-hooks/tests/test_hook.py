@@ -179,7 +179,12 @@ def batch(transcript, **kw): return dict(hook_event_name='PostToolBatch', sessio
 def nudges(hook, harness, payload, n): return [i + 1 for i in range(n) if hook('air', harness, payload)[1] not in (None, {})]
 
 @pytest.fixture
-def claude_chat(tmp_path):
+def air_rule(shipped, tmp_path):
+    with open(tmp_path/'config/agents/rules.toml', 'a') as f:
+        f.write('\n[[air]]\nafter = 8\nevery = 5\nmessage = "{n} quiet rounds.{quote}"\n')
+
+@pytest.fixture
+def claude_chat(tmp_path, air_rule):
     return jsonl(tmp_path/'c.jsonl', [dict(type='user', uuid='u1', message=dict(role='user', content='Port the hooks to Codex')),
                                       dict(type='assistant', uuid='a1', message=dict(content=[dict(type='text', text='On it.')]))])
 
@@ -221,7 +226,7 @@ def test_short_reply_does_not_reset_air(hook, claude_chat):
 def test_air_skips_subagents(hook, claude_chat):
     assert nudges(hook, 'claude', batch(claude_chat, agent_id='sub1'), 9) == []
 
-def test_air_per_harness(hook, tmp_path):
+def test_air_per_harness(hook, tmp_path, air_rule):
     codex = dict(hook_event_name='PostToolUse', session_id='x1', cwd='/', transcript_path='')
     agy = dict(hookEventName='PostInvocation', conversationId='g1', cwd='/', lastUserInput='do it')
     pi = pi_payload(tmp_path, request='do it', reply='ok')

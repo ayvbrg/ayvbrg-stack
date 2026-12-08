@@ -83,12 +83,6 @@ id = "comma"
 pattern = '^\s*,\s*$'
 message = "The user sent a single comma. It means that your last reply was long and did not end with a list of what the user needs to know or answer. Send that short list now, or say that there is nothing the user needs to know or answer."
 
-[[air]]
-id = "update-nudge"
-after = 8
-every = 5
-message = "You have made {n} rounds of tool calls without writing to the user. Long runs pull your attention onto the latest results. Write a short update now. Say what the recent results showed that you did not expect. Say which part of the request your next step serves.{quote} Name the most questionable of your recent tool calls, and fix it if it was wrong. Leave this note out of your final reply."
-
 [[slop]]
 id = "slop-findings"
 worst = 12

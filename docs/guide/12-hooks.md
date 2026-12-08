@@ -24,7 +24,7 @@ sequenceDiagram
         R->>H: style (after a file write)
         H-->>A: chkstyle findings not shown before
         R->>H: air (after each batch)
-        H-->>A: an update request after 8 quiet rounds
+        H-->>A: an update request, if an air rule is set
     end
     R->>H: stop
     H-->>H: save stop-rule output and slop findings for the next prompt
@@ -36,7 +36,7 @@ sequenceDiagram
 | `prompt` | You send a message | Matches the message's shape, then delivers notes that waited from the last turn. | "The user sent a single period. It means that you should continue with your current tasks." |
 | `guard` | Before every tool call | Checks `command`, `mcp`, `edit`, and `context` rules. The first `block` wins. | "Run Python through uv: `uv run --no-project --with <pkg> python script.py` for an ad hoc dependency, or `uv add <pkg>` in a uv project." |
 | `style` | After a file write | Adds `edit` notes with `when = "after"`. For Python in a repo with no ruff or black config, shows chkstyle findings once per session. | "This project has no Python formatter config, so Answer.AI's chkstyle style applies as a hint, not gospel." followed by up to 20 findings |
-| `air` | After each batch of tool calls | Counts rounds since the agent last wrote to you. At 8, and every 5 after, asks for an update. | "You have made 8 rounds of tool calls without writing to the user. ... The request was "fix the failing upload test"." |
+| `air` | After each batch of tool calls | If an `air` rule is set, counts rounds since the agent last wrote to you and asks for an update at its `after` count. No rule ships, so it does nothing by default. | (none by default) |
 | `stop` | The agent ends its turn | Runs `stop` rule checks and scores the final reply with slopometer. Saves what it finds for your next message. | "Slopometer scored your last final message at density 23.5 with a worst finding of 14." |
 
 Every hook lets the call through on any error. A broken hook never stops your agent. It goes quiet.
@@ -59,7 +59,6 @@ Every message the hooks send comes from a rule. ayvbrg-stack ships its defaults 
 | `comma` | `prompt` | A single `,` | Send the short list of what you need to know or answer. |
 | `compact-note` | `context`, `when = "compact"` | A compaction, or a Claude resume after one | Reread `worker.md` and the skills it needs, reopen the todo list, and wait when no task is open. |
 | `resume-note` | `context`, `when = "resume"` | A plain resume | Check the branch, `git status`, and the pull request before acting. |
-| `update-nudge` | `air` | 8 tool rounds without a reply of 100 or more characters, then every 5 | Write a short update, say which part of the request the next step serves, and name the most questionable recent tool call. |
 | `chkstyle-hint` | `style` | A Python write in a repo with no ruff or black config | Up to 20 chkstyle findings, each once per session, under the repo's `[tool.chkstyle]` config. The hook never edits the file. The rule names the files, the configs that skip it, and the command, so you can point it at another checker. |
 | `slop-findings` | `slop` | A final reply of 40 or more words whose worst finding reaches 12 or density reaches 20 | The top 8 slopometer findings, with your next message. |
 
