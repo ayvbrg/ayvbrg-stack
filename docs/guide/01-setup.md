@@ -15,10 +15,11 @@ cd ayvbrg-stack
 
 | Source | Installed at | Form |
 |---|---|---|
-| `skills/` | `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/config/skills` | symlink |
+| `skills/` | `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/config/skills`, `~/.grok/skills` | symlink of the directory |
+| `skills/<name>` | `~/.cursor/skills/<name>` | one symlink per skill, so other Cursor skills stay |
 | `rules/` | `~/.agents/rules` | symlink |
 | `hooks/rules.toml` | `~/.config/agents/rules.toml` | symlink |
-| `agents/claude-code/*.md` | `~/.claude/agents/` | symlink |
+| `agents/claude-code/*.md` | `~/.claude/agents/` and `~/.cursor/agents/` | symlink |
 | `agents/codex/*.toml` | `~/.codex/agents/` | copy |
 | `tools/ayvbrg-hooks/` | `uv tool install --editable`, which puts `ayvbrg-hook` and `slop-check` in `~/.local/bin` | editable install |
 | `tools/ayvbrg-tools/` | `uv tool install --editable`, which puts `ayws`, `t3-thread`, and `net-loc` in `~/.local/bin` | editable install |

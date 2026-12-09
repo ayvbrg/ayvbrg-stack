@@ -14,7 +14,7 @@ If the need is unclear, ask one multiple-choice question: get set up, start a ta
 
 ## Get set up
 
-1. Run `./install.sh`, then `./install.sh check`, from the ayvbrg-stack checkout. It links the skills, rules, and agent definitions into Codex, Claude Code, and Pi. The [README](../../README.md) has the details.
+1. Run `./install.sh`, then `./install.sh check`, from the ayvbrg-stack checkout. It links the skills, rules, and agent definitions into Codex, Claude Code, Pi, Cursor, and Grok. The [README](../../README.md) has the details.
 2. Run [`/setup-ayvbrg-skills`](../setup-ayvbrg-skills/SKILL.md) in a workspace. It sets up `.plans`, domain documents, worktree preferences, and the model for each role in [`delegates.md`](../ayvbrg-mode/references/delegates.md).
 3. Start a real task with `/ayvbrg-mode`, a goal, and a check that can pass or fail.
 

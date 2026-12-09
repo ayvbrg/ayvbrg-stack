@@ -38,9 +38,13 @@ and Antigravity next to any hooks already there. Pi loads the linked
 extension in ~/.pi/agent/extensions. hooks/rules.toml is linked to
 ~/.config/agents/rules.toml, the hook's rules for every project.
 
-Links left behind by the retired Cursor integration and the old global
-AGENTS.md copy are removed when they still point into this checkout or at
-that copy.
+Cursor and Grok Build read skills from ~/.cursor/skills, one symlink per
+skill, so other skills already in that directory stay. Grok also reads
+~/.grok/skills, which is one symlink to this checkout. The Claude Code agent
+files are linked into ~/.cursor/agents.
+
+Retired Cursor rule files, the ci-watcher role, and the old global AGENTS.md
+copy are removed when they still point into this checkout or at that copy.
 EOF
 }
 
@@ -49,6 +53,20 @@ agent_skill_copies() {
 $ROOT/agents/codex/ayvbrg-agent.toml|$HOME/.codex/agents/ayvbrg-agent.toml
 $ROOT/agents/codex/comment-sicko.toml|$HOME/.codex/agents/comment-sicko.toml
 EOF
+}
+
+cursor_skill_links() {
+  local dest="$HOME/.cursor/skills" skill
+  if [[ -L "$dest" && "$(current_link "$dest")" == "$ROOT/skills" ]]; then
+    printf '%s|%s\n' "$ROOT/skills" "$dest"
+    return
+  fi
+  [[ -L "$dest" ]] && fail "$dest is a symlink to $(current_link "$dest"), not $ROOT/skills"
+  for skill in "$ROOT"/skills/*/SKILL.md; do
+    [[ -f "$skill" ]] || continue
+    skill="$(dirname "$skill")"
+    printf '%s|%s\n' "$skill" "$dest/$(basename "$skill")"
+  done
 }
 
 agent_skill_links() {
@@ -60,8 +78,12 @@ $ROOT/skills|$HOME/.claude/skills
 $ROOT/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
 $ROOT/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 $ROOT/skills|$HOME/.gemini/config/skills
+$ROOT/skills|$HOME/.grok/skills
+$ROOT/agents/claude-code/ayvbrg-agent.md|$HOME/.cursor/agents/ayvbrg-agent.md
+$ROOT/agents/claude-code/comment-sicko.md|$HOME/.cursor/agents/comment-sicko.md
 $HOOKS/pi/ayvbrg-hooks.ts|$HOME/.pi/agent/extensions/ayvbrg-hooks.ts
 EOF
+  cursor_skill_links
 }
 
 legacy_agent_links() {
@@ -79,9 +101,7 @@ $HOME/.cursor/rules/genmedia.mdc
 $HOME/.cursor/rules/python.mdc
 $HOME/.cursor/rules/research.mdc
 $HOME/.cursor/rules/authorization.mdc
-$HOME/.cursor/agents/ayvbrg-agent.md
 $HOME/.cursor/agents/ci-watcher.md
-$HOME/.cursor/agents/comment-sicko.md
 $HOME/.claude/agents/ci-watcher.md
 EOF
 }
@@ -132,6 +152,17 @@ is_owned_legacy_link() {
   [[ "$link" == "$ROOT"/* || "$link" == "$AGENTS_GLOBAL_STATE" ]]
 }
 
+remove_stale_cursor_skills() {
+  local dest="$HOME/.cursor/skills" target name
+  [[ -d "$dest" && ! -L "$dest" ]] || return 0
+  for target in "$dest"/*; do
+    [[ -L "$target" ]] || continue
+    name="$(basename "$target")"
+    [[ "$(current_link "$target")" == "$ROOT/skills/$name" ]] || continue
+    [[ -f "$ROOT/skills/$name/SKILL.md" ]] || rm -f "$target"
+  done
+}
+
 remove_legacy_agents() {
   local target
   while IFS= read -r target; do
@@ -179,6 +210,7 @@ apply_links() {
   while IFS='|' read -r source target; do
     link_path "$source" "$target"
   done < <(agent_skill_links)
+  remove_stale_cursor_skills
   remove_legacy_agents
   success "Agent skills are linked from this checkout."
   install_tools
@@ -212,6 +244,17 @@ inspect_links() {
     fi
     printf '%b  %s\n' "$status" "$target"
   done < <(agent_skill_links)
+  if [[ -d "$HOME/.cursor/skills" && ! -L "$HOME/.cursor/skills" ]]; then
+    local name
+    for target in "$HOME/.cursor/skills"/*; do
+      [[ -L "$target" ]] || continue
+      name="$(basename "$target")"
+      [[ "$(current_link "$target")" == "$ROOT/skills/$name" ]] || continue
+      [[ -f "$ROOT/skills/$name/SKILL.md" ]] && continue
+      printf '%b  %s (skill removed from this checkout)\n' "${YELLOW}stale${RESET}" "$target"
+      drift=1
+    done
+  fi
   while IFS= read -r target; do
     [[ -n "$target" ]] || continue
     if is_owned_legacy_link "$target"; then

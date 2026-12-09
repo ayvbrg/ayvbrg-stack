@@ -1,6 +1,6 @@
 # ayvbrg-stack
 
-My agent skills for Codex, Claude Code, Gemini, and Pi. They are a port of poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), with Matt Pocock's [planning skills](https://github.com/mattpocock/skills), runner hooks, and local command line tools added.
+My agent skills for Codex, Claude Code, Gemini, Pi, Cursor, and Grok Build. They are a port of poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), with Matt Pocock's [planning skills](https://github.com/mattpocock/skills), runner hooks, and local command line tools added.
 
 pstack is built for Cursor. This port runs on the other CLIs. One agent can call another agent's CLI through [Delegate](skills/delegate/SKILL.md). `ayvbrg-mode` is pstack's `poteto-mode` under my name.
 
@@ -13,7 +13,7 @@ cd ayvbrg-stack
 ./install.sh check
 ```
 
-`install.sh` links the skills and rules into `~/.agents`, `~/.claude`, and `~/.gemini/config`, and installs the Codex and Claude Code agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit a Codex role, because the script copies those files.
+`install.sh` links the skills and rules into `~/.agents`, `~/.claude`, `~/.gemini/config`, and `~/.grok`, and links each skill into `~/.cursor/skills`. It installs the Codex roles and the Claude Code and Cursor agent roles. Edits in the checkout take effect through the links. Run `./install.sh` again after you edit a Codex role, because the script copies those files.
 
 The script also installs two command packages with `uv tool install --editable`:
 
