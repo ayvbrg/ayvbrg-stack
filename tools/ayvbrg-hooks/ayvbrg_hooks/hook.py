@@ -19,8 +19,7 @@ HARNESSES = 'claude', 'codex', 'agy', 'pi', 'cursor'
 AIR_SUBSTANCE, AIR_QUOTE = 100, 400
 
 # Hook events whose reply cannot carry context for the model; their notes wait in the pending mailbox for the next prompt.
-NO_CONTEXT_EVENTS = dict(claude={'Stop', 'SubagentStop', 'MessageDisplay'}, codex={'Stop', 'SubagentStop'}, agy={'PreToolUse', 'PostToolUse', 'Stop'}, pi=set(),
-                         cursor={'stop', 'Stop'})
+NO_CONTEXT_EVENTS = dict(claude={'Stop', 'SubagentStop', 'MessageDisplay'}, codex={'Stop', 'SubagentStop'}, agy={'PreToolUse', 'PostToolUse', 'Stop'}, pi=set(), cursor={'stop'})
 
 
 @dataclass
@@ -129,23 +128,15 @@ def view(harness, o):
 
 
 def _cursor_reply(name, deny, ctx):
-    "Grok's reply. The Agents Window uses camelCase events. The terminal UI uses Claude's PascalCase names and `{decision, reason}`."
-    if name in ('stop', 'Stop'):
-        if not deny: return ''
-        return json.dumps(dict(followup_message=deny) if name == 'stop' else dict(decision='block', reason=deny))
+    if name == 'stop': return json.dumps(dict(followup_message=deny)) if deny else ''
     if name in ('preToolUse', 'beforeShellExecution', 'beforeMCPExecution', 'beforeReadFile'):
         if deny: return json.dumps(dict(permission='deny', user_message=deny, agent_message=deny))
         return json.dumps(dict(permission='allow', agent_message=ctx)) if ctx else ''
-    if name == 'PreToolUse':
-        return json.dumps(dict(decision='deny', reason=deny)) if deny else ''
     if name == 'beforeSubmitPrompt':
         if deny: return json.dumps({'continue': False, 'user_message': deny})
         return json.dumps({'continue': True, 'additional_context': ctx}) if ctx else ''
     if name in ('postToolUse', 'postToolUseFailure', 'sessionStart') and ctx:
         return json.dumps(dict(additional_context=ctx))
-    if name in ('PostToolUse', 'SessionStart', 'UserPromptSubmit') and (deny or ctx):
-        out = dict(permissionDecision='deny', permissionDecisionReason=deny) if deny else dict(additionalContext=ctx)
-        return json.dumps(dict(hookSpecificOutput=dict(hookEventName=name, **out)))
     return ''
 
 
@@ -408,17 +399,18 @@ def style(ev):
 EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'stop': stop, 'style': style}
 
 
-def _seen(harness, event, raw): return state_dir('seen')/hashlib.sha256(f'{harness}\0{event}\0{raw}'.encode()).hexdigest()[:32]
+# Not keyed on the runner: Grok runs both `~/.claude/settings.json` and `~/.cursor/hooks.json`, so one Grok event arrives once per file.
+def _seen(event, raw): return state_dir('seen')/hashlib.sha256(f'{event}\0{raw}'.encode()).hexdigest()[:32]
 
-def repeat_of(harness, event, raw):
+def repeat_of(event, raw):
     "The deny recorded for an identical call in the last few seconds, or False when this call is the first"
     window = float(os.environ.get('AYVBRG_DEDUPE_SECONDS', 3))
-    f = _seen(harness, event, raw)
+    f = _seen(event, raw)
     try: fd = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
         if time.time() - f.stat().st_mtime < window: return json.loads(f.read_text() or 'null')
         f.unlink(missing_ok=True)
-        return repeat_of(harness, event, raw)
+        return repeat_of(event, raw)
     os.close(fd)
     return False
 
@@ -439,11 +431,11 @@ def run(event, harness, payload):
     ev = view(harness, payload)
     # Keyed on the parsed payload: the project wrapper's `$(cat)` drops the trailing newline the global call still has
     key = json.dumps(payload, sort_keys=True)
-    seen = repeat_of(harness, event, key)
+    seen = repeat_of(event, key)
     if seen is not False: return render(harness, ev.name, seen, [])
     deny, notes = EVENTS[event](ev)
     log_fires(ev, event)
-    _seen(harness, event, key).write_text(json.dumps(deny))
+    _seen(event, key).write_text(json.dumps(deny))
     if notes and ev.name in NO_CONTEXT_EVENTS[harness]: stash(ev.session, notes); notes = []
     return render(harness, ev.name, deny, notes)
 

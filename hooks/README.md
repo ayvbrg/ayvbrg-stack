@@ -21,12 +21,12 @@ Every message comes from a rule. With no rules file, the hooks send nothing. The
 
 | Hook | Claude Code | Codex | Antigravity | Pi extension | Grok |
 | --- | --- | --- | --- | --- | --- |
-| `session-start` | `SessionStart` | `SessionStart` | `SessionStart`, startup only | `session_start`, `session_compact` | `sessionStart`, and `SessionStart` on the terminal |
-| `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `before_agent_start` | `beforeSubmitPrompt`, and `UserPromptSubmit` on the terminal |
-| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `tool_call`, every tool | `preToolUse`, matcher `Shell\|Read\|Write\|Grep\|WebFetch\|WebSearch\|Delete\|Task\|MCP:.*`. The terminal file uses Claude's matcher |
+| `session-start` | `SessionStart` | `SessionStart` | `SessionStart`, startup only | `session_start`, `session_compact` | `sessionStart` |
+| `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `before_agent_start` | `beforeSubmitPrompt` |
+| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `tool_call`, every tool | `preToolUse`, matcher `Shell\|Read\|Write\|Grep\|WebFetch\|WebSearch\|Delete\|Task\|MCP:.*` |
 | `style` | `PostToolUse`, matcher `Write\|Edit\|MultiEdit\|NotebookEdit` | `PostToolUse`, every tool | `PostToolUse`, matcher `write_file\|edit_file` | `tool_result` on `edit` and `write` | `postToolUse`, matcher `Write` |
-| `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `turn_end` with tool results | `postToolUse`, every tool. The terminal file uses `PostToolBatch` |
-| `stop` | `Stop` | `Stop` | `Stop` | `agent_end` | `stop`, and `Stop` on the terminal |
+| `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `turn_end` with tool results | `postToolUse`, every tool |
+| `stop` | `Stop` | `Stop` | `Stop` | `agent_end` | `stop` |
 
 ### Where the hooks are registered
 
@@ -36,8 +36,7 @@ Every message comes from a rule. With no rules file, the hooks send nothing. The
 | Codex | `~/.codex/hooks.json`, by `ayvbrg-hook wire` | `.codex/hooks.json` |
 | Antigravity | `~/.gemini/config/plugins/ayvbrg/`, by `ayvbrg-hook wire` | `.agents/hooks.json` |
 | Pi | `~/.pi/agent/extensions/ayvbrg-hooks.ts`, a link to [`pi/ayvbrg-hooks.ts`](pi/ayvbrg-hooks.ts) | `"packages": ["git:github.com/ayvbrg/ayvbrg-stack"]` in `.pi/settings.json` |
-| Grok Agents Window | `~/.cursor/hooks.json`, by `ayvbrg-hook wire` | `.cursor/hooks.json` |
-| Grok terminal | `~/.grok/hooks/ayvbrg.json`, by `ayvbrg-hook wire`. Same events and matchers as Claude Code | `<project>/.grok/hooks/*.json` |
+| Grok | `~/.cursor/hooks.json`, by `ayvbrg-hook wire` | `.cursor/hooks.json` |
 
 `wire` keeps any other hooks in those files. T3 Code starts these runners, so the hooks also run under T3. With both a user and a project config, each event runs twice. `ayvbrg-hook` repeats only the first call's deny for a second call with the same parsed payload within 3 seconds, so notes, counters, and state change once. `AYVBRG_DEDUPE_SECONDS` sets the window.
 
@@ -138,7 +137,7 @@ With a `field` and no `match`, an `mcp` rule fires when the field is present. Wi
 - Antigravity has no compact or resume source on `SessionStart`. `prompt` watches the transcript for a new `CHECKPOINT` step and sends the compaction note on the next model call. Its `PreInvocation` fires before every model call, so `prompt` sends notices once per user turn.
 - Antigravity's `PreToolUse` and `PostToolUse` replies have no context field. `note` messages, `context` text, and `style` findings wait for the next model call. Its `Stop` hook continues the turn with `decision: "continue"` and reports `continuationActive`, which `stop` uses to ask once. No live session has shown the name Antigravity gives an MCP tool call, so `guard` runs on every tool there.
 - Codex has no `PostToolBatch`, so `air` counts each tool call as a round. Codex runs each hook only after you accept it at the hook trust prompt.
-- Grok's Agents Window has no `PostToolBatch` either, so `air` counts each `postToolUse`. A deny there is `permission: "deny"`. The terminal UI file uses Claude's event names. Its `PreToolUse` deny is `decision: "deny"`, and its `Stop` deny is `decision: "block"`. `loop_count` above 0 is the same signal as Claude's `stop_hook_active`.
+- Grok also runs the hooks in `~/.claude/settings.json`, so each Grok event calls `ayvbrg-hook` twice, once per file. The repeat check ignores the `--harness` flag, so the second call only repeats the first call's deny. Grok sends an empty `cwd` and lists the project in `workspace_roots`. It has no `PostToolBatch`, so `air` counts each `postToolUse`. A deny is `permission: "deny"`, and a `stop` block is `followup_message`. `loop_count` above 0 is the same signal as Claude's `stop_hook_active`.
 - Codex code mode runs shell commands inside its JavaScript `exec` tool. `guard` checks only a tool input with a `command` or `cmd` field, and never treats an `mcp*` tool's input as a shell command. No live Codex session has shown whether its `PreToolUse` fires for MCP tools. `style` reads paths from a `file_path` or `path` field, or from the `*** Add File:` and `*** Update File:` lines of an `apply_patch` body.
 - No runner shows context from a `Stop` hook without continuing the turn. Pi queues `stop` notes with `deliverAs: "nextTurn"`. A `stop` block continues the turn through `decision: "block"` in Claude Code and Codex, and through a follow-up message with `triggerTurn` in Pi.
 - Only Claude Code tells a resumed session that it compacted before, so only Claude treats that resume as `compact`.

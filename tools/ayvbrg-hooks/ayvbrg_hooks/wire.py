@@ -36,14 +36,6 @@ def merged(cfg, bin, harness):
     return cfg
 
 
-def _shaped(bin, harness, wiring):
-    "Claude's hook-group shape for one runner: `{matcher, hooks:[{type, command, timeout}]}`"
-    cfg = {'hooks': {}}
-    for event, name, matcher in WIRING[wiring]:
-        cfg['hooks'].setdefault(name, []).append({**({'matcher': matcher} if matcher else {}), 'hooks': [_handler(bin, harness, event)]})
-    return cfg
-
-
 def cursor_hooks(bin, existing):
     "Agents Window `hooks.json`: version 1, one command object per event. Other commands stay."
     cfg = copy.deepcopy(existing) if isinstance(existing, dict) else {}
@@ -86,10 +78,10 @@ def targets(bin, home=None):
     "(path, wanted content) for each config file ayvbrg-hook owns or merges into"
     home = Path(home or Path.home())
     claude, codex, plugin = home/'.claude/settings.json', home/'.codex/hooks.json', home/'.gemini/config/plugins/ayvbrg'
-    cursor, grok = home/'.cursor/hooks.json', home/'.grok/hooks/ayvbrg.json'
+    cursor = home/'.cursor/hooks.json'
     return [(claude, merged(_read(claude), bin, 'claude')), (codex, merged(_read(codex), bin, 'codex')),
             (plugin/'plugin.json', dict(name='ayvbrg')), (plugin/'hooks.json', agy_hooks(bin)),
-            (cursor, cursor_hooks(bin, _read(cursor))), (grok, _shaped(bin, 'cursor', 'claude'))]
+            (cursor, cursor_hooks(bin, _read(cursor)))]
 
 
 def wire(bin, check=False, home=None):

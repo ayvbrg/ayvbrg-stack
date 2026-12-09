@@ -161,11 +161,13 @@ def test_question_notice_differs_by_runner(shipped, monkeypatch):
     rules = load_rules([], '/')
     assert prompt_notices('why?', 'claude', rules) != prompt_notices('why?', 'codex', rules)
 
-def test_cursor_guard_denies_with_grok_field_names(hook, nested):
-    out = hook('guard', 'cursor', dict(hook_event_name='preToolUse', conversation_id='c1', cwd=str(nested), tool_name='Shell', tool_input=dict(command=WORKTREE)))[1]
+def test_grok_guard_reads_workspace_roots_and_runs_once_for_both_configs(hook, nested, env):
+    env['AYVBRG_DEDUPE_SECONDS'] = '30'
+    payload = dict(hook_event_name='preToolUse', conversation_id='c1', session_id='c1', cwd='', workspace_roots=[str(nested)], tool_name='Shell', tool_input=dict(command=WORKTREE))
+    out = hook('guard', 'cursor', payload)[1]
     assert out['permission'] == 'deny' and 'create-worktree.sh' in out['agent_message']
-    terminal = hook('guard', 'cursor', dict(hookEventName='PreToolUse', sessionId='s1', cwd=str(nested), toolName='Bash', toolInput=dict(command=WORKTREE)))[1]
-    assert terminal['decision'] == 'deny'
+    again = hook('guard', 'claude', payload)[1]
+    assert again['hookSpecificOutput']['permissionDecision'] == 'deny'
 
 def test_cursor_session_start_adds_context(hook, tmp_path):
     put(tmp_path, 'rules.toml', '[[context]]\nwhen = "startup"\nmessage = "Memory follows."\n')

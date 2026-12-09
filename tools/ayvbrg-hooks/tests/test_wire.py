@@ -40,21 +40,17 @@ def test_wire_is_idempotent_and_check_reports_drift(tmp_path, capsys):
     wire(Path('/other/ayvbrg-hook'), home=tmp_path)
     assert BIN.as_posix() not in claude.read_text()
 
-def test_wire_writes_cursor_and_grok_hooks(tmp_path):
+def test_wire_writes_cursor_hooks(tmp_path):
     kept = dict(command='./hooks/audit.sh', timeout=5)
     (tmp_path/'.cursor').mkdir()
     (tmp_path/'.cursor/hooks.json').write_text(json.dumps(dict(version=1, hooks=dict(preToolUse=[kept]))))
     assert wire(BIN, home=tmp_path) == 0
     cursor = json.loads((tmp_path/'.cursor/hooks.json').read_text())
-    grok = json.loads((tmp_path/'.grok/hooks/ayvbrg.json').read_text())
     assert cursor['version'] == 1 and cursor['hooks']['preToolUse'][0] == kept
     assert cursor['hooks']['preToolUse'][1]['matcher'] == WIRING['cursor'][0][2]
     assert 'guard --harness cursor' in cursor['hooks']['preToolUse'][1]['command']
     for event, name, _ in WIRING['cursor']:
         assert any(f'{BIN} {event} --harness cursor' == h['command'] for h in cursor['hooks'][name])
-    for event, name, _ in WIRING['claude']:
-        assert any(f'{BIN} {event} --harness cursor' == h['command'] for g in grok['hooks'][name] for h in g['hooks'])
-    assert grok['hooks']['PreToolUse'][0]['matcher'] == WIRING['claude'][0][2]
     wire(BIN, home=tmp_path)
     assert json.loads((tmp_path/'.cursor/hooks.json').read_text()) == cursor
 
