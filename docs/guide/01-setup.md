@@ -23,7 +23,7 @@ cd ayvbrg-stack
 | `agents/codex/*.toml` | `~/.codex/agents/` | copy |
 | `tools/ayvbrg-hooks/` | `uv tool install --editable`, which puts `ayvbrg-hook` and `slop-check` in `~/.local/bin` | editable install |
 | `tools/ayvbrg-tools/` | `uv tool install --editable`, which puts `ayws`, `t3-thread`, and `net-loc` in `~/.local/bin` | editable install |
-| `ayvbrg-hook` hooks | `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.gemini/config/plugins/ayvbrg/` | merged into existing hooks |
+| `ayvbrg-hook` hooks | `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.gemini/config/plugins/ayvbrg/`, `~/.cursor/hooks.json`, `~/.grok/hooks/ayvbrg.json` | merged into existing hooks. The Grok terminal file uses Claude's event names |
 | `hooks/pi/ayvbrg-hooks.ts` | `~/.pi/agent/extensions/` | symlink |
 
 The [hooks reference](../../hooks/README.md) says what each hook does, when each runner calls it, and what the agent gets. Codex asks you to trust its new hooks the next time it starts.

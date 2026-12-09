@@ -34,7 +34,7 @@ after editing a Codex role. Invoke \$ayvbrg-mode in Codex or
 
 It also installs tools/ayvbrg-hooks and tools/ayvbrg-tools with \`uv tool install --editable\`
 and runs \`ayvbrg-hook wire\`, which adds the ayvbrg hooks to Claude Code, Codex,
-and Antigravity next to any hooks already there. Pi loads the linked
+Antigravity, and Grok next to any hooks already there. Pi loads the linked
 extension in ~/.pi/agent/extensions. hooks/rules.toml is linked to
 ~/.config/agents/rules.toml, the hook's rules for every project.
 
@@ -182,7 +182,7 @@ install_tools() {
   uv tool install --quiet --force --editable "$HOOK_TOOL[slop]"
   uv tool install --quiet --force --editable "$TOOLS"
   "$(hook_bin)" wire
-  success "ayvbrg-hook runs from $HOOK_TOOL for Claude Code, Codex, Antigravity, and Pi."
+  success "ayvbrg-hook runs from $HOOK_TOOL for Claude Code, Codex, Antigravity, Pi, and Grok."
 }
 
 inspect_tools() {

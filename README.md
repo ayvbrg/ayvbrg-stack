@@ -22,7 +22,7 @@ The script also installs two command packages with `uv tool install --editable`:
 | [`tools/ayvbrg-hooks`](tools/ayvbrg-hooks) | `ayvbrg-hook`, which answers runner hooks, and `slop-check`, which scores prose |
 | [`tools/ayvbrg-tools`](tools/ayvbrg-tools/README.md) | `ayws` for multi-repo workspaces and their task worktrees, `t3-thread`, and `net-loc` |
 
-`ayvbrg-hook wire` then registers the hooks with Claude Code, Codex, and Antigravity, and Pi loads [`hooks/pi/ayvbrg-hooks.ts`](hooks/pi/ayvbrg-hooks.ts). The hooks enforce each project's `.agents/hooks/rules.toml` and the global [`hooks/rules.toml`](hooks/rules.toml). They also load project text at session start and nudge the agent at fixed points in a session. [hooks/README.md](hooks/README.md) has a table of each hook, when it runs, and what the agent gets.
+`ayvbrg-hook wire` then registers the hooks with Claude Code, Codex, Antigravity, and Grok, and Pi loads [`hooks/pi/ayvbrg-hooks.ts`](hooks/pi/ayvbrg-hooks.ts). Grok's Agents Window reads `~/.cursor/hooks.json`. Grok's terminal reads `~/.grok/hooks/ayvbrg.json`, with the same events and matchers as Claude Code. The hooks enforce each project's `.agents/hooks/rules.toml` and the global [`hooks/rules.toml`](hooks/rules.toml). They also load project text at session start and nudge the agent at fixed points in a session. [hooks/README.md](hooks/README.md) has a table of each hook, when it runs, and what the agent gets.
 
 ## Get started
 
