@@ -3,7 +3,6 @@
   "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
   "scope": "Core skills follow the pinned upstream with local renames and the adaptations below; local-only skills have upstreamPath null.",
   "excluded": {
-    "skills/make-bot-ui": "Cursor hosted bot UI unavailable.",
     "agents": "Dormant upstream agents are not installed; local runner definitions remain authoritative."
   },
   "adaptations": [
@@ -11,6 +10,7 @@
     "Full-send and Full-stop follow upstream pstack autopilot-full and autopilot-stack (operator gates, decision trails, self-proof, per-ticket swarm verification, root audit loop, ketchup reporting) with implement-spec's ticket-queue frontier, serial merger into one integration branch, and final integration-head verification.",
     "Saved model/effort choices in delegates.md and provider transport through Delegate",
     "T3 delegate, PR watch, browser, and visualization contracts",
+    "make-bot-ui is included. The webhook routine is created in the Grok Bot client. In T3 the sender key arrives through request_secret as a file.",
     "Task-scoped unattended authorization; host enforcement unchanged",
     "Statechart keeps the macOS process-group lifecycle test retry.",
     "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
@@ -231,6 +231,11 @@
     {
       "name": "maintain-verification-skill",
       "upstreamPath": "skills/maintain-verification-skill/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "make-bot-ui",
+      "upstreamPath": "skills/make-bot-ui/SKILL.md",
       "invocation": "explicit"
     },
     {

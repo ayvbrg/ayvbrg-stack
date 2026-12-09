@@ -49,6 +49,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Write docs, a PR body, or a commit message | [`/technical-writing`](../technical-writing/SKILL.md) |
 | Take over a PR, branch, or agent thread | [`/takeover`](../takeover/SKILL.md) |
 | Drive a UI or CLI to verify a change | [`/control-ui`](../control-ui/SKILL.md), [`/control-cli`](../control-cli/SKILL.md) |
+| Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Give agents a scripted or formal check of the app | [`/create-verification-skill`](../create-verification-skill/SKILL.md), [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Vet a measured number | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or unattended change | [`/figure-it-out`](../figure-it-out/SKILL.md), [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
