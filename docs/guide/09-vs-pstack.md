@@ -24,7 +24,7 @@ ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/p
 | Personal `-mode` skills from `/automate-me` | `/automate-me` writes a workspace playbook under `docs/agents/playbooks/` | Shared workflows belong to the workspace, not to one person. |
 | `typescript-best-practices` | Removed. The type-system-discipline principle stands alone | Fewer overlapping skills. |
 | Babysit for Cursor and Bugbot | Babysit on `gh` and T3 PR watches, with review-scope rules from tstack | My PRs live on GitHub, with several review bots. |
-| `make-bot-ui`, Cursor automations | Not shipped | Cursor-hosted features are not available outside Cursor. |
+| `make-bot-ui` creates the routine and takes the sender key inside Cursor | [`make-bot-ui`](../../skills/make-bot-ui/SKILL.md) is shipped. The webhook routine is still created in the Grok Bot client. In T3 the sender key arrives through `request_secret` as a file, and the local server posts the webhook | The page is useful from T3, Claude Code, and Codex. Other Cursor automations stay out. |
 
 ## What I added
 

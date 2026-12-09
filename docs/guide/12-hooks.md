@@ -6,7 +6,7 @@ The [hooks reference](../../hooks/README.md) holds the full tables: runner event
 
 ## One session, hook by hook
 
-`install.sh` registers one command, `ayvbrg-hook`, for six events in Claude Code, Codex, Antigravity, and Pi. Each event runs a different part of it.
+`install.sh` registers one command, `ayvbrg-hook`, for six events in Claude Code, Codex, Antigravity, Pi, and Grok. Each event runs a different part of it.
 
 ```mermaid
 sequenceDiagram

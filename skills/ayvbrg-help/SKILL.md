@@ -14,7 +14,7 @@ If the need is unclear, ask one multiple-choice question: get set up, start a ta
 
 ## Get set up
 
-1. Run `./install.sh`, then `./install.sh check`, from the ayvbrg-stack checkout. It links the skills, rules, and agent definitions into Codex, Claude Code, and Pi. The [README](../../README.md) has the details.
+1. Run `./install.sh`, then `./install.sh check`, from the ayvbrg-stack checkout. It links the skills, rules, and agent definitions into Codex, Claude Code, Pi, Cursor, and Grok. The [README](../../README.md) has the details.
 2. Run [`/setup-ayvbrg-skills`](../setup-ayvbrg-skills/SKILL.md) in a workspace. It sets up `.plans`, domain documents, worktree preferences, and the model for each role in [`delegates.md`](../ayvbrg-mode/references/delegates.md).
 3. Start a real task with `/ayvbrg-mode`, a goal, and a check that can pass or fail.
 
@@ -49,6 +49,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Write docs, a PR body, or a commit message | [`/technical-writing`](../technical-writing/SKILL.md) |
 | Take over a PR, branch, or agent thread | [`/takeover`](../takeover/SKILL.md) |
 | Drive a UI or CLI to verify a change | [`/control-ui`](../control-ui/SKILL.md), [`/control-cli`](../control-cli/SKILL.md) |
+| Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Give agents a scripted or formal check of the app | [`/create-verification-skill`](../create-verification-skill/SKILL.md), [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Vet a measured number | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or unattended change | [`/figure-it-out`](../figure-it-out/SKILL.md), [`/show-me-your-work`](../show-me-your-work/SKILL.md) |

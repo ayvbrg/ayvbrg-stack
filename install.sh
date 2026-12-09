@@ -34,13 +34,16 @@ after editing a Codex role. Invoke \$ayvbrg-mode in Codex or
 
 It also installs tools/ayvbrg-hooks and tools/ayvbrg-tools with \`uv tool install --editable\`
 and runs \`ayvbrg-hook wire\`, which adds the ayvbrg hooks to Claude Code, Codex,
-and Antigravity next to any hooks already there. Pi loads the linked
+Antigravity, and Grok next to any hooks already there. Pi loads the linked
 extension in ~/.pi/agent/extensions. hooks/rules.toml is linked to
 ~/.config/agents/rules.toml, the hook's rules for every project.
 
-Links left behind by the retired Cursor integration and the old global
-AGENTS.md copy are removed when they still point into this checkout or at
-that copy.
+Grok Build reads skills from ~/.claude/skills and ~/.agents/skills, and hooks
+from ~/.cursor/hooks.json. The Claude Code agent files are linked into
+~/.cursor/agents.
+
+Retired Cursor rule files, the ci-watcher role, and the old global AGENTS.md
+copy are removed when they still point into this checkout or at that copy.
 EOF
 }
 
@@ -60,6 +63,8 @@ $ROOT/skills|$HOME/.claude/skills
 $ROOT/agents/claude-code/ayvbrg-agent.md|$HOME/.claude/agents/ayvbrg-agent.md
 $ROOT/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 $ROOT/skills|$HOME/.gemini/config/skills
+$ROOT/agents/claude-code/ayvbrg-agent.md|$HOME/.cursor/agents/ayvbrg-agent.md
+$ROOT/agents/claude-code/comment-sicko.md|$HOME/.cursor/agents/comment-sicko.md
 $HOOKS/pi/ayvbrg-hooks.ts|$HOME/.pi/agent/extensions/ayvbrg-hooks.ts
 EOF
 }
@@ -79,9 +84,7 @@ $HOME/.cursor/rules/genmedia.mdc
 $HOME/.cursor/rules/python.mdc
 $HOME/.cursor/rules/research.mdc
 $HOME/.cursor/rules/authorization.mdc
-$HOME/.cursor/agents/ayvbrg-agent.md
 $HOME/.cursor/agents/ci-watcher.md
-$HOME/.cursor/agents/comment-sicko.md
 $HOME/.claude/agents/ci-watcher.md
 EOF
 }
@@ -151,7 +154,7 @@ install_tools() {
   uv tool install --quiet --force --editable "$HOOK_TOOL[slop]"
   uv tool install --quiet --force --editable "$TOOLS"
   "$(hook_bin)" wire
-  success "ayvbrg-hook runs from $HOOK_TOOL for Claude Code, Codex, Antigravity, and Pi."
+  success "ayvbrg-hook runs from $HOOK_TOOL for Claude Code, Codex, Antigravity, Pi, and Grok."
 }
 
 inspect_tools() {

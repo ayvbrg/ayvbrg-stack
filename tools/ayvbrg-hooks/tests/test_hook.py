@@ -161,6 +161,19 @@ def test_question_notice_differs_by_runner(shipped, monkeypatch):
     rules = load_rules([], '/')
     assert prompt_notices('why?', 'claude', rules) != prompt_notices('why?', 'codex', rules)
 
+def test_grok_guard_reads_workspace_roots_and_runs_once_for_both_configs(hook, nested, env):
+    env['AYVBRG_DEDUPE_SECONDS'] = '30'
+    payload = dict(hook_event_name='preToolUse', conversation_id='c1', session_id='c1', cwd='', workspace_roots=[str(nested)], tool_name='Shell', tool_input=dict(command=WORKTREE))
+    out = hook('guard', 'cursor', payload)[1]
+    assert out['permission'] == 'deny' and 'create-worktree.sh' in out['agent_message']
+    again = hook('guard', 'claude', payload)[1]
+    assert again['hookSpecificOutput']['permissionDecision'] == 'deny'
+
+def test_cursor_session_start_adds_context(hook, tmp_path):
+    put(tmp_path, 'rules.toml', '[[context]]\nwhen = "startup"\nmessage = "Memory follows."\n')
+    out = hook('session-start', 'cursor', dict(hook_event_name='sessionStart', conversation_id='c1', cwd=str(tmp_path), session_id='c1'))[1]
+    assert out['additional_context'] == 'Memory follows.'
+
 def test_prompt_output_per_harness(hook, tmp_path):
     assert hook('prompt', 'claude', dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd=str(tmp_path), prompt='plain'))[1] is None
     assert hook('prompt', 'codex', dict(hook_event_name='UserPromptSubmit', session_id='s1', cwd=str(tmp_path), prompt='ok'))[1]['hookSpecificOutput']['hookEventName'] == 'UserPromptSubmit'

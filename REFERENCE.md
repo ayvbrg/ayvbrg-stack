@@ -21,10 +21,10 @@ The author's private dotfiles vendor this repository as a submodule at `config/a
 
 | Source | Installed form | Update behavior |
 | --- | --- | --- |
-| [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. | Edits in the linked checkout are visible through the links. |
+| [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. Grok Build reads `~/.claude/skills` and `~/.agents/skills`. | Edits in the linked checkout are visible through the links. |
 | [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
-| [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
-| [ayvbrg-hooks](tools/ayvbrg-hooks) and [ayvbrg-tools](tools/ayvbrg-tools) | `uv tool install --editable` for each, with `ayvbrg-hook` and `slop-check` from hooks and `ayws`, `t3-thread`, and `net-loc` from tools in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json` and `~/.codex/hooks.json` and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. The Pi extension links to `~/.pi/agent/extensions/ayvbrg-hooks.ts`. | Python edits take effect through the editable install. Rerun installation after the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
+| [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents` and `~/.cursor/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
+| [ayvbrg-hooks](tools/ayvbrg-hooks) and [ayvbrg-tools](tools/ayvbrg-tools) | `uv tool install --editable` for each, with `ayvbrg-hook` and `slop-check` from hooks and `ayws`, `t3-thread`, and `net-loc` from tools in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json`, `~/.codex/hooks.json`, and `~/.cursor/hooks.json`, and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. The Pi extension links to `~/.pi/agent/extensions/ayvbrg-hooks.ts`. | Python edits take effect through the editable install. Rerun installation after the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
 
 The script refuses to replace a regular file at a symlink destination. Its managed copy destinations are refreshed as regular files. The exact target list lives in the script.
 
@@ -42,7 +42,7 @@ The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude
 
 [Transcripts](rules/transcripts.md) owns scoped history access. [Browser tools](skills/ayvbrg-mode/references/browser-tools.md) supplies native browser and desktop verification. [Skill dispatch](rules/skills.md) resolves skill names. Installed plugin skills and system skills remain outside this repository catalog.
 
-The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans; Cursor bot routines remain excluded. Transport helpers and the utilities below are local additions, not upstream copies.
+The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans. [`make-bot-ui`](skills/make-bot-ui/SKILL.md) is included. The webhook routine is still created in the Grok Bot client. Transport helpers and the utilities below are local additions, not upstream copies.
 
 ## Skill catalog
 
@@ -86,6 +86,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) | Use whenever leaving comments on GitHub. |
 | [maintain-formal-verification-skill](skills/maintain-formal-verification-skill/SKILL.md) | Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code. Use for /maintain-formal-verification-skill, "is the model still true to the code", or after merges and refactors that touched verified code without rechecking it. |
 | [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-verification-skill or "audit the verify skill". |
+| [make-bot-ui](skills/make-bot-ui/SKILL.md) | Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale. |
 | [make-pr-easy-to-review](skills/make-pr-easy-to-review/SKILL.md) | Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff". |
 | [modernize](skills/modernize/SKILL.md) | For getting old prs up to date. Use when asked to rebase a pr or "modernize". |
 | [no-comments](skills/no-comments/SKILL.md) | Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. |

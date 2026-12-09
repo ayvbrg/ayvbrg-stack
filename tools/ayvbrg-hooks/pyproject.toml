@@ -1,7 +1,7 @@
 [project]
 name = "ayvbrg-hooks"
 version = "0.1.0"
-description = "Runner hooks for Claude Code, Codex, Antigravity and Pi, and prose scoring, for ayvbrg-stack"
+description = "Runner hooks for Claude Code, Codex, Antigravity, Pi, and Grok, and prose scoring, for ayvbrg-stack"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"

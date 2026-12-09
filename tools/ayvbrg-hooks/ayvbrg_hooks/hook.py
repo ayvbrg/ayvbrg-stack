@@ -1,4 +1,4 @@
-"`ayvbrg-hook EVENT --harness HARNESS`: one hook command for Claude Code, Codex, Antigravity and Pi. It reads the runner's hook JSON on stdin and writes that runner's reply. Any error lets the call through."
+"`ayvbrg-hook EVENT --harness HARNESS`: one hook command for Claude Code, Codex, Antigravity, Pi, and Grok. It reads the runner's hook JSON on stdin and writes that runner's reply. Any error lets the call through."
 
 import argparse, hashlib, json, os, re, shlex, subprocess, sys, tempfile, time
 from dataclasses import dataclass, field, replace
@@ -14,12 +14,12 @@ def fill(text, **kw):
     for k, v in kw.items(): text = text.replace('{' + k + '}', str(v))
     return text
 
-HARNESSES = 'claude', 'codex', 'agy', 'pi'
+HARNESSES = 'claude', 'codex', 'agy', 'pi', 'cursor'
 
 AIR_SUBSTANCE, AIR_QUOTE = 100, 400
 
 # Hook events whose reply cannot carry context for the model; their notes wait in the pending mailbox for the next prompt.
-NO_CONTEXT_EVENTS = dict(claude={'Stop', 'SubagentStop', 'MessageDisplay'}, codex={'Stop', 'SubagentStop'}, agy={'PreToolUse', 'PostToolUse', 'Stop'}, pi=set())
+NO_CONTEXT_EVENTS = dict(claude={'Stop', 'SubagentStop', 'MessageDisplay'}, codex={'Stop', 'SubagentStop'}, agy={'PreToolUse', 'PostToolUse', 'Stop'}, pi=set(), cursor={'stop'})
 
 
 @dataclass
@@ -77,8 +77,37 @@ def new_text(ti):
 def is_write(ev): return ev.tool in WRITE_TOOLS or '*** Begin Patch' in json.dumps(ev.input)
 
 
+def _normalize(o):
+    "Grok field names filled into the Claude names the rest of the hook reads"
+    if not isinstance(o, dict): return {}
+    o = dict(o)
+    for src, dst in (('hookEventName', 'hook_event_name'), ('sessionId', 'session_id'), ('toolName', 'tool_name'), ('toolInput', 'tool_input'), ('transcriptPath', 'transcript_path')):
+        if not o.get(dst) and o.get(src): o[dst] = o[src]
+    if not o.get('session_id'): o['session_id'] = o.get('conversation_id') or ''
+    if not o.get('cwd'):
+        roots = o.get('workspace_roots') or []
+        if roots: o['cwd'] = roots[0]
+    name = o.get('hook_event_name') or ''
+    if name in ('sessionStart', 'SessionStart'): o['source'] = o.get('source') if o.get('source') in ('startup', 'resume', 'compact', 'fork') else 'startup'
+    if o.get('loop_count'): o['stop_hook_active'] = True
+    ti = o.get('tool_input') if isinstance(o.get('tool_input'), dict) else {}
+    if not ti and o.get('command') and name in ('beforeShellExecution', 'preToolUse', 'PreToolUse'):
+        ti = dict(command=o['command'])
+        o['tool_input'] = ti
+        o.setdefault('tool_name', 'Shell')
+    if isinstance(o.get('edits'), list):
+        ti = dict(ti)
+        strings = [e.get('new_string') for e in o['edits'] if isinstance(e, dict) and isinstance(e.get('new_string'), str)]
+        if strings: ti['new_string'] = '\n'.join(strings)
+        o['tool_input'] = ti
+    if isinstance(o.get('file_path'), str) and isinstance(o.get('tool_input'), dict) and 'file_path' not in o['tool_input']:
+        o['tool_input'] = {**o['tool_input'], 'file_path': o['file_path']}
+    return o
+
+
 def view(harness, o):
     "The fields the handlers use, read from runner `harness`'s hook payload `o`"
+    o = _normalize(o)
     if harness == 'agy':
         call = o.get('toolCall') or {}
         args = call.get('args') or {}
@@ -88,7 +117,7 @@ def view(harness, o):
     ti = o.get('tool_input') or {}
     if not isinstance(ti, dict): ti = {}
     tool = o.get('tool_name') or ''
-    cmd = '' if tool.startswith('mcp') else ti.get('command') or ti.get('cmd') or ''
+    cmd = '' if tool.lower().startswith('mcp') else ti.get('command') or ti.get('cmd') or ''
     cmd = ' '.join(cmd) if isinstance(cmd, list) else cmd
     if harness == 'pi':
         return Ev(harness, '', o.get('cwd', ''), o.get('session_id', ''), command=cmd, prompt=o.get('prompt') or '', source=o.get('source') or '',
@@ -98,9 +127,23 @@ def view(harness, o):
               tool=tool, input=ti, paths=tool_paths(ti), raw=o)
 
 
+def _cursor_reply(name, deny, ctx):
+    if name == 'stop': return json.dumps(dict(followup_message=deny)) if deny else ''
+    if name in ('preToolUse', 'beforeShellExecution', 'beforeMCPExecution', 'beforeReadFile'):
+        if deny: return json.dumps(dict(permission='deny', user_message=deny, agent_message=deny))
+        return json.dumps(dict(permission='allow', agent_message=ctx)) if ctx else ''
+    if name == 'beforeSubmitPrompt':
+        if deny: return json.dumps({'continue': False, 'user_message': deny})
+        return json.dumps({'continue': True, 'additional_context': ctx}) if ctx else ''
+    if name in ('postToolUse', 'postToolUseFailure', 'sessionStart') and ctx:
+        return json.dumps(dict(additional_context=ctx))
+    return ''
+
+
 def render(harness, name, deny=None, notes=()):
     "The stdout reply runner `harness` expects for hook event `name`"
     ctx = '\n\n'.join(notes)
+    if harness == 'cursor': return _cursor_reply(name, deny, ctx)
     if harness == 'pi': return json.dumps(dict(deny=deny, context=ctx or None))
     if name == 'Stop':
         if not deny: return '{}' if harness == 'agy' else ''
@@ -356,17 +399,18 @@ def style(ev):
 EVENTS = {'guard': guard, 'session-start': session_start, 'prompt': prompt, 'air': air, 'stop': stop, 'style': style}
 
 
-def _seen(harness, event, raw): return state_dir('seen')/hashlib.sha256(f'{harness}\0{event}\0{raw}'.encode()).hexdigest()[:32]
+# Not keyed on the runner: Grok runs both `~/.claude/settings.json` and `~/.cursor/hooks.json`, so one Grok event arrives once per file.
+def _seen(event, raw): return state_dir('seen')/hashlib.sha256(f'{event}\0{raw}'.encode()).hexdigest()[:32]
 
-def repeat_of(harness, event, raw):
+def repeat_of(event, raw):
     "The deny recorded for an identical call in the last few seconds, or False when this call is the first"
     window = float(os.environ.get('AYVBRG_DEDUPE_SECONDS', 3))
-    f = _seen(harness, event, raw)
+    f = _seen(event, raw)
     try: fd = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
         if time.time() - f.stat().st_mtime < window: return json.loads(f.read_text() or 'null')
         f.unlink(missing_ok=True)
-        return repeat_of(harness, event, raw)
+        return repeat_of(event, raw)
     os.close(fd)
     return False
 
@@ -387,11 +431,11 @@ def run(event, harness, payload):
     ev = view(harness, payload)
     # Keyed on the parsed payload: the project wrapper's `$(cat)` drops the trailing newline the global call still has
     key = json.dumps(payload, sort_keys=True)
-    seen = repeat_of(harness, event, key)
+    seen = repeat_of(event, key)
     if seen is not False: return render(harness, ev.name, seen, [])
     deny, notes = EVENTS[event](ev)
     log_fires(ev, event)
-    _seen(harness, event, key).write_text(json.dumps(deny))
+    _seen(event, key).write_text(json.dumps(deny))
     if notes and ev.name in NO_CONTEXT_EVENTS[harness]: stash(ev.session, notes); notes = []
     return render(harness, ev.name, deny, notes)
 
