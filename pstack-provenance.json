@@ -129,11 +129,6 @@
       "invocation": "automatic"
     },
     {
-      "name": "diagram-design",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
       "name": "domain-modeling",
       "upstreamPath": null,
       "invocation": "automatic"

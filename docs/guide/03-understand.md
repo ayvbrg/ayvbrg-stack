@@ -30,7 +30,6 @@ Agents write dense replies. When I can't follow one, I don't reread it. I ask ag
 | [`/ketchup`](../../skills/ketchup/SKILL.md) | what changed in this session since your last message, with every item waiting on you listed so you can decide from the reply alone. |
 | [`/ketchup-video`](../../skills/ketchup-video/SKILL.md) | the same catch-up as a short video of slides. |
 | [`/show-me`](../../skills/show-me/SKILL.md) | a diagram, a call tree, or a shaped diff in place of prose. |
-| [`/diagram-design`](../../skills/diagram-design/SKILL.md) | a finished diagram of a chosen type, such as a sequence or state diagram. |
 
 I understand stateful systems best through state diagrams. When an agent explains a retry or a lifecycle in prose, I ask for the state machine.
 
