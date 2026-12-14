@@ -1,19 +1,13 @@
 ---
 name: write-docs
-description: "How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use write-prose for messages to users or colleagues."
+description: "Reference prose: read before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use write-prose for messages to users or colleagues."
 ---
-
-Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
 
 # Write docs
 
-How to write reference prose. Read this before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use [write-prose](../write-prose/SKILL.md) for messages to users or colleagues.
+Scope: docstrings, comments, READMEs, API/reference docs, changelogs, PRs, commits (GOV.UK/GDS + ASD-STE100; plain, direct, author's voice, lead with what code does). Narrative/messages: [`write-prose`](../write-prose/SKILL.md); summaries: [`write-summary`](../write-summary/SKILL.md). Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
 
 Every edit MUST improve prose for readers. Tells=symptoms, not lint rules: NEVER patch mechanically; rebuild from reader needs (see Rewriting).
-
-# Writing Reference Prose
-
-Scope: docstrings, comments, READMEs, API/reference docs, changelogs, PRs, commits (GOV.UK/GDS + ASD-STE100; plain, direct, author's voice, lead with what code does). Narrative/messages: [`write-prose`](../write-prose/SKILL.md); summaries: [`write-summary`](../write-summary/SKILL.md).
 
 Good:
 

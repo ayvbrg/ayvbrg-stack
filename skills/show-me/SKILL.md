@@ -1,10 +1,10 @@
 ---
 disable-model-invocation: true
 name: show-me
-description: Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
+description: Explain the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
 ---
 
-Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
+Explain the current topic visually. Skip the preamble, keep prose brief, and pick the fewest, smallest views that answer the current question. Place each visual next to the short text it supports, and keep only the calls, files, props, states, and boundaries that question or the options under discussion need.
 
 - Show logic or an algorithm as pseudocode:
 
@@ -56,9 +56,7 @@ sequenceDiagram
     Daemon-->>UI: stream result
 ```
 
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
+- Show a change to an existing shape as a `diff` in that shape. For a component change:
 
 ```diff
  <SessionPage>
@@ -115,20 +113,10 @@ function expandSkill(command: string): string {
 }
 ```
 
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file — a diagram, an infographic, or a short slide deck, whichever fits the point. Match the product's colors, type, spacing, and components; use real labels and data; support desktop and mobile. Deliver it using the current host's presentation tools below.
-
-### guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+- Show a visual UI, layout, state comparison, or concept too dense for Mermaid as one focused HTML file (diagram, infographic, or short slide deck). Match the product's colors, type, spacing, and components, use real labels and data, and support desktop and mobile.
 
 ## Present the visual
 
-In T3 Code, pass the complete HTML to `html_preview`, inspect its image and console output, and correct any visible defects. Then pass the same HTML to `html_render` with the preview's content height within the tool's accepted range. If the visual is saved in a file, read that file and pass its HTML. Saving a file, a screenshot on disk, or a prose description alone does not show the visual in the thread. Do not start a server.
-
-Follow `html_render`'s layout contract. Keep the outer page transparent without an outer card or side padding, use the host theme variables, and give charts fixed pixel heights. In T3, requested visuals and explanations of trends, comparisons, and flows use this HTML presentation route, including diagrams that other hosts can show as Mermaid.
-
-When the user asks for an image to post, send, or use elsewhere, deliver a `.png` file and its absolute path. Use the available image export tool rather than `html_render` for that deliverable.
-
-On other hosts, use the available inline artifact viewer, or open the saved HTML with the host's supported file-opening command. Preserve an explicitly requested export format.
+- **T3 Code:** requested visuals and explanations of trends, comparisons, and flows go through HTML, including diagrams other hosts would show as Mermaid. Pass the complete HTML (read it from the file if saved) to `html_preview`, inspect its image and console output, and fix visible defects. Then pass the same HTML to `html_render` with the preview's content height, within the tool's accepted range. Follow its layout contract: transparent outer page with no outer card or side padding, host theme variables, fixed pixel chart heights. The visual is shown only once `html_render` returns; a saved file, screenshot on disk, or prose description shows nothing. Start no server.
+- **Other hosts:** use the inline artifact viewer, or open the saved HTML with the host's file-opening command.
+- **An image to post, send, or use elsewhere:** export a `.png` with the image export tool (not `html_render`) and give its absolute path. Preserve any explicitly requested export format.

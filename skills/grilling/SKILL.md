@@ -3,13 +3,11 @@ name: grilling
 description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Interview the user relentlessly until you reach a shared understanding. Map it as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round, each question with your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are settled: the questions you can ask _now_ without guessing at unheard answers. Ask the whole frontier in one round, each question with your recommended answer, then wait for the answers. They push the frontier outward; recompute it for the next round.
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
-
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
+Facts are your job; decisions are the user's. Send a sub-agent with a fresh context window for each fact a question needs from the environment (filesystem, tools), and ask the user only for decisions.
 
 ## The round is a page
 
@@ -77,7 +75,7 @@ In round 1 nothing is settled, so each frontier decision is a level-1 claim.
 
 ## Steps
 
-1. **Find the frontier.** Send a sub-agent for each fact a question needs. A question whose lookup still runs is a waiting decision.
+1. **Find the frontier.** A question whose fact lookup still runs is a waiting decision.
 2. **Write the page.** Read `references/blocks.md` for syntax. Save it as `round-<n>.html` in a `grill-<topic>/` folder under the OS temp directory, outside the repository.
 3. **Pack.** `node <skill dir>/runtime/pack.mjs round-<n>.html --root <repo>` writes `round-<n>.packed.html`, one file that works offline. It reports errors and warnings by line or claim number. Fix each one, except the warning rule 2 lets stand.
 4. **Look at it** with the browser tool the host permits: mockups unclipped, each question next to the exhibit it is about.
@@ -117,4 +115,4 @@ In round 1 nothing is settled, so each frontier decision is a level-1 claim.
 
 ## Done
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Send the last page with no `doc-ask` on it: the whole tree, settled. Do not act on it until the user confirms you have reached a shared understanding.
+The session is done when the frontier is empty: every branch visited, nothing silently assumed. Send a last page with no `doc-ask`, the whole tree settled, and act on it only after the user confirms the shared understanding.

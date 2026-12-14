@@ -1,6 +1,6 @@
 ---
 name: plan-spec
-description: Read the local plan, working-record, and lifecycle contract before writing records, coordinating sessions, or moving a plan.
+description: Local plan, working-record, and lifecycle contract. Read before writing plan records, coordinating sessions, or moving a plan.
 ---
 
 # Plan contract
@@ -61,11 +61,9 @@ PRs: <URLs or none>
 
 ## Main thread and resumption
 
-The main thread is the agent the user talks to, and `Main session` names the one writer of a plan's shared records. A worker is a delegate with a bounded brief and keeps its scope when its parent ends. The user's request to continue, dispatch, or change a plan claims it. Earlier session IDs, `Owner` links, and handoffs are history, and a stale owner calls for a claim, never a duplicate plan.
+The main thread is the agent the user talks to, and `Main session` names the one writer of a plan's shared records. A worker is a delegate with a bounded brief and keeps its scope when its parent ends. The user's request to continue, dispatch, or change a plan claims it; a read-only request claims nothing. Earlier session IDs, `Owner` links, and handoffs are history, and a stale owner calls for a claim, never a duplicate plan.
 
 1. **Read** the plan, its latest progress, any handoff, matching inbox messages, and the active assignments.
 2. **Claim** under the shared-record lock. If `Main session` changed since you read it, reread and reconcile. Otherwise set it to this session's ID (the harness's own, or a session-local UUID) and journal the predecessor, the surviving assignments, and the next action.
-3. **Write** only while holding the lock and only while `Main session` still names you. A superseded thread keeps its results in its own progress record and yields. Hold the lock for the write alone, never across work, model calls, or waits.
+3. **Write** only while you hold the lock and `Main session` still names you. A superseded thread keeps its results in its own progress record and yields. Hold the lock for the write alone, never across work, model calls, or waits.
 4. **Respect writers.** A claim releases no code, branch, or worker file. Apply [Delegate's writer handoff](../delegate/SKILL.md#writer-handoff) before overlapping writes. A task whose lifecycle is live or unknown keeps its scope, so report its handle and continue with reads and disjoint work.
-
-A read-only request claims nothing.

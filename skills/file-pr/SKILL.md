@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: Write and open a pull request, or rewrite an existing PR's title and description. Use when opening a PR.
+description: Pull request filing. Use when opening a PR, or rewriting an existing PR's title and description.
 ---
 
 # File PR
@@ -14,20 +14,20 @@ The work is done when every PR is open, ready, linked, and its body matches the 
 
 ## Title and body
 
-Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
-
-When the repository has its own title convention in recent merged PRs, follow it instead. When it has a PR template, fill the template and fit these sections under it.
-
-Four sections carry more, after Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md):
-
-- `## What changed`: lead with the smallest visual that shows the change's shape, usually one, picked from [show-me](../show-me/SKILL.md)'s views: pseudocode, call tree, component tree, file tree, Mermaid, or a shaped diff.
-- `## Scope`: report the net lines of code that `net-loc` measures from the diff against the base. It leaves out tests, comments, docstrings, notebooks, and docs. Report the number without gating on it. `install.sh` installs `net-loc`. Without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-tools' net-loc`.
-- `## Blast Radius`: state the door first. **Two-way** when a revert undoes it; **one-way** when it deletes, migrates, or ships outward, such as sent email, a removed public API, or data written in a new format. Then name what could break.
-- `## Verification`: show before and after. Use a screenshot for a visual change; otherwise the exact test that failed and now passes, or the console output that changed. A green suite alone is a claim; pair it with the before. State how you proved the change (repro command output, temporary test run before cleanup, scenario run, or before/after captures). When no permanent test cleared the repo's bar, write `Tests kept: none` and show the proof instead.
+Title: `type(scope): subject`, naming a real symbol when one carries the change, unless recent merged PRs show the repository's own convention.
 
 > ❌ perf(server): negotiate permessage-deflate on the websocket
 >
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
+
+Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`. When the repository has a PR template, fill it and fit these sections under it.
+
+Four sections carry more, after Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md):
+
+- `## What changed`: lead with the smallest visual that shows the change's shape, usually one, picked from [show-me](../show-me/SKILL.md)'s views: pseudocode, call tree, component tree, file tree, Mermaid, or a shaped diff.
+- `## Scope`: report, without gating on it, the net lines of code `net-loc` measures from the diff against the base (excluding tests, comments, docstrings, notebooks, and docs). `install.sh` installs `net-loc`; without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-tools' net-loc`.
+- `## Blast Radius`: state the door first. **Two-way** when a revert undoes it; **one-way** when it deletes, migrates, or ships outward, such as sent email, a removed public API, or data written in a new format. Then name what could break.
+- `## Verification`: show before and after. Use a screenshot for a visual change; otherwise the exact test that failed and now passes, or the console output that changed. A green suite alone is a claim; pair it with the before. Name the proof method (repro command output, temporary test run before cleanup, scenario run, or before/after captures); when no permanent test cleared the repo's bar, write `Tests kept: none` beside that proof.
 
 Open `## Why` with the user's problem:
 
@@ -37,4 +37,4 @@ Open `## Why` with the user's problem:
 
 Cite links and revisions the reader can open, and explain a local decision in words when its source is private. Attach screenshots or video when they prove a claim; link longer evidence. Mark a bounded status, risk, or required action with a GitHub alert as [leaving-pr-comments](../leaving-pr-comments/SKILL.md) defines.
 
-End the description with the model name and harness that made the changes, for example `Created with <model> in <harness>.` Include subagent models that wrote part of the change. Use the human-readable model name reported by the harness, runtime info, or model catalog rather than a raw slug. Treat models reported by the harness as public by default; do not omit or replace a known model name because it is newer than your training cutoff or unfamiliar. Use the harness name alone only when the harness does not expose a model identity, and never substitute another model's name.
+End the description with `Created with <model> in <harness>.`, naming every model that wrote part of the change, subagents included, by the human-readable name the harness, runtime info, or model catalog reports rather than a raw slug. Harness-reported models are public: keep a known name even when it is newer than your training cutoff or unfamiliar. Use the harness name alone only when the harness exposes no model identity, and never substitute another model's name.
