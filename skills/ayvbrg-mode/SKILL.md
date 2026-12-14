@@ -15,7 +15,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. If the evidence rules out the asked-for change, show it and stop. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Before exploring or editing code → match the task to `## Playbooks` (preferring a matching workspace playbook from `docs/agents/playbooks/TOC.md`), open `playbooks/<title>.md`, and copy its steps into the session's todo/plan list before any bespoke plan. Skipped step → `skip: <reason>`.
+- Before exploring or editing code → match the task to `## Playbooks` (preferring a matching workspace playbook from `docs/agents/playbooks/TOC.md`), open `playbooks/<title>.md` and any workspace overlay of the same name, and copy its steps into the session's todo/plan list before any bespoke plan. Skipped step → `skip: <reason>`.
 - Starting any agent → the first line of its kickoff is `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.` The operator's rules live in skills that load only from a slash command, so they reach another agent no other way.
 - A fuzzy plan with the user present (two or more open product calls no experiment can settle) → **grill-with-docs** before code. A larger change then goes to **plan-add** and **plan-write**. With no user to answer, decide each call and report the defaults.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
@@ -38,6 +38,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Foundational Thinking.** Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
 - **Redesign from First Principles.** Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
 - **Attack the Premise.** Two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.
+- **The Algorithm.** Any change bigger than a glance-sized edit, before designing it. Make the requirement less dumb, delete, optimize, accelerate, automate, in that order, and rerun it on the result. The reply names the requirement you questioned, its owner, and what you deleted.
 - **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
 - **Minimize Reader Load.** Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
 - **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
@@ -99,7 +100,7 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist first. Prefer a matching workspace playbook from `docs/agents/playbooks/TOC.md` when one exists. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist first. Prefer a matching workspace playbook from `docs/agents/playbooks/TOC.md` when one exists. When the workspace has `docs/agents/playbooks/<title>.md` with the same name as the global playbook, it is an overlay: read it after the global playbook, and its rules win on conflict. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
 `dispatch plan <plan-id>` or `implement <plan-id>` runs **Full-stop**, or **Full-send** when the request grants merges, per [local plan execution](../setup-ayvbrg-skills/issue-tracker-local.md#plan-execution).
 

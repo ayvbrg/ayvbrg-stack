@@ -40,7 +40,7 @@ There are 23 playbooks in [`skills/ayvbrg-mode/playbooks/`](../../skills/ayvbrg-
 
 Some work repeats inside one workspace with steps that only make sense there, such as onboarding a new model provider, or a review loop with a particular team's bots. I write those steps as workspace playbooks under `docs/agents/playbooks/`, listed in `docs/agents/playbooks/TOC.md`.
 
-`ayvbrg-mode` prefers a matching workspace playbook. A workspace playbook extends a global one instead of replacing it. The agent reads the global Babysit playbook first, then the workspace `babysit.md`, and gives both paths to its workers.
+`ayvbrg-mode` prefers a matching workspace playbook. A workspace playbook with a global playbook's name is an overlay: it extends the global one instead of replacing it, and its rules win on conflict. The agent reads the global Babysit playbook first, then the workspace `babysit.md`, and gives both paths to its workers. A workspace playbook with a new name, such as model onboarding, stands on its own.
 
 To write one, ask for it:
 

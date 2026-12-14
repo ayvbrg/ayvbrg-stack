@@ -20,7 +20,8 @@
     "Babysit follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 on gh only, with leaving-pr-comments, T3 PR watches, and the review-scope and proof-vs-CI-test rules from t3dotgg/tstack at 1a1d7b076a633d31a33b2f3b984b7f9a9351246d.",
     "worker.md follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 with the installed absolute path, a write-boundary rule, and a link to Opening a PR; Delegate opens every brief with it.",
     "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules.",
-    "The Autopilot-full and Autopilot-stack playbooks follow upstream pstack at the pinned revision, with Delegate owners in workspace worktrees, gh only, the local deslop and control skills, a show-me-your-work trail, a harness audit loop, and project-local verify-* and formal-verify-* skills in the live lane."
+    "The Autopilot-full and Autopilot-stack playbooks follow upstream pstack at the pinned revision, with Delegate owners in workspace worktrees, gh only, the local deslop and control skills, a show-me-your-work trail, a harness audit loop, and project-local verify-* and formal-verify-* skills in the live lane.",
+    "principle-the-algorithm comes from dyl-stack in the same cursor/plugins revision, with its pstack leaf references renamed to the local principle skills."
   ],
   "skills": [
     {
@@ -401,6 +402,11 @@
     {
       "name": "principle-test-behavior-not-implementation",
       "upstreamPath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "principle-the-algorithm",
+      "upstreamPath": "../dyl-stack/skills/principle-the-algorithm/SKILL.md",
       "invocation": "explicit"
     },
     {
