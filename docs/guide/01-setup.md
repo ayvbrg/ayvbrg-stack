@@ -61,14 +61,14 @@ Edit the table directly, or run [`/setup-ayvbrg-skills`](../../skills/setup-ayvb
 
 ## Connect external services through mcporter
 
-Skills reach web search, library docs, databases, telemetry, and ticket systems through [mcporter](https://github.com/openclaw/mcporter), a CLI that lists and calls MCP servers from the shell. No MCP server is loaded into every session. An agent calls one only when a step needs it, and every harness shares the same config.
+Skills reach web search, databases, telemetry, and ticket systems through [mcporter](https://github.com/openclaw/mcporter), a CLI that lists and calls MCP servers from the shell. No MCP server is loaded into every session. An agent calls one only when a step needs it, and every harness shares the same config.
 
 ```bash
 mcporter --config ~/.config/mcporter/mcporter.json list exa --brief
 mcporter --config ~/.config/mcporter/mcporter.json call exa.web_search_exa --args '{"query":"..."}' --output json
 ```
 
-The skills discover each server's live tool schema with `mcporter list <server>.<tool> --schema` before they call it, so a changed tool doesn't break a cached prompt. [`exa-web-search`](../../skills/exa-web-search/SKILL.md), [`context7-docs`](../../skills/context7-docs/SKILL.md), and [`access-production-data`](../../skills/access-production-data/SKILL.md) work this way. Keep credentials in your login shell's environment, never in the config file you commit.
+The skills discover each server's live tool schema with `mcporter list <server>.<tool> --schema` before they call it, so a changed tool doesn't break a cached prompt. [`tools`](../../skills/tools/SKILL.md) works this way. Keep credentials in your login shell's environment, never in the config file you commit.
 
 ## Set up a workspace
 

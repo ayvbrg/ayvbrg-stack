@@ -1,6 +1,6 @@
 # SigNoz recipe
 
-Analyze production logs and traces through the global `signoz` server, after the server check in [SKILL.md](../SKILL.md) step 2.
+Analyze production logs and traces through the global `signoz` server, after the server check in [tools](../SKILL.md#server-check).
 
 1. Inspect the exact schema before first use of a tool:
 

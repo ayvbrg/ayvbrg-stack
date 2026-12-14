@@ -50,8 +50,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 | Skill | Description |
 | --- | --- |
-| [access-production-data](skills/access-production-data/SKILL.md) | Query databases and telemetry, inspect live schemas, or change production data, dashboards, flags, and migrations through the available backend tools. |
-| [agent-browser](skills/agent-browser/SKILL.md) | Use the agent-browser CLI for browser or Electron automation when selected by the user or the host's browser routing. |
 | [architect](skills/architect/SKILL.md) | Compare two designs for types, signatures, and module boundaries before writing code. Use for /architect or when a change crosses a function boundary. |
 | [arena](skills/arena/SKILL.md) | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape. |
 | [automate-me](skills/automate-me/SKILL.md) | Use for automate me or requests to capture, create, update, or refresh a repeatable workflow as an agent playbook. Produces a discoverable playbook from the current task and user conventions. |
@@ -61,7 +59,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [blast-radius](skills/blast-radius/SKILL.md) | Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust. |
 | [bro](skills/bro/SKILL.md) | Restate the last message in plain human language, with no jargon. |
 | [codebase-design](skills/codebase-design/SKILL.md) | Design deep modules with a shared vocabulary. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, or make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary. |
-| [context7-docs](skills/context7-docs/SKILL.md) | Current library, framework, SDK, or API documentation through Context7. Use when an implementation question needs it, or the user asks for a Context7 documentation lookup. |
 | [control-cli](skills/control-cli/SKILL.md) | Drive, inspect, and profile an interactive CLI or TUI through a local harness. Use for CLI UX checks, startup regressions, memory leaks, hangs, prompt flows, or terminal demos. |
 | [control-ui](skills/control-ui/SKILL.md) | Drive and inspect a web, IDE, or Electron UI through a local browser/CDP harness. Use for local UI verification, screenshots, accessibility snapshots, perf profiles, visual diffs, or reproducing UI bugs. |
 | [correct](skills/correct/SKILL.md) | Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct. |
@@ -70,7 +67,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [delegate](skills/delegate/SKILL.md) | Delegate a bounded task to a subagent, named model, or delegate role, then accept its work. Use when the user or an applicable workflow explicitly assigns one. |
 | [deslop](skills/deslop/SKILL.md) | Remove AI-written code patterns from a branch's diff. Use before committing code changes, when preparing code for review, or when the user asks to deslop. |
 | [domain-modeling](skills/domain-modeling/SKILL.md) | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. |
-| [exa-web-search](skills/exa-web-search/SKILL.md) | Web search and page fetch through Exa. Use when a question needs current web evidence, a known page must be retrieved, or the user asks to search or fetch through Exa. |
 | [figure-it-out](skills/figure-it-out/SKILL.md) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'. |
 | [file-pr](skills/file-pr/SKILL.md) | Pull request filing. Use when opening a PR, or rewriting an existing PR's title and description. |
 | [frontend-design](skills/frontend-design/SKILL.md) | Distinctive, intentional visual design for building new UI or reshaping an existing one, covering aesthetic direction, typography, layout, and copy that avoid templated defaults. |
@@ -141,6 +137,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [technical-writing](skills/technical-writing/SKILL.md) | Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages. |
 | [to-spec](skills/to-spec/SKILL.md) | Turn the current conversation into a spec on the project issue tracker, by synthesis with no interview. |
 | [to-tickets](skills/to-tickets/SKILL.md) | Break a plan, spec, or the current conversation into tracer-bullet tickets with blocking edges, published to the configured tracker (one file per ticket locally, or native blocking links on a real tracker). |
+| [tools](skills/tools/SKILL.md) | External tools through mcporter: Exa web search and page fetch, and production data in Databricks, Metabase and SigNoz. Use when a question needs current web evidence or a known page, or a task reads or changes production data, dashboards, telemetry, flags or migrations. |
 | [unslop](skills/unslop/SKILL.md) | The core list of AI tells. Every writing skill applies it as its last pass, and it works alone on any text. |
 | [why](skills/why/SKILL.md) | Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior. |
 | [write-docs](skills/write-docs/SKILL.md) | Reference prose: read before writing docstrings, READMEs, API docs, PR descriptions, or commit messages. Use write-prose for messages to users or colleagues. |
@@ -152,7 +149,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 [ayvbrg-hooks](tools/ayvbrg-hooks) holds the `ayvbrg-hook` and `slop-check` commands, and [hooks/](hooks/README.md) holds the global `rules.toml` and the Pi extension. Its README lists each hook, the runner events that carry it, and the `rules.toml` format. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `ayws`, `t3-thread`, and `net-loc`.
 
-[access-production-data](skills/access-production-data/SKILL.md), [agent-browser](skills/agent-browser/SKILL.md), [context7-docs](skills/context7-docs/SKILL.md), [delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [exa-web-search](skills/exa-web-search/SKILL.md), [research](skills/research/SKILL.md), [show-me](skills/show-me/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
+[delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [research](skills/research/SKILL.md), [show-me](skills/show-me/SKILL.md), [tools](skills/tools/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 
 ## Local planning skills
 

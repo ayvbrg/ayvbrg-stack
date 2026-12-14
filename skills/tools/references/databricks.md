@@ -1,6 +1,6 @@
 # Databricks recipe
 
-Analyze production data in Unity Catalog through the global `databricks` server, after the server check in [SKILL.md](../SKILL.md) step 2. Read repository-specific schema or reconciliation notes when the current project provides them.
+Analyze production data in Unity Catalog through the global `databricks` server, after the server check in [tools](../SKILL.md#server-check). Read repository-specific schema or reconciliation notes when the current project provides them.
 
 1. Inspect the current schema for `databricks.execute_sql_read_only`:
 

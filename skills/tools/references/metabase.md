@@ -1,6 +1,6 @@
 # Metabase recipe
 
-Inspect production analytics through the global `metabase` server, after the server check in [SKILL.md](../SKILL.md) step 2.
+Inspect production analytics through the global `metabase` server, after the server check in [tools](../SKILL.md#server-check).
 
 1. Locate the target database, dashboard, card, collection, or table with the smallest discovery call, and fetch saved-content details before execution.
 

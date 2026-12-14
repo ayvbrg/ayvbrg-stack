@@ -24,16 +24,6 @@
   ],
   "skills": [
     {
-      "name": "access-production-data",
-      "upstreamPath": null,
-      "invocation": "explicit"
-    },
-    {
-      "name": "agent-browser",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
       "name": "architect",
       "upstreamPath": "skills/architect/SKILL.md",
       "invocation": "explicit"
@@ -75,11 +65,6 @@
     },
     {
       "name": "codebase-design",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
-      "name": "context7-docs",
       "upstreamPath": null,
       "invocation": "automatic"
     },
@@ -130,11 +115,6 @@
     },
     {
       "name": "domain-modeling",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
-      "name": "exa-web-search",
       "upstreamPath": null,
       "invocation": "automatic"
     },
@@ -299,6 +279,16 @@
       "invocation": "automatic"
     },
     {
+      "name": "pr-review-canvas",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/cursor/plugins",
+        "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+        "path": "cursor-team-kit/skills/pr-review-canvas/SKILL.md"
+      }
+    },
+    {
       "name": "principle-attack-the-premise",
       "upstreamPath": "skills/principle-attack-the-premise/SKILL.md",
       "invocation": "explicit"
@@ -429,13 +419,13 @@
       "invocation": "explicit"
     },
     {
-      "name": "reframe",
-      "upstreamPath": "skills/reframe/SKILL.md",
+      "name": "reflect",
+      "upstreamPath": "skills/reflect/SKILL.md",
       "invocation": "explicit"
     },
     {
-      "name": "reflect",
-      "upstreamPath": "skills/reflect/SKILL.md",
+      "name": "reframe",
+      "upstreamPath": "skills/reframe/SKILL.md",
       "invocation": "explicit"
     },
     {
@@ -489,14 +479,14 @@
       "invocation": "explicit"
     },
     {
-      "name": "tdd",
-      "upstreamPath": "skills/tdd/SKILL.md",
-      "invocation": "explicit"
-    },
-    {
       "name": "takeover",
       "upstreamPath": null,
       "invocation": "automatic"
+    },
+    {
+      "name": "tdd",
+      "upstreamPath": "skills/tdd/SKILL.md",
+      "invocation": "explicit"
     },
     {
       "name": "teach-me",
@@ -519,6 +509,11 @@
       "invocation": "explicit"
     },
     {
+      "name": "tools",
+      "upstreamPath": null,
+      "invocation": "automatic"
+    },
+    {
       "name": "unslop",
       "upstreamPath": "skills/unslop/SKILL.md",
       "invocation": "explicit"
@@ -527,31 +522,6 @@
       "name": "why",
       "upstreamPath": "skills/why/SKILL.md",
       "invocation": "explicit"
-    },
-    {
-      "name": "writing-for-agents",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
-      "name": "pr-review-canvas",
-      "upstreamPath": null,
-      "invocation": "explicit",
-      "source": {
-        "repository": "https://github.com/cursor/plugins",
-        "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
-        "path": "cursor-team-kit/skills/pr-review-canvas/SKILL.md"
-      }
-    },
-    {
-      "name": "write-summary",
-      "upstreamPath": null,
-      "invocation": "automatic",
-      "source": {
-        "repository": "https://github.com/AnswerDotAI/aai-pyskills",
-        "revision": "e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e",
-        "path": "aai_pyskills/write_summary.py"
-      }
     },
     {
       "name": "write-docs",
@@ -572,6 +542,21 @@
         "revision": "e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e",
         "path": "aai_pyskills/write_prose.py"
       }
+    },
+    {
+      "name": "write-summary",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/AnswerDotAI/aai-pyskills",
+        "revision": "e8ccf1413cba075bf03cf89bfb4f3e0d3c5ddc7e",
+        "path": "aai_pyskills/write_summary.py"
+      }
+    },
+    {
+      "name": "writing-for-agents",
+      "upstreamPath": null,
+      "invocation": "automatic"
     }
   ]
 }
