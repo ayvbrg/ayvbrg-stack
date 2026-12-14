@@ -429,11 +429,6 @@
       "invocation": "explicit"
     },
     {
-      "name": "research",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
       "name": "rex",
       "upstreamPath": null,
       "invocation": "automatic"

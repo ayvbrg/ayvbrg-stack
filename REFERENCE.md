@@ -122,7 +122,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [recall](skills/recall/SKILL.md) | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work. |
 | [reflect](skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. |
 | [reframe](skills/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe. |
-| [research](skills/research/SKILL.md) | Investigate a question using high-trust primary sources and file reusable findings in the configured wiki. Use when the user wants a topic researched, documentation or API facts gathered, or reading legwork delegated. |
 | [rex](skills/rex/SKILL.md) | Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps. |
 | [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) | Configure or repair local planning, domain-document locations, and worktree preferences from the workspace and the user's choices. |
 | [sharpen](skills/sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
@@ -149,7 +148,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 [ayvbrg-hooks](tools/ayvbrg-hooks) holds the `ayvbrg-hook` and `slop-check` commands, and [hooks/](hooks/README.md) holds the global `rules.toml` and the Pi extension. Its README lists each hook, the runner events that carry it, and the `rules.toml` format. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `ayws`, `t3-thread`, and `net-loc`.
 
-[delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [research](skills/research/SKILL.md), [show-me](skills/show-me/SKILL.md), [tools](skills/tools/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
+[delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [show-me](skills/show-me/SKILL.md), [tools](skills/tools/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 
 ## Local planning skills
 
