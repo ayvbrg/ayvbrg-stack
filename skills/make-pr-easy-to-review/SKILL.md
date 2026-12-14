@@ -1,23 +1,22 @@
 ---
 name: make-pr-easy-to-review
-description: Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff".
+description: Prepare a PR for review by cleaning noisy history, sharpening the description, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff".
 ---
 
 # Make PR Easy to Review
 
-Prepare a PR so a reviewer can quickly understand the intent, important files, and risk. The default goal is reviewability without behavior changes.
+Make the PR's intent, important files, and risk quick to grasp, with code behavior unchanged.
 
-## Workflow
+1. Resolve the PR from the user's URL or the current branch.
+2. Inspect commits, diff size, changed paths, generated files, and the description for reviewability issues: noisy commits, a stale description, unrelated changes, mechanical changes mixed with logic, missing tests, or no clear reviewer entry point. When notes cannot make the PR reviewable, recommend a split instead of polishing around it.
+3. Before rewriting history or force-pushing, propose a plan; rewrite history only when the user asks for it or agrees to the plan.
+4. Apply the plan, keeping hooks running unless the user explicitly asks to bypass them, then verify the tree or diff still matches the intended code.
 
-1. Resolve the target PR from the user-provided URL or current branch.
-2. Inspect commits, diff size, changed paths, generated files, and PR description.
-3. Identify reviewability issues: noisy commits, stale description, unrelated changes, mixed mechanical and logic changes, missing tests, or unclear reviewer entry points.
-4. Propose a plan before rewriting history or force-pushing.
-5. Apply safe improvements, then verify the tree or diff still matches the intended code.
+Done when the description matches the diff and any rewritten history keeps the intended tree.
 
-## History Cleanup
+## History cleanup
 
-Only rewrite history when the user asks for it or agrees to the plan. Before rewriting:
+Record the original tree first:
 
 ```bash
 gh pr view <PR> --json title,headRefName,baseRefName,state,commits
@@ -25,13 +24,7 @@ git fetch origin <headRefName> <baseRefName>
 ORIGINAL_TREE=$(git rev-parse origin/<headRefName>^{tree})
 ```
 
-Good commit groupings usually follow dependency order:
-
-1. Schema/storage or generated API definitions.
-2. Core logic.
-3. Wiring and integration.
-4. UI or surface behavior.
-5. Tests.
+Group commits in dependency order: schema/storage or generated API definitions, core logic, wiring and integration, UI or surface behavior, tests.
 
 After rewriting, verify content identity:
 
@@ -41,19 +34,15 @@ echo "Current tree:  $(git rev-parse HEAD^{tree})"
 git diff origin/<headRefName> --stat
 ```
 
-Do not push if the tree changed unintentionally.
+Push only when every tree difference is intended.
 
-## Reviewer Guidance
+## Reviewer guidance
 
-When code behavior should stay untouched, prefer PR description and review notes:
+Prefer the description and review notes over code edits:
 
-- Add a TL;DR that matches the actual diff.
-- Separate core files from generated or mechanical files.
-- Call out risky behavior changes, migration order, rollout plan, and test coverage.
-- Link issue trackers, dashboards, or design docs when they explain intent.
+- A TL;DR that matches the actual diff.
+- Core files separated from generated or mechanical ones.
+- Risky behavior changes, migration order, rollout plan, and test coverage called out.
+- Links to issue trackers, dashboards, or design docs that explain intent.
 
-## Guardrails
-
-- Never hide meaningful behavior changes inside "cleanup".
-- Do not bypass hooks unless the user explicitly asks.
-- If the PR is too large to make reviewable with notes, recommend splitting instead of polishing around the problem.
+Name every meaningful behavior change outright; never fold one into "cleanup".

@@ -1,17 +1,11 @@
 ---
 name: write-prose
-description: "How to write narrative prose that reads as though a person wrote it: read before writing messages to users or colleagues, blog posts, essays, announcements, tutorials and explanatory guides, or anything else with the author's voice. write-docs covers reference prose."
+description: "Narrative prose that reads as though a person wrote it: read before writing messages to users or colleagues, blog posts, essays, announcements, tutorials and explanatory guides, or anything else in the author's voice. write-docs covers reference prose."
 ---
-
-Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
 
 # Write prose
 
-How to write narrative prose that reads as though a person wrote it: read before writing messages to users or colleagues, blog posts, essays, announcements, tutorials and explanatory guides, or anything else with the author's voice. [write-docs](../write-docs/SKILL.md) covers reference prose.
-
-# Writing Prose That Doesn't Sound Like AI
-
-Standard for narrative prose, talks, user/colleague messages: The Economist. Reference prose: [`write-docs`](../write-docs/SKILL.md).
+Standard for narrative prose, talks, and messages to users or colleagues: The Economist. Reference prose: [`write-docs`](../write-docs/SKILL.md). Finish with [unslop](../unslop/SKILL.md), the core list of AI tells.
 
 Good:
 

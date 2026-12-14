@@ -1,6 +1,6 @@
 ---
 name: plan-retro
-description: Review completed and discarded plans for repeated misunderstandings, waits, and checks worth encoding.
+description: Retro over finished plans. Review done and discarded plans for repeated misunderstandings, waits, and checks worth encoding.
 ---
 
 # Learn from finished plans

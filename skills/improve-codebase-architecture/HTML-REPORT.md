@@ -1,6 +1,6 @@
 # HTML Report Format
 
-The architectural review is rendered as a single self-contained HTML file in the OS temp directory. Tailwind and Mermaid both come from CDNs. Mermaid handles graph-shaped diagrams reliably; hand-built divs and inline SVG handle the more editorial visuals (mass diagrams, cross-sections). Mix the two: don't lean on Mermaid for everything, it'll start to look generic.
+One static, self-contained HTML file. The only scripts are the Tailwind CDN and the Mermaid ESM import; no app code, no interactivity beyond Mermaid's rendering. Use Mermaid for graph-shaped structure (call graphs, dependencies, sequences) and hand-built divs and inline SVG for editorial visuals (mass diagrams, cross-sections). Mix the two so the report does not look generic.
 
 ## Scaffold
 
@@ -33,34 +33,30 @@ The architectural review is rendered as a single self-contained HTML file in the
 </html>
 ```
 
-## Header
+## Sections
 
-Repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module. No introduction paragraph. Straight into the candidates.
+**Header**: repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module. No introduction; straight into the candidates.
 
-## Candidate card
+**Candidate card**: one `<article>` per candidate. The diagram carries the weight; if it needs a paragraph to be understood, redraw it.
 
-The diagrams carry the weight. Prose is sparse, plain, and uses the glossary terms (from the `/codebase-design` skill) without ceremony.
-
-Each candidate is one `<article>`:
-
-- **Title**: short, names the deepening (e.g. "Collapse the Order intake pipeline").
-- **Badge row**: recommendation strength (`Strong` = emerald, `Worth exploring` = amber, `Speculative` = slate), plus a tag for the dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
+- **Title**: short, names the deepening ("Collapse the Order intake pipeline").
+- **Badge row**: recommendation strength (`Strong` = emerald, `Worth exploring` = amber, `Speculative` = slate), plus the dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
 - **Files**: monospaced list, `font-mono text-sm`.
-- **Before / After diagram**: the centrepiece. Two columns, side by side. See patterns below.
-- **Problem**: one sentence. What hurts.
-- **Solution**: one sentence. What changes.
-- **Wins**: bullets, ≤6 words each. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
-- **ADR callout** (if applicable): one line in an amber-tinted box.
+- **Before / After diagram**: the centrepiece, two columns side by side. See the patterns below.
+- **Problem**: one sentence on what hurts.
+- **Solution**: one sentence on what changes.
+- **Wins**: bullets of ≤6 words naming the gain in glossary terms, covering locality, leverage, and how tests improve: _"locality: bugs concentrate in one module"_, _"leverage: one interface, N call sites"_, _"interface shrinks; implementation absorbs the wrappers"_, "Delete 4 shallow wrappers". Leave out _"easier to maintain"_ and _"cleaner code"_.
+- **ADR callout**, if applicable: one line in an amber-tinted box.
 
-No paragraphs of explanation. If the diagram needs a paragraph to be understood, redraw the diagram.
+**Top recommendation**: one larger card with the candidate's name, one sentence on why, and an anchor link to its card.
 
 ## Diagram patterns
 
-Pick the pattern that fits the candidate. Mix them. Don't make every diagram look the same. Variety is part of the point.
+Pick the pattern that fits each candidate, and vary them across the report.
 
-### Mermaid graph (the workhorse for dependencies / call flow)
+### Mermaid graph (dependencies and call flow)
 
-Use a Mermaid `flowchart` or `graph` when the point is "X calls Y calls Z, and look at the mess." Wrap it in a Tailwind-styled card so it doesn't feel parachuted in. Style with classDef to colour leakage edges red and the deep module dark. Sequence diagrams work well for "before: 6 round-trips; after: 1."
+A `flowchart` or `graph` for "X calls Y calls Z, and look at the mess", inside a Tailwind-styled card, with `classDef` colouring leakage edges red and the deep module dark. Sequence diagrams suit "before: 6 round-trips; after: 1."
 
 ```html
 <div class="rounded-lg border border-slate-200 bg-white p-4">
@@ -75,49 +71,34 @@ Use a Mermaid `flowchart` or `graph` when the point is "X calls Y calls Z, and l
 </div>
 ```
 
-### Hand-built boxes-and-arrows (when Mermaid's layout fights you)
+### Hand-built boxes and arrows (when Mermaid's layout fights you)
 
-Modules as `<div>`s with borders and labels. Arrows as inline SVG `<line>` or `<path>` elements positioned absolutely over a relative container. Reach for this when you want the "after" diagram to feel like one thick-bordered deep module with greyed-out internals, since Mermaid won't render that with the right weight.
+Modules as bordered, labelled `<div>`s; arrows as inline SVG `<line>` or `<path>` positioned absolutely over a relative container. Use it for an "after" that should read as one thick-bordered deep module with greyed-out internals, which Mermaid cannot weight right.
 
-### Cross-section (good for layered shallowness)
+### Cross-section (layered shallowness)
 
-Stack horizontal bands (`h-12 border-l-4`) to show layers a call passes through. Before: 6 thin layers each doing nothing. After: 1 thick band labelled with the consolidated responsibility.
+Horizontal bands (`h-12 border-l-4`) for the layers a call passes through. Before: 6 thin layers each doing nothing. After: 1 thick band labelled with the consolidated responsibility.
 
-### Mass diagram (good for "interface as wide as implementation")
+### Mass diagram (interface as wide as implementation)
 
-Two rectangles per module: one for interface surface area, one for implementation. Before: interface rectangle is nearly as tall as the implementation rectangle (shallow). After: interface rectangle is short, implementation rectangle is tall (deep).
+Two rectangles per module, interface surface and implementation. Before: the interface is nearly as tall as the implementation (shallow). After: a short interface over a tall implementation (deep).
 
 ### Call-graph collapse
 
-Before: a tree of function calls rendered as nested boxes. After: the same tree collapsed into one box, with the now-internal calls shown faded inside it.
+Before: a call tree as nested boxes. After: the same tree collapsed into one box, the now-internal calls faded inside it.
 
-## Style guidance
+## Style
 
-- Lean editorial, not corporate-dashboard. Generous whitespace. Serif optional for headings (`font-serif` works well with stone/slate).
-- Colour sparingly: one accent (emerald or indigo) plus red for leakage and amber for warnings.
-- Keep diagrams ~320px tall so before/after sits comfortably side by side without scrolling.
-- Use `text-xs uppercase tracking-wider` for module labels inside diagrams, so they read as schematic, not as UI.
-- The only scripts are the Tailwind CDN and the Mermaid ESM import. The report is otherwise static: no app code, no interactivity beyond Mermaid's own rendering.
-
-## Top recommendation section
-
-One larger card. Candidate name, one sentence on why, anchor link to its card. That's it.
+- Editorial, not corporate dashboard: generous whitespace, `font-serif` headings optional (it suits stone/slate).
+- One accent (emerald or indigo), plus red for leakage and amber for warnings.
+- Diagrams about 320px tall, so before and after sit side by side without scrolling.
+- Module labels inside diagrams in `text-xs uppercase tracking-wider`, so they read as schematic, not UI.
 
 ## Tone
 
-Plain English, concise, but the architectural nouns and verbs come straight from the `/codebase-design` skill. Concision is not an excuse to drift.
-
-**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
-
-**Never substitute:** component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module).
-
-**Phrasings that fit the style:**
+Plain, concise English with the vocabulary from the SKILL. Write bullets, not hedges or throat-clearing ("it's worth noting that…"); cut any bullet that can go. Reach for an existing glossary term before inventing one. Phrasings that fit:
 
 - "Order intake module is shallow: interface nearly matches the implementation."
 - "Pricing leaks across the seam."
 - "Deepen: one interface, one place to test."
 - "Two adapters justify the seam: HTTP in prod, in-memory in tests."
-
-**Wins bullets** name the gain in glossary terms: *"locality: bugs concentrate in one module"*, *"leverage: one interface, N call sites"*, *"interface shrinks; implementation absorbs the wrappers"*. Don't write *"easier to maintain"* or *"cleaner code"*, because those terms aren't in the glossary and don't earn their place.
-
-No hedging, no throat-clearing, no "it's worth noting that…". If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it. If a term isn't in the `/codebase-design` glossary, reach for one that is before inventing a new one.

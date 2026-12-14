@@ -1,22 +1,11 @@
 # Metabase recipe
 
-Use the global `metabase` server to inspect production analytics.
+Inspect production analytics through the global `metabase` server, after the server check in [SKILL.md](../SKILL.md) step 2.
 
-1. Verify the global server and discover its live tools:
-
-   ```bash
-   MCPORTER_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/mcporter/mcporter.json"
-   zsh -lic 'mcporter "$@"' _ \
-     --config "$MCPORTER_CONFIG" list metabase --status --json --exit-code
-   zsh -lic 'mcporter "$@"' _ \
-     --config "$MCPORTER_CONFIG" list metabase --brief
-   ```
-
-   **Complete when:** status is `ok`, tools are returned, and `source.kind` is `local` with the global configuration path.
-2. Use the smallest discovery call that locates the target database, dashboard, card, collection, or table. Fetch saved-content details before execution.
+1. Locate the target database, dashboard, card, collection, or table with the smallest discovery call, and fetch saved-content details before execution.
 
    **Complete when:** the exact saved-content and database IDs and parameters are known.
-3. Execute saved questions with the live `execute_card` schema. For native analysis SQL, inspect `execute_query`, select the database ID, discover schema, and issue a bounded query:
+2. Execute saved questions with the live `execute_card` schema. For native analysis SQL, inspect `execute_query`, select the database ID, discover schema, and issue a bounded query:
 
    ```bash
    zsh -lic 'mcporter "$@"' _ \
@@ -29,7 +18,7 @@ Use the global `metabase` server to inspect production analytics.
    ```
 
    **Complete when:** the query has explicit parameters, filters, aggregation, and row limits.
-4. For a requested content change, inspect the live mutation schema, apply the scoped operation, and fetch the changed object.
+3. For a requested content change, inspect the live mutation schema, apply the scoped operation, and fetch the changed object.
 
    **Complete when:** the report states saved-content and database IDs, query window, parameters, filters, aggregation, row limit, result, and direct verification.
 
