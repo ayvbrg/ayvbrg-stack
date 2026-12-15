@@ -1,5 +1,7 @@
 # Plan and grill
 
+![In a late-night workshop, Dexter questions Ayushman with a clipboard while Eggbot sketches the plan and Hermes carries a folder between the .plans/ drawers inbox, next, open and done.](./images/04-plan-and-grill.jpg)
+
 Small tasks don't need a plan. Use one when the work spans more than one PR or more than a day, or has product decisions still open. In this page you capture an idea, settle its decisions in a grilling session, and write the spec and tickets.
 
 ## Plans are folders that move between states

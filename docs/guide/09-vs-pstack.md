@@ -1,5 +1,7 @@
 # How ayvbrg-stack differs from pstack
 
+![A crane moves a pstack crate onto a new ayvbrg-stack train while Ayushman directs and the agents load more crates.](./images/09-vs-pstack.jpg)
+
 ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/pstack), pinned at revision `ca782ed8b3c2`. pstack is a Cursor plugin. I work in T3 Code, Claude Code, and Codex, with several model vendors, so I ported pstack to those tools. This page lists what I kept and what I changed.
 
 ## What stayed the same

@@ -1,5 +1,7 @@
 # Verify and ship
 
+![A go-kart crosses the finish line under a prove it banner while Baymax times it, Perry films it and Ayushman waves the flag.](./images/06-verify-and-ship.jpg)
+
 "Prove it" is the most common thing I say to agents. In this page you prove a change on the real app, open small PRs, and drive them to ready.
 
 ## Prove it on the real thing

@@ -1,5 +1,7 @@
 # Understand before you change
 
+![In an archive library, Dexter studies code through a magnifying glass while Hermes brings old notes, under doors labeled /how and /why.](./images/03-understand.jpg)
+
 About a quarter of my messages to agents are short: "status?", "continue", `/bro`, `/ketchup`. The rest of this page is the set of skills I use when I need to understand something, before I decide or edit anything.
 
 ## Ask how and why

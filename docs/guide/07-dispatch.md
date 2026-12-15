@@ -1,5 +1,7 @@
 # Run a whole plan
 
+![Perry hands numbered tickets from a full-send board to the agents while Ayushman watches with his coffee.](./images/07-dispatch.jpg)
+
 When a plan has a spec and tickets, one prompt runs all of it:
 
 ```text
