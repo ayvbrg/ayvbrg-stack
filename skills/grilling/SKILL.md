@@ -115,4 +115,4 @@ In round 1 nothing is settled, so each frontier decision is a level-1 claim.
 
 ## Done
 
-The session is done when the frontier is empty: every branch visited, nothing silently assumed. Send a last page with no `doc-ask`, the whole tree settled, and act on it only after the user confirms the shared understanding.
+The session is done when the frontier is empty: every branch visited, every fact looked up, nothing silently assumed. Send a last page with no `doc-ask`, the whole tree settled, and act on it only after the user confirms the shared understanding.
