@@ -1,5 +1,7 @@
 # Recipes and pitfalls
 
+![Ayushman reads a recipe card while his six agents cook and Baymax rushes to a pot that is boiling over.](./images/10-recipes-and-pitfalls.jpg)
+
 Copy a prompt, change the nouns, and send it.
 
 ## Recipes

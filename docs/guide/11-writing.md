@@ -1,5 +1,7 @@
 # Pick a writing skill
 
+![Ayushman writes at his desk while Dexter crosses out words in red and Hermes holds an unslop sign.](./images/11-writing.jpg)
+
 Five skills cover writing. `unslop` is the core: a numbered list of AI tells that the other four apply as their last pass. Load the skill that matches what you are writing, and it brings `unslop` with it.
 
 | You are writing | Load | It adds |

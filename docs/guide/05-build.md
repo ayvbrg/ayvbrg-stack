@@ -1,5 +1,7 @@
 # Build with delegates
 
+![Ayushman hands a brief to agents building a machine while Dexter reruns the checks and Baymax stress-tests it with a mallet.](./images/05-build.jpg)
+
 In my sessions the parent agent rarely writes the code. It traces the code, decides the shape, writes a brief, and sends the work to a delegate running the model from the table. Then it rereads the diff and reruns the checks itself. In this page you learn that loop.
 
 ## The build playbooks

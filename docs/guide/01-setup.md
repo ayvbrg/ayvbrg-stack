@@ -1,5 +1,7 @@
 # Set up ayvbrg-stack
 
+![Ayushman unlocks a new workshop while his agents carry in crates labeled skills, hooks and tools.](./images/01-setup.jpg)
+
 In this page you install the skills, choose a model for each role, and lay out a workspace that agents can find their way around.
 
 ## Install the skills

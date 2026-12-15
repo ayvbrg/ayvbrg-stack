@@ -1,5 +1,7 @@
 # The ayvbrg-stack guide
 
+![Ayushman points down a road past signposts reading plan, build, verify and ship while his six agents march beside him under an ayvbrg-stack arch.](./images/overview.jpg)
+
 This guide shows how I use ayvbrg-stack day to day, so you can copy the parts that fit your work. I describe the goal and how I'll know it's done, and I let the agents do the rest. I keep three things for myself: product decisions, the gates I set, and the final merge.
 
 Read the pages in order the first time. After that, each page stands alone.

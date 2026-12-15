@@ -1,5 +1,7 @@
 # Remember and correct
 
+![Eggbot builds a guard rail at a cliff edge while Ayushman writes in a MEMORY.md notebook and Samwise labels the rail hook.](./images/08-memory-and-corrections.jpg)
+
 An agent that makes the same mistake twice costs you two corrections. In this page you turn each correction into something the next session can't skip.
 
 ## Fix it at the highest level that works

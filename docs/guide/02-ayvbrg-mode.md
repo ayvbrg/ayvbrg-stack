@@ -1,5 +1,7 @@
 # Route work through `/ayvbrg-mode`
 
+![Ayushman pulls a switch lever under an /ayvbrg-mode departure board, routing his six agents on handcars toward gates labeled bug fix, feature and investigation.](./images/02-ayvbrg-mode.jpg)
+
 You start every task that needs rigor with `/ayvbrg-mode`. In Codex, type `$ayvbrg-mode`. In this page you learn what happens to your prompt, and what a good prompt contains.
 
 ## What happens to your prompt

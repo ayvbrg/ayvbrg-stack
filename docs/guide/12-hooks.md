@@ -1,5 +1,7 @@
 # Hooks
 
+![Baymax lowers a hooks checkpoint gate in front of a pip install crate while Ayushman gives a thumbs-up.](./images/12-hooks.jpg)
+
 Prose rules drift. An agent reads "never run `pip install`" at the start of a session and runs it forty tool calls later. Hooks catch the mistake at the tool call instead. In this page you follow one session through every hook, see the default rules, add your own, and check what a hook sends.
 
 The [hooks reference](../../hooks/README.md) holds the full tables: runner events, registrations, state files, and the `rules.toml` format. This page is the tour.
