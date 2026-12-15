@@ -21,7 +21,8 @@
     "worker.md follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 with the installed absolute path, a write-boundary rule, and a link to Opening a PR; Delegate opens every brief with it.",
     "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules.",
     "The Autopilot-full and Autopilot-stack playbooks follow upstream pstack at the pinned revision, with Delegate owners in workspace worktrees, gh only, the local deslop and control skills, a show-me-your-work trail, a harness audit loop, and project-local verify-* and formal-verify-* skills in the live lane.",
-    "principle-the-algorithm comes from dyl-stack in the same cursor/plugins revision, with its pstack leaf references renamed to the local principle skills."
+    "principle-the-algorithm comes from dyl-stack in the same cursor/plugins revision, with its pstack leaf references renamed to the local principle skills.",
+    "Ayvbrg-mode adopts dyl-mode's gates from the same revision: The Algorithm as a trigger, the root-cause line, taste vetoes and hard stops, and the bro voice as the default reply."
   ],
   "skills": [
     {

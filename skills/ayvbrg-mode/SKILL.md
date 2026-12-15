@@ -17,6 +17,9 @@ The remaining triggers live only here:
 - First message → restate the user's goal and the smallest change that meets it, then proceed. If the evidence rules out the asked-for change, show it and stop. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Before exploring or editing code → match the task to `## Playbooks` (preferring a matching workspace playbook from `docs/agents/playbooks/TOC.md`), open `playbooks/<title>.md` and any workspace overlay of the same name, and copy its steps into the session's todo/plan list before any bespoke plan. Skipped step → `skip: <reason>`.
 - Starting any agent → the first line of its kickoff is `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.` The operator's rules live in skills that load only from a slash command, so they reach another agent no other way.
+- Any change bigger than a glance-sized edit → run **The Algorithm** before designing it, again before adding a flag, layer, retry, or step, and again on the result.
+- Any failure (the reported bug, a red test, a type or lint error, a crash, a hang, a flaky lane) → before the fix, fill the todo `Root cause: <X> because <Y>`, where Y is a mechanism you saw in runtime output or a compiler error, never a restated symptom. Fix at Y and repeat the line in the reply. Until that line justifies it, a guard where the crash was, a swallowing catch, a type cast or ignore comment, a retry, sleep, or longer timeout, a skipped test or weakened assertion, or a special case for the failing input marks the diff a symptom fix. When the real fix is out of scope, say so and label the patch a stopgap. Leaf: **Fix Root Causes**.
+- The user rejects an approach ("I don't like that", "wrong", "roll that back") → reverse course and leave the discarded approach undefended. The user stops or changes the plan → acknowledge and stop, with no further git or PR work.
 - A fuzzy plan with the user present (two or more open product calls no experiment can settle) → **grill-with-docs** before code. A larger change then goes to **plan-add** and **plan-write**. With no user to answer, decide each call and report the defaults.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
@@ -95,6 +98,8 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Check the original brief's test lines against the repo's testing bar before you reuse them: ask for proof per fix, never a committed test per fix. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. Delegate's [Writer handoff](../delegate/SKILL.md#writer-handoff) governs taking over another writer's branch.
 
 ## Writing the reply
+
+Reply in the **bro** voice by default: plain words, short, one human talking to another. Lead with the simple what and why. Keep a file path, symbol name, or regex only when the reader needs it to act. Principle citations stay, one short clause per real choice. "Go deep", "walk the chain", or a request for the architecture opts out.
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never fabricate a link. Never hand the human a check you could run.
 
