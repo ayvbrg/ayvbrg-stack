@@ -8,7 +8,8 @@ Synthesize the spec from the conversation and your codebase understanding, witho
 
 1. Explore the repo as far as you still need. Use the domain glossary's vocabulary and respect ADRs in the area.
 2. Sketch the seams for testing the feature: the highest seam possible, existing seams first, otherwise the highest new seam, aiming for one seam in total. Confirm the seams with the user.
-3. Write the spec from the template below and publish it to the issue tracker with the `ready-for-agent` label and no further triage.
+3. Find the verification checks the project defines: real-app skills (`verify-*`) that drive the running product, and formal skills (`formal-verify-*`) that model-check covered code. Run the project's router when it has one that maps changed paths to them; otherwise read each skill's covered paths. Match them against the modules the spec touches.
+4. Write the spec from the template below and publish it to the issue tracker with the `ready-for-agent` label and no further triage.
 
 Done when the issue is published with the label and every template section that has content.
 
@@ -41,6 +42,16 @@ Leave out file paths and code snippets, which go stale fast. Exception: a protot
 ## Testing Decisions
 
 What makes a good test (external behavior only, never implementation details), which modules get tested, and prior art among the codebase's tests.
+
+## Verification
+
+The checks beyond tests that prove the change:
+
+- Real-app: each `verify-*` skill to run and the user path it must prove.
+- Formal: each `formal-verify-*` skill whose covered code the change touches, and whether it stays green or its model changes on purpose. A changed model still fails on its recorded bug variants.
+- New risk: state the change adds that can lose money or data, or that races, with no formal check covering it. Say whether to add one with `/create-formal-verification-skill`, and why.
+
+Write "None in this project" when the project defines no verification skills.
 
 ## Out of Scope
 
