@@ -5,7 +5,7 @@ description: Write a settled draft's spec and tickets, then move its whole plan 
 
 # Write a ready plan
 
-1. **Read** [plan-spec](../plan-spec/SKILL.md), the tracker, and the draft's `plan.md`, sources, progress, and inbox messages.
+1. **Read** [plan-spec](../plan-spec/SKILL.md), the tracker, and the draft's `plan.md`, sources, progress, and `inbox.md`.
 2. **Check that it is settled.** Scope, behavior, implementation, tests, and dependencies each rest on the request, the repository, or a recorded decision. Settle a reversible choice from evidence and journal it as an agent choice. While a consequential product decision is open, record the gap and leave the plan in `drafts`.
 3. **Write the spec.** Read [technical-writing](../technical-writing/SKILL.md), then run [to-spec](../to-spec/SKILL.md) into `"$PLAN_DIR/spec.md"`. Every template section is a top-level heading, in order, and plan-spec's additions follow them. Work from the recorded decisions, with no second interview.
 4. **Write the tickets.** Run [to-tickets](../to-tickets/SKILL.md) into `"$PLAN_DIR/tickets"`, one file per independently verifiable slice, with every template field.

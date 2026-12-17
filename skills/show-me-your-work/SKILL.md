@@ -43,7 +43,7 @@ A run is one agent conversation, including its later turns and any summary of it
 
 ## Where it lives
 
-By default the log is a working artifact, not committed. When the workspace has a tracker, read `docs/agents/issue-tracker.md` and use its session-owned task decision path. Otherwise keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
+By default the log is a working artifact, not committed. When the workspace has a tracker, read `docs/agents/issue-tracker.md` and use its session-owned task decision path. Otherwise keep it at `artifacts/<task-slug>/decisions.tsv`, and leave it out of git.
 
 Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
 

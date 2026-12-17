@@ -7,7 +7,7 @@ description: Retro over finished plans. Review done and discarded plans for repe
 
 A retro proposes changes to the agent's environment (checks, standards, steering files, tools, and access) so the next plan avoids a repeated failure or wait.
 
-1. **Read** [plan-spec](../plan-spec/SKILL.md), the tracker, and each selected plan in `done` or `discarded`: its Journal, Delivery, Resolution, spec, tickets, and the handoffs and inbox entries behind its waits. Read a linked PR with `gh pr view` only when a field answers a concrete question, and transcripts under the [transcript rule](../../rules/transcripts.md).
+1. **Read** [plan-spec](../plan-spec/SKILL.md), the tracker, and each selected plan in `done` or `discarded`: its Journal, Delivery, Resolution, spec, tickets, and the `inbox.md` lines behind its waits. Read a linked PR with `gh pr view` only when a field answers a concrete question, and transcripts under the [transcript rule](../../rules/transcripts.md).
 2. **Compare** request wording, acceptance, the checks that ran, review corrections, abandoned approaches, and handoffs through every lens below.
 3. **Keep a repeat.** A candidate needs at least two concrete examples. A one-off stays a plan-local lesson.
 4. **Route** each candidate to the strongest destination it allows, per [encode lessons in structure](../principle-encode-lessons-in-structure/SKILL.md). Propose the smallest edit that would have changed the outcome, with its owner and how to verify it. Load `writing-for-agents` before wording a skill or steering edit.

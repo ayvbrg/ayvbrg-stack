@@ -4,11 +4,11 @@ This workspace tracks work in `.plans/`. The installed `plan-spec` skill owns th
 
 ## Record filenames
 
-Session-owned records (notes, progress, briefs, decision trails, inbox messages, and handoffs) are named `<timestamp>-<session-id>-<slug>.<ext>`. The timestamp is UTC from `date -u +%Y%m%dT%H%M%SZ`. The session ID is the host's own, or one local UUID per session, with unsafe characters turned into hyphens. The slug is a lowercase hyphenated subject. Resume the same file for the same session and subject, and give a distinct record or a revised brief a new timestamp. Plan IDs, `plan.md`, `spec.md`, and ticket IDs stay stable.
+Session-owned records (notes, progress, briefs, and decision trails) are named `<timestamp>-<session-id>-<slug>.<ext>`. The timestamp is UTC from `date -u +%Y%m%dT%H%M%SZ`. The session ID is the host's own, or one local UUID per session, with unsafe characters turned into hyphens. The slug is a lowercase hyphenated subject. Resume the same file for the same session and subject, and give a distinct record or a revised brief a new timestamp. Plan IDs, `plan.md`, `spec.md`, and ticket IDs stay stable.
 
 ## Indexes
 
-`.plans/README.md`, `.plans/inbox/workspace.md`, and each record directory's `README.md` are link-only indexes with short labels. State, owner, and next action live in the records. An index entry grants no ownership and proves no completion.
+`.plans/README.md` and each record directory's `README.md` are link-only indexes with short labels. State, owner, and next action live in the records. An index entry grants no ownership and proves no completion.
 
 Run every shared-record, lifecycle, and index edit through the lock script, with the workspace root, the session ID, and a short command. Keep work, model calls, and waits outside it.
 
@@ -33,7 +33,7 @@ Workers follow `~/.agents/skills/ayvbrg-mode/references/progress-tracking.md`. R
 | Notes | `notes/<name>.md`, that session |
 | Decision trail, when required | `decisions/<name>.tsv`, that session |
 
-Link each record from its directory's `README.md`, and those from `plan.md`. Workers return results, and the main thread accepts them into `plan.md`. A changed assignment gets a new brief linked to the old one. Put the plan ID beside every plan link in briefs, messages, and handoffs, so the link still resolves after a move. Immutable records keep their old paths. Link evidence instead of copying it.
+Link each record from its directory's `README.md`, and those from `plan.md`. Workers return results, and the main thread accepts them into `plan.md`. A changed assignment gets a new brief linked to the old one. Put the plan ID beside every plan link in briefs and inbox lines, so the link still resolves after a move. Immutable records keep their old paths. Link evidence instead of copying it.
 
 ## Status vocabulary
 
@@ -47,8 +47,10 @@ Specs and tickets carry a `Status:` line. `ready-for-agent` is the triage label 
 
 `$ayvbrg-mode dispatch plan <slug-id>`, or `implement <slug-id>`, reads `plan.md`, claims the plan, and moves a `drafts` or `next` plan to `open`. Full-stop, or Full-send under a merge grant, takes the spec and tickets as its task graph. A plan with no tickets runs as one ticket with `plan.md` as its brief. Before spawning implementers, record the integration branch, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](../plan-sync/SKILL.md) confirms the gate.
 
-## Inbox and handoffs
+## Inbox
 
-To reach another plan's main thread, write one immutable `.plans/inbox/<name>.md` with `From`, `To` (the recipient plan ID), `Date`, a plan link, and the requested action, then index it. The recipient records the outcome in its plan and replies with a new message when needed. The inbox reaches only threads that share this workspace, and anything outside it needs the user's authorization.
+A note for another plan's main thread is one checkbox line in that plan's `inbox.md`, under plan-spec's Inbox rule. A plan's Current position is its handoff. The tracker has no shared inbox or handoff folder.
 
-A handoff is an optional checkpoint for a session leaving work. Write `.plans/handoffs/<name>.md` with `From`, `To`, `Date`, `Why`, plan IDs, task handles, grants, dirty worktrees, evidence, and the first resume action, then index it in `.plans/handoffs/README.md`. The next main thread claims the plan per plan-spec with or without one.
+## Scratch
+
+Throwaway output goes in `artifacts/<task>/`, which Git ignores: analysis, review rounds and their repros, probes, prototypes, decision logs, and any other file nobody will cite later. Proof a plan needs goes in that plan's `evidence/` folder instead. Never create a scratch folder anywhere else in the workspace, including inside a task's worktree folder.
