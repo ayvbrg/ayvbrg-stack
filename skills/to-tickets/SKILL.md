@@ -22,6 +22,7 @@ Explore the code if you have not already. Use the project's domain glossary voca
 
 - Each slice cuts a narrow but COMPLETE path through every layer (schema, API, UI, tests): vertical, NOT a horizontal slice of one layer
 - A completed slice is demoable or verifiable on its own
+- A slice carries, as acceptance criteria, the checks from the spec's Verification section that its code reaches
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
 
@@ -68,6 +69,7 @@ Write tickets without file paths or code snippets, which go stale fast. Exceptio
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
+- [ ] One box per verification check this slice reaches, such as "`formal-verify-<area>` passes, or its model is updated and its bug variants still fail" or "`verify-<app>` proves <user path>"
 
 </local-ticket-template>
 
@@ -85,6 +87,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 - [ ] Criterion 1
 - [ ] Criterion 2
+- [ ] One box per verification check this slice reaches, as in the local template
 
 ## Blocked by
 
