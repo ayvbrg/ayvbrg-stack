@@ -15,7 +15,7 @@ design before code:  take the decisions and run /architect. answer the open ques
                      show me the plan. don't implement until I say go.
 run a plan:          /ayvbrg-mode dispatch plan <plan-id>. done means green CI and a recording of the real
                      flow. no merge.
-resume a plan:       /ayvbrg-mode pick up <plan-id> from .plans/handoffs/<file>. full autopilot, no merge.
+resume a plan:       /ayvbrg-mode pick up <plan-id>. full autopilot, no merge.
 review a PR:         /interrogate review PR <n>.
 babysit:             /ayvbrg-mode babysit PR <n> until every review round is done. don't merge.
 someone else's PR:   /takeover PR <n>. use the bug-fix playbook. don't assume the author was right.

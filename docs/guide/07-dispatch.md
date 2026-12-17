@@ -67,7 +67,7 @@ When the same premise fails review twice, the agent stops and brings it to you. 
 ```
 
 ```text
-/ayvbrg-mode pick up shared-credit-pool from its handoff file. full autopilot, one integration PR, no merge.
+/ayvbrg-mode pick up shared-credit-pool. full autopilot, one integration PR, no merge.
 ```
 
 ```text
