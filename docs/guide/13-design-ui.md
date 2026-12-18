@@ -58,10 +58,10 @@ The example is a new export screen in a video editor. Each step is one prompt.
    /interface-review this branch
    ```
 
-For a full feature, put the design steps inside `/ayvbrg-mode`. Ask for references and a prototype first, and say that you pick the winner before it builds the rest.
+For a full feature, put the design steps inside `/ayvbrg-mode`. Ask for references and a prototype first, and say that you pick the winner before it builds the rest. The [Feature](../../skills/ayvbrg-mode/playbooks/feature.md) playbook runs `interface-review` on its own when the change touches UI.
 
 ```text
-/ayvbrg-mode add an export screen. start with /mobbin-search and /prototype, stop for me to pick a variant, then build it and run /interface-review before the PR
+/ayvbrg-mode add an export screen. start with /mobbin-search and /prototype, and stop for me to pick a variant before you build it
 ```
 
 ## Find references
@@ -117,13 +117,5 @@ Two helpers answer narrow questions. [`animation-vocabulary`](../../skills/anima
 |---|---|
 | [`interface-review`](../../skills/interface-review/SKILL.md) | you want a branch, a PR, or uncommitted work checked. It reports only the interface problems the change introduced or made worse. |
 | [`better-interface`](../../skills/better-interface/SKILL.md) | you want a screen or flow reviewed as it is now. It runs every `better-*` skill and returns one ranked report. |
-
-## Leave it running
-
-[`afk`](../../skills/afk/SKILL.md) works through a project for hours while you are away. It gathers evidence, builds the strongest ideas as small commits on a local `afk/<date>` branch, and runs interface work through the `better-*` skills. It leaves a report and doesn't push or open PRs unless you ask.
-
-```text
-/afk I'm back in 4 hours. focus on the onboarding flow. don't push.
-```
 
 Back to [the guide index](README.md).

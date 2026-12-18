@@ -27,16 +27,6 @@
   ],
   "skills": [
     {
-      "name": "afk",
-      "upstreamPath": null,
-      "invocation": "explicit",
-      "source": {
-        "repository": "https://github.com/jakubkrehel/skills",
-        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
-        "path": "skills/afk/SKILL.md"
-      }
-    },
-    {
       "name": "animation-vocabulary",
       "upstreamPath": null,
       "invocation": "automatic",
