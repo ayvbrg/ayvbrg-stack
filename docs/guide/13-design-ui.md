@@ -1,5 +1,7 @@
 # Design UI
 
+![Ayushman points at one of three phone mockups on an easel while his agents point at pinned app screenshots, paint a glowing button, and measure a wide phone.](./images/13-design-ui.jpg)
+
 When I design a screen, I don't ask an agent for a finished page. I look at how real products solve the same screen, build a few different answers on the real route, pick one, and then polish and stress-test the winner. This page covers the skills for each step.
 
 The design skills come from [jakubkrehel/skills](https://github.com/jakubkrehel/skills), [emilkowalski/skills](https://github.com/emilkowalski/skills), and [mobbin/skills](https://github.com/mobbin/skills). Each one keeps its upstream license in its directory.
@@ -21,7 +23,7 @@ flowchart LR
 
 | Skill | Use it when |
 |---|---|
-| [`mobbin-search`](../../skills/mobbin-search/SKILL.md) | you want to see how shipped apps design the same screen, flow, or website section. It needs the Mobbin MCP server connected, because it calls `search_screens`, `search_flows`, and `search_sections`. |
+| [`mobbin-search`](../../skills/mobbin-search/SKILL.md) | you want to see how shipped apps design the same screen, flow, or website section. It needs the Mobbin MCP server connected, because it calls `search_screens`, `search_flows`, and `search_sections`. It reads [`mobbin-best-practices`](../../skills/mobbin-best-practices/SKILL.md) first, which says what Mobbin can't do and what to say when the MCP is down. |
 | [`explain-interface`](../../skills/explain-interface/SKILL.md) | you saw a site or an effect you like, and you want to know how it was built, from a URL or a screenshot. |
 | [`build-design`](../../skills/build-design/SKILL.md) | you already have a Figma file or a design image, and the code must match it with the project's tokens and components. |
 | [`frontend-design`](../../skills/frontend-design/SKILL.md) | you need an aesthetic direction for something new, so the result doesn't look like a template. |
@@ -36,7 +38,7 @@ Search before you draft. Each option you build later starts from a different ref
 
 | Skill | Use it when |
 |---|---|
-| [`prototype`](../../skills/prototype/SKILL.md) | the question is what a page or flow should look like. Its [UI branch](../../skills/prototype/UI.md) puts three structurally different variants on the real route behind `?variant=` and a floating switcher. |
+| [`prototype`](../../skills/prototype/SKILL.md) | the question is what a page or flow should look like. Its [UI branch](../../skills/prototype/UI.md) runs this whole page for you: one Mobbin reference per variant, three structurally different variants on the real route behind `?variant=`, then polish and stress tests on the winner. |
 | [`variant`](../../skills/variant/SKILL.md) | the question is about one component. It builds three versions that differ on one axis, such as structure, density, or emphasis, behind a picker in the real page. |
 | [`state-machine`](../../skills/state-machine/SKILL.md) | you need to see every state of one component, such as empty, loading, error, and full, on a throwaway page with mock data. |
 
