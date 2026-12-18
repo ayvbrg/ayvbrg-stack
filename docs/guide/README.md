@@ -18,6 +18,7 @@ Read the pages in order the first time. After that, each page stands alone.
 10. [Recipes and pitfalls](10-recipes-and-pitfalls.md). Prompts to copy and mistakes to skip.
 11. [Pick a writing skill](11-writing.md). Which of `technical-writing`, `write-docs`, `write-prose`, `write-summary`, and `unslop` fits the text you are writing.
 12. [Hooks](12-hooks.md). What each hook does in a session, the rules ayvbrg-stack configures, and how to add and test your own.
+13. [Design UI](13-design-ui.md). Start from real Mobbin references, build options with `prototype` or `variant`, then polish, stress-test, and review the winner.
 
 When you can't tell which skill fits, ask [`/ayvbrg-help`](../../skills/ayvbrg-help/SKILL.md). It answers and hands you a prompt to send. It doesn't start the work.
 
