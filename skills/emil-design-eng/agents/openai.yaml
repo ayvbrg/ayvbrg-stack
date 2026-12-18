@@ -1,0 +1,4 @@
+interface:
+  display_name: "Emil Design Engineering"
+  short_description: "Polish UI details, interactions and animation"
+  default_prompt: "Use $emil-design-eng to polish this component's interactions and motion."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobbin Best Practices"
+  short_description: "What Mobbin can do and which Mobbin skill to use"
+  default_prompt: "Use $mobbin-best-practices to tell me what Mobbin can do here."

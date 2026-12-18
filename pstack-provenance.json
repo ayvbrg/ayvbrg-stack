@@ -22,9 +22,30 @@
     "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules.",
     "The Autopilot-full and Autopilot-stack playbooks follow upstream pstack at the pinned revision, with Delegate owners in workspace worktrees, gh only, the local deslop and control skills, a show-me-your-work trail, a harness audit loop, and project-local verify-* and formal-verify-* skills in the live lane.",
     "principle-the-algorithm comes from dyl-stack in the same cursor/plugins revision, with its pstack leaf references renamed to the local principle skills.",
-    "Ayvbrg-mode adopts dyl-mode's gates from the same revision: The Algorithm as a trigger, the root-cause line, taste vetoes and hard stops, and the bro voice as the default reply."
+    "Ayvbrg-mode adopts dyl-mode's gates from the same revision: The Algorithm as a trigger, the root-cause line, taste vetoes and hard stops, and the bro voice as the default reply.",
+    "Design skills from jakubkrehel/skills, emilkowalski/skills and mobbin/skills are copied unchanged, with these exceptions: Mobbin's search and best-practices are named mobbin-search and mobbin-best-practices, and search's pointer names mobbin-best-practices; every copied skill gets a Codex default_prompt, and the emilkowalski and Mobbin skills get whole Codex sidecars; three jakubkrehel short descriptions are shortened to fit the 64-character limit."
   ],
   "skills": [
+    {
+      "name": "animation-vocabulary",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "path": "skills/animation-vocabulary/SKILL.md"
+      }
+    },
+    {
+      "name": "apple-design",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "path": "skills/apple-design/SKILL.md"
+      }
+    },
     {
       "name": "architect",
       "upstreamPath": "skills/architect/SKILL.md",
@@ -56,14 +77,124 @@
       "invocation": "explicit"
     },
     {
+      "name": "better-accessibility",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-accessibility/SKILL.md"
+      }
+    },
+    {
+      "name": "better-colors",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-colors/SKILL.md"
+      }
+    },
+    {
+      "name": "better-interface",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-interface/SKILL.md"
+      }
+    },
+    {
+      "name": "better-layout",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-layout/SKILL.md"
+      }
+    },
+    {
+      "name": "better-motion",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-motion/SKILL.md"
+      }
+    },
+    {
+      "name": "better-typography",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-typography/SKILL.md"
+      }
+    },
+    {
+      "name": "better-ui",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-ui/SKILL.md"
+      }
+    },
+    {
+      "name": "better-writing",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/better-writing/SKILL.md"
+      }
+    },
+    {
       "name": "blast-radius",
       "upstreamPath": "skills/blast-radius/SKILL.md",
       "invocation": "automatic"
     },
     {
+      "name": "break",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/break/SKILL.md"
+      }
+    },
+    {
+      "name": "break-ui",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "path": "skills/break-ui/SKILL.md"
+      }
+    },
+    {
       "name": "bro",
       "upstreamPath": "skills/bro/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "build-design",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/build-design/SKILL.md"
+      }
     },
     {
       "name": "codebase-design",
@@ -121,6 +252,26 @@
       "invocation": "automatic"
     },
     {
+      "name": "emil-design-eng",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "path": "skills/emil-design-eng/SKILL.md"
+      }
+    },
+    {
+      "name": "explain-interface",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/explain-interface/SKILL.md"
+      }
+    },
+    {
       "name": "figure-it-out",
       "upstreamPath": "skills/figure-it-out/SKILL.md",
       "invocation": "explicit"
@@ -133,6 +284,16 @@
         "repository": "https://github.com/t3dotgg/tstack",
         "revision": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
         "path": "skills/file-pr/SKILL.md"
+      }
+    },
+    {
+      "name": "fix-layout-shift",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "path": "skills/fix-layout-shift/SKILL.md"
       }
     },
     {
@@ -169,6 +330,16 @@
       "name": "in-your-own-words",
       "upstreamPath": "skills/in-your-own-words/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "interface-review",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/interface-review/SKILL.md"
+      }
     },
     {
       "name": "interrogate",
@@ -226,6 +397,26 @@
       }
     },
     {
+      "name": "mobbin-best-practices",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/mobbin/skills",
+        "revision": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+        "path": "skills/best-practices/SKILL.md"
+      }
+    },
+    {
+      "name": "mobbin-search",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/mobbin/skills",
+        "revision": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+        "path": "skills/search/SKILL.md"
+      }
+    },
+    {
       "name": "modernize",
       "upstreamPath": null,
       "invocation": "automatic",
@@ -244,6 +435,16 @@
       "name": "no-prose",
       "upstreamPath": "skills/no-prose/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "pick-ui-library",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "path": "skills/pick-ui-library/SKILL.md"
+      }
     },
     {
       "name": "plan-add",
@@ -471,6 +672,16 @@
       }
     },
     {
+      "name": "state-machine",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/state-machine/SKILL.md"
+      }
+    },
+    {
       "name": "statechart",
       "upstreamPath": "skills/statechart/SKILL.md",
       "invocation": "explicit"
@@ -519,6 +730,26 @@
       "name": "unslop",
       "upstreamPath": "skills/unslop/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "variant",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/variant/SKILL.md"
+      }
+    },
+    {
+      "name": "viewport-audit",
+      "upstreamPath": null,
+      "invocation": "explicit",
+      "source": {
+        "repository": "https://github.com/jakubkrehel/skills",
+        "revision": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+        "path": "skills/viewport-audit/SKILL.md"
+      }
     },
     {
       "name": "why",

@@ -77,6 +77,7 @@ The checker validates skill metadata, links, provenance, and the catalog in `REF
 - [mattpocock/skills](https://github.com/mattpocock/skills), under the [MIT license](MATT-POCOCK-LICENSE).
 - The `grilling` page runtime from [html-plan](https://github.com/anthropics/claude-plugins-community/tree/main/html-plan), under the [Apache 2.0 license](HTML-PLAN-LICENSE).
 - `frontend-design` from [anthropics/skills](https://github.com/anthropics/skills), under the Apache 2.0 license in its directory.
+- The design skills from [jakubkrehel/skills](https://github.com/jakubkrehel/skills), [emilkowalski/skills](https://github.com/emilkowalski/skills), and [mobbin/skills](https://github.com/mobbin/skills), under the MIT license in each skill's directory. [The Design UI guide page](docs/guide/13-design-ui.md) shows how they fit together.
 - `socratic-tutor` from [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), under the MIT license in its directory.
 - The [Python coding patterns rule](rules/python-coding-patterns.md) and the [write-summary](skills/write-summary/SKILL.md), [write-docs](skills/write-docs/SKILL.md), and [write-prose](skills/write-prose/SKILL.md) skills from Answer.AI's [aai-pyskills](https://github.com/AnswerDotAI/aai-pyskills), and the hook ideas in `ayvbrg-hook` from Answer.AI's [aai-coding](https://github.com/AnswerDotAI/aai-coding), under the [Apache 2.0 license](ANSWERAI-LICENSE).
 

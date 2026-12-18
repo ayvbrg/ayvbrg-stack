@@ -1,0 +1,6 @@
+interface:
+  display_name: "Viewport Audit"
+  short_description: "Audit an app at every width and fix what breaks"
+  default_prompt: "Use $viewport-audit to check this app at every width and fix what breaks."
+policy:
+  allow_implicit_invocation: false

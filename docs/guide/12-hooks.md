@@ -169,4 +169,4 @@ show me exactly what each hook sends at each stage in this project.
 run ayvbrg-hook rules and tell me which rules fire in workspaces/<task>/<repo>.
 ```
 
-Back to [the guide index](README.md).
+Next: [Design UI](13-design-ui.md).

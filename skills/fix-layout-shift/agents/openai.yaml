@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fix Layout Shift"
+  short_description: "Find and fix layout shift across an app"
+  default_prompt: "Use $fix-layout-shift to find and fix layout shift in this app."

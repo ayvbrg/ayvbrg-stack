@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better Accessibility"
+  short_description: "Focus, keyboard, ARIA, forms and screen readers"
+  default_prompt: "Use $better-accessibility to review and fix the accessibility of this UI."

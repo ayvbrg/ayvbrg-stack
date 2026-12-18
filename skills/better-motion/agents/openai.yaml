@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better Motion"
+  short_description: "Decide what animates and build it with exact values"
+  default_prompt: "Use $better-motion to decide what should animate here and build it."
