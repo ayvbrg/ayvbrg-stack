@@ -1,0 +1,3 @@
+interface:
+  display_name: "Better Motion"
+  short_description: "Decide what animates and build it with exact values"
