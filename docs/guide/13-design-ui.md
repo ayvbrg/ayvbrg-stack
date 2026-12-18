@@ -14,7 +14,7 @@ flowchart LR
     E --> F
     F --> G[emil-design-eng and better-*]
     G --> H[break and viewport-audit]
-    H --> I[interface-review]
+    H --> I[better-interface]
 ```
 
 ## Start from real references
@@ -76,18 +76,10 @@ Two helpers answer narrow questions. [`animation-vocabulary`](../../skills/anima
 
 ## Review
 
-Use [`interface-review`](../../skills/interface-review/SKILL.md) for a branch, a PR, or uncommitted work. It reports only the interface problems the change introduced. Use [`better-interface`](../../skills/better-interface/SKILL.md) for a screen or flow as it is now. It runs every `better-*` skill and returns one ranked report.
+Use [`better-interface`](../../skills/better-interface/SKILL.md) to review a screen or flow. It runs every `better-*` skill and returns one ranked report.
 
 ```text
-/interface-review this branch
-```
-
-## Leave it running
-
-[`afk`](../../skills/afk/SKILL.md) works through a project for hours while you are away. It gathers evidence, builds the strongest ideas as small commits on a local `afk/<date>` branch, and leaves a report. It doesn't push or open PRs unless you ask.
-
-```text
-/afk I'm back in 4 hours. focus on the onboarding flow. don't push.
+/better-interface review the export screen at phone and desktop widths
 ```
 
 Back to [the guide index](README.md).
