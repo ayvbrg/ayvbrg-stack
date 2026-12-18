@@ -34,7 +34,7 @@ ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/p
 - **Matt Pocock's skills:** `codebase-design`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, and `writing-for-agents`.
 - **PR work:** `file-pr` and `leaving-pr-comments` from tstack, plus `takeover`, `modernize`, `make-pr-easy-to-review`, and `pr-review-canvas`.
 - **Understanding:** `teach-me`, `socratic-tutor` from Jane Street, `show-me`, and `ketchup-video`.
-- **Design:** the interface skills from Jakub Krehel (`better-*`, `variant`, `break`, `viewport-audit`, and others), six of Emil Kowalski's skills including `emil-design-eng`, and Mobbin's search and best-practices skills as `mobbin-search` and `mobbin-best-practices`.
+- **Design:** the interface skills from Jakub Krehel (`better-*`, `variant`, `break`, `viewport-audit`, `interface-review`, `afk`, and others), six of Emil Kowalski's skills including `emil-design-eng`, and Mobbin's search and best-practices skills as `mobbin-search` and `mobbin-best-practices`.
 - **Tools:** `tools` (Exa and production data), `control-cli`, `control-ui`, `deslop`, and `rex`.
 
 [REFERENCE.md](../../REFERENCE.md) lists every skill with its description.

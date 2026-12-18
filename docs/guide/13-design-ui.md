@@ -2,24 +2,69 @@
 
 ![Ayushman points at one of three phone mockups on an easel while his agents point at pinned app screenshots, paint a glowing button, and measure a wide phone.](./images/13-design-ui.jpg)
 
-When I design a screen, I don't ask an agent for a finished page. I look at how real products solve the same screen, build a few different answers on the real route, pick one, and then polish and stress-test the winner. This page covers the skills for each step.
+When I design a screen, I don't ask an agent for a finished page. I look at how real products solve the same screen, build a few different answers on the real route, pick one, and then polish and stress-test the winner. This page walks through that loop on one example, then lists every design skill by the step it belongs to.
 
 The design skills come from [jakubkrehel/skills](https://github.com/jakubkrehel/skills), [emilkowalski/skills](https://github.com/emilkowalski/skills), and [mobbin/skills](https://github.com/mobbin/skills). Each one keeps its upstream license in its directory.
 
 ```mermaid
 flowchart LR
-    A[mobbin-search] --> B[frontend-design]
-    B --> C{How big?}
+    A[mobbin-search] --> C{How big?}
     C -->|page or flow| D[prototype]
     C -->|one component| E[variant]
-    D --> F[Pick a winner]
+    D --> F[You pick a winner]
     E --> F
     F --> G[emil-design-eng and better-*]
-    G --> H[break and viewport-audit]
-    H --> I[better-interface]
+    G --> H[break-ui and viewport-audit]
+    H --> I[interface-review]
+    I --> J[PR]
 ```
 
-## Start from real references
+## Design a screen, step by step
+
+The example is a new export screen in a video editor. Each step is one prompt.
+
+1. **Look at real references.** Search Mobbin for the same screen. Ask for a handful of examples and the pattern they share.
+
+   ```text
+   /mobbin-search how do video editors design the export screen? 5 iOS references, then the pattern they share
+   ```
+
+2. **Build three different answers.** Run `prototype` on the route where the screen lives. Its [UI branch](../../skills/prototype/UI.md) starts each variant from a different Mobbin reference and puts the variants behind `?variant=` with a floating switcher. If you are designing one component, such as a card, use `variant` instead.
+
+   ```text
+   /prototype what should the export screen look like? use the mobbin references above, one per variant, on the existing route
+   ```
+
+3. **Pick a winner.** Flip through the variants with the arrow keys. The useful answer is often a mix, such as "the header from B with the list from C". Tell the agent which parts you want.
+4. **Polish the winner.** The prototype skill runs this step for you. To run it on its own, use `emil-design-eng` for interactions and motion, and the `better-*` skill that owns each weak spot.
+
+   ```text
+   /emil-design-eng polish the export screen: press states, the progress animation, and the done state
+   ```
+
+5. **Try to break it.** Feed it worst-case data, then check every width.
+
+   ```text
+   /break-ui the export screen. long file names, zero presets, a failed export
+   ```
+
+   ```text
+   /viewport-audit the export screen
+   ```
+
+6. **Review the diff.** Run `interface-review` on the branch. It reports only the interface problems the change introduced, so you fix those before the PR.
+
+   ```text
+   /interface-review this branch
+   ```
+
+For a full feature, put the design steps inside `/ayvbrg-mode`. Ask for references and a prototype first, and say that you pick the winner before it builds the rest.
+
+```text
+/ayvbrg-mode add an export screen. start with /mobbin-search and /prototype, stop for me to pick a variant, then build it and run /interface-review before the PR
+```
+
+## Find references
 
 | Skill | Use it when |
 |---|---|
@@ -28,27 +73,17 @@ flowchart LR
 | [`build-design`](../../skills/build-design/SKILL.md) | you already have a Figma file or a design image, and the code must match it with the project's tokens and components. |
 | [`frontend-design`](../../skills/frontend-design/SKILL.md) | you need an aesthetic direction for something new, so the result doesn't look like a template. |
 
-Search before you draft. Each option you build later starts from a different reference, so the options differ for a reason.
-
-```text
-/mobbin-search how do video editors design the export screen? 5 iOS references, then the pattern they share
-```
-
-## Build options, not one answer
+## Build options
 
 | Skill | Use it when |
 |---|---|
-| [`prototype`](../../skills/prototype/SKILL.md) | the question is what a page or flow should look like. Its [UI branch](../../skills/prototype/UI.md) runs this whole page for you: one Mobbin reference per variant, three structurally different variants on the real route behind `?variant=`, then polish and stress tests on the winner. |
+| [`prototype`](../../skills/prototype/SKILL.md) | the question is what a page or flow should look like. Its UI branch runs steps 1 to 5 above for you. |
 | [`variant`](../../skills/variant/SKILL.md) | the question is about one component. It builds three versions that differ on one axis, such as structure, density, or emphasis, behind a picker in the real page. |
 | [`state-machine`](../../skills/state-machine/SKILL.md) | you need to see every state of one component, such as empty, loading, error, and full, on a throwaway page with mock data. |
 
-The useful feedback is usually "the header from B with the list from C". Fold the winner into the real code, and keep the losing variants on a throwaway branch, as the prototype skill says.
+Fold the winner into the real code, and keep the losing variants on a throwaway branch, as the prototype skill says.
 
-```text
-/prototype what should the export screen look like? use the mobbin references above, one per variant, on the existing route
-```
-
-## Polish the winner
+## Polish
 
 [`emil-design-eng`](../../skills/emil-design-eng/SKILL.md) is the general polish skill. Use it when you build or review a component's interactions: press and hover states, popover origin, tooltip timing, easing, and whether something should animate at all. It reports in a Before, After, Why table.
 
@@ -67,7 +102,7 @@ For one discipline, use the narrower skill:
 
 Two helpers answer narrow questions. [`animation-vocabulary`](../../skills/animation-vocabulary/SKILL.md) names a motion effect you can only describe. [`pick-ui-library`](../../skills/pick-ui-library/SKILL.md) picks a library for a job, such as toasts, drawers, or a command menu.
 
-## Try to break it
+## Stress-test
 
 | Skill | Use it when |
 |---|---|
@@ -78,10 +113,17 @@ Two helpers answer narrow questions. [`animation-vocabulary`](../../skills/anima
 
 ## Review
 
-Use [`better-interface`](../../skills/better-interface/SKILL.md) to review a screen or flow. It runs every `better-*` skill and returns one ranked report.
+| Skill | Use it when |
+|---|---|
+| [`interface-review`](../../skills/interface-review/SKILL.md) | you want a branch, a PR, or uncommitted work checked. It reports only the interface problems the change introduced or made worse. |
+| [`better-interface`](../../skills/better-interface/SKILL.md) | you want a screen or flow reviewed as it is now. It runs every `better-*` skill and returns one ranked report. |
+
+## Leave it running
+
+[`afk`](../../skills/afk/SKILL.md) works through a project for hours while you are away. It gathers evidence, builds the strongest ideas as small commits on a local `afk/<date>` branch, and runs interface work through the `better-*` skills. It leaves a report and doesn't push or open PRs unless you ask.
 
 ```text
-/better-interface review the export screen at phone and desktop widths
+/afk I'm back in 4 hours. focus on the onboarding flow. don't push.
 ```
 
 Back to [the guide index](README.md).
