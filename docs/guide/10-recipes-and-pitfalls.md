@@ -21,6 +21,10 @@ babysit:             /ayvbrg-mode babysit PR <n> until every review round is don
 someone else's PR:   /takeover PR <n>. use the bug-fix playbook. don't assume the author was right.
 stale PR:            /modernize PR <n>
 compare designs:     /arena <the question>. cross-judge the answers and combine the best parts.
+design a screen:     /mobbin-search <the screen>, then /prototype it on the real route with one reference
+                     per variant. stop for me to pick.
+one component:       /variant <the component>
+UI before a PR:      /interface-review this branch
 lost the thread:     /ketchup
 too dense:           /bro
 show it:             /show-me the retry path as a state diagram

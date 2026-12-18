@@ -8,7 +8,7 @@ In my sessions the parent agent rarely writes the code. It traces the code, deci
 
 | Playbook | Rule it enforces |
 |---|---|
-| [Feature](../../skills/ayvbrg-mode/playbooks/feature.md) | Trace the subsystem, run architect, then delegate the code. Delegation is mandatory in this playbook. |
+| [Feature](../../skills/ayvbrg-mode/playbooks/feature.md) | Trace the subsystem, run architect, then delegate the code. Delegation is mandatory in this playbook. A change that touches UI gets an `interface-review` before the PR. |
 | [Bug fix](../../skills/ayvbrg-mode/playbooks/bug-fix.md) | Every shipped line traces to runtime evidence. Reproduce first, find the mechanism, then fix. The failing repro is committed before the fix. |
 | [Refactoring](../../skills/ayvbrg-mode/playbooks/refactoring.md) | Structure changes and behavior doesn't. |
 | [Perf issue](../../skills/ayvbrg-mode/playbooks/perf-issue.md) | Every fix ties to a measurement against a baseline. |
