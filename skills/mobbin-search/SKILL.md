@@ -5,6 +5,8 @@ description: Gets better results from every Mobbin search, so the references mat
 
 # Searching Mobbin
 
+**Read best practices first.** If the `mobbin-best-practices` skill hasn't been read in this conversation, invoke it before searching, since it says when a search should run at all and when another skill should run it.
+
 A calling skill may set its own search rules, such as how many queries per problem or which mode to use. Where they differ from these, the calling skill's rule wins.
 
 ## How search works

@@ -1,3 +1,4 @@
 interface:
   display_name: "Build Design"
   short_description: "Build UI from a design file so it matches"
+  default_prompt: "Use $build-design to build this design with the project's components."

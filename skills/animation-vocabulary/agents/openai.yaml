@@ -1,3 +1,4 @@
 interface:
   display_name: "Animation Vocabulary"
   short_description: "Name a motion effect from a vague description"
+  default_prompt: "Use $animation-vocabulary to name the motion effect I describe."

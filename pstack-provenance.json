@@ -23,7 +23,7 @@
     "The Autopilot-full and Autopilot-stack playbooks follow upstream pstack at the pinned revision, with Delegate owners in workspace worktrees, gh only, the local deslop and control skills, a show-me-your-work trail, a harness audit loop, and project-local verify-* and formal-verify-* skills in the live lane.",
     "principle-the-algorithm comes from dyl-stack in the same cursor/plugins revision, with its pstack leaf references renamed to the local principle skills.",
     "Ayvbrg-mode adopts dyl-mode's gates from the same revision: The Algorithm as a trigger, the root-cause line, taste vetoes and hard stops, and the bro voice as the default reply.",
-    "Design skills from jakubkrehel/skills, emilkowalski/skills and mobbin/skills are copied unchanged, with three exceptions: Mobbin's search is named mobbin-search and drops its pointer to Mobbin's uncopied best-practices skill, the emilkowalski skills gain Codex sidecars, and three jakubkrehel sidecar short descriptions are shortened to fit the 64-character limit."
+    "Design skills from jakubkrehel/skills, emilkowalski/skills and mobbin/skills are copied unchanged, with these exceptions: Mobbin's search and best-practices are named mobbin-search and mobbin-best-practices, and search's pointer names mobbin-best-practices; every copied skill gets a Codex default_prompt, and the emilkowalski and Mobbin skills get whole Codex sidecars; three jakubkrehel short descriptions are shortened to fit the 64-character limit."
   ],
   "skills": [
     {
@@ -384,6 +384,16 @@
         "repository": "https://github.com/cursor/plugins",
         "revision": "bca612957941f8bad424d1856e7f46226a122d60",
         "path": "cursor-team-kit/skills/make-pr-easy-to-review/SKILL.md"
+      }
+    },
+    {
+      "name": "mobbin-best-practices",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/mobbin/skills",
+        "revision": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+        "path": "skills/best-practices/SKILL.md"
       }
     },
     {
