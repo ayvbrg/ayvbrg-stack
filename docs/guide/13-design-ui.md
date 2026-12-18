@@ -64,6 +64,35 @@ For a full feature, put the design steps inside `/ayvbrg-mode`. Ask for referenc
 /ayvbrg-mode add an export screen. start with /mobbin-search and /prototype, and stop for me to pick a variant before you build it
 ```
 
+## How the skills start
+
+A design skill starts in one of three ways.
+
+1. **The agent picks it from your words.** The agent sees these skills' descriptions in every session and loads the one your request matches:
+   - "find references for a paywall" loads `mobbin-search`, which reads `mobbin-best-practices` first.
+   - "polish this modal's animation" loads `emil-design-eng`.
+   - A request about one area, such as spacing, type, colors, shadows, a transition, button copy, or keyboard focus, loads the `better-*` skill for that area.
+   - "review this screen" loads `better-interface`.
+
+   `apple-design`, `animation-vocabulary`, `break-ui`, `fix-layout-shift`, and `build-design` also load this way.
+2. **You call it by name.** `variant`, `state-machine`, `break`, `viewport-audit`, `interface-review`, `explain-interface`, and `pick-ui-library` never load from a match. Type them, such as `/variant the pricing card`.
+3. **A skill or playbook runs it.**
+   - `/prototype` runs `mobbin-search`, `emil-design-eng`, the `better-*` skills, `break-ui`, `viewport-audit`, and `better-interface`, and hands a single component to `variant`.
+   - The Feature playbook in `/ayvbrg-mode` runs `interface-review` when a change touches UI.
+   - `better-interface`, `variant`, `break`, `viewport-audit`, and `interface-review` send each finding to the `better-*` skill that owns it.
+
+In practice:
+
+| You want to | Start with |
+|---|---|
+| design a new screen or flow | `/prototype` |
+| try options for one component | `/variant`, then `/state-machine` for its states |
+| polish existing UI | plain words, such as "tighten the spacing in this sidebar" |
+| check a branch before its PR | `/interface-review`, or let the Feature playbook run it |
+| copy something you saw | `/explain-interface <url>`, or a Figma link for `build-design` |
+
+The skills that load from your words add their descriptions to every session's skill list, even in sessions with no UI work.
+
 ## Find references
 
 | Skill | Use it when |
