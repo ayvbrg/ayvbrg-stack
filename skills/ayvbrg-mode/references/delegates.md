@@ -6,17 +6,17 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 
 | Role                       | Member | Model                  | Parameters                           | Runner        |
 | -------------------------- | ------ | ---------------------- | ------------------------------------ | ------------- |
-| feature, refactoring       | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| bug-fix                    | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| perf-issue                 | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| hillclimb                  | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| judgment and prose         | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| research                   | —      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
-| arena runners              | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| feature, refactoring       | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| bug-fix                    | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| perf-issue                 | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| hillclimb                  | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| judgment and prose         | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| research                   | —      | `claude-opus-5-6`      | effort `medium`, thinking `adaptive` | `claude-code` |
+| arena runners              | A      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena runners              | B      | `gemini-4-neon`        | effort `xhigh`                       | `antigravity` |
 | arena runners              | C      | `claude-fable-5-2`     | effort `high`, thinking `adaptive`   | `claude-code` |
-| arena cross-judge pool     | A      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| arena cross-judge pool     | A      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena cross-judge pool     | B      | `gemini-4-neon`        | effort `xhigh`                       | `antigravity` |
-| swarm workers              | —      | `claude-opus-5-5`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| interrogate reviewers      | A      | `claude-opus-5-5`      | effort `medium`, thinking `adaptive` | `claude-code` |
+| swarm workers              | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| interrogate reviewers      | A      | `claude-opus-5-6`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | interrogate reviewers      | B      | `gemini-4-neon`        | effort `medium`                      | `antigravity` |

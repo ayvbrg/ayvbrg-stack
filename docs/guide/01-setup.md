@@ -50,12 +50,12 @@ The model for each role lives in one table, [`delegates.md`](../../skills/ayvbrg
 
 | Role | Model | Runner |
 |---|---|---|
-| feature, refactoring, bug-fix, perf-issue, hillclimb | Opus 5.5, effort high | claude-code |
-| judgment and prose, swarm workers | Opus 5.5, effort high | claude-code |
-| research | Opus 5.5, effort medium | claude-code |
-| arena runners | Opus 5.5, Gemini 4 Neon, Fable 5.2 | claude-code, antigravity |
-| arena cross-judge pool | Opus 5.5, Gemini 4 Neon | claude-code, antigravity |
-| interrogate reviewers | Opus 5.5 and Gemini 4 Neon | claude-code, antigravity |
+| feature, refactoring, bug-fix, perf-issue, hillclimb | Opus 5.6, effort high | claude-code |
+| judgment and prose, swarm workers | Opus 5.6, effort high | claude-code |
+| research | Opus 5.6, effort medium | claude-code |
+| arena runners | Opus 5.6, Gemini 4 Neon, Fable 5.2 | claude-code, antigravity |
+| arena cross-judge pool | Opus 5.6, Gemini 4 Neon | claude-code, antigravity |
+| interrogate reviewers | Opus 5.6 and Gemini 4 Neon | claude-code, antigravity |
 
 Panels use models from different vendors on purpose. Two models from the same vendor tend to miss the same bugs.
 
@@ -121,7 +121,7 @@ Format: {task}/{repo}
 ```
 
 ```text
-/setup-ayvbrg-skills switch research to Opus 5.5 at high effort.
+/setup-ayvbrg-skills switch research to Opus 5.6 at high effort.
 ```
 
 ```text
