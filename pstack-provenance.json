@@ -252,6 +252,16 @@
       "invocation": "automatic"
     },
     {
+      "name": "dust-off",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/t3dotgg/tstack",
+        "revision": "b4260d887cf22bd26617cdf86847138577d46414",
+        "path": "skills/catch-up/SKILL.md"
+      }
+    },
+    {
       "name": "emil-design-eng",
       "upstreamPath": null,
       "invocation": "automatic",
