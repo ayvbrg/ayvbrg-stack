@@ -315,3 +315,12 @@ def test_each_fired_rule_is_logged_once_without_the_command(hook, ws, env):
     rows = [json.loads(l) for l in logs[0].read_text().splitlines()]
     assert len(logs) == 1 and [(r['rule'], r['action'], r['event'], r['session']) for r in rows] == [('no-pkill-f', 'block', 'guard', 's1'), ('infra-note', 'inject', 'guard', 's1')]
     assert rows[0]['file'] == str(ws/'.agents/hooks/rules.toml') and 'gateway-secret' not in logs[0].read_text()
+
+@pytest.mark.parametrize('harness, tool', [('claude', 'Agent'), ('claude', 'Task'), ('codex', 'spawn_agent'), ('cursor', 'Task')])
+def test_native_subagents_blocked_only_under_t3(shipped, tmp_path, harness, tool):
+    def guard(t3):
+        e = {**shipped, 'T3CODE_THREAD_ID': t3}
+        r = subprocess.run([sys.executable, '-c', 'import sys; from ayvbrg_hooks.hook import main; sys.exit(main())', 'guard', '--harness', harness],
+                           input=json.dumps({**pre(tmp_path, tool, dict(prompt='x')), **(dict(hook_event_name='preToolUse') if harness == 'cursor' else {})}), capture_output=True, text=True, env=e)
+        return r.stdout
+    assert 'delegate_task' in guard('thread-1') and 'delegate_task' not in guard('')

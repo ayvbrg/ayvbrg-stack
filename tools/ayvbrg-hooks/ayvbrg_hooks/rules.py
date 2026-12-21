@@ -99,6 +99,7 @@ def _dig(o, dotted):
     return o
 
 def _mcp_hit(r, tool, ti):
+    if r.get('env') and not os.environ.get(r['env']): return False
     if not re.search(r['tool'], tool): return False
     v = _dig(ti, r['field']) if r.get('field') else ti
     if v is _MISSING: return bool(r.get('missing'))
@@ -106,7 +107,7 @@ def _mcp_hit(r, tool, ti):
     return bool(re.search(r['match'], v if isinstance(v, str) else json.dumps(v)))
 
 def mcp_hits(rules, tool, ti):
-    "`mcp` rules whose `tool` matches tool name `tool` and whose `field`, `match` and `missing` hold for tool input `ti`"
+    "`mcp` rules whose `tool` matches tool name `tool`, whose `env` variable, when set, is non-empty, and whose `field`, `match` and `missing` hold for tool input `ti`"
     return [r for r in _of(rules, 'mcp') if _mcp_hit(r, tool, ti)]
 
 

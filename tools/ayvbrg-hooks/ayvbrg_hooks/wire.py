@@ -5,7 +5,7 @@ from pathlib import Path
 
 __all__ = ['wire', 'WIRING']
 
-CLAUDE_TOOLS = 'Bash|Read|Write|Edit|MultiEdit|NotebookEdit|Glob|Grep|mcp__.*'
+CLAUDE_TOOLS = 'Bash|Read|Write|Edit|MultiEdit|NotebookEdit|Glob|Grep|Agent|Task|mcp__.*'
 # Grok's Agents Window matches its own tool names. Edit is Write, and an MCP tool is `MCP:<name>`.
 CURSOR_TOOLS = 'Shell|Read|Write|Grep|WebFetch|WebSearch|Delete|Task|MCP:.*'
 WIRING = dict(

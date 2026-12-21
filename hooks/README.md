@@ -23,7 +23,7 @@ Every message comes from a rule. With no rules file, the hooks send nothing. The
 | --- | --- | --- | --- | --- | --- |
 | `session-start` | `SessionStart` | `SessionStart` | `SessionStart`, startup only | `session_start`, `session_compact` | `sessionStart` |
 | `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `before_agent_start` | `beforeSubmitPrompt` |
-| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `tool_call`, every tool | `preToolUse`, matcher `Shell\|Read\|Write\|Grep\|WebFetch\|WebSearch\|Delete\|Task\|MCP:.*` |
+| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|Agent\|Task\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `tool_call`, every tool | `preToolUse`, matcher `Shell\|Read\|Write\|Grep\|WebFetch\|WebSearch\|Delete\|Task\|MCP:.*` |
 | `style` | `PostToolUse`, matcher `Write\|Edit\|MultiEdit\|NotebookEdit` | `PostToolUse`, every tool | `PostToolUse`, matcher `write_file\|edit_file` | `tool_result` on `edit` and `write` | `postToolUse`, matcher `Write` |
 | `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `turn_end` with tool results | `postToolUse`, every tool |
 | `stop` | `Stop` | `Stop` | `Stop` | `agent_end` | `stop` |
@@ -89,6 +89,7 @@ tool = 'pull_request_read$'   # re.search on the tool name, e.g. mcp__t3-code__p
 field = "environmentId"       # optional dotted path into the tool input
 match = '^$'                  # optional regex on the field (or the whole input as JSON when no field)
 missing = false               # optional: true also fires when the field is absent
+env = "T3CODE_THREAD_ID"      # optional: only when this environment variable is non-empty
 action = "block"
 message = "Omit environmentId instead of passing an empty string."
 

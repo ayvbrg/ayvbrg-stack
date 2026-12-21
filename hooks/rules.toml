@@ -9,6 +9,14 @@ action = "block"
 message = "Run Python through uv: `uv run --no-project --with <pkg> python script.py` for an ad hoc dependency, or `uv add <pkg>` in a uv project."
 source = "~/.agents/rules/python.md"
 
+[[mcp]]
+id = "t3-delegate-not-native-subagent"
+env = "T3CODE_THREAD_ID"
+tool = '(^|_)(Agent|Task|spawn_agent|subagent)$'
+action = "block"
+message = "Under T3 Code, start every subagent with T3's `delegate_task` (call `orchestrator_capabilities` once first), never the runner's own Agent, Task or spawn_agent tool: T3 tracks only delegate_task children, so native subagents vanish from its task cards. This holds for every provider and for Explore, Plan and fork agents."
+source = "operator correction, 2026-12-21"
+
 [[context]]
 id = "python-coding-patterns"
 path = '/**/*.py'
