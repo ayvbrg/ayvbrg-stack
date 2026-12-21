@@ -1,0 +1,6 @@
+interface:
+  display_name: "Dust Off"
+  short_description: "Revive or retire an old thread's work"
+  default_prompt: "Use $dust-off to decide whether this thread's work is still needed, then continue or drop it."
+policy:
+  allow_implicit_invocation: true
