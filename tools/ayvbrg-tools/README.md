@@ -1,6 +1,6 @@
 # ayvbrg-tools
 
-Command line tools for ayvbrg-stack. `ayws` manages a multi-repo workspace and its task worktrees. `t3-thread` reads T3 Code threads. `net-loc` measures a branch's net lines of code. The runner hooks and `slop-check` live in [hooks](../../hooks/README.md).
+Command line tools for ayvbrg-stack. `ayws` manages a multi-repo workspace and its task worktrees. `desk` sees and drives desktop apps. `t3-thread` reads T3 Code threads. `net-loc` measures a branch's net lines of code. The runner hooks and `slop-check` live in [hooks](../../hooks/README.md).
 
 ## Install
 
@@ -53,6 +53,26 @@ t3-thread [--db PATH] brief THREAD [--budget TOKENS]
 - `list` prints the update time, provider, id, title, and project of recent threads, newest first.
 - `export` writes the thread's messages, tool calls, file changes, subagents, and todo lists in time order, under one heading per run. It cuts each tool input and output to `--max-chars`, default 2000. The notebook format puts each shell command in a code cell with its output.
 - `brief` prints a handoff to paste into a new thread. It takes the goal from the first user message and adds the last three user requests, open todo items, linked pull requests, subagents, touched files, recent commands, and the latest assistant reply. It cuts the text until it fits the token budget, default 2000 tokens at four characters per token. It calls no model, so the same thread state gives the same brief.
+
+## desk
+
+```bash
+desk open TextEdit notes.txt --new
+desk run -w 844:10725 "click --on 1" "type Hello" "key cmd+s"
+desk capture -w 844:10725 --find Save
+```
+
+`desk` puts a small command line in front of [cua-driver](https://github.com/trycua/cua), which does the clicking, typing and screenshots. The driver must be installed and running, and on macOS it needs the Accessibility and Screen Recording permissions. `cua-driver doctor` checks both.
+
+| Command | Does |
+| --- | --- |
+| `windows [APP]` | Lists windows, frontmost first, as `PID:ID`, app and title. |
+| `open APP [FILE]...` | Starts the app in the background, waits for its window, and captures it. `--new` starts a separate instance. |
+| `capture [APP]` | Prints the window as `window=PID:ID`, saves its image, and numbers its controls. An exact app name wins over a partial one. |
+| `click`, `type`, `set`, `key`, `scroll`, `drag`, `menu`, `wait` | Act on the window `-w PID:ID`, then print what changed. `--on N` takes a row number and `--at X,Y` an image pixel. |
+| `run ACTION...` | Runs several of those actions in order and stops at the first failure. It reads stdin, one action per line, when you pass none. |
+
+Every action names its window, so agents can work in different windows at the same time. The latest snapshot of each window is kept in a temporary directory, and row numbers belong to it. `--json` prints the driver's result, and `--dry-run` prints the driver calls of an action without sending them. A failed action exits 1 with the driver's reason, and wrong usage exits 2.
 
 ## net-loc
 

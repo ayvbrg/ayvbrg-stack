@@ -1,14 +1,15 @@
 ---
 name: tools
-description: "External tools through mcporter: Exa web search and page fetch, and production data in Databricks, Metabase and SigNoz. Use when a question needs current web evidence or a known page, or a task reads or changes production data, dashboards, telemetry, flags or migrations."
+description: "External tools: native desktop apps through the `desk` CLI, and through mcporter Exa web search and page fetch and production data in Databricks, Metabase and SigNoz. Use when a task needs a desktop app seen, clicked or typed into, a question needs current web evidence or a known page, or a task reads or changes production data, dashboards, telemetry, flags or migrations."
 ---
 
 # Tools
 
-Each tool is a global MCP server called through `mcporter`. Read only the reference for the tool the task needs.
+Read only the reference for the tool the task needs.
 
-| Need | Server | Reference |
+| Need | Tool | Reference |
 | --- | --- | --- |
+| See, click or type in a desktop app | `desk` CLI | [Desktop](references/desktop.md) |
 | Current web evidence, or a known page | `exa` | [Exa](references/exa.md) |
 | Unity Catalog SQL | `databricks` | [Databricks](references/databricks.md) |
 | Saved questions, dashboards, analytics SQL | `metabase` | [Metabase](references/metabase.md) |
@@ -16,7 +17,7 @@ Each tool is a global MCP server called through `mcporter`. Read only the refere
 
 ## Server check
 
-Before the first call, verify the server and discover its live tools rather than trusting cached schemas:
+Every tool except `desk` is a global MCP server called through `mcporter`. Before the first call, verify the server and discover its live tools rather than trusting cached schemas:
 
 ```bash
 MCPORTER_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/mcporter/mcporter.json"
