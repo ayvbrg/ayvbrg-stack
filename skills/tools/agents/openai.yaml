@@ -1,6 +1,6 @@
 interface:
   display_name: "Tools"
-  short_description: "Exa web search and production data through mcporter"
-  default_prompt: "Use $tools for the web lookup or production data operation in this task."
+  short_description: "Desktop apps, Exa web search and production data"
+  default_prompt: "Use $tools for the desktop app, web lookup or production data operation in this task."
 policy:
   allow_implicit_invocation: true
