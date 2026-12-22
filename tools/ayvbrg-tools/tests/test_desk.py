@@ -15,6 +15,7 @@ if tool == 'list_windows':
 if tool == 'launch_app': out(dict(pid=30))
 if tool == 'get_window_state':
     if any('Quit' in l for l in open(log)): out(dict(code='window_id_not_found', hint='No window matches that target now.'), 1)
+    if args['window_id'] in (5, 6): out(dict(pid=args['pid'], window_id=args['window_id'], tree_markdown='', degraded_reason='ax_window_unresolved') | (dict(ax_host_window_id=3) if args['window_id'] == 5 else {}))
     res = dict(app_name='Code', window_title='main.py', pid=args['pid'], window_id=args['window_id'], snapshot_id=f's{n:08x}')
     if 'since' in args: out(res | dict(since_status='diff', tree_diff='since s1: 1 changed\n~ [7] AXTextField = "Lima" [id=City actions=[press]]'))
     out(res | dict(tree_markdown='\n'.join(f'- [{i}] AXButton (b{i}) [id=b{i} actions=[press]]' for i in range(int(os.environ.get('FAKE_ROWS', 3))))))
@@ -85,6 +86,13 @@ def test_a_failed_action_stops_the_run_and_still_shows_the_window(run, bad, reas
     rc, out, err, calls = run('run', '-w', '30:3', 'key a', bad, 'menu File Save')
     assert rc == 1 and reason in err and 'ok press_key' in out and 'window=30:3' in out
     assert ['File', 'Save'] not in [c[1].get('path') for c in calls]
+
+
+def test_a_popup_leads_to_the_window_that_holds_its_controls(run):
+    rc, out, _, _ = run('capture', '-w', '30:5')
+    assert rc == 0 and 'window=30:3' in out and '[1] AXButton (b1)' in out
+    rc, out, _, _ = run('capture', '-w', '30:6')
+    assert rc == 0 and 'window=30:6' in out and 'no readable controls. ax_window_unresolved' in out
 
 
 def test_an_action_that_closes_its_window_succeeds(run):
