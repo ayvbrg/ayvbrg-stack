@@ -197,6 +197,16 @@
       }
     },
     {
+      "name": "cli-for-agents",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/cursor/plugins",
+        "revision": "26a1497493298e36d8bf39208a57bb59252a811e",
+        "path": "cli-for-agent/skills/cli-for-agents/SKILL.md"
+      }
+    },
+    {
       "name": "codebase-design",
       "upstreamPath": null,
       "invocation": "automatic"
