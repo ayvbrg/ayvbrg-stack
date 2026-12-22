@@ -68,10 +68,14 @@ class Window:
         return f'{f.read_text()}:{row}'
 
     def read(self, image=None, diff=False):
-        "Read the window, remember its snapshot, and return the driver's result"
+        "Read the window, or the window that holds its controls when it is a popup, remember the snapshot, and return the driver's result"
         shot = dict(screenshot_out_file=str(Path(image).absolute())) if image else dict(include_screenshot=False)
         res = call('get_window_state', **self.target, **READ, **shot, **(dict(since='latest') if diff else {}))
-        self.file('.snapshot').write_text(res['snapshot_id'])
+        host = res.get('ax_host_window_id')
+        if 'snapshot_id' not in res and host not in (None, self.target['window_id']):
+            self.__init__(self.target['pid'], host)
+            return self.read(image, diff)
+        if 'snapshot_id' in res: self.file('.snapshot').write_text(res['snapshot_id'])
         return res
 
     def calls(self, steps):
@@ -95,6 +99,7 @@ class Window:
 def render(res, win, find=None):
     head = f"{res.get('app_name', '')} {res.get('window_title', '')!r} window={res['pid']}:{res['window_id']}"
     if res.get('screenshot_file_path'): head += f"\nimage: {res['screenshot_file_path']} ({res.get('screenshot_width')}x{res.get('screenshot_height')})"
+    if 'snapshot_id' not in res: head += f"\nnote: this window has no readable controls. {res.get('degraded_reason', '')}"
     if res.get('truncated'): head += '\nnote: the driver stopped early, so some controls are missing'
     body = res.get('tree_diff') or res.get('tree_markdown') or ''
     rows = [re.sub(r' ?(?<!_)actions=\[[^\]]*\]', '', r).replace(' []', '') for r in body.splitlines()]
