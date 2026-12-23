@@ -50,7 +50,8 @@ The model for each role lives in one table, [`delegates.md`](../../skills/ayvbrg
 
 | Role | Model | Runner |
 |---|---|---|
-| feature, refactoring, bug-fix, perf-issue, hillclimb | Opus 5.6, effort high | claude-code |
+| feature, refactoring, bug-fix, perf-issue | Opus 5.6, effort high | claude-code |
+| hillclimb | Gemini 4 Neon, effort xhigh | antigravity |
 | judgment and prose, swarm workers | Opus 5.6, effort high | claude-code |
 | research | Opus 5.6, effort medium | claude-code |
 | arena runners | Opus 5.6, Gemini 4 Neon, Fable 5.2 | claude-code, antigravity |

@@ -9,7 +9,7 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | feature, refactoring       | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | bug-fix                    | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | perf-issue                 | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| hillclimb                  | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| hillclimb                  | —      | `gemini-4-neon`        | effort `xhigh`                       | `antigravity` |
 | judgment and prose         | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | research                   | —      | `claude-opus-5-6`      | effort `medium`, thinking `adaptive` | `claude-code` |
 | arena runners              | A      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
@@ -18,5 +18,5 @@ Use the calling workflow's role directly. Repeated roles form ordered panels; di
 | arena cross-judge pool     | A      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
 | arena cross-judge pool     | B      | `gemini-4-neon`        | effort `xhigh`                       | `antigravity` |
 | swarm workers              | —      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
-| interrogate reviewers      | A      | `claude-opus-5-6`      | effort `medium`, thinking `adaptive` | `claude-code` |
-| interrogate reviewers      | B      | `gemini-4-neon`        | effort `medium`                      | `antigravity` |
+| interrogate reviewers      | A      | `claude-opus-5-6`      | effort `high`, thinking `adaptive`   | `claude-code` |
+| interrogate reviewers      | B      | `gemini-4-neon`        | effort `high`                        | `antigravity` |
