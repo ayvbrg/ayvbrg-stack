@@ -22,7 +22,7 @@
     "Install paths are .agents/skills and ~/.agents/skills; transcripts and worktrees resolve through the local rules.",
     "The Autopilot-full and Autopilot-stack playbooks follow upstream pstack at the pinned revision, with Delegate owners in workspace worktrees, gh only, the local deslop and control skills, a show-me-your-work trail, a harness audit loop, and project-local verify-* and formal-verify-* skills in the live lane.",
     "principle-the-algorithm comes from dyl-stack in the same cursor/plugins revision, with its pstack leaf references renamed to the local principle skills.",
-    "Ayvbrg-mode adopts dyl-mode's gates from the same revision: The Algorithm as a trigger, the root-cause line, taste vetoes and hard stops, and the bro voice as the default reply.",
+    "Ayvbrg-mode adopts dyl-mode's gates from the same revision: The Algorithm as a trigger, the root-cause line, and taste vetoes and hard stops.",
     "Design skills from jakubkrehel/skills, emilkowalski/skills and mobbin/skills are copied unchanged, with these exceptions: Mobbin's search and best-practices are named mobbin-search and mobbin-best-practices, and search's pointer names mobbin-best-practices; every copied skill gets a Codex default_prompt, and the emilkowalski and Mobbin skills get whole Codex sidecars; three jakubkrehel short descriptions are shortened to fit the 64-character limit."
   ],
   "skills": [

@@ -99,8 +99,6 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 ## Writing the reply
 
-Reply in the **bro** voice by default: plain words, short, one human talking to another. Lead with the simple what and why. Keep a file path, symbol name, or regex only when the reader needs it to act. Principle citations stay, one short clause per real choice. "Go deep", "walk the chain", or a request for the architecture opts out.
-
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never fabricate a link. Never hand the human a check you could run.
 
 ## Playbooks
