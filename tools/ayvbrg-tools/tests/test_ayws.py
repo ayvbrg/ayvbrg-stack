@@ -358,6 +358,45 @@ def test_audit_buckets(lone, tmp_path, env):
     assert ok('audit', '-b', 'candidate', repo, cwd=repo.parent).splitlines()[0].startswith('SIZE\tAGE\tMERGED')
 
 
+def test_new_root_anchor_allows_dirty_root_and_sync_still_adopts(tmp_path, seed):
+    bare = tmp_path/'remotes/acme/home-ws.git'
+    subprocess.run(['git', 'init', '-q', '--bare', str(bare)], check=True)
+    git(bare, 'symbolic-ref', 'HEAD', 'refs/heads/main')
+    root = tmp_path/'home-ws'
+    subprocess.run(['git', 'init', '-q', '-b', 'main', str(root)], check=True)
+    (root/'.gitignore').write_text('/repos/\n/workspaces/\n.env\n')
+    (root/'repos.txt').write_text('acme/home-ws .\nacme/studio-chat\n')
+    (root/'note.txt').write_text('v1\n')
+    git(root, 'add', '.')
+    git(root, 'commit', '-qm', 'initial')
+    git(root, 'remote', 'add', 'origin', str(bare))
+    git(root, 'push', '-q', '-u', 'origin', 'main')
+    ok('sync', cwd=root)
+    other = tmp_path/'other-home'
+    subprocess.run(['git', 'clone', '-q', str(bare), str(other)], check=True)
+    (other/'note.txt').write_text('v2\n')
+    git(other, 'commit', '-qam', 'remote update')
+    git(other, 'push', '-q', 'origin', 'main')
+    remote_head = git(other, 'rev-parse', 'HEAD')
+    (root/'note.txt').write_text('dirty root\n')
+    (root/'untracked.txt').write_text('scratch\n')
+    (root/'.env').write_text('ROOT=1\n')
+    (root/'repos/studio-chat/.env').write_text('CHILD=1\n')
+    res = json.loads(ok('new', 'home-ws', '--task', 'root-wt', '--json', cwd=root))
+    wt = root/'workspaces/root-wt/home-ws'
+    assert git(wt, 'rev-parse', 'HEAD') == remote_head and (wt/'note.txt').read_text() == 'v2\n'
+    assert (root/'note.txt').read_text() == 'dirty root\n' and (root/'untracked.txt').is_file()
+    assert res['worktrees'][0]['links'] == ['.env'] and (wt/'.env').is_symlink()
+    assert 'primary checkout' in fails('rm', '--worktree', root, cwd=root)
+    ok('rm', 'root-wt', cwd=root)
+    stray = root/'repos/stray'
+    subprocess.run(['git', 'clone', '-q', str(tmp_path/'remotes/acme/studio-chat.git'), str(stray)], check=True)
+    git(stray, 'remote', 'set-url', 'origin', 'git@github.com:acme/stray.git')
+    git(root, 'checkout', '-q', '--', 'note.txt')
+    sync = json.loads(ok('sync', '--json', cwd=root))
+    assert sync['ok'] and [r['repo'] for r in sync['repos']] == ['acme/studio-chat'] and sync['added_local'] == ['acme/stray']
+
+
 def test_env_run_passes_only_named_keys(ws):
     ok('new', 'studio-chat', '--task', 'envy', cwd=ws)
     wt = ws/'workspaces/envy/studio-chat'

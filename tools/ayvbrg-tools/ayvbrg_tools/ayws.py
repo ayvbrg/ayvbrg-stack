@@ -108,7 +108,17 @@ def update_anchor(repo):
     return up.removeprefix('refs/remotes/')
 
 
-def plan_links(repo, envs=(), extras=()):
+def fetch_origin(repo):
+    "Fetch origin without touching a live workspace root checkout; returns the origin/<branch> base ref"
+    p, n = repo.path, repo.name
+    git(p, 'fetch', '--quiet', '--prune', 'origin')
+    up = git(p, 'rev-parse', '--symbolic-full-name', '@{upstream}', check=False)
+    if not up.startswith('refs/remotes/origin/'): up = f'refs/remotes/origin/{default_branch(p)}'
+    if not git_ok(p, 'rev-parse', '--verify', '--quiet', f'{up}^{{commit}}'): raise Fail(f'{n}: origin ref not found: {up}')
+    return up.removeprefix('refs/remotes/')
+
+
+def plan_links(repo, envs=(), extras=(), root=None):
     "Ignored, untracked files of anchor `repo` to symlink into a new worktree: env files, `.claude/settings.local.json`, then `extras`"
     p, links = repo.path, []
     def add(rel):
@@ -122,7 +132,8 @@ def plan_links(repo, envs=(), extras=()):
             if not re.fullmatch(r'\.env(\..+)?', rel.rsplit('/', 1)[-1]): raise Fail(f'--env expects a .env or .env.* file, got {rel}')
             add(rel)
     else:
-        found = git(p, 'ls-files', '--others', '--ignored', '--exclude-standard', '-z', '--', *ENV_GLOBS)
+        globs = ENV_GLOBS + ((':(glob,exclude)repos/**', ':(glob,exclude)workspaces/**') if root and p.resolve() == root.resolve() else ())
+        found = git(p, 'ls-files', '--others', '--ignored', '--exclude-standard', '-z', '--', *globs)
         for rel in filter(None, found.split('\0')):
             if not ENV_TEMPLATE.fullmatch(rel.rsplit('/', 1)[-1]) and (p/rel).is_file(): add(rel)
     if (p/'.claude/settings.local.json').is_file() and git_ok(p, 'check-ignore', '-q', '.claude/settings.local.json'): add('.claude/settings.local.json')
@@ -236,8 +247,8 @@ def cmd_new(a, root):
     plans = {}
     for r in repos:
         check_anchor(r)
-        up = update_anchor(r)
-        plans[r.name] = up, plan_links(r, a.env, a.link)
+        up = fetch_origin(r) if r.path.resolve() == root.resolve() else update_anchor(r)
+        plans[r.name] = up, plan_links(r, a.env, a.link, root)
     def build(r, wt):
         up, links = plans[r.name]
         b = add_worktree(r, wt, base=a.base or up, branch=a.branch or f'sess/{wt.parent.name}', existing=a.existing_branch)
@@ -271,7 +282,7 @@ def cmd_review(a, root):
     if not (SHA.fullmatch(head) and SHA.fullmatch(base)): raise Fail(f'gh did not report full head and base SHAs for {slug}#{number}')
     if a.head and a.head != head: raise Fail(f'{slug}#{number} head is {head}, not the recorded {a.head}; refresh the recorded head')
     task = a.task or next(t for k in range(1, 1000) if not (root/'workspaces'/(t := f'{repo.name}-{number}-r{k}')).exists())
-    links = plan_links(repo)
+    links = plan_links(repo, root=root)
     def build(r, wt):
         add_review(r, wt, task, f'refs/pull/{number}/head', head, base)
         link_into(r, wt, links)
@@ -309,7 +320,7 @@ def remote_state(repos):
 
 def adopt_unlisted(root, repos):
     "Append checkouts under repos/ that no list names to repos-local.txt; returns the lines added. Nothing is ever deleted"
-    known, added = {r.path.resolve() for r in repos}, []
+    known, added = {r.path.resolve() for r in repos if r.path.resolve() != root.resolve()}, []
     for d in sorted((root/'repos').glob('*')) + sorted((root/'repos').glob('*/*')):
         if not (d/'.git').exists() or d.resolve() in known or any(d.resolve().is_relative_to(k) for k in known): continue
         if not (m := GITHUB.search(git(d, 'remote', 'get-url', 'origin', check=False))): continue
@@ -332,7 +343,7 @@ def cmd_sync(a, root):
     if git_ok(root, 'rev-parse', '--abbrev-ref', '@{upstream}'):
         try: git(root, 'pull', '--quiet')
         except Fail as e: raise Fail(f'pulling the workspace repo failed, so nothing else was synced: {e}')
-    repos, rows = listed(root), {}
+    repos, rows = [r for r in listed(root) if r.path.resolve() != root.resolve()], {}
     for r in repos:
         rows[r.path] = dict(repo=r.slug, path=str(r.path.relative_to(root)))
         if (r.path/'.git').exists(): continue
