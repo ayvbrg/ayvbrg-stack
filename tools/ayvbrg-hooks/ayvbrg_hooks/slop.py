@@ -1,6 +1,6 @@
 "`slop-check [FILE|-]`: score prose with slopometer and exit 1 when it crosses the thresholds the `slop` hook uses."
 
-import argparse, json, subprocess, sys
+import argparse, json, shutil, subprocess, sys
 from pathlib import Path
 
 __all__ = ['main', 'score', 'rows']
@@ -10,8 +10,8 @@ WORST, DENSITY, MIN_WORDS, TOP = 12, 20, 40, 8
 
 def score(text):
     "slopometer's JSON result for `text`; the CLI keeps its language model warm between calls"
-    exe = Path(sys.executable).parent/'slopometer'
-    r = subprocess.run([str(exe) if exe.exists() else 'slopometer', '--json', '--min-words', '0'], input=text, capture_output=True, text=True, timeout=120, check=True)
+    exe = shutil.which('slopometer', path=Path(sys.executable).parent) or 'slopometer'
+    r = subprocess.run([exe, '--json', '--min-words', '0'], input=text, capture_output=True, text=True, timeout=120, check=True, encoding='utf-8')
     return json.loads(r.stdout)[0]
 
 def flagged(res): return res['worst'] is not None and (res['worst'] >= WORST or res['density'] >= DENSITY)
