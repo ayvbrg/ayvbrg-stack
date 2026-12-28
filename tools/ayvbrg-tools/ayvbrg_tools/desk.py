@@ -15,7 +15,7 @@ class Fail(Exception): pass
 
 
 def call(tool, **args):
-    try: r = subprocess.run(['cua-driver', 'call', tool], input=json.dumps(args | dict(session=SESSION)), capture_output=True, text=True)
+    try: r = subprocess.run(['cua-driver', 'call', tool], input=json.dumps(args | dict(session=SESSION)), capture_output=True, text=True, encoding='utf-8')
     except FileNotFoundError: raise Fail(f'cua-driver is not on PATH. Install it with: {INSTALL}') from None
     try: res = json.loads(r.stdout)
     except ValueError: raise Fail((r.stdout + r.stderr).strip() or f'cua-driver call {tool} exited {r.returncode}') from None
@@ -107,7 +107,7 @@ def render(res, win, find=None):
     if find: rows = [r for r in rows if find.lower() in r.lower()] or [f'no row contains {find!r}']
     if len(rows) > MAX_ROWS:
         full = win.file('.txt')
-        full.write_text('\n'.join(rows))
+        full.write_text('\n'.join(rows), encoding='utf-8')
         rows = rows[:MAX_ROWS] + [f'... {len(rows) - MAX_ROWS} more rows in {full}; narrow with: desk capture --window {win.name} --find TEXT']
     return '\n'.join([head, *rows])
 
@@ -222,6 +222,8 @@ def _steps(a, ap):
 
 
 def main(argv=None):
+    for f in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(f, 'reconfigure'): f.reconfigure(encoding='utf-8')
     ap = parser()
     a = ap.parse_args(argv)
     lines, err = [], None
