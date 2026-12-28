@@ -2,7 +2,7 @@
 
 ![In a late-night workshop, Dexter questions Ayushman with a clipboard while Eggbot sketches the plan and Hermes carries a folder between the .plans/ drawers inbox, next, open and done.](./images/04-plan-and-grill.jpg)
 
-Small tasks don't need a plan. Use one when the work spans more than one PR or more than a day, or has product decisions still open. In this page you capture an idea, settle its decisions in a grilling session, and write a spec and tickets when the work needs them.
+Small tasks don't need a plan. Use one when the work spans more than one PR or more than a day, or has product decisions still open. In this page you capture an idea, settle its decisions in a grilling session, and give each PR a checklist when the work needs several.
 
 ## Plans are folders that move between states
 
@@ -30,9 +30,9 @@ Over time a plan folder collects:
 
 ```text
 open/fix-duplicate-exports/
-|-- plan.md        Request, Current position, Journal, Delivery, Resolution
-|-- spec.md        when several implementers share the work: problem, solution, decisions, tests, delivery gate, exact verify commands
-|-- tickets/       01-<slug>.md, 02-<slug>.md, each with "Blocked by" and checkbox acceptance
+|-- plan.md        Request, Current position, PRs, Journal, Delivery, Resolution
+|-- spec.md        for a product feature: problem, solution, decisions, tests, delivery gate, exact verify commands
+|-- tickets/       when several implementers share one PR: 01-<slug>.md, 02-<slug>.md, each with "Blocked by" and checkbox acceptance
 |-- briefs/        one immutable brief per delegate
 |-- decisions/     the decision trail as TSV
 |-- notes/
@@ -100,17 +100,17 @@ take the decisions and run /architect. answer the open technical questions with 
 - [`/prototype`](../../skills/prototype/SKILL.md) builds a throwaway to answer a question an experiment can settle.
 - [`/arena`](../../skills/arena/SKILL.md) gives the same design question to several models, has them judge each other's answers, and combines the best parts.
 
-## 4. Write a spec when several agents will build it
+## 4. Give each PR a checklist
 
-For one implementer, `plan.md` is the brief and you can dispatch it now. When the work splits across several implementers, write a spec and tickets first:
+For one small PR, `plan.md` is the brief and you can dispatch it now. When the work needs several phases or PRs, call the [Multi-phase plan](../../skills/ayvbrg-mode/playbooks/multi-phase-plan.md) playbook once grilling has settled everything:
 
 ```text
-/plan-write resume-uploads
+/ayvbrg-mode multi-phase plan resume-uploads
 ```
 
-[`plan-write`](../../skills/plan-write/SKILL.md) checks that the draft has no open decisions. It writes `spec.md` with [`to-spec`](../../skills/to-spec/SKILL.md) and the tickets with [`to-tickets`](../../skills/to-tickets/SKILL.md). The plan stays in `drafts/` until you dispatch it.
+It writes one section per PR into `plan.md`. Each section has checkboxes for what the PR depends on, the files it edits, the one change it builds, the result you see, and its verification. A PR counts as verified only when its unit, live, and perf boxes are all checked. The agent then hands back the PR list and stops.
 
-Each ticket names the tickets it is blocked by. Those edges form the ticket graph that dispatch runs. The spec names the delivery gate, such as "deployed and read back in production", and the exact commands that verify it.
+A product feature also gets a `spec.md`. When several implementers will share one PR, its phases become `tickets/`. The plan stays in `drafts/` until you dispatch it.
 
 ## Prompts to copy
 
@@ -135,7 +135,7 @@ take the settled decisions and run /architect. answer the open technical questio
 ```
 
 ```text
-/plan-write shared-credit-pool
+/ayvbrg-mode multi-phase plan shared-credit-pool
 ```
 
 Next: [Build with delegates](05-build.md).

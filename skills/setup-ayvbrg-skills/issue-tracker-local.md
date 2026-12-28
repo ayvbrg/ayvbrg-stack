@@ -35,15 +35,20 @@ Link a record from `plan.md` when a fresh session needs it. `rg --files --hidden
 
 ## Status vocabulary
 
-Specs and tickets carry a `Status:` line. `ready-for-agent` is the triage label from `to-spec` and `to-tickets`, written as a line, not a GitHub label. Tickets then move through `blocked`, `in-progress`, and `done`. These lines are separate from the plan folder's state.
+Specs and tickets carry a `Status:` line. `ready-for-agent` is the triage label from the spec and ticket templates, written as a line, not a GitHub label. Tickets then move through `blocked`, `in-progress`, and `done`. These lines are separate from the plan folder's state.
 
 ## Spec and tickets
 
-`to-spec` writes the plan's `spec.md`, not an issue, with `Status: ready-for-agent` near the top and plan-spec's additions after its template. `to-tickets` writes `tickets/<NN>-<slug>.md` in dependency order inside the same plan folder, in place of its `.scratch/` example, each with `Spec: ../spec.md`, a `Status:` line, and `Blocked by: <ticket IDs>|none`. The frontier is the tickets whose blockers are done. A rerun keeps existing IDs, statuses, and evidence. Neither skill moves the plan.
+The [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md) playbook writes both. Its [to-spec](../ayvbrg-mode/references/to-spec.md) reference gives the plan's `spec.md`, not an issue, with `Status: ready-for-agent` near the top and plan-spec's additions after the template. Its [to-tickets](../ayvbrg-mode/references/to-tickets.md) reference gives `tickets/<NN>-<slug>.md` in dependency order inside the same plan folder, in place of the `.scratch/` example, each with `Spec: ../spec.md`, a `Status:` line, and `Blocked by: <ticket IDs>|none`. The frontier is the tickets whose blockers are done. A rerun keeps existing IDs, statuses, and evidence.
 
 ## Plan execution
 
-`$ayvbrg-mode dispatch plan <slug-id>`, or `implement <slug-id>`, reads `plan.md`, claims the plan, and moves a draft to `open`. Full-stop, or Full-send under a merge grant, takes the spec and tickets as its task graph. A plan with no tickets runs as one ticket with `plan.md` as its brief. Before spawning implementers, record the integration branch, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](../plan-sync/SKILL.md) confirms the gate.
+`$ayvbrg-mode dispatch plan <slug-id>`, or `implement <slug-id>`, reads `plan.md`, claims the plan, and moves a draft to `open`. Then it picks the playbook by the number of PRs:
+
+- **One PR.** Full-stop, or Full-send under a merge grant, takes the tickets as its task graph. A plan with no tickets runs as one ticket with `plan.md` as its brief.
+- **Several PRs.** Autopilot-stack, or Autopilot-full under a merge grant, takes the PR sections as its queue. Each owner gets one section as its brief and checks its boxes with evidence. A PR starts once the PRs it waits for have met their gates, or stacks on an open one under Autopilot-stack. When every remaining PR waits on a merge or rollout, record the wait in Current position, leave the plan `open`, and hand off.
+
+Before spawning implementers, record the branches, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](../plan-sync/SKILL.md) confirms the gate.
 
 ## Inbox
 

@@ -29,7 +29,7 @@ Create a folder only when the plan needs it. List the live plans from the tracke
 
 ## Plan and spec files
 
-`plan.md` is the brief. Work that several implementers will share also gets a spec and tickets from [plan-write](../plan-write/SKILL.md).
+`plan.md` is the brief. For work with several phases or PRs, the [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md) playbook adds the `## PRs` section, and `spec.md` or `tickets/` when it calls for them.
 
 ```text
 # <Outcome>
@@ -45,6 +45,7 @@ PRs: <URLs or none>
 
 ## Request
 ## Current position
+## PRs                               only from the Multi-phase plan playbook
 ## Journal
 ## Delivery
 ## Resolution
@@ -52,11 +53,12 @@ PRs: <URLs or none>
 
 - **Request:** the original request and its source links, as written.
 - **Current position:** the blocker, the next action, and each active assignment with its writer, scope, worktree, and task handle. Update it in place.
+- **PRs:** the dependency graph and one checklist per PR. An owner checks a box when its evidence exists.
 - **Journal:** one dated entry per decision, assignment, check, or handoff, linking its evidence and labeled as an observation, hypothesis, agent choice, or user decision.
 - **Delivery:** the gate, the PRs, the checked revisions, and rollout evidence. With no spec, it also holds the acceptance and the exact verification commands. The gate then comes from the request, and code defaults to a ready PR.
 - **Resolution:** written at closure.
 
-`spec.md` is [to-spec](../to-spec/SKILL.md)'s template plus observable acceptance, a delivery gate, and exact verification commands with working directories and expected results. [To-tickets](../to-tickets/SKILL.md) writes slices under `tickets/`. A changed contract updates the spec and adds a Journal entry. Link tickets instead of copying them. Keep secrets and raw private chats out of every record. Commit plan records only when the delivery request includes them.
+A spec adds observable acceptance, a delivery gate, and exact verification commands with working directories and expected results to its template. A changed contract updates the spec or the PR sections and adds a Journal entry. Link tickets instead of copying them. Keep secrets and raw private chats out of every record. Commit plan records only when the delivery request includes them.
 
 ## Main thread and resumption
 

@@ -115,7 +115,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [plan-retro](skills/plan-retro/SKILL.md) | Retro over finished plans. Review done and discarded plans for repeated misunderstandings, waits, and checks worth encoding. |
 | [plan-spec](skills/plan-spec/SKILL.md) | Local plan, working-record, and lifecycle contract. Read before writing plan records, coordinating sessions, or moving a plan. |
 | [plan-sync](skills/plan-sync/SKILL.md) | Report the status of local plans, or reconcile open plans with PRs, CI, reviews, rollout evidence, and declared delivery gates. |
-| [plan-write](skills/plan-write/SKILL.md) | Write a settled draft's spec and tickets when several implementers will share the work, or when the user asks for a spec. |
 | [pr-review-canvas](skills/pr-review-canvas/SKILL.md) | Render a GitHub PR as an interactive HTML review walkthrough, with core vs mechanical files, reviewer annotations, and diffs with moved-code detection. |
 | [principle-attack-the-premise](skills/principle-attack-the-premise/SKILL.md) | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it. |
 | [principle-boundary-discipline](skills/principle-boundary-discipline/SKILL.md) | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
@@ -159,8 +158,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [tdd](skills/tdd/SKILL.md) | Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested. |
 | [teach-me](skills/teach-me/SKILL.md) | Explain a change or subsystem plainly: what it is, how it works, why it's built that way. You ask, it explains. |
 | [technical-writing](skills/technical-writing/SKILL.md) | Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages. |
-| [to-spec](skills/to-spec/SKILL.md) | Turn the current conversation into a spec on the project issue tracker, by synthesis with no interview. |
-| [to-tickets](skills/to-tickets/SKILL.md) | Break a plan, spec, or the current conversation into tracer-bullet tickets with blocking edges, published to the configured tracker (one file per ticket locally, or native blocking links on a real tracker). |
 | [tools](skills/tools/SKILL.md) | External tools: native desktop apps through the `desk` CLI, and through mcporter Exa web search and page fetch and production data in Databricks, Metabase and SigNoz. Use when a task needs a desktop app seen, clicked or typed into, a question needs current web evidence or a known page, or a task reads or changes production data, dashboards, telemetry, flags or migrations. |
 | [unslop](skills/unslop/SKILL.md) | The core list of AI tells. Every writing skill applies it as its last pass, and it works alone on any text. |
 | [variant](skills/variant/SKILL.md) | Builds variants of a component for you to compare and refine. Once you choose one, it removes the picker and the other variants. |
@@ -179,7 +176,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Local planning skills
 
-[plan-spec](skills/plan-spec/SKILL.md) defines the `.plans` contract. [plan-add](skills/plan-add/SKILL.md), [plan-write](skills/plan-write/SKILL.md), [plan-sync](skills/plan-sync/SKILL.md), and [plan-retro](skills/plan-retro/SKILL.md) run its lifecycle. The [Full-send and Full-stop playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) implement a plan on one integration branch. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace. [to-spec](skills/to-spec/SKILL.md) and [to-tickets](skills/to-tickets/SKILL.md) write the settled contract and tickets.
+[plan-spec](skills/plan-spec/SKILL.md) defines the `.plans` contract. [plan-add](skills/plan-add/SKILL.md), [plan-sync](skills/plan-sync/SKILL.md), and [plan-retro](skills/plan-retro/SKILL.md) run its lifecycle. The [Multi-phase plan playbook](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) writes a settled plan's PR checklists, with [to-spec](skills/ayvbrg-mode/references/to-spec.md) and [to-tickets](skills/ayvbrg-mode/references/to-tickets.md) as its references. The [Full-send, Full-stop, and Autopilot playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) implement a plan. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace.
 
 ## Playbooks
 
@@ -195,6 +192,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 - [feature](skills/ayvbrg-mode/playbooks/feature.md)
 - [hillclimb](skills/ayvbrg-mode/playbooks/hillclimb.md)
 - [investigation](skills/ayvbrg-mode/playbooks/investigation.md)
+- [multi-phase-plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md)
 - [opening-a-pr](skills/ayvbrg-mode/playbooks/opening-a-pr.md)
 - [pause-safely](skills/ayvbrg-mode/playbooks/pause-safely.md)
 - [perf-issue](skills/ayvbrg-mode/playbooks/perf-issue.md)

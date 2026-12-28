@@ -38,7 +38,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Have a change or subsystem explained plainly | [`/teach-me`](../teach-me/SKILL.md) |
 | Catch up on recent work, or on this chat | [`/recall`](../recall/SKILL.md), [`/ketchup`](../ketchup/SKILL.md) |
 | Stress-test a plan in an interview | [`/grill-with-docs`](../grill-with-docs/SKILL.md) |
-| Capture, write, check, or close a plan | [`/plan-add`](../plan-add/SKILL.md), [`/plan-write`](../plan-write/SKILL.md), [`/plan-sync`](../plan-sync/SKILL.md) |
+| Capture, check, or close a plan | [`/plan-add`](../plan-add/SKILL.md), [`/plan-sync`](../plan-sync/SKILL.md) |
 | Settle types and module shape first | [`/architect`](../architect/SKILL.md) |
 | Run several attempts and merge the best | [`/arena`](../arena/SKILL.md) |
 | Fan out parallel checks or a race | [`/swarm`](../swarm/SKILL.md) |
@@ -75,6 +75,7 @@ Playbooks are step lists inside `/ayvbrg-mode`, with no slash command. Describin
 - "take over this branch" runs Session pickup.
 - "pause safely" runs Pause safely.
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
+- "multi-phase plan <plan-id>" writes a settled plan's PR checklists and stops before any code.
 - "full send on this plan" runs Full-send. "full stop, don't merge" runs Full-stop.
 
 Principles are one-rule skills the mode reads and cites. Steer with their names, as in "apply prove it works. show me the real output."

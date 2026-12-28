@@ -16,7 +16,7 @@
     "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
     "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
     "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused.",
-    "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present. The upstream Multi-phase plan playbook is replaced by plan-add, grill-with-docs, and plan-write.",
+    "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present. The Multi-phase plan playbook follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7, written into the .plans tracker, with the to-spec and to-tickets references copied from mattpocock/skills at 558baad362af1352fb24c7998d758ba15ed8d581 plus local verify-* and formal-verify-* lines.",
     "Babysit follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 on gh only, with leaving-pr-comments, T3 PR watches, and the review-scope and proof-vs-CI-test rules from t3dotgg/tstack at 1a1d7b076a633d31a33b2f3b984b7f9a9351246d.",
     "Full-stop's WIP-on-pushback section follows t3dotgg/tstack full-stop at b4260d887cf22bd26617cdf86847138577d46414, applied to the integration PR.",
     "worker.md follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 with the installed absolute path, a write-boundary rule, and a link to Opening a PR; Delegate opens every brief with it.",
@@ -518,11 +518,6 @@
       "invocation": "automatic"
     },
     {
-      "name": "plan-write",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
       "name": "pr-review-canvas",
       "upstreamPath": null,
       "invocation": "explicit",
@@ -750,16 +745,6 @@
     {
       "name": "technical-writing",
       "upstreamPath": "skills/technical-writing/SKILL.md",
-      "invocation": "explicit"
-    },
-    {
-      "name": "to-spec",
-      "upstreamPath": null,
-      "invocation": "explicit"
-    },
-    {
-      "name": "to-tickets",
-      "upstreamPath": null,
       "invocation": "explicit"
     },
     {
