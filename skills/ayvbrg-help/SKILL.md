@@ -75,7 +75,7 @@ Playbooks are step lists inside `/ayvbrg-mode`, with no slash command. Describin
 - "take over this branch" runs Session pickup.
 - "pause safely" runs Pause safely.
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
-- "multi-phase plan <plan-id>" writes a settled plan's PR checklists and stops before any code.
+- "turn this design into a plan" runs Multi-phase plan, which writes the spec, tickets, and PR checklists and stops before any code.
 - "full send on this plan" runs Full-send. "full stop, don't merge" runs Full-stop.
 
 Principles are one-rule skills the mode reads and cites. Steer with their names, as in "apply prove it works. show me the real output."

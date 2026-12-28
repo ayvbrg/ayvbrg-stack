@@ -8,7 +8,8 @@
   "adaptations": [
     "Local ayvbrg names and .plans tracker",
     "Full-send and Full-stop follow upstream pstack autopilot-full and autopilot-stack (operator gates, decision trails, self-proof, per-ticket swarm verification, root audit loop, ketchup reporting) with implement-spec's ticket-queue frontier, serial merger into one integration branch, and final integration-head verification.",
-    "Saved model/effort choices in delegates.md and provider transport through Delegate",
+    "Saved model/effort choices in delegates.md and provider transport through Delegate. Role names follow pstack setup-pstack at ca782ed8b3c2c521cead8e1720d55c3a5dbf2347.",
+    "File-pr's four fuller body sections follow mattpocock/skills pr at bbadaa631c37af594e5a05c9cefacd9956136b18.",
     "T3 delegate, PR watch, browser, and visualization contracts",
     "make-bot-ui is included. The webhook routine is created in the Grok Bot client. In T3 the sender key arrives through request_secret as a file.",
     "Task-scoped unattended authorization; host enforcement unchanged",

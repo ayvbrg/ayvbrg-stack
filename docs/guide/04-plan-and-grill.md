@@ -102,11 +102,13 @@ take the decisions and run /architect. answer the open technical questions with 
 
 ## 4. Give each PR a checklist
 
-For one small PR, `plan.md` is the brief and you can dispatch it now. When the work needs several phases or PRs, call the [Multi-phase plan](../../skills/ayvbrg-mode/playbooks/multi-phase-plan.md) playbook once grilling has settled everything:
+For one small PR, `plan.md` is the brief and you can dispatch it now. When the work needs several phases or PRs, call the [Multi-phase plan](../../skills/ayvbrg-mode/playbooks/multi-phase-plan.md) playbook once you are happy with the design:
 
 ```text
-/ayvbrg-mode multi-phase plan resume-uploads
+/ayvbrg-mode turn this design into a plan
 ```
+
+In a new session, name the plan, as in `turn the resume-uploads design into a plan`.
 
 It writes `spec.md`, one section per PR in `plan.md`, and one file per phase in `tickets/`. Each PR section has checkboxes for what the PR depends on, the files it edits, the one change it builds, the result you see, and its verification. A PR counts as verified only when its unit, live, and perf boxes are all checked. The agent then hands back the PR list and stops.
 
@@ -135,7 +137,7 @@ take the settled decisions and run /architect. answer the open technical questio
 ```
 
 ```text
-/ayvbrg-mode multi-phase plan shared-credit-pool
+/ayvbrg-mode turn the shared-credit-pool design into a plan
 ```
 
 Next: [Build with delegates](05-build.md).

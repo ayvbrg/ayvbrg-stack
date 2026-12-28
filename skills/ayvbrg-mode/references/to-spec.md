@@ -1,7 +1,5 @@
 # To spec
 
-Copied from [mattpocock/skills](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md) for the [Multi-phase plan](../playbooks/multi-phase-plan.md) playbook, which says where the result goes. The `verify-*` and `formal-verify-*` lines are local.
-
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-ayvbrg-skills`.
