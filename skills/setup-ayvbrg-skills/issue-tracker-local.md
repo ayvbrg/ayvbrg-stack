@@ -6,20 +6,18 @@ This workspace tracks work in `.plans/`. The installed `plan-spec` skill owns th
 
 Session-owned records (notes, progress, briefs, and decision trails) are named `<timestamp>-<session-id>-<slug>.<ext>`. The timestamp is UTC from `date -u +%Y%m%dT%H%M%SZ`. The session ID is the host's own, or one local UUID per session, with unsafe characters turned into hyphens. The slug is a lowercase hyphenated subject. Resume the same file for the same session and subject, and give a distinct record or a revised brief a new timestamp. Plan IDs, `plan.md`, `spec.md`, and ticket IDs stay stable.
 
-## Indexes
+## Claim lock
 
-`.plans/README.md` and each record directory's `README.md` are link-only indexes with short labels. State, owner, and next action live in the records. An index entry grants no ownership and proves no completion.
-
-Run every shared-record, lifecycle, and index edit through the lock script, with the workspace root, the session ID, and a short command. Keep work, model calls, and waits outside it.
+Folders hold the state, so the tracker keeps no index. Claim a plan through the lock script, with the workspace root, the session ID, and a short command that rereads `Main session` before setting it. Other edits need no lock. Keep work, model calls, and waits outside it.
 
 ```bash
 ~/.agents/skills/plan-spec/scripts/plan-index-lock "$root" "$session" \
 	uv run --no-project python - <<'PY'
-# read, check, and write the records here
+# reread Main session, then write the claim here
 PY
 ```
 
-Call the script instead of inlining a lock, because an inline `rm -f` makes Codex ask for approval. On contention it exits 75 and prints the holder from `.plans/.index-write-lock/owner`. Leave pending links in your own record and retry later. Remove a lock only after confirming that its recorded process and session stopped, because age alone proves nothing.
+Call the script instead of inlining a lock, because an inline `rm -f` makes Codex ask for approval. On contention it exits 75 and prints the holder from `.plans/.index-write-lock/owner`. Retry the claim later. Remove a lock only after confirming that its recorded process and session stopped, because age alone proves nothing.
 
 ## Working records
 
@@ -33,19 +31,24 @@ Workers follow `~/.agents/skills/ayvbrg-mode/references/progress-tracking.md`. R
 | Notes | `notes/<name>.md`, that session |
 | Decision trail, when required | `decisions/<name>.tsv`, that session |
 
-Link each record from its directory's `README.md`, and those from `plan.md`. Workers return results, and the main thread accepts them into `plan.md`. A changed assignment gets a new brief linked to the old one. Put the plan ID beside every plan link in briefs and inbox lines, so the link still resolves after a move. Immutable records keep their old paths. Link evidence instead of copying it.
+Link a record from `plan.md` when a fresh session needs it. `rg --files --hidden` finds the rest. Workers return results, and the main thread accepts them into `plan.md`. A changed assignment gets a new brief linked to the old one. Put the plan ID beside every plan link in briefs and inbox lines, so the link still resolves after a move. Immutable records keep their old paths. Link evidence instead of copying it.
 
 ## Status vocabulary
 
-Specs and tickets carry a `Status:` line. `ready-for-agent` is the triage label from `to-spec` and `to-tickets`, written as a line, not a GitHub label. Tickets then move through `blocked`, `in-progress`, and `done`. These lines are separate from the plan folder's state.
+Specs and tickets carry a `Status:` line. `ready-for-agent` is the triage label from the spec and ticket templates, written as a line, not a GitHub label. Tickets then move through `blocked`, `in-progress`, and `done`. These lines are separate from the plan folder's state.
 
 ## Spec and tickets
 
-`to-spec` writes the plan's `spec.md`, not an issue, with `Status: ready-for-agent` near the top and plan-spec's additions after its template. `to-tickets` writes `tickets/<NN>-<slug>.md` in dependency order inside the same plan folder, in place of its `.scratch/` example, each with `Spec: ../spec.md`, a `Status:` line, and `Blocked by: <ticket IDs>|none`. The frontier is the tickets whose blockers are done. A rerun keeps existing IDs, statuses, and evidence. Neither skill moves the plan, because `plan-write` does.
+The [Multi-phase plan](~/.agents/skills/ayvbrg-mode/playbooks/multi-phase-plan.md) playbook writes both. Its [to-spec](~/.agents/skills/ayvbrg-mode/references/to-spec.md) reference gives the plan's `spec.md`, not an issue, with `Status: ready-for-agent` near the top and plan-spec's additions after the template. Its [to-tickets](~/.agents/skills/ayvbrg-mode/references/to-tickets.md) reference gives `tickets/<NN>-<slug>.md` in dependency order inside the same plan folder, in place of the `.scratch/` example. Each uses the local ticket template with a `**Spec:** ../spec.md` line under its title. The frontier is the tickets whose blockers are done. A rerun keeps existing IDs, statuses, and evidence.
 
 ## Plan execution
 
-`$ayvbrg-mode dispatch plan <slug-id>`, or `implement <slug-id>`, reads `plan.md`, claims the plan, and moves a `drafts` or `next` plan to `open`. Full-stop, or Full-send under a merge grant, takes the spec and tickets as its task graph. A plan with no tickets runs as one ticket with `plan.md` as its brief. Before spawning implementers, record the integration branch, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](../plan-sync/SKILL.md) confirms the gate.
+`$ayvbrg-mode dispatch plan <slug-id>`, or `implement <slug-id>`, reads `plan.md`, claims the plan, and moves a draft to `open`. Then it picks the playbook by the number of PRs:
+
+- **One PR.** Full-stop, or Full-send under a merge grant, takes the tickets as its task graph. A plan with no tickets runs as one ticket with `plan.md` as its brief.
+- **Several PRs.** Autopilot-stack, or Autopilot-full under a merge grant, takes the PR sections as its queue. Each owner gets one section and its tickets as the brief, and checks the boxes with evidence. A PR starts once the PRs it waits for have met their gates, or stacks on an open one under Autopilot-stack. When every remaining PR waits on a merge or rollout, record the wait in Current position, leave the plan `open`, and hand off.
+
+Before spawning implementers, record the branches, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](~/.agents/skills/plan-sync/SKILL.md) confirms the gate.
 
 ## Inbox
 

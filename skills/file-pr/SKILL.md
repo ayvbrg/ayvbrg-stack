@@ -22,7 +22,7 @@ Title: `type(scope): subject`, naming a real symbol when one carries the change,
 
 Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`. When the repository has a PR template, fill it and fit these sections under it.
 
-Four sections carry more, after Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/pr/SKILL.md):
+Four sections carry more:
 
 - `## What changed`: lead with the smallest visual that shows the change's shape, usually one, picked from [show-me](../show-me/SKILL.md)'s views: pseudocode, call tree, component tree, file tree, Mermaid, or a shaped diff.
 - `## Scope`: report, without gating on it, the net lines of code `net-loc` measures from the diff against the base (excluding tests, comments, docstrings, notebooks, and docs). `install.sh` installs `net-loc`; without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-tools' net-loc`.

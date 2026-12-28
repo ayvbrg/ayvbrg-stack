@@ -2,15 +2,17 @@
 
 ![Perry hands numbered tickets from a full-send board to the agents while Ayushman watches with his coffee.](./images/07-dispatch.jpg)
 
-When a plan has a spec and tickets, one prompt runs all of it:
+One prompt runs a whole plan:
 
 ```text
 /ayvbrg-mode dispatch plan resume-uploads. done means green CI and a recording of the real flow. no merge.
 ```
 
-`dispatch plan <plan-id>` runs the [Full-stop](../../skills/ayvbrg-mode/playbooks/full-stop.md) playbook. When your request grants merges, it runs [Full-send](../../skills/ayvbrg-mode/playbooks/full-send.md) instead. The two playbooks share every step except the last: Full-stop stops at a verified PR for you to merge, and Full-send merges.
+For a plan with one PR, `dispatch plan <plan-id>` runs the [Full-stop](../../skills/ayvbrg-mode/playbooks/full-stop.md) playbook. When your request grants merges, it runs [Full-send](../../skills/ayvbrg-mode/playbooks/full-send.md) instead. The two playbooks share every step except the last: Full-stop stops at a verified PR for you to merge, and Full-send merges.
 
-## The ticket queue
+For a plan with several PRs, it runs [Autopilot-stack](../../skills/ayvbrg-mode/playbooks/autopilot-stack.md), or [Autopilot-full](../../skills/ayvbrg-mode/playbooks/autopilot-full.md) when your request grants merges. Each PR gets one owner, who checks the boxes in that PR's section with evidence.
+
+## The ticket queue for one PR
 
 ```mermaid
 flowchart TD

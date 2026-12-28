@@ -8,7 +8,8 @@
   "adaptations": [
     "Local ayvbrg names and .plans tracker",
     "Full-send and Full-stop follow upstream pstack autopilot-full and autopilot-stack (operator gates, decision trails, self-proof, per-ticket swarm verification, root audit loop, ketchup reporting) with implement-spec's ticket-queue frontier, serial merger into one integration branch, and final integration-head verification.",
-    "Saved model/effort choices in delegates.md and provider transport through Delegate",
+    "Saved model/effort choices in delegates.md and provider transport through Delegate. Role names follow pstack setup-pstack at ca782ed8b3c2c521cead8e1720d55c3a5dbf2347.",
+    "File-pr's four fuller body sections follow mattpocock/skills pr at bbadaa631c37af594e5a05c9cefacd9956136b18.",
     "T3 delegate, PR watch, browser, and visualization contracts",
     "make-bot-ui is included. The webhook routine is created in the Grok Bot client. In T3 the sender key arrives through request_secret as a file.",
     "Task-scoped unattended authorization; host enforcement unchanged",
@@ -16,7 +17,7 @@
     "Figure-it-out omits the upstream automatic multi-hour checkpoint for unattended work; explicit user checkpoints remain.",
     "Formal verification uses formal-verify-<area> to avoid app verification name collisions.",
     "Reflect preserves upstream proposal approval for bare reflection; an explicit request to apply edits is reused.",
-    "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present. The upstream Multi-phase plan playbook is replaced by plan-add, grill-with-docs, and plan-write.",
+    "Ayvbrg-mode runs grill-with-docs at the start of a fuzzy change when a user is present. The Multi-phase plan playbook follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7, written into the .plans tracker, with the to-spec and to-tickets references copied from mattpocock/skills at 558baad362af1352fb24c7998d758ba15ed8d581 plus local verify-* and formal-verify-* lines.",
     "Babysit follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 on gh only, with leaving-pr-comments, T3 PR watches, and the review-scope and proof-vs-CI-test rules from t3dotgg/tstack at 1a1d7b076a633d31a33b2f3b984b7f9a9351246d.",
     "Full-stop's WIP-on-pushback section follows t3dotgg/tstack full-stop at b4260d887cf22bd26617cdf86847138577d46414, applied to the integration PR.",
     "worker.md follows pstack 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7 with the installed absolute path, a write-boundary rule, and a link to Opening a PR; Delegate opens every brief with it.",
@@ -503,11 +504,6 @@
       "invocation": "automatic"
     },
     {
-      "name": "plan-init",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
       "name": "plan-retro",
       "upstreamPath": null,
       "invocation": "automatic"
@@ -518,17 +514,7 @@
       "invocation": "automatic"
     },
     {
-      "name": "plan-status",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
       "name": "plan-sync",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
-      "name": "plan-write",
       "upstreamPath": null,
       "invocation": "automatic"
     },
@@ -760,16 +746,6 @@
     {
       "name": "technical-writing",
       "upstreamPath": "skills/technical-writing/SKILL.md",
-      "invocation": "explicit"
-    },
-    {
-      "name": "to-spec",
-      "upstreamPath": null,
-      "invocation": "explicit"
-    },
-    {
-      "name": "to-tickets",
-      "upstreamPath": null,
       "invocation": "explicit"
     },
     {

@@ -1,6 +1,6 @@
 ---
 name: setup-ayvbrg-skills
-description: Configure or repair local planning, domain-document locations, and worktree preferences from the workspace and the user's choices.
+description: Initialize or repair the local .plans tracker, domain-document locations, and worktree preferences from the workspace and the user's choices.
 ---
 
 # Set up the agent workspace
@@ -21,7 +21,7 @@ Record inferred defaults as agent choices and report them after setup. Ask only 
 
 ## Write the requested configuration
 
-For planning setup, run [Initialize local planning](local-planning.md). It preserves records and creates missing indexes and the tracker document. Plan-init calls that procedure directly and does not need domain or worktree setup.
+For planning setup, run [Initialize local planning](local-planning.md). It preserves records and creates the tracker document. Plan-spec calls that procedure directly when a workspace has no tracker, without domain or worktree setup.
 
 For domain configuration, adapt [the domain template](domain.md) to the selected paths. For worktrees, write [the worktree template](worktrees.md) with resolved values. Preserve unrelated document contents.
 

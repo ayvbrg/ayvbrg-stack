@@ -2,7 +2,7 @@
 
 ![In a late-night workshop, Dexter questions Ayushman with a clipboard while Eggbot sketches the plan and Hermes carries a folder between the .plans/ drawers inbox, next, open and done.](./images/04-plan-and-grill.jpg)
 
-Small tasks don't need a plan. Use one when the work spans more than one PR or more than a day, or has product decisions still open. In this page you capture an idea, settle its decisions in a grilling session, and write the spec and tickets.
+Small tasks don't need a plan. Use one when the work spans more than one PR or more than a day, or has product decisions still open. In this page you capture an idea, settle its decisions in a grilling session, and give each PR a checklist when the work needs several.
 
 ## Plans are folders that move between states
 
@@ -11,9 +11,7 @@ The plan skills keep plans in a local `.plans/` folder. Each plan is one folder,
 ```mermaid
 stateDiagram-v2
     [*] --> drafts: plan-add
-    drafts --> next: plan-write
-    drafts --> open: dispatch, when nothing is left to decide
-    next --> open: dispatch plan
+    drafts --> open: dispatch plan, when nothing is left to decide
     open --> done: plan-sync, when the delivery gate has evidence
     open --> discarded: plan-sync, with the reason
     drafts --> discarded
@@ -21,8 +19,7 @@ stateDiagram-v2
 
 | State | Holds |
 |---|---|
-| `drafts/` | the request and the open questions. |
-| `next/` | a settled `spec.md` and `tickets/`, ready to dispatch. |
+| `drafts/` | work nobody has started. Current position lists the open questions, or says the plan is ready to dispatch. |
 | `open/` | claimed work, including blocked work and work waiting for a review or a rollout. |
 | `done/` | work whose delivery gate has evidence. A merged PR proves the merge, not the rollout. |
 | `discarded/` | work that stopped, with the reason. |
@@ -33,9 +30,9 @@ Over time a plan folder collects:
 
 ```text
 open/fix-duplicate-exports/
-|-- plan.md        Request, Current position, Journal, Delivery, Resolution
-|-- spec.md        problem, solution, decisions, tests, delivery gate, exact verify commands
-|-- tickets/       01-<slug>.md, 02-<slug>.md, each with "Blocked by" and checkbox acceptance
+|-- plan.md        Request, Current position, PRs, Journal, Delivery, Resolution
+|-- spec.md        from the Multi-phase plan playbook: problem, solution, decisions, tests, delivery gate, exact verify commands
+|-- tickets/       one file per phase: 01-<slug>.md, 02-<slug>.md, each with "Blocked by" and checkbox acceptance
 |-- briefs/        one immutable brief per delegate
 |-- decisions/     the decision trail as TSV
 |-- notes/
@@ -103,15 +100,19 @@ take the decisions and run /architect. answer the open technical questions with 
 - [`/prototype`](../../skills/prototype/SKILL.md) builds a throwaway to answer a question an experiment can settle.
 - [`/arena`](../../skills/arena/SKILL.md) gives the same design question to several models, has them judge each other's answers, and combines the best parts.
 
-## 4. Write the spec and tickets
+## 4. Give each PR a checklist
+
+For one small PR, `plan.md` is the brief and you can dispatch it now. When the work needs several phases or PRs, call the [Multi-phase plan](../../skills/ayvbrg-mode/playbooks/multi-phase-plan.md) playbook once you are happy with the design:
 
 ```text
-/plan-write resume-uploads
+/ayvbrg-mode turn this design into a plan
 ```
 
-[`plan-write`](../../skills/plan-write/SKILL.md) checks that the draft has no open decisions. It writes `spec.md` with [`to-spec`](../../skills/to-spec/SKILL.md) and the tickets with [`to-tickets`](../../skills/to-tickets/SKILL.md), then moves the folder to `next/`.
+In a new session, name the plan, as in `turn the resume-uploads design into a plan`.
 
-Each ticket names the tickets it is blocked by. Those edges form the ticket graph that dispatch runs. The spec names the delivery gate, such as "deployed and read back in production", and the exact commands that verify it.
+It writes `spec.md`, one section per PR in `plan.md`, and one file per phase in `tickets/`. Each PR section has checkboxes for what the PR depends on, the files it edits, the one change it builds, the result you see, and its verification. A PR counts as verified only when its unit, live, and perf boxes are all checked. The agent then hands back the PR list and stops.
+
+The plan stays in `drafts/` until you dispatch it.
 
 ## Prompts to copy
 
@@ -136,7 +137,7 @@ take the settled decisions and run /architect. answer the open technical questio
 ```
 
 ```text
-/plan-write shared-credit-pool
+/ayvbrg-mode turn the shared-credit-pool design into a plan
 ```
 
 Next: [Build with delegates](05-build.md).

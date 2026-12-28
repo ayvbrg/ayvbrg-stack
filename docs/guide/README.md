@@ -9,10 +9,10 @@ Read the pages in order the first time. After that, each page stands alone.
 1. [Set up ayvbrg-stack](01-setup.md). Install the skills, choose models, and lay out a workspace.
 2. [Route work through `/ayvbrg-mode`](02-ayvbrg-mode.md). Give it a goal and a check, and let it pick a playbook.
 3. [Understand before you change](03-understand.md). Get explanations you can follow, with `/how`, `/why`, `/recall`, `/bro`, and `/ketchup`.
-4. [Plan and grill](04-plan-and-grill.md). Turn an idea into a draft plan, settle its decisions in a grilling session, and write the spec and tickets.
+4. [Plan and grill](04-plan-and-grill.md). Turn an idea into a draft plan, settle its decisions in a grilling session, and give each PR a checklist.
 5. [Build with delegates](05-build.md). The parent agent writes briefs, other models write the code, and the parent accepts only what it reruns.
 6. [Verify and ship](06-verify-and-ship.md). Prove behavior on the real app, open small PRs, and babysit them to ready.
-7. [Run a whole plan](07-dispatch.md). `dispatch plan <plan-id>` runs every ticket to one verified integration PR.
+7. [Run a whole plan](07-dispatch.md). `dispatch plan <plan-id>` takes a plan to verified PRs.
 8. [Remember and correct](08-memory-and-corrections.md). Turn each repeated mistake into memory, a rule, or a check.
 9. [How ayvbrg-stack differs from pstack](09-vs-pstack.md). What I kept from pstack, and what I changed and why.
 10. [Recipes and pitfalls](10-recipes-and-pitfalls.md). Prompts to copy and mistakes to skip.
@@ -33,12 +33,14 @@ flowchart LR
     A[Idea or ticket] --> B[plan-add]
     B --> C{Decisions open?}
     C -->|yes| D[grill-with-docs]
-    D --> E[plan-write]
+    D --> E{Several phases or PRs?}
     C -->|no| E
-    E --> F[dispatch plan]
-    F --> G[Delegates build each ticket]
-    G --> H[Swarm verifies each ticket]
-    H --> I[One integration PR]
+    E -->|yes| P[multi-phase plan]
+    P --> F[dispatch plan]
+    E -->|no| F
+    F --> G[Delegates build each ticket or PR]
+    G --> H[Swarm verifies each one]
+    H --> I[Verified PRs]
     I --> J[Babysit to ready]
     J --> K[You merge]
     K --> L[plan-sync, plan-retro, correct]
@@ -62,7 +64,7 @@ Give the agent a goal and a check that can pass or fail:
 ```
 
 ```text
-/plan-add <your idea>, then /grill-with-docs, then /plan-write, then /ayvbrg-mode dispatch plan <plan-id>
+/plan-add <your idea>, then /grill-with-docs, then /ayvbrg-mode dispatch plan <plan-id>
 ```
 
 ```text

@@ -54,10 +54,10 @@ and open a PR with the evidence.
 
 1. Capture an idea with [`plan-add`](skills/plan-add/SKILL.md).
 2. If the plan is unclear, run [`grill-with-docs`](skills/grill-with-docs/SKILL.md).
-3. Write the spec and tickets with [`plan-write`](skills/plan-write/SKILL.md).
+3. When you are happy with the design and it needs several phases or PRs, tell `ayvbrg-mode` to `turn this design into a plan`. The [playbook](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) gives each PR a checklist and stops before any code.
 4. Tell `ayvbrg-mode` to `dispatch plan <plan-id>`.
 
-The dispatch runs [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md), which stops at a verified PR for you to merge. If your request allows merges, it runs [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) instead.
+For a plan with one PR, the dispatch runs [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md). For several PRs it runs [Autopilot-stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md). Both stop at verified PRs for you to merge. If your request allows merges, it runs [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) or [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) instead.
 
 ## Models
 
