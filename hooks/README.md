@@ -1,8 +1,8 @@
 # Hooks
 
-`ayvbrg-hook` adds text to an agent's context at fixed points in a session, and it can stop a tool call. Claude Code, Codex, Antigravity, Pi, and Grok each call it. This page says what runs at each point, what it reads, and what the agent gets.
+`ayvbrg-hook` adds text to an agent's context at fixed points in a session, and it can stop a tool call. Claude Code, Codex, Antigravity, and Grok each call it. This page says what runs at each point, what it reads, and what the agent gets.
 
-This directory holds what the runners load: the global [`rules.toml`](rules.toml) and the [Pi extension](pi/ayvbrg-hooks.ts). The `ayvbrg-hook` and `slop-check` commands are the Python package in [`tools/ayvbrg-hooks`](../tools/ayvbrg-hooks). The hooks port ideas from Answer.AI's [aai-coding harness](https://github.com/AnswerDotAI/aai-coding/blob/f858e0a2b228a91504bd211aa28a51903d0caa7f/aai_coding/harness.py), under the [Apache 2.0 license](../ANSWERAI-LICENSE).
+This directory holds the global [`rules.toml`](rules.toml). The program that applies it is in [`tools/hooks`](../tools/hooks/README.md). The hooks port ideas from Answer.AI's [aai-coding harness](https://github.com/AnswerDotAI/aai-coding/blob/f858e0a2b228a91504bd211aa28a51903d0caa7f/aai_coding/harness.py), under the [Apache 2.0 license](../ANSWERAI-LICENSE).
 
 ## What runs when
 
@@ -19,14 +19,14 @@ Every message comes from a rule. With no rules file, the hooks send nothing. The
 
 ### Runner events
 
-| Hook | Claude Code | Codex | Antigravity | Pi extension | Grok |
-| --- | --- | --- | --- | --- | --- |
-| `session-start` | `SessionStart` | `SessionStart` | `SessionStart`, startup only | `session_start`, `session_compact` | `sessionStart` |
-| `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `before_agent_start` | `beforeSubmitPrompt` |
-| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|Agent\|Task\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `tool_call`, every tool | `preToolUse`, matcher `Shell\|Read\|Write\|Grep\|WebFetch\|WebSearch\|Delete\|Task\|MCP:.*` |
-| `style` | `PostToolUse`, matcher `Write\|Edit\|MultiEdit\|NotebookEdit` | `PostToolUse`, every tool | `PostToolUse`, matcher `write_file\|edit_file` | `tool_result` on `edit` and `write` | `postToolUse`, matcher `Write` |
-| `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `turn_end` with tool results | `postToolUse`, every tool |
-| `stop` | `Stop` | `Stop` | `Stop` | `agent_end` | `stop` |
+| Hook | Claude Code | Codex | Antigravity | Grok |
+| --- | --- | --- | --- | --- |
+| `session-start` | `SessionStart` | `SessionStart` | `SessionStart`, startup only | `sessionStart` |
+| `prompt` | `UserPromptSubmit` | `UserPromptSubmit` | `PreInvocation` | `beforeSubmitPrompt` |
+| `guard` | `PreToolUse`, matcher `Bash\|Read\|Write\|Edit\|MultiEdit\|NotebookEdit\|Glob\|Grep\|Agent\|Task\|mcp__.*` | `PreToolUse`, every tool | `PreToolUse`, every tool | `preToolUse`, matcher `Shell\|Read\|Write\|Grep\|WebFetch\|WebSearch\|Delete\|Task\|MCP:.*` |
+| `style` | `PostToolUse`, matcher `Write\|Edit\|MultiEdit\|NotebookEdit` | `PostToolUse`, every tool | `PostToolUse`, matcher `write_file\|edit_file` | `postToolUse`, matcher `Write` |
+| `air` | `PostToolBatch` | `PostToolUse` | `PostInvocation` | `postToolUse`, every tool |
+| `stop` | `Stop` | `Stop` | `Stop` | `stop` |
 
 ### Where the hooks are registered
 
@@ -35,7 +35,6 @@ Every message comes from a rule. With no rules file, the hooks send nothing. The
 | Claude Code | `~/.claude/settings.json`, by `ayvbrg-hook wire` | `.claude/settings.json` |
 | Codex | `~/.codex/hooks.json`, by `ayvbrg-hook wire` | `.codex/hooks.json` |
 | Antigravity | `~/.gemini/config/plugins/ayvbrg/`, by `ayvbrg-hook wire` | `.agents/hooks.json` |
-| Pi | `~/.pi/agent/extensions/ayvbrg-hooks.ts`, a link to [`pi/ayvbrg-hooks.ts`](pi/ayvbrg-hooks.ts) | `"packages": ["git:github.com/ayvbrg/ayvbrg-stack"]` in `.pi/settings.json` |
 | Grok | `~/.cursor/hooks.json`, by `ayvbrg-hook wire` | `.cursor/hooks.json` |
 
 `wire` keeps any other hooks in those files. T3 Code starts these runners, so the hooks also run under T3. With both a user and a project config, each event runs twice. `ayvbrg-hook` repeats only the first call's deny for a second call with the same parsed payload within 3 seconds, so notes, counters, and state change once. `AYVBRG_DEDUPE_SECONDS` sets the window.
@@ -93,7 +92,7 @@ env = "T3CODE_THREAD_ID"      # optional: only when this environment variable is
 action = "block"
 message = "Omit environmentId instead of passing an empty string."
 
-[[edit]]               # a file write: Write, Edit, MultiEdit, NotebookEdit, apply_patch, edit_file, Pi write and edit
+[[edit]]               # a file write: Write, Edit, MultiEdit, NotebookEdit, apply_patch, edit_file
 id = "anchors-read-only"
 path = 'repos/**'
 content = 'print\('    # optional: on the new text (written content, replacement strings, added patch lines)
@@ -140,33 +139,11 @@ With a `field` and no `match`, an `mcp` rule fires when the field is present. Wi
 - Codex has no `PostToolBatch`, so `air` counts each tool call as a round. Codex runs each hook only after you accept it at the hook trust prompt.
 - Grok also runs the hooks in `~/.claude/settings.json`, so each Grok event calls `ayvbrg-hook` twice, once per file. The repeat check ignores the `--harness` flag, so the second call only repeats the first call's deny. Grok sends an empty `cwd` and lists the project in `workspace_roots`. It has no `PostToolBatch`, so `air` counts each `postToolUse`. A deny is `permission: "deny"`, and a `stop` block is `followup_message`. `loop_count` above 0 is the same signal as Claude's `stop_hook_active`.
 - Codex code mode runs shell commands inside its JavaScript `exec` tool. `guard` checks only a tool input with a `command` or `cmd` field, and never treats an `mcp*` tool's input as a shell command. No live Codex session has shown whether its `PreToolUse` fires for MCP tools. `style` reads paths from a `file_path` or `path` field, or from the `*** Add File:` and `*** Update File:` lines of an `apply_patch` body.
-- No runner shows context from a `Stop` hook without continuing the turn. Pi queues `stop` notes with `deliverAs: "nextTurn"`. A `stop` block continues the turn through `decision: "block"` in Claude Code and Codex, and through a follow-up message with `triggerTurn` in Pi.
+- No runner shows context from a `Stop` hook without continuing the turn. A `stop` block continues the turn through `decision: "block"` in Claude Code and Codex.
 - Only Claude Code tells a resumed session that it compacted before, so only Claude treats that resume as `compact`.
 - `air` reads the arguments of a Claude Code slash command as the user's request, without T3 citation blocks.
-- Antigravity and Pi cannot tell a subagent's call from the main agent's, so `air`, slop scoring, and chkstyle findings run for both.
-
-The Pi extension runs `$AYVBRG_HOOK` when set, else `~/.local/bin/ayvbrg-hook`, else `ayvbrg-hook` from `PATH`. It sends this JSON on stdin and reads `{"deny": ..., "context": ...}` back:
-
-```json
-{"cwd": "...", "session_id": "...", "tool_name": "...", "tool_input": {}, "prompt": "...", "source": "startup|resume|compact", "request": "...", "reply": "...", "stop_hook_active": false}
-```
+- Antigravity cannot tell a subagent's call from the main agent's, so `air`, slop scoring, and chkstyle findings run for both.
 
 ## Install and run
 
-[`install.sh`](../install.sh) runs `uv tool install --editable` on `tools/ayvbrg-hooks` with the `slop` extra, then `ayvbrg-hook wire`. Edits in the checkout take effect without a reinstall. slopometer is the `slop` extra. Without it, slop scoring and `slop-check` let everything through.
-
-```text
-ayvbrg-hook EVENT --harness claude|codex|agy|pi|cursor    # hook JSON on stdin, the runner's reply on stdout
-ayvbrg-hook wire [--check]                          # register the hooks, or report drift and exit 1
-ayvbrg-hook rules [--format md|json] [-C DIR] [--check FILE | --write FILE]
-```
-
-`slop-check` scores prose with slopometer. It exits 1 when the worst finding reaches 12 or the density reaches 20, and 0 for text under 40 words. The first score on a machine downloads slopometer's 40 MB language model.
-
-```bash
-slop-check PR_BODY.md
-gh pr view 12 --json body -q .body | slop-check -
-uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-hooks' slop-check README.md
-```
-
-Run the tests from `tools/ayvbrg-hooks` with `uv run --group dev pytest`.
+[`install.sh`](../install.sh) installs the program and registers the hooks. [`tools/hooks`](../tools/hooks/README.md) documents the `ayvbrg-hook` and `slop-check` commands and the tests.

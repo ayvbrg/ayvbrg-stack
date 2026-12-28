@@ -22,10 +22,8 @@ cd ayvbrg-stack
 | `hooks/rules.toml` | `~/.config/agents/rules.toml` | symlink |
 | `agents/claude-code/*.md` | `~/.claude/agents/` and `~/.cursor/agents/` | symlink |
 | `agents/codex/*.toml` | `~/.codex/agents/` | copy |
-| `tools/ayvbrg-hooks/` | `uv tool install --editable`, which puts `ayvbrg-hook` and `slop-check` in `~/.local/bin` | editable install |
-| `tools/ayvbrg-tools/` | `uv tool install --editable`, which puts `ayws`, `t3-thread`, and `net-loc` in `~/.local/bin` | editable install |
+| each directory in `tools/` | `uv tool install --editable`, which puts `ayws`, `desk`, `ayvbrg-hook`, `slop-check`, `net-loc`, and `t3-thread` in `~/.local/bin` | editable install |
 | `ayvbrg-hook` hooks | `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.gemini/config/plugins/ayvbrg/`, `~/.cursor/hooks.json` | merged into existing hooks |
-| `hooks/pi/ayvbrg-hooks.ts` | `~/.pi/agent/extensions/` | symlink |
 
 The [hooks reference](../../hooks/README.md) says what each hook does, when each runner calls it, and what the agent gets. Codex asks you to trust its new hooks the next time it starts.
 

@@ -3,5 +3,5 @@ skills/synced/
 __pycache__/
 .venv/
 .pytest_cache/
-tools/ayvbrg-tools/uv.lock
-tools/ayvbrg-hooks/uv.lock
+tools/*/uv.lock
+tools/*/dist/

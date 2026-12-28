@@ -4,8 +4,7 @@ set -euo pipefail
 readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly AGENTS_GLOBAL_STATE="$HOME/.local/state/dotfiles/AGENTS.md"
 readonly HOOKS="$ROOT/hooks"
-readonly HOOK_TOOL="$ROOT/tools/ayvbrg-hooks"
-readonly TOOLS="$ROOT/tools/ayvbrg-tools"
+readonly TOOLS="$ROOT/tools"
 
 if [[ -t 1 ]]; then
   readonly BOLD=$'\033[1m' BLUE=$'\033[34m' CYAN=$'\033[36m'
@@ -32,18 +31,18 @@ copied (not symlinked) because Codex rejects symlinks for those files. Rerun
 after editing a Codex role. Invoke \$ayvbrg-mode in Codex or
 /ayvbrg-mode in Claude Code when needed.
 
-It also installs tools/ayvbrg-hooks and tools/ayvbrg-tools with \`uv tool install --editable\`
-and runs \`ayvbrg-hook wire\`, which adds the ayvbrg hooks to Claude Code, Codex,
-Antigravity, and Grok next to any hooks already there. Pi loads the linked
-extension in ~/.pi/agent/extensions. hooks/rules.toml is linked to
-~/.config/agents/rules.toml, the hook's rules for every project.
+It also installs each tool under tools/ with \`uv tool install --editable\` and runs
+\`ayvbrg-hook wire\`, which adds the ayvbrg hooks to Claude Code, Codex,
+Antigravity, and Grok next to any hooks already there. hooks/rules.toml is
+linked to ~/.config/agents/rules.toml, the hook's rules for every project.
 
 Grok Build reads skills from ~/.claude/skills and ~/.agents/skills, and hooks
 from ~/.cursor/hooks.json. The Claude Code agent files are linked into
 ~/.cursor/agents.
 
-Retired Cursor rule files, the ci-watcher role, and the old global AGENTS.md
-copy are removed when they still point into this checkout or at that copy.
+Retired Cursor rule files, the ci-watcher role, the Pi extension, and the old
+global AGENTS.md copy are removed when they still point into this checkout or at
+that copy. The retired ayvbrg-tools package is uninstalled.
 EOF
 }
 
@@ -65,7 +64,6 @@ $ROOT/agents/claude-code/comment-sicko.md|$HOME/.claude/agents/comment-sicko.md
 $ROOT/skills|$HOME/.gemini/config/skills
 $ROOT/agents/claude-code/ayvbrg-agent.md|$HOME/.cursor/agents/ayvbrg-agent.md
 $ROOT/agents/claude-code/comment-sicko.md|$HOME/.cursor/agents/comment-sicko.md
-$HOOKS/pi/ayvbrg-hooks.ts|$HOME/.pi/agent/extensions/ayvbrg-hooks.ts
 EOF
 }
 
@@ -76,6 +74,7 @@ $HOME/.codex/AGENTS.md
 $HOME/.claude/CLAUDE.md
 $HOME/.gemini/config/AGENTS.md
 $HOME/.pi/agent/AGENTS.md
+$HOME/.pi/agent/extensions/ayvbrg-hooks.ts
 $HOME/.cursor/rules/agents.mdc
 $HOME/.cursor/rules/connectors.mdc
 $HOME/.cursor/rules/communication.mdc
@@ -94,8 +93,7 @@ require_checkout() {
   [[ -e "$ROOT/.git" ]] || fail "run this from a git checkout of ayvbrg-stack"
   [[ -d "$ROOT/skills" ]] || fail "agent skills are missing at $ROOT/skills"
   [[ -d "$ROOT/agents/codex" ]] || fail "codex agents are missing at $ROOT/agents/codex"
-  [[ -f "$HOOK_TOOL/pyproject.toml" ]] || fail "ayvbrg-hooks is missing at $HOOK_TOOL"
-  [[ -f "$TOOLS/pyproject.toml" ]] || fail "ayvbrg-tools is missing at $TOOLS"
+  [[ -f "$TOOLS/hooks/pyproject.toml" ]] || fail "the hook tool is missing at $TOOLS/hooks"
   for agent in ayvbrg-agent comment-sicko; do
     [[ -f "$ROOT/agents/claude-code/$agent.md" ]] || fail "claude agent is missing: $agent"
   done
@@ -144,29 +142,43 @@ remove_legacy_agents() {
   if [[ -f "$AGENTS_GLOBAL_STATE" && ! -L "$AGENTS_GLOBAL_STATE" ]]; then rm -- "$AGENTS_GLOBAL_STATE"; fi
 }
 
+tool_dirs() {
+  local project
+  for project in "$TOOLS"/*/pyproject.toml; do dirname "$project"; done
+}
+
 hook_bin() {
   printf '%s/ayvbrg-hook' "$(uv tool dir --bin)"
 }
 
 install_tools() {
-  command -v uv >/dev/null || fail "uv is required to install ayvbrg-hooks and ayvbrg-tools"
-  stage "Install ayvbrg-hooks and ayvbrg-tools, and wire runner hooks"
-  uv tool install --quiet --force --editable "$HOOK_TOOL[slop]"
-  uv tool install --quiet --force --editable "$TOOLS"
+  local dir extra
+  command -v uv >/dev/null || fail "uv is required to install the tools in $TOOLS"
+  stage "Install the tools and wire runner hooks"
+  # Uninstalling the old bundle deletes its commands by name, so it goes before the tools that replace them.
+  if [[ -d "$(uv tool dir)/ayvbrg-tools" ]]; then uv tool uninstall --quiet ayvbrg-tools; fi
+  while IFS= read -r dir; do
+    extra=""; [[ $dir == "$TOOLS/hooks" ]] && extra="[slop]"
+    uv tool install --quiet --force --editable "$dir$extra"
+  done < <(tool_dirs)
   "$(hook_bin)" wire
-  success "ayvbrg-hook runs from $HOOK_TOOL for Claude Code, Codex, Antigravity, Pi, and Grok."
+  success "The tools run from $TOOLS, and Claude Code, Codex, Antigravity, and Grok call ayvbrg-hook."
 }
 
 inspect_tools() {
   local name dir stale=0
   command -v uv >/dev/null || { printf '%b  %s\n' "${RED}missing${RESET}" "uv"; return 1; }
-  for name in ayvbrg-hooks ayvbrg-tools; do
-    dir=$HOOK_TOOL; [[ $name == ayvbrg-tools ]] && dir=$TOOLS
+  while IFS= read -r dir; do
+    name="$(sed -n 's/^name = "\(.*\)"$/\1/p' "$dir/pyproject.toml")"
     if ! grep -qF "editable = \"$dir\"" "$(uv tool dir)/$name/uv-receipt.toml" 2>/dev/null; then
       printf '%b  %s (not an editable install of %s)\n' "${YELLOW}stale${RESET}" "$name" "$dir"
       stale=1
     fi
-  done
+  done < <(tool_dirs)
+  if [[ -d "$(uv tool dir)/ayvbrg-tools" ]]; then
+    printf '%b  ayvbrg-tools (retired package, should be uninstalled)\n' "${YELLOW}legacy${RESET}"
+    stale=1
+  fi
   [[ $stale == 0 ]] || return 1
   "$(hook_bin)" wire --check
 }

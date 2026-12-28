@@ -53,7 +53,7 @@ message = "The prompt ends with a question mark, so it is probably a question. A
 [[prompt]]
 id = "question"
 pattern = '\?\s*$'
-harness = ["codex", "agy", "pi"]
+harness = ["codex", "agy"]
 message = "The prompt ends with a question mark, so it is probably a question. Answer it before any other work. Use a tool call only when you need one to answer accurately."
 
 [[prompt]]
