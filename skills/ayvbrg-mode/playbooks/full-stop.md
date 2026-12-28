@@ -10,4 +10,14 @@ You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on thi
 
 Disable existing auto-merge and remove the PR from any merge queue before work begins; check again before each push. Report these changes. If you cannot prevent automatic merging, report the blocker before proceeding.
 
+#### WIP on pushback
+
+If the integration PR is open and the user disagrees with the approach, asks for changes, flags an issue, or questions the diff, mark it as WIP before you investigate, edit code, or reply:
+
+1. If the PR is already merged or closed, stop and report that.
+2. Convert the PR to a draft with `gh pr ready --undo` and prefix its title with `WIP:`, unless either is already done. If the conversion fails, still add the prefix and warn the user that the PR is mergeable.
+3. Confirm that auto-merge is off and the PR is not in a merge queue.
+
+Pushback is the operator's go for the changes it asks for. Once it is resolved and the commits are pushed, remove the prefix and run `gh pr ready`, so CI and review bots run on the new head before you stop at verified again. If you hand back with an open question or unresolved pushback, leave the PR as a `WIP:` draft. Report each change of state.
+
 **Reply:** catch the operator up per the **ketchup** skill, listing the integration PR and its verdict in place of what merged.

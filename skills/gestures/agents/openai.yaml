@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gestures"
+  short_description: "Build drag, swipe and sheet interactions"
+  default_prompt: "Use $gestures to build or fix this drag, swipe or sheet interaction."

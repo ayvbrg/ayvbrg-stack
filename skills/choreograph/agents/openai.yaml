@@ -1,0 +1,4 @@
+interface:
+  display_name: "Choreograph"
+  short_description: "Coordinate several elements that animate together"
+  default_prompt: "Use $choreograph to coordinate the elements that move in this interaction."
