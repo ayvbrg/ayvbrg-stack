@@ -39,7 +39,7 @@ Specs and tickets carry a `Status:` line. `ready-for-agent` is the triage label 
 
 ## Spec and tickets
 
-The [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md) playbook writes both. Its [to-spec](../ayvbrg-mode/references/to-spec.md) reference gives the plan's `spec.md`, not an issue, with `Status: ready-for-agent` near the top and plan-spec's additions after the template. Its [to-tickets](../ayvbrg-mode/references/to-tickets.md) reference gives `tickets/<NN>-<slug>.md` in dependency order inside the same plan folder, in place of the `.scratch/` example, each with `Spec: ../spec.md`, a `Status:` line, and `Blocked by: <ticket IDs>|none`. The frontier is the tickets whose blockers are done. A rerun keeps existing IDs, statuses, and evidence.
+The [Multi-phase plan](~/.agents/skills/ayvbrg-mode/playbooks/multi-phase-plan.md) playbook writes both. Its [to-spec](~/.agents/skills/ayvbrg-mode/references/to-spec.md) reference gives the plan's `spec.md`, not an issue, with `Status: ready-for-agent` near the top and plan-spec's additions after the template. Its [to-tickets](~/.agents/skills/ayvbrg-mode/references/to-tickets.md) reference gives `tickets/<NN>-<slug>.md` in dependency order inside the same plan folder, in place of the `.scratch/` example. Each uses the local ticket template with a `**Spec:** ../spec.md` line under its title. The frontier is the tickets whose blockers are done. A rerun keeps existing IDs, statuses, and evidence.
 
 ## Plan execution
 
@@ -48,7 +48,7 @@ The [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md) playbook wr
 - **One PR.** Full-stop, or Full-send under a merge grant, takes the tickets as its task graph. A plan with no tickets runs as one ticket with `plan.md` as its brief.
 - **Several PRs.** Autopilot-stack, or Autopilot-full under a merge grant, takes the PR sections as its queue. Each owner gets one section and its tickets as the brief, and checks the boxes with evidence. A PR starts once the PRs it waits for have met their gates, or stacks on an open one under Autopilot-stack. When every remaining PR waits on a merge or rollout, record the wait in Current position, leave the plan `open`, and hand off.
 
-Before spawning implementers, record the branches, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](../plan-sync/SKILL.md) confirms the gate.
+Before spawning implementers, record the branches, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](~/.agents/skills/plan-sync/SKILL.md) confirms the gate.
 
 ## Inbox
 
