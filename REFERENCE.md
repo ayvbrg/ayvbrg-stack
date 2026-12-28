@@ -24,7 +24,7 @@ The author's private dotfiles vendor this repository as a submodule at `config/a
 | [Rules](rules) and [skills](skills) | Directory symlinks at `~/.agents/rules`, `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`. Grok Build reads `~/.claude/skills` and `~/.agents/skills`. | Edits in the linked checkout are visible through the links. |
 | [Codex roles](agents/codex) | Regular file copies under `~/.codex/agents`. | Refresh after role edits. Codex role files are copied rather than symlinked. |
 | [Claude Code agents](agents/claude-code) | Symlinks for Ayvbrg Agent and Comment Sicko under `~/.claude/agents` and `~/.cursor/agents`. | Edits in the linked checkout are visible through the links. Delegate sets model and effort for CLI calls; direct Claude use inherits session settings. |
-| [ayvbrg-hooks](tools/ayvbrg-hooks) and [ayvbrg-tools](tools/ayvbrg-tools) | `uv tool install --editable` for each, with `ayvbrg-hook` and `slop-check` from hooks and `ayws`, `desk`, `t3-thread`, and `net-loc` from tools in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json`, `~/.codex/hooks.json`, and `~/.cursor/hooks.json`, and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. The Pi extension links to `~/.pi/agent/extensions/ayvbrg-hooks.ts`. | Python edits take effect through the editable install. Rerun installation after the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
+| Each directory in [tools](tools): [ayws](tools/ayws/README.md), [desk](tools/desk/README.md), [hooks](tools/hooks/README.md), [net-loc](tools/net-loc/README.md), and [t3-thread](tools/t3-thread/README.md) | One `uv tool install --editable` per directory, which puts `ayws`, `desk`, `ayvbrg-hook`, `slop-check`, `net-loc`, and `t3-thread` in the uv tool bin directory. `ayvbrg-hook wire` merges hooks into `~/.claude/settings.json`, `~/.codex/hooks.json`, and `~/.cursor/hooks.json`, and writes the Antigravity plugin at `~/.gemini/config/plugins/ayvbrg/`. | Python edits take effect through the editable install. Rerun installation after you add a tool or the tool bin path changes. `check` runs `ayvbrg-hook wire --check`. |
 
 The script refuses to replace a regular file at a symlink destination. Its managed copy destinations are refreshed as regular files. The exact target list lives in the script.
 
@@ -170,7 +170,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Local utilities
 
-[ayvbrg-hooks](tools/ayvbrg-hooks) holds the `ayvbrg-hook` and `slop-check` commands, and [hooks/](hooks/README.md) holds the global `rules.toml` and the Pi extension. Its README lists each hook, the runner events that carry it, and the `rules.toml` format. [ayvbrg-tools](tools/ayvbrg-tools/README.md) holds `ayws`, `desk`, `t3-thread`, and `net-loc`.
+[hooks/](hooks/README.md) holds the global `rules.toml` and lists each hook, the runner events that carry it, and the `rules.toml` format. [tools/](tools) holds one uv project per tool: [ayws](tools/ayws/README.md), [desk](tools/desk/README.md), [hooks](tools/hooks/README.md), [net-loc](tools/net-loc/README.md), and [t3-thread](tools/t3-thread/README.md).
 
 [delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [show-me](skills/show-me/SKILL.md), [tools](skills/tools/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 

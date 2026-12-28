@@ -25,7 +25,7 @@ Body: a one-minute briefing under 40 lines with these `##` headings in order, dr
 Four sections carry more:
 
 - `## What changed`: lead with the smallest visual that shows the change's shape, usually one, picked from [show-me](../show-me/SKILL.md)'s views: pseudocode, call tree, component tree, file tree, Mermaid, or a shaped diff.
-- `## Scope`: report, without gating on it, the net lines of code `net-loc` measures from the diff against the base (excluding tests, comments, docstrings, notebooks, and docs). `install.sh` installs `net-loc`; without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/ayvbrg-tools' net-loc`.
+- `## Scope`: report, without gating on it, the net lines of code `net-loc` measures from the diff against the base (excluding tests, comments, docstrings, notebooks, and docs). `install.sh` installs `net-loc`; without it, run `uvx --from 'git+https://github.com/ayvbrg/ayvbrg-stack#subdirectory=tools/net-loc' net-loc`.
 - `## Blast Radius`: state the door first. **Two-way** when a revert undoes it; **one-way** when it deletes, migrates, or ships outward, such as sent email, a removed public API, or data written in a new format. Then name what could break.
 - `## Verification`: show before and after. Use a screenshot for a visual change; otherwise the exact test that failed and now passes, or the console output that changed. A green suite alone is a claim; pair it with the before. Name the proof method (repro command output, temporary test run before cleanup, scenario run, or before/after captures); when no permanent test cleared the repo's bar, write `Tests kept: none` beside that proof.
 
