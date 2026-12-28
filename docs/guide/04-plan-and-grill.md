@@ -31,8 +31,8 @@ Over time a plan folder collects:
 ```text
 open/fix-duplicate-exports/
 |-- plan.md        Request, Current position, PRs, Journal, Delivery, Resolution
-|-- spec.md        for a product feature: problem, solution, decisions, tests, delivery gate, exact verify commands
-|-- tickets/       when several implementers share one PR: 01-<slug>.md, 02-<slug>.md, each with "Blocked by" and checkbox acceptance
+|-- spec.md        from the Multi-phase plan playbook: problem, solution, decisions, tests, delivery gate, exact verify commands
+|-- tickets/       one file per phase: 01-<slug>.md, 02-<slug>.md, each with "Blocked by" and checkbox acceptance
 |-- briefs/        one immutable brief per delegate
 |-- decisions/     the decision trail as TSV
 |-- notes/
@@ -108,9 +108,9 @@ For one small PR, `plan.md` is the brief and you can dispatch it now. When the w
 /ayvbrg-mode multi-phase plan resume-uploads
 ```
 
-It writes one section per PR into `plan.md`. Each section has checkboxes for what the PR depends on, the files it edits, the one change it builds, the result you see, and its verification. A PR counts as verified only when its unit, live, and perf boxes are all checked. The agent then hands back the PR list and stops.
+It writes `spec.md`, one section per PR in `plan.md`, and one file per phase in `tickets/`. Each PR section has checkboxes for what the PR depends on, the files it edits, the one change it builds, the result you see, and its verification. A PR counts as verified only when its unit, live, and perf boxes are all checked. The agent then hands back the PR list and stops.
 
-A product feature also gets a `spec.md`. When several implementers will share one PR, its phases become `tickets/`. The plan stays in `drafts/` until you dispatch it.
+The plan stays in `drafts/` until you dispatch it.
 
 ## Prompts to copy
 

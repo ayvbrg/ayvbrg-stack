@@ -29,7 +29,7 @@ Create a folder only when the plan needs it. List the live plans from the tracke
 
 ## Plan and spec files
 
-`plan.md` is the brief. For work with several phases or PRs, the [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md) playbook adds the `## PRs` section, and `spec.md` or `tickets/` when it calls for them.
+`plan.md` is the brief. For work with several phases or PRs, the [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md) playbook adds the `## PRs` section, `spec.md`, and `tickets/`.
 
 ```text
 # <Outcome>

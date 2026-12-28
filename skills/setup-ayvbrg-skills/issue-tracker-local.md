@@ -46,7 +46,7 @@ The [Multi-phase plan](../ayvbrg-mode/playbooks/multi-phase-plan.md) playbook wr
 `$ayvbrg-mode dispatch plan <slug-id>`, or `implement <slug-id>`, reads `plan.md`, claims the plan, and moves a draft to `open`. Then it picks the playbook by the number of PRs:
 
 - **One PR.** Full-stop, or Full-send under a merge grant, takes the tickets as its task graph. A plan with no tickets runs as one ticket with `plan.md` as its brief.
-- **Several PRs.** Autopilot-stack, or Autopilot-full under a merge grant, takes the PR sections as its queue. Each owner gets one section as its brief and checks its boxes with evidence. A PR starts once the PRs it waits for have met their gates, or stacks on an open one under Autopilot-stack. When every remaining PR waits on a merge or rollout, record the wait in Current position, leave the plan `open`, and hand off.
+- **Several PRs.** Autopilot-stack, or Autopilot-full under a merge grant, takes the PR sections as its queue. Each owner gets one section and its tickets as the brief, and checks the boxes with evidence. A PR starts once the PRs it waits for have met their gates, or stacks on an open one under Autopilot-stack. When every remaining PR waits on a merge or rollout, record the wait in Current position, leave the plan `open`, and hand off.
 
 Before spawning implementers, record the branches, base, acceptance, and checks in Delivery. Then record each ticket's head as it merges, and finally the PR, verified head, and verdict. The plan stays `open` until [plan-sync](../plan-sync/SKILL.md) confirms the gate.
 
