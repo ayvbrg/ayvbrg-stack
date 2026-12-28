@@ -1,6 +1,6 @@
 import json, os, stat
 from pathlib import Path
-from ayvbrg_hooks.wire import CLAUDE_TOOLS, WIRING, wire
+from ayvbrg_hooks.wire import CLAUDE_TOOLS, WIRING, command, wire
 
 BIN = Path('/opt/bin/ayvbrg-hook')
 HERDR = dict(matcher='*', hooks=[dict(type='command', command="bash '/h/herdr-agent-state.sh' session", timeout=10)])
@@ -62,3 +62,10 @@ def test_wire_writes_the_antigravity_plugin(tmp_path):
     assert spec['PreToolUse'][0]['matcher'] == '*' and 'guard --harness agy' in spec['PreToolUse'][0]['hooks'][0]['command']
     assert {'SessionStart', 'PreInvocation', 'PostInvocation', 'Stop'} <= set(spec) and 'prompt --harness agy' in spec['PreInvocation'][0]['command']
     assert spec['PostToolUse'][0]['matcher'] == 'write_file|edit_file' and 'style --harness agy' in spec['PostToolUse'][0]['hooks'][0]['command']
+
+
+def test_windows_command_runs_in_cmd_powershell_and_git_bash():
+    "wire once wrote a single-quoted backslash path on Windows, which cmd and PowerShell refuse to run"
+    for bin in (r'C:\Users\me\.local\bin\ayvbrg-hook', r'C:\Users\me\.local\bin\ayvbrg-hook.exe'):
+        assert command(bin, 'claude', 'guard', windows=True) == 'C:/Users/me/.local/bin/ayvbrg-hook.exe guard --harness claude'
+    assert command(r'C:\Users\A B\ayvbrg-hook', 'agy', 'stop', windows=True) == '"C:/Users/A B/ayvbrg-hook.exe" stop --harness agy'

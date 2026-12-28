@@ -1,7 +1,7 @@
 "Register `ayvbrg-hook` in the global hook config of Claude Code, Codex, Antigravity, and Grok."
 
 import copy, json, os, shlex
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 __all__ = ['wire', 'WIRING']
 
@@ -18,7 +18,15 @@ WIRING = dict(
 TIMEOUTS = dict(stop=120, style=45)
 
 
-def _handler(bin, harness, event): return dict(type='command', command=f'{shlex.quote(str(bin))} {event} --harness {harness}', timeout=TIMEOUTS.get(event, 10))
+def command(bin, harness, event, windows=os.name == 'nt'):
+    "The hook command line. cmd, PowerShell and Git Bash all run an unquoted `C:/.../ayvbrg-hook.exe`; only a path with a space gets quotes, which PowerShell does not run"
+    if windows:
+        exe = PureWindowsPath(bin).with_suffix('.exe').as_posix()
+        exe = f'"{exe}"' if ' ' in exe else exe
+    else: exe = shlex.quote(str(bin))
+    return f'{exe} {event} --harness {harness}'
+
+def _handler(bin, harness, event): return dict(type='command', command=command(bin, harness, event), timeout=TIMEOUTS.get(event, 10))
 
 def _ours(h): return 'ayvbrg-hook' in h.get('command', '')
 
@@ -43,7 +51,7 @@ def cursor_hooks(bin, existing):
     hooks = cfg.setdefault('hooks', {})
     ours_by_name = {}
     for event, name, matcher in WIRING['cursor']:
-        ours = dict(command=f'{shlex.quote(str(bin))} {event} --harness cursor', timeout=TIMEOUTS.get(event, 10))
+        ours = dict(command=command(bin, 'cursor', event), timeout=TIMEOUTS.get(event, 10))
         if matcher: ours['matcher'] = matcher
         ours_by_name.setdefault(name, []).append(ours)
     for name, ours in ours_by_name.items():
