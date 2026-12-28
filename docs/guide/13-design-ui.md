@@ -69,9 +69,10 @@ For a whole feature, give the design steps to `/ayvbrg-mode`. Ask for references
 1. The agent picks it from your request. Every session lists these skills' descriptions, and the agent loads the skill that matches:
    - "find references for a paywall" loads `mobbin-search`. `mobbin-search` reads `mobbin-best-practices` first.
    - "polish this modal's animation" loads `emil-design-eng`.
+   - "why does this drawer stutter?" loads `improve-animations`.
    - A request about spacing, type, color, shadows, a transition, button copy, or keyboard focus loads the `better-*` skill for that area.
    - "review this screen" loads `better-interface`.
-   - `apple-design`, `animation-vocabulary`, `break-ui`, `fix-layout-shift`, and `build-design` load the same way.
+   - `apple-design`, `animation-vocabulary`, `break-ui`, `build-design`, `choreograph`, `fix-layout-shift`, and `gestures` load the same way.
 2. You type its name. `variant`, `state-machine`, `break`, `viewport-audit`, `interface-review`, `explain-interface`, and `pick-ui-library` never load from a match. Call them directly, such as `/variant the pricing card`.
 3. Another skill or a playbook runs it:
    - `prototype` runs `mobbin-search`, `emil-design-eng`, the `better-*` skills, `break-ui`, `viewport-audit`, and `better-interface`. It sends a single component to `variant`.
@@ -113,6 +114,14 @@ After `variant`, reply `keep <name>`. It keeps that version and removes the pick
 ## Polish
 
 [`emil-design-eng`](../../skills/emil-design-eng/SKILL.md) covers a component's interactions: press and hover states, popover origin, tooltip timing, easing, and whether something animates at all. Ask what it would change, and it answers with a Before, After, and Why row for each issue and leaves the code alone.
+
+Three more of Emil Kowalski's skills cover the motion that `emil-design-eng` leaves out:
+
+| Skill | Use it when |
+|---|---|
+| [`improve-animations`](../../skills/improve-animations/SKILL.md) | the motion already exists. Add `review`, `audit`, `find`, `remove`, `interrupt`, or `performance` to choose what it does. `audit` writes its plans to `plans/` in the repository, not to `.plans`. |
+| [`choreograph`](../../skills/choreograph/SKILL.md) | several elements move together, such as a staggered list or a view swap. |
+| [`gestures`](../../skills/gestures/SKILL.md) | the user drags, swipes, or holds something, such as a sheet or a card. |
 
 For one area, use the `better-*` skill:
 

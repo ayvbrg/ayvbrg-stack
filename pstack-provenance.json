@@ -198,6 +198,16 @@
       }
     },
     {
+      "name": "choreograph",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+        "path": "skills/choreograph/SKILL.md"
+      }
+    },
+    {
       "name": "cli-for-agents",
       "upstreamPath": null,
       "invocation": "automatic",
@@ -328,6 +338,16 @@
       }
     },
     {
+      "name": "gestures",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+        "path": "skills/gestures/SKILL.md"
+      }
+    },
+    {
       "name": "grill-with-docs",
       "upstreamPath": null,
       "invocation": "automatic"
@@ -341,6 +361,16 @@
       "name": "how",
       "upstreamPath": "skills/how/SKILL.md",
       "invocation": "explicit"
+    },
+    {
+      "name": "improve-animations",
+      "upstreamPath": null,
+      "invocation": "automatic",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+        "path": "skills/improve-animations/SKILL.md"
+      }
     },
     {
       "name": "improve-codebase-architecture",

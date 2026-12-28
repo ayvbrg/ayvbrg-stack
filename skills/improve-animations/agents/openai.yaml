@@ -1,0 +1,4 @@
+interface:
+  display_name: "Improve Animations"
+  short_description: "Review, audit and fix the motion you already have"
+  default_prompt: "Use $improve-animations to review the motion in this diff."
