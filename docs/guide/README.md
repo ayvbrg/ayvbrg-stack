@@ -33,9 +33,11 @@ flowchart LR
     A[Idea or ticket] --> B[plan-add]
     B --> C{Decisions open?}
     C -->|yes| D[grill-with-docs]
-    D --> E[plan-write]
+    D --> E{Several implementers?}
     C -->|no| E
-    E --> F[dispatch plan]
+    E -->|yes| P[plan-write]
+    P --> F[dispatch plan]
+    E -->|no| F
     F --> G[Delegates build each ticket]
     G --> H[Swarm verifies each ticket]
     H --> I[One integration PR]
@@ -62,7 +64,7 @@ Give the agent a goal and a check that can pass or fail:
 ```
 
 ```text
-/plan-add <your idea>, then /grill-with-docs, then /plan-write, then /ayvbrg-mode dispatch plan <plan-id>
+/plan-add <your idea>, then /grill-with-docs, then /ayvbrg-mode dispatch plan <plan-id>
 ```
 
 ```text

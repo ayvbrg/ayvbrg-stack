@@ -503,22 +503,12 @@
       "invocation": "automatic"
     },
     {
-      "name": "plan-init",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
       "name": "plan-retro",
       "upstreamPath": null,
       "invocation": "automatic"
     },
     {
       "name": "plan-spec",
-      "upstreamPath": null,
-      "invocation": "automatic"
-    },
-    {
-      "name": "plan-status",
       "upstreamPath": null,
       "invocation": "automatic"
     },

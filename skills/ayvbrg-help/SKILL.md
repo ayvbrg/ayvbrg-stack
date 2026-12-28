@@ -38,7 +38,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Have a change or subsystem explained plainly | [`/teach-me`](../teach-me/SKILL.md) |
 | Catch up on recent work, or on this chat | [`/recall`](../recall/SKILL.md), [`/ketchup`](../ketchup/SKILL.md) |
 | Stress-test a plan in an interview | [`/grill-with-docs`](../grill-with-docs/SKILL.md) |
-| Capture, write, check, or close a plan | [`/plan-add`](../plan-add/SKILL.md), [`/plan-write`](../plan-write/SKILL.md), [`/plan-status`](../plan-status/SKILL.md), [`/plan-sync`](../plan-sync/SKILL.md) |
+| Capture, write, check, or close a plan | [`/plan-add`](../plan-add/SKILL.md), [`/plan-write`](../plan-write/SKILL.md), [`/plan-sync`](../plan-sync/SKILL.md) |
 | Settle types and module shape first | [`/architect`](../architect/SKILL.md) |
 | Run several attempts and merge the best | [`/arena`](../arena/SKILL.md) |
 | Fan out parallel checks or a race | [`/swarm`](../swarm/SKILL.md) |

@@ -54,7 +54,7 @@ and open a PR with the evidence.
 
 1. Capture an idea with [`plan-add`](skills/plan-add/SKILL.md).
 2. If the plan is unclear, run [`grill-with-docs`](skills/grill-with-docs/SKILL.md).
-3. Write the spec and tickets with [`plan-write`](skills/plan-write/SKILL.md).
+3. If several implementers will share the work, write a spec and tickets with [`plan-write`](skills/plan-write/SKILL.md).
 4. Tell `ayvbrg-mode` to `dispatch plan <plan-id>`.
 
 The dispatch runs [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md), which stops at a verified PR for you to merge. If your request allows merges, it runs [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) instead.
