@@ -43,6 +43,7 @@ With several contexts, infer which one the topic belongs to, and ask if unclear.
 
 - **Challenge against the glossary.** When the user's term conflicts with `GLOSSARY.md`, say so at once: "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 - **Sharpen fuzzy language.** Propose a precise canonical term for a vague or overloaded one: "You're saying 'account': do you mean the Customer or the User? Those are different things."
+- **Qualify generic nouns.** When a generic noun (action, event, status, type) would mean two things in one context, qualify it with the concept that owns it: **Message Action**, not **Action**. Across contexts, leave it bare: the context already qualifies it.
 - **Stress-test with scenarios.** Invent concrete edge cases that force the user to be precise about the boundaries between concepts.
 - **Cross-reference with code.** When the user states how something works, check the code and surface contradictions: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 - **Update `GLOSSARY.md` inline** as each term resolves, per [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md). It is a glossary and nothing else: no implementation details, spec, or scratch notes.

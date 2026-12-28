@@ -108,11 +108,11 @@ Every session lists the descriptions of the skills in the first group, including
 | [`variant`](../../skills/variant/SKILL.md) | you want options for one component. It builds three versions that differ on one axis, such as structure, density, or emphasis, behind a picker in the real page. |
 | [`state-machine`](../../skills/state-machine/SKILL.md) | you want to see every state of one component, such as empty, loading, error, and full, on a throwaway page with mock data. |
 
-Fold the winner into the real code. Keep the other variants on a throwaway branch, as [`prototype`](../../skills/prototype/SKILL.md) says.
+After `variant`, reply `keep <name>`. It keeps that version and removes the picker and the other variants. After `prototype`, fold the winner into the real code and keep the other variants on a throwaway branch, as [its skill](../../skills/prototype/SKILL.md) says.
 
 ## Polish
 
-[`emil-design-eng`](../../skills/emil-design-eng/SKILL.md) covers a component's interactions: press and hover states, popover origin, tooltip timing, easing, and whether something animates at all. It reports each fix as a Before, After, and Why row.
+[`emil-design-eng`](../../skills/emil-design-eng/SKILL.md) covers a component's interactions: press and hover states, popover origin, tooltip timing, easing, and whether something animates at all. Ask what it would change, and it answers with a Before, After, and Why row for each issue and leaves the code alone.
 
 For one area, use the `better-*` skill:
 

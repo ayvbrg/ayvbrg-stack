@@ -27,6 +27,7 @@ Prefer no new test over a bad test. A bad test is one that mostly tests mocks, e
 
 ## Guardrails
 
+- Avoid mock drift: a mock that returns, raises, or writes something the real dependency never would lets the test pass against behavior that doesn't exist. Take the mock's behavior from an independent source: a recorded response, the dependency's docs or types, or a contract test.
 - Do not change tests merely to match a wrong implementation.
 - Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
 - Keep the regression test focused on the bug. Avoid broad fixture churn or unrelated coverage expansion.
