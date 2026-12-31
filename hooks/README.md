@@ -102,15 +102,15 @@ action = "block"
 message = "Edit the task worktree, not the anchor."
 
 [[stop]]               # when the agent ends its turn
-id = "memory-committed"
-run = "git status --porcelain -- memory/"   # sh -c in the rules root, 10 second limit; fires on non-empty stdout
+id = "brain-committed"
+run = "git status --porcelain -- brain/"   # sh -c in the rules root, 10 second limit; fires on non-empty stdout
 action = "block"       # block asks the agent to continue, note waits for the next prompt
-message = "Commit memory/ before you stop."
+message = "Commit brain/ before you stop."
 
 [[context]]            # once per session per id, the first time a tool touches a matching path
 id = "gateway-memory"
 path = 'workspaces/*/dashtoon-gateway/**'   # a file path in the tool input, or the shell command's directory
-message = "Read /abs/path/memory/gateway.md before you change anything here."
+message = "Read /abs/path/brain/memories/gateway/kotlin-conventions.md before you change anything here."
 
 [[style]]              # after a write; any checker, each finding once per session
 id = "chkstyle-hint"
@@ -122,10 +122,10 @@ max = 20
 message = "Style findings follow."
 
 [[context]]            # every session start, resume, and compaction; needs no path
-id = "memory-index"
+id = "brain-index"
 when = "session-start"
-message = "Workspace memory follows."
-file = "memory/MEMORY.md"                   # added after the message; a missing file keeps the message
+message = "The brain index follows."
+file = "brain/index.md"                     # added after the message; a missing file keeps the message
 ```
 
 With a `field` and no `match`, an `mcp` rule fires when the field is present. With `missing = true` it fires only when the field is absent. A failing or timed-out `stop` check counts as passing. A rule without an `id` is tracked by its file and path.

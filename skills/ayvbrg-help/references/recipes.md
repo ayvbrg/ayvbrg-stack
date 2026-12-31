@@ -48,7 +48,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/ketchup` catches you up on this chat since your last message and lists every call that waits on you.
 - `/ayvbrg-mode full autopilot on this queue. each item is independent.`
 - `/ayvbrg-mode autopilot these changes, but don't merge. i'll land them.`
-- `/ayvbrg-mode full send on plan <plan-id>.`
-- `/ayvbrg-mode full stop on plan <plan-id>, don't merge. i'll land it.`
+- `/ayvbrg-mode full send on plan <slug>.`
+- `/ayvbrg-mode full stop on plan <slug>, don't merge. i'll land it.`
 - `/reflect capture what we learned so the next run doesn't repeat it.` Approve only edits that change a future decision.
 - `/bro` restates the last reply in plain words.

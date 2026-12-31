@@ -55,12 +55,15 @@ and open a PR with the evidence.
 
 ## Plans
 
-1. Capture an idea with [`plan-add`](skills/plan-add/SKILL.md).
-2. If the plan is unclear, run [`grill-with-docs`](skills/grill-with-docs/SKILL.md).
-3. When you are happy with the design and it needs several phases or PRs, tell `ayvbrg-mode` to `turn this design into a plan`. The [playbook](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) gives each PR a checklist and stops before any code.
-4. Tell `ayvbrg-mode` to `dispatch plan <plan-id>`.
+1. If the design has open decisions, run [`grill-with-docs`](skills/grill-with-docs/SKILL.md).
+2. When you are happy with it, run [`ayvbrg-plan`](skills/ayvbrg-plan/SKILL.md). It writes `brain/plans/<slug>/spec.md`, adds tickets when the work needs several phases or PRs, and stops before any code.
+3. Tell `ayvbrg-mode` to `dispatch plan <slug>`.
 
 For a plan with one PR, the dispatch runs [Full-stop](skills/ayvbrg-mode/playbooks/full-stop.md). For several PRs it runs [Autopilot-stack](skills/ayvbrg-mode/playbooks/autopilot-stack.md). Both stop at verified PRs for you to merge. If your request allows merges, it runs [Full-send](skills/ayvbrg-mode/playbooks/full-send.md) or [Autopilot-full](skills/ayvbrg-mode/playbooks/autopilot-full.md) instead.
+
+## Memories
+
+[`brain`](skills/brain/SKILL.md) keeps what your agents learn in `brain/memories/`, as Markdown notes linked with `[[wikilinks]]`. Agents save a correction when you make it. Run [`meditate`](skills/meditate/SKILL.md) to prune notes and [`ruminate`](skills/ruminate/SKILL.md) to find lessons in old sessions. Both propose changes and wait for your approval. [Set up a brain](skills/brain/references/setup.md) covers a new project.
 
 ## Models
 

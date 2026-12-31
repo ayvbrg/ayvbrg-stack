@@ -42,7 +42,7 @@ The [Codex role files](agents/codex) and [Claude Code agent files](agents/claude
 
 [Transcripts](rules/transcripts.md) owns scoped history access. [Browser tools](skills/ayvbrg-mode/references/browser-tools.md) supplies native browser and desktop verification. [Skill dispatch](rules/skills.md) resolves skill names. Installed plugin skills and system skills remain outside this repository catalog.
 
-The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack), with Codex-specific adaptations in place. Local `.plans` planning replaces pstack's agent-store plans. [`make-bot-ui`](skills/make-bot-ui/SKILL.md) is included. The webhook routine is still created in the Grok Bot client. Transport helpers and the utilities below are local additions, not upstream copies.
+The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca782ed8b3c2c521cead8e1720d55c3a5dbf2347/pstack), with Codex-specific adaptations in place. Local `brain/` planning replaces pstack's agent-store plans. [`make-bot-ui`](skills/make-bot-ui/SKILL.md) is included. The webhook routine is still created in the Grok Bot client. Transport helpers and the utilities below are local additions, not upstream copies.
 
 ## Skill catalog
 
@@ -57,6 +57,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [automate-me](skills/automate-me/SKILL.md) | Use for automate me or requests to capture, create, update, or refresh a repeatable workflow as an agent playbook. Produces a discoverable playbook from the current task and user conventions. |
 | [ayvbrg-help](skills/ayvbrg-help/SKILL.md) | Guides users through pstack setup, /ayvbrg-mode, and picking the skill, playbook, or principle for a task. Type /ayvbrg-help with a question. |
 | [ayvbrg-mode](skills/ayvbrg-mode/SKILL.md) | ayvbrg's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for ayvbrg, /ayvbrg-mode, or requests to work in this style. |
+| [ayvbrg-plan](skills/ayvbrg-plan/SKILL.md) | Plan: write a settled design as a spec and tickets in brain/plans/. Use when the user is happy with a design and wants it planned, or asks for a plan, spec or tickets. |
 | [benchmark-checklist](skills/benchmark-checklist/SKILL.md) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured. |
 | [better-accessibility](skills/better-accessibility/SKILL.md) | Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2. |
 | [better-colors](skills/better-colors/SKILL.md) | Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast. |
@@ -67,6 +68,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [better-ui](skills/better-ui/SKILL.md) | Polishes surfaces and icons with exact values for border radius, optical alignment, shadows and icon states. |
 | [better-writing](skills/better-writing/SKILL.md) | Writes and reviews interface copy, from labels and errors to empty states and confirmations, so it matches the product's voice and tells people what to do next. |
 | [blast-radius](skills/blast-radius/SKILL.md) | Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust. |
+| [brain](skills/brain/SKILL.md) | Brain: a project's memories and plans, kept in brain/. Use to recall what earlier sessions learned, to save a correction, preference or fact the user would otherwise repeat, to correct or forget one, and to set up a brain in a project. |
 | [break](skills/break/SKILL.md) | Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it. |
 | [break-ui](skills/break-ui/SKILL.md) | Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a "Demo data / Worst case" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to "try the worst case". For visual design critique use emil-design-eng; for motion use improve-animations. |
 | [bro](skills/bro/SKILL.md) | Restate the last message in plain human language, with no jargon. |
@@ -105,16 +107,13 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-verification-skill or "audit the verify skill". |
 | [make-bot-ui](skills/make-bot-ui/SKILL.md) | Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale. |
 | [make-pr-easy-to-review](skills/make-pr-easy-to-review/SKILL.md) | Prepare a PR for review by cleaning noisy history, sharpening the description, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff". |
+| [meditate](skills/meditate/SKILL.md) | Audit a project's memories for stale, duplicate and low-value entries, and propose the edits for approval. |
 | [mobbin-best-practices](skills/mobbin-best-practices/SKILL.md) | Tells your agent what Mobbin can and can't do and how the Mobbin skills work together, so it picks the right one or says when Mobbin isn't the right tool. Read it first, before any other Mobbin skill or tools, when the user asks about Mobbin or its connection, or starts a design task Mobbin could help with, including one that's too big or outside what Mobbin does. |
 | [mobbin-search](skills/mobbin-search/SKILL.md) | Gets better results from every Mobbin search, so the references match what you're working on. Use before every call to search_screens, search_flows or search_sections. Covers the tool, writing an effective query, the mode, pulling more results, and what to do when a search falls short. |
 | [modernize](skills/modernize/SKILL.md) | Modernize an old PR: re-judge its idea against the current base, then rebase it or recommend rework or closure. Use when asked to rebase a PR or "modernize". |
 | [no-comments](skills/no-comments/SKILL.md) | Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. |
 | [no-prose](skills/no-prose/SKILL.md) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose. |
 | [pick-ui-library](skills/pick-ui-library/SKILL.md) | Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling. |
-| [plan-add](skills/plan-add/SKILL.md) | Capture a request or idea as a local draft plan with relevant prior work and a bounded workspace snapshot. |
-| [plan-retro](skills/plan-retro/SKILL.md) | Retro over finished plans. Review done and discarded plans for repeated misunderstandings, waits, and checks worth encoding. |
-| [plan-spec](skills/plan-spec/SKILL.md) | Local plan, working-record, and lifecycle contract. Read before writing plan records, coordinating sessions, or moving a plan. |
-| [plan-sync](skills/plan-sync/SKILL.md) | Report the status of local plans, or reconcile open plans with PRs, CI, reviews, rollout evidence, and declared delivery gates. |
 | [pr-review-canvas](skills/pr-review-canvas/SKILL.md) | Render a GitHub PR as an interactive HTML review walkthrough, with core vs mechanical files, reviewer annotations, and diffs with moved-code detection. |
 | [principle-attack-the-premise](skills/principle-attack-the-premise/SKILL.md) | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it. |
 | [principle-boundary-discipline](skills/principle-boundary-discipline/SKILL.md) | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
@@ -143,10 +142,11 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [principle-type-system-discipline](skills/principle-type-system-discipline/SKILL.md) | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas. |
 | [prototype](skills/prototype/SKILL.md) | Prototype a design question with throwaway code. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like. |
 | [recall](skills/recall/SKILL.md) | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work. |
-| [reflect](skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. |
+| [reflect](skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a memory or a skill edit. Use when the user says reflect. |
 | [reframe](skills/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe. |
 | [rex](skills/rex/SKILL.md) | Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps. |
-| [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) | Initialize or repair the local .plans tracker, domain-document locations, and worktree preferences from the workspace and the user's choices. |
+| [ruminate](skills/ruminate/SKILL.md) | Mine past sessions for corrections and preferences the brain never captured, and propose them for approval. |
+| [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) | Initialize or repair a workspace's brain, domain-document locations, worktree preferences, and delegate models from the workspace and the user's choices. |
 | [sharpen](skills/sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
 | [show-me](skills/show-me/SKILL.md) | Explain the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. |
 | [show-me-your-work](skills/show-me-your-work/SKILL.md) | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away. |
@@ -174,9 +174,9 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 [delegate](skills/delegate/SKILL.md), [deslop](skills/deslop/SKILL.md), [show-me](skills/show-me/SKILL.md), [tools](skills/tools/SKILL.md), [writing-for-agents](skills/writing-for-agents/SKILL.md).
 
-## Local planning skills
+## Memories and plans
 
-[plan-spec](skills/plan-spec/SKILL.md) defines the `.plans` contract. [plan-add](skills/plan-add/SKILL.md), [plan-sync](skills/plan-sync/SKILL.md), and [plan-retro](skills/plan-retro/SKILL.md) run its lifecycle. The [Multi-phase plan playbook](skills/ayvbrg-mode/playbooks/multi-phase-plan.md) writes a settled plan's PR checklists, with [to-spec](skills/ayvbrg-mode/references/to-spec.md) and [to-tickets](skills/ayvbrg-mode/references/to-tickets.md) as its references. The [Full-send, Full-stop, and Autopilot playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) implement a plan. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace.
+[brain](skills/brain/SKILL.md) defines the `brain/` folder and generates its index. [reflect](skills/reflect/SKILL.md), [meditate](skills/meditate/SKILL.md), and [ruminate](skills/ruminate/SKILL.md) add to its memories and prune them. [ayvbrg-plan](skills/ayvbrg-plan/SKILL.md) writes its plans, with [to-spec](skills/ayvbrg-plan/references/to-spec.md) and [to-tickets](skills/ayvbrg-plan/references/to-tickets.md) as its references. The [Full-send, Full-stop, and Autopilot playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) build a plan. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace.
 
 ## Playbooks
 
@@ -192,7 +192,6 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 - [feature](skills/ayvbrg-mode/playbooks/feature.md)
 - [hillclimb](skills/ayvbrg-mode/playbooks/hillclimb.md)
 - [investigation](skills/ayvbrg-mode/playbooks/investigation.md)
-- [multi-phase-plan](skills/ayvbrg-mode/playbooks/multi-phase-plan.md)
 - [opening-a-pr](skills/ayvbrg-mode/playbooks/opening-a-pr.md)
 - [pause-safely](skills/ayvbrg-mode/playbooks/pause-safely.md)
 - [perf-issue](skills/ayvbrg-mode/playbooks/perf-issue.md)

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Meditate"
+  short_description: "Audit memories and propose what to prune"
+  default_prompt: "Use $meditate to audit this project's memories."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,24 @@
+filters:
+  and:
+    - 'type == "Memory"'
+views:
+  - type: table
+    name: By area
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - tags
+      - reviewed
+  - type: table
+    name: Oldest review first
+    order:
+      - reviewed
+      - file.name
+      - file.folder
+      - tags
+    sort:
+      - property: reviewed
+        direction: ASC

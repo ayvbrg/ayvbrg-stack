@@ -9,7 +9,7 @@ Ordinary coding needs no delegation. The caller names a role from the [model tab
 
 1. **Resolve the settings** per [Role values](references/role-values.md).
 2. **Write the brief** to a file and pass its path. Its first line is `Read ~/.agents/skills/ayvbrg-mode/worker.md before anything else.`; the rest is the caller's call.
-   - With a local tracker, pass the absolute tracker and plan paths. Tracked work follows [Progress tracking](../ayvbrg-mode/references/progress-tracking.md).
+   - Work from a plan follows [Progress tracking](../ayvbrg-mode/references/progress-tracking.md).
    - Each file has one writer. Concurrent writers get separate worktrees per `docs/agents/worktrees.md`.
 3. **Dispatch** on the first route under [Choose the runner](#choose-the-runner), with the [agent role](#agent-role).
 4. **[Accept](#accept)** the result.
@@ -40,4 +40,4 @@ Before anyone else writes a delegate's files, collect its turn and establish tha
 
 ## Accept
 
-Read the final reply, inspect the diff, and run the brief's verification commands yourself. A finished run and a confident message are evidence, not acceptance. Tracked work also completes [result acceptance](../ayvbrg-mode/references/progress-tracking.md#accept-results) before its dependents advance.
+Read the final reply, inspect the diff, and run the brief's verification commands yourself. A finished run and a confident message are evidence, not acceptance. Tracked work also completes [result acceptance](../ayvbrg-mode/references/progress-tracking.md) before its dependents advance.

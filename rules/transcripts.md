@@ -30,6 +30,10 @@ Partitioned by date, not by workspace. Filter to the workspace by reading each s
 
 Open it read-only and scope by `project_id` from `projection_projects`. Threads are in `orchestration_v2_projection_threads`; a delegate's parent is `payload_json` `$.lineage.parentThreadId`. Messages are in `orchestration_v2_projection_messages`, with the text at `payload_json` `$.text`. The messages table holds no tool-call payloads.
 
+To read one thread, call `t3_thread_read` with its ID, the part of a `t3-thread://` link after the last `/`. It returns the newest messages first. Page back with `beforePosition`, and pass `view: "activity"` to see the tool calls. Query the database to search many threads, or when the T3 tools are missing.
+
+A `user` role does not mean a person wrote it. A person's message has `$.createdBy` set to `user` and no `$.scheduledTaskId`; delegate briefs and launch prompts have `createdBy` set to `agent`. T3 runs Claude Code and Codex, so its threads also appear in their stores. A Claude file from T3 has `entrypoint` set to `t3-code`. Read the T3 copy, and don't count the session twice.
+
 The sibling `state.sqlite` is the pre-v2 store: read it only for threads older than October 2026.
 
 ## Handling what you find

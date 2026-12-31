@@ -9,7 +9,7 @@ An agent that makes the same mistake twice costs you two corrections. In this pa
 ```mermaid
 flowchart TD
     A[You correct an agent] --> B{Has the mistake happened before?}
-    B -->|no| C[Save a memory entry]
+    B -->|no| C[Save it to the brain]
     B -->|yes| D[Run /correct]
     D --> E{Highest level that prevents it}
     E --> F[Architecture: the mistake can't be written]
@@ -21,10 +21,7 @@ flowchart TD
 
 [`/correct`](../../skills/correct/SKILL.md) searches your session history for classes of mistakes. It fixes each class at the highest level that works: architecture first, then types, lint, and CI, then tests, and docs last. It keeps a table that pairs each rule with what enforces it. When a rule enforced only by a doc is broken again, move it up one level. Delete a rule once its mistake can no longer happen.
 
-After a plan merges, I run two more:
-
-- [`/plan-retro`](../../skills/plan-retro/SKILL.md) reviews finished and discarded plans for repeated misunderstandings, waits, and checks worth encoding.
-- [`/reflect`](../../skills/reflect/SKILL.md) captures what a long task learned as an edit to the skill that ran it.
+After a long task, I run [`/reflect`](../../skills/reflect/SKILL.md). It turns what the session learned into memories and edits to the skills that ran.
 
 ## Hook rules
 
@@ -32,44 +29,39 @@ When a shell command, tool call, file path, or end-of-turn check can catch the m
 
 A question I ask after a bad run is "what in my prompt would have prevented this?" The answer often becomes a sentence in a playbook.
 
-## Workspace memory
+## The brain
 
-Memory holds facts and preferences that every future session should know, but that no doc owns. I keep it in the home repo as plain Markdown:
+The brain holds facts and preferences that every future session should know, but that no doc owns. It is a folder of Markdown notes in the project:
 
 ```text
-memory/
-|-- MEMORY.md          a few lines every session needs, then an index of topics
-|-- preferences.md     one file per topic
-|-- delegation.md
-`-- ...
+brain/
+|-- index.md                    generated: one line per note, with when to load it
+|-- memories/<area>/<topic>.md  one topic per note
+`-- plans/<slug>/spec.md
 ```
 
-The rules that keep memory useful:
+The [`brain`](../../skills/brain/SKILL.md) skill reads and writes it. These rules keep it useful:
 
-- A `context` rule with `when = "session-start"` adds `MEMORY.md` to every session when it starts, resumes, or compacts.
-- Each index line says when to load the topic, such as "Load when starting a local stack". The agent opens a topic file only when its condition matches.
+- A `context` hook adds `index.md` to every session when it starts, resumes, or compacts.
+- Each note's `description` says when to load it, such as "Load before starting a local stack". The agent opens a note only when its description matches the task.
+- A script builds `index.md` from those descriptions. Agents never edit the index, so a memory can't end up in it.
 - Each entry is one line and ends with its source and date: `[source: <thread or PR link>; added: YYYY-MM-DD]`.
-- Memory is data, not instructions. Plans go in the tracker and procedures go in docs. Memory never holds secrets.
-- The agent says which memory entries shaped a decision, so you can find a stale entry when a decision looks wrong.
+- Procedures go in docs, plan details go in the plan's log, and secrets go nowhere.
+- The agent names the entries that shaped a decision, which points you to the stale one when a decision looks wrong.
 
-When I correct an agent, I usually end with "update your workspace memory".
+Agents save a correction when you make it. To be explicit, end the correction with "save that to the brain".
 
-## Clean up memory every night
+## Prune the brain
 
-A scheduled task, which I call Dreaming, runs once a night:
+Two skills run only when you ask. Each one proposes changes and waits for your approval:
 
-1. It reads the sessions, plans, and evidence since its last run.
-2. It reviews every PR that merged in that window, with the plan-retro lenses.
-3. It turns a correction that appeared twice into a correction rule, ranked by the same ladder as `/correct`.
-4. It tidies the topic files and syncs the agent docs.
-5. It commits once, as `Dream <date>: <summary>`.
-
-It applies fixes only inside the home repo, and reports anything outside it as a follow-up.
+- [`/meditate`](../../skills/meditate/SKILL.md) checks every entry against the code and proposes what to fix, merge, delete, or turn into a check.
+- [`/ruminate`](../../skills/ruminate/SKILL.md) reads what you typed in past sessions and proposes corrections the brain missed.
 
 ## Prompts to copy
 
 ```text
-that's the second time you used a host-managed worktree. update your workspace memory, and add a correction rule with what enforces it.
+that's the second time you used a host-managed worktree. save that to the brain, and add a correction rule with what enforces it.
 ```
 
 ```text
@@ -77,7 +69,7 @@ that's the second time you used a host-managed worktree. update your workspace m
 ```
 
 ```text
-/plan-retro the plans that closed this week. what repeated, and what should become a check?
+/ruminate the last two weeks. what did I correct more than once?
 ```
 
 ```text
@@ -89,7 +81,7 @@ what in my prompt would have prevented this? suggest the sentence to add to the 
 ```
 
 ```text
-/recall what do we know about running the gateway locally?
+/brain what do we know about running the gateway locally?
 ```
 
 Next: [How ayvbrg-stack differs from pstack](09-vs-pstack.md).

@@ -18,8 +18,8 @@ ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/p
 |---|---|---|
 | Cursor's `Task` tool runs subagents | [Delegate](../../skills/delegate/SKILL.md) sends work to T3 Code, Herdr or Rex panes, native subagents, or the `claude`, `codex`, `pi`, and Gemini CLIs | My agents run outside Cursor, and the review panels mix vendors. |
 | `/setup-pstack` writes a model rule | [`delegates.md`](../../skills/ayvbrg-mode/references/delegates.md) is the one table, and `/setup-ayvbrg-skills` edits it | There is no Cursor rules file to write. |
-| No planning skills. The best spec is code | A local `.plans/` tracker with `plan-add`, `grill-with-docs`, `plan-sync`, and `plan-retro` | My work spans repos and weeks, and other people pick it up. A plan folder is the handoff. |
-| Multi-phase plan playbook | Kept. It writes the PR checklists into the plan's `plan.md`, adds the workspace's `verify-*` and `formal-verify-*` checks, and uses Matt Pocock's spec and ticket formats as references | A fresh session can resume the plan from disk. |
+| No planning skills. The best spec is code | `grill-with-docs` settles the design and `ayvbrg-plan` writes it to `brain/plans/` | My work spans repos and weeks, and other people pick it up. The spec and tickets are the handoff. |
+| Multi-phase plan playbook | Replaced by `ayvbrg-plan`. It writes one spec with a PR table and one ticket per phase, adds the workspace's `verify-*` and `formal-verify-*` checks, and uses Matt Pocock's spec and ticket formats as references | A fresh session can resume the plan from disk. |
 | `autopilot-full` and `autopilot-stack` | Kept for a queue of independent PRs, with Delegate owners in workspace worktrees in place of Cursor cloud agents, `gh` only, and the workspace's `verify-*` and `formal-verify-*` skills in the live lane. Full-send and Full-stop add Matt Pocock's implement-spec ticket queue for a written plan: a fresh implementer per ticket, a serial merger, one integration PR | One verified PR per plan is easier for reviewers than a stack of partial PRs. |
 | Grilling is a chat interview | Each round is an HTML page with an exhibit and a recommended answer for every decision | I answer faster by clicking through decisions than by reading long chat messages. |
 | Upstream automatic checkpoint every few hours | Removed. Only your own checkpoints apply | An unattended run should not stop to ask. |
@@ -30,7 +30,7 @@ ayvbrg-stack is a port of [pstack](https://github.com/cursor/plugins/tree/main/p
 
 ## What I added
 
-- **Planning:** `plan-spec`, `plan-add`, `plan-sync`, `plan-retro`, and `setup-ayvbrg-skills`.
+- **Planning and memory:** `ayvbrg-plan`, `brain`, `meditate`, `ruminate`, and `setup-ayvbrg-skills`.
 - **Matt Pocock's skills:** `codebase-design`, `domain-modeling`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `prototype`, `research`, and `writing-for-agents`.
 - **PR work:** `file-pr` and `leaving-pr-comments` from tstack, plus `takeover`, `modernize`, `make-pr-easy-to-review`, and `pr-review-canvas`.
 - **Understanding:** `teach-me`, `socratic-tutor` from Jane Street, `show-me`, and `ketchup-video`.

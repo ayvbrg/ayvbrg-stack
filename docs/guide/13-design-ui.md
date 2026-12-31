@@ -228,7 +228,7 @@ Three more of Emil Kowalski's skills cover the motion that `emil-design-eng` lea
 
 | Skill | Use it when |
 |---|---|
-| [`improve-animations`](../../skills/improve-animations/SKILL.md) | the motion already exists. Add `review`, `audit`, `find`, `remove`, `interrupt`, or `performance` to choose what it does. `audit` writes its plans to `plans/` in the repository, not to `.plans`. |
+| [`improve-animations`](../../skills/improve-animations/SKILL.md) | the motion already exists. Add `review`, `audit`, `find`, `remove`, `interrupt`, or `performance` to choose what it does. `audit` writes its plans to `plans/` in the repository, not to `brain/plans/`. |
 | [`choreograph`](../../skills/choreograph/SKILL.md) | several elements move together, such as a staggered list or a view swap. |
 | [`gestures`](../../skills/gestures/SKILL.md) | the user drags, swipes, or holds something, such as a sheet or a card. |
 

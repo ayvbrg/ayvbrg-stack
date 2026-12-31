@@ -2,13 +2,13 @@
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-ayvbrg-skills`.
+The tickets are `brain/plans/<slug>/tickets/<NN>-<slug>.md`, beside the spec they come from.
 
 ## Process
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. Read the plan's `spec.md` in full. If the user passes another reference (an issue number or URL), fetch it and read its full body and comments.
 
 ### 2. Explore the codebase (optional)
 
@@ -50,53 +50,33 @@ Ask the user:
 
 Iterate until the user approves the breakdown.
 
-### 5. Publish the tickets to the configured tracker
+### 5. Write the tickets
 
-Publish the approved tickets. **How** depends on the tracker `/setup-ayvbrg-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
-
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+Write one file per ticket, numbered from `01` in dependency order (blockers first), and list each one under the spec's `## Tickets`. Use the template below: one ticket per file, never a single combined file. A rerun keeps existing numbers, states and checked boxes.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
-Do NOT close or modify any parent issue.
+<ticket-template>
 
-<local-ticket-template>
+---
+type: Ticket
+description: Load when building or checking <this slice>.
+state: ready
+spec: "[[plans/<slug>/spec]]"
+blocked-by: ["[[plans/<slug>/tickets/<NN>-<slug>]]"]
+pr:
+---
 
-# <NN>: <Ticket title>
+# <Ticket title>
 
 **What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
-
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
-
-**Status:** ready-for-agent
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
 - [ ] One box per verification check this slice reaches, such as "`formal-verify-<area>` passes, or its model is updated and its bug variants still fail" or "`verify-<app>` proves <user path>"
 
-</local-ticket-template>
+</ticket-template>
 
-<issue-template>
+`state` is `ready`, `in-progress`, `blocked` or `done`. `blocked-by` is `[]` when the ticket can start immediately. `pr` holds the URL once the PR exists.
 
-## Parent (optional)
-
-The parent issue's title followed by its reference on the tracker.
-
-## What to build
-
-The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
-
-## Acceptance criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] One box per verification check this slice reaches, as in the local template
-
-## Blocked by
-
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
-
-</issue-template>
-
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

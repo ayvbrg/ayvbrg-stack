@@ -2,7 +2,7 @@
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-ayvbrg-skills`.
+The spec is `brain/plans/<slug>/spec.md`.
 
 ## Process
 
@@ -14,9 +14,22 @@ Check with the user that these seams match their expectations.
 
 3. Find the verification checks the project defines: real-app skills (`verify-*`) that drive the running product, and formal skills (`formal-verify-*`) that model-check covered code. Run the project's router when it has one that maps changed paths to them; otherwise read each skill's covered paths. Match them against the modules the spec touches.
 
-4. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+4. Write the spec using the template below, then save it with `state: ready`.
 
 <spec-template>
+
+---
+type: Plan
+description: Load before working on <the outcome, in a few words>.
+state: ready
+created: YYYY-MM-DD
+owner: <harness and session ID>
+repos: [<repo>]
+prs: []
+tags: [<tag>]
+---
+
+# <Outcome>
 
 ## Problem Statement
 
@@ -72,6 +85,20 @@ The checks beyond tests that prove the change:
 
 Write "None in this project" when the project defines no verification skills.
 
+## PRs
+
+| PR | Repository | Waits for | Live check |
+| --- | --- | --- | --- |
+| 1. <the one change> | <repo> | none | <the command or user path, and what passing looks like> |
+
+## Tickets
+
+1. [[plans/<slug>/tickets/01-<slug>]]
+
+## Done when
+
+- <a result someone can check, and the command or place that shows it>
+
 ## Out of Scope
 
 A description of the things that are out of scope for this spec.
@@ -80,4 +107,10 @@ A description of the things that are out of scope for this spec.
 
 Any further notes about the feature.
 
+## Log
+
+- YYYY-MM-DD: <a decision that changed the plan, and why>
+
 </spec-template>
+
+`state` is `ready`, `open`, `done` or `dropped`. A plan with tickets leaves out `prs`, because each ticket names its own PR. A plan with one phase leaves out `## Tickets`.

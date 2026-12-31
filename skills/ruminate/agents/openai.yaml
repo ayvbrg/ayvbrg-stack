@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ruminate"
+  short_description: "Mine past sessions for uncaptured lessons"
+  default_prompt: "Use $ruminate to find lessons in this project's recent sessions."
+policy:
+  allow_implicit_invocation: false

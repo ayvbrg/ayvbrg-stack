@@ -1,6 +1,0 @@
-interface:
-  display_name: "Plan Sync"
-  short_description: "Report plans and reconcile delivery gates"
-  default_prompt: "Use $plan-sync to report the local plan queue or reconcile open plans with delivery evidence."
-policy:
-  allow_implicit_invocation: true

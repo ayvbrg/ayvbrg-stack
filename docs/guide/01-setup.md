@@ -75,7 +75,7 @@ The skills discover each server's live tool schema with `mcporter list <server>.
 
 Run `/setup-ayvbrg-skills` once in each repository or workspace. It needs no interview. It reads what exists and writes defaults for anything missing:
 
-- `docs/agents/issue-tracker.md` points the plan skills at a local `.plans/` folder.
+- `brain/` holds the workspace's memories and plans, with the hook rules that load its index.
 - `docs/agents/domain.md` says where the glossary and ADRs live.
 - `docs/agents/worktrees.md` says where worktrees go. The default is `.worktrees/{task}-{id}`.
 - `AGENTS.md` gets an `## Agent skills` block that links these files.
@@ -92,10 +92,10 @@ home-repo/
 |-- docs/
 |   |-- TOC.md             one line per doc: what it is and when to read it
 |   |-- adr/               architecture decision records
-|   `-- agents/            tracker, worktree, and verification rules, and playbooks/
+|   `-- agents/            worktree and verification rules, and playbooks/
 |-- .agents/skills/        skills that only make sense in this workspace
-|-- .plans/                drafts/ next/ open/ done/ discarded/
-|-- memory/                MEMORY.md plus one file per topic
+|-- brain/                 index.md, memories/<area>/<topic>.md, plans/<slug>/spec.md
+|-- artifacts/             evidence and scratch, ignored by Git
 |-- repos/<repo>/          read-only clones of origin/main, used as worktree anchors
 `-- workspaces/<task>/<repo>/   one folder per task, one worktree per repo
 ```
