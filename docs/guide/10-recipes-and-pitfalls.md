@@ -9,13 +9,13 @@ Copy a prompt, change the nouns, and send it.
 ```text
 bug from a ticket:   /ayvbrg-mode read <ticket link>, the linked thread, and the trace. find the root cause.
                      repro first, then fix. grill me only on product decisions.
-new idea:            /plan-add <the idea in plain words>
-                     then: let's start a /grill-with-docs session on <plan-id>
+new idea:            let's start a /grill-with-docs session on <the idea in plain words>
+write the plan:      /ayvbrg-plan write up this design
 design before code:  take the decisions and run /architect. answer the open questions with prototypes.
                      show me the plan. don't implement until I say go.
-run a plan:          /ayvbrg-mode dispatch plan <plan-id>. done means green CI and a recording of the real
+run a plan:          /ayvbrg-mode dispatch plan <slug>. done means green CI and a recording of the real
                      flow. no merge.
-resume a plan:       /ayvbrg-mode pick up <plan-id>. full autopilot, no merge.
+resume a plan:       /ayvbrg-mode pick up plan <slug>. full autopilot, no merge.
 review a PR:         /interrogate review PR <n>.
 babysit:             /ayvbrg-mode babysit PR <n> until every review round is done. don't merge.
 someone else's PR:   /takeover PR <n>. use the bug-fix playbook. don't assume the author was right.
@@ -29,8 +29,9 @@ lost the thread:     /ketchup
 too dense:           /bro
 show it:             /show-me the retry path as a state diagram
 get a prompt:        /ayvbrg-help give me the prompt to <goal>
-after a merge:       /plan-sync, then /plan-retro, then /correct
-after a correction:  update your workspace memory
+after a merge:       /ayvbrg-plan close <slug>, then /correct
+after a correction:  save that to the brain
+once in a while:     /meditate, then /ruminate
 ```
 
 ## Pitfalls

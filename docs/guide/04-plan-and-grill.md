@@ -2,57 +2,35 @@
 
 ![In a late-night workshop, Dexter questions Ayushman with a clipboard while Eggbot sketches the plan and Hermes carries a folder between the .plans/ drawers inbox, next, open and done.](./images/04-plan-and-grill.jpg)
 
-Small tasks don't need a plan. Use one when the work spans more than one PR or more than a day, or has product decisions still open. In this page you capture an idea, settle its decisions in a grilling session, and give each PR a checklist when the work needs several.
+Small tasks don't need a plan. Use one when the work spans more than one PR or more than a day, or has product decisions still open. In this page you settle an idea's decisions in a grilling session, then write the plan.
 
-## Plans are folders that move between states
+## A plan is one spec, plus tickets when it needs them
 
-The plan skills keep plans in a local `.plans/` folder. Each plan is one folder, `<state>/<slug-id>/`, and its state is the folder it is in:
+```text
+brain/plans/fix-duplicate-exports/
+|-- spec.md        problem, solution, decisions, checks, PRs, what "done" means, and a dated log
+`-- tickets/       one file per phase: 01-<slug>.md, 02-<slug>.md
+```
+
+The folder never moves. Its state is a property at the top of `spec.md`:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> drafts: plan-add
-    drafts --> open: dispatch plan, when nothing is left to decide
-    open --> done: plan-sync, when the delivery gate has evidence
-    open --> discarded: plan-sync, with the reason
-    drafts --> discarded
+    [*] --> ready: ayvbrg-plan writes it
+    ready --> open: dispatch plan
+    open --> done: every "Done when" line has evidence
+    ready --> dropped
+    open --> dropped: with the reason
 ```
 
-| State | Holds |
-|---|---|
-| `drafts/` | work nobody has started. Current position lists the open questions, or says the plan is ready to dispatch. |
-| `open/` | claimed work, including blocked work and work waiting for a review or a rollout. |
-| `done/` | work whose delivery gate has evidence. A merged PR proves the merge, not the rollout. |
-| `discarded/` | work that stopped, with the reason. |
+A merged PR proves the merge, not the rollout, so a plan with a production check stays `open` until someone has run that check. Each ticket has its own state, the PR that carries it, and links to its spec and to the tickets that block it. `brain/index.md` lists the plans that are `ready` or `open`.
 
-The slug-id is a few lowercase words in your own terms, such as `fix-duplicate-exports`. It stays the same as the folder moves. When the work comes from a ticket, prefix the ticket ID: `abc-123-fix-duplicate-exports`.
+Recordings, logs, and delegates' notes go in `artifacts/<slug>/`, which Git ignores.
 
-Over time a plan folder collects:
+## 1. Grill the open decisions
 
 ```text
-open/fix-duplicate-exports/
-|-- plan.md        Request, Current position, PRs, Journal, Delivery, Resolution
-|-- spec.md        from the Multi-phase plan playbook: problem, solution, decisions, tests, delivery gate, exact verify commands
-|-- tickets/       one file per phase: 01-<slug>.md, 02-<slug>.md, each with "Blocked by" and checkbox acceptance
-|-- briefs/        one immutable brief per delegate
-|-- decisions/     the decision trail as TSV
-|-- notes/
-`-- evidence/      recordings, logs, and the plan-sync snapshot
-```
-
-[`plan-spec`](../../skills/plan-spec/SKILL.md) defines this contract. Read it before you edit plan records by hand.
-
-## 1. Capture the idea
-
-```text
-/plan-add let users resume an upload after the app restarts
-```
-
-[`plan-add`](../../skills/plan-add/SKILL.md) searches every state for a plan with the same intent first, and reuses one when it finds it. Otherwise it writes `drafts/<slug-id>/plan.md` with the request and a short snapshot of the related code and prior work.
-
-## 2. Grill the open decisions
-
-```text
-let's start a /grill-with-docs session on resume-uploads. grill me only on product decisions.
+let's start a /grill-with-docs session on letting users resume an upload after the app restarts. grill me only on product decisions.
 ```
 
 [`grill-with-docs`](../../skills/grill-with-docs/SKILL.md) runs two skills together:
@@ -88,7 +66,7 @@ The session ends when the agent sends a final page with no open questions and yo
 
 For a large design, I split it into one session per decision area first, and grill each one in its own thread.
 
-## 3. Settle the technical shape
+## 2. Settle the technical shape
 
 Product decisions come from you. Technical decisions come from evidence. After grilling, I ask for that evidence before any code:
 
@@ -100,32 +78,24 @@ take the decisions and run /architect. answer the open technical questions with 
 - [`/prototype`](../../skills/prototype/SKILL.md) builds a throwaway to answer a question an experiment can settle.
 - [`/arena`](../../skills/arena/SKILL.md) gives the same design question to several models, has them judge each other's answers, and combines the best parts.
 
-## 4. Give each PR a checklist
+## 3. Write the plan
 
-For one small PR, `plan.md` is the brief and you can dispatch it now. When the work needs several phases or PRs, call the [Multi-phase plan](../../skills/ayvbrg-mode/playbooks/multi-phase-plan.md) playbook once you are happy with the design:
+Once you are happy with the design, write it up:
 
 ```text
-/ayvbrg-mode turn this design into a plan
+/ayvbrg-plan
 ```
 
-In a new session, name the plan, as in `turn the resume-uploads design into a plan`.
-
-It writes `spec.md`, one section per PR in `plan.md`, and one file per phase in `tickets/`. Each PR section has checkboxes for what the PR depends on, the files it edits, the one change it builds, the result you see, and its verification. A PR counts as verified only when its unit, live, and perf boxes are all checked. The agent then hands back the PR list and stops.
-
-The plan stays in `drafts/` until you dispatch it.
+[`ayvbrg-plan`](../../skills/ayvbrg-plan/SKILL.md) works from the conversation, so run it in the session that settled the design. It updates a plan that already has the same intent. Otherwise it writes `spec.md`, and it adds one ticket per phase when the work needs several phases or PRs. Each PR has a live check beside its tests, because tests alone don't show that a user can do the thing. The agent then hands back the PR list and stops.
 
 ## Prompts to copy
 
 ```text
-/plan-add let teams share a credit pool. capture it as a draft, with the related code and prior plans.
+let's start a /grill-with-docs session on letting teams share a credit pool. look up every fact yourself. grill me only on product decisions.
 ```
 
 ```text
-let's start a /grill-with-docs session on shared-credit-pool. look up every fact yourself. grill me only on product decisions.
-```
-
-```text
-split shared-credit-pool into its separate decision areas first. give me one grilling thread per area.
+split the credit pool into its separate decision areas first. give me one grilling thread per area.
 ```
 
 ```text
@@ -137,7 +107,7 @@ take the settled decisions and run /architect. answer the open technical questio
 ```
 
 ```text
-/ayvbrg-mode turn the shared-credit-pool design into a plan
+/ayvbrg-plan write up the credit pool design as shared-credit-pool
 ```
 
 Next: [Build with delegates](05-build.md).

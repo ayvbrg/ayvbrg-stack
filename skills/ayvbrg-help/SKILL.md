@@ -15,7 +15,7 @@ If the need is unclear, ask one multiple-choice question: get set up, start a ta
 ## Get set up
 
 1. Run `./install.sh`, then `./install.sh check`, from the ayvbrg-stack checkout. It links the skills, rules, and agent definitions into Codex, Claude Code, Pi, Cursor, and Grok. The [README](../../README.md) has the details.
-2. Run [`/setup-ayvbrg-skills`](../setup-ayvbrg-skills/SKILL.md) in a workspace. It sets up `.plans`, domain documents, worktree preferences, and the model for each role in [`delegates.md`](../ayvbrg-mode/references/delegates.md).
+2. Run [`/setup-ayvbrg-skills`](../setup-ayvbrg-skills/SKILL.md) in a workspace. It sets up `brain/`, domain documents, worktree preferences, and the model for each role in [`delegates.md`](../ayvbrg-mode/references/delegates.md).
 3. Start a real task with `/ayvbrg-mode`, a goal, and a check that can pass or fail.
 
 When cost is the worry, subagents and review panels are where the tokens go. Lower a role's effort or model in `delegates.md`, set it to `inherit-parent` to run on the chat's model, or shorten a panel. Save `/ayvbrg-mode` for work that needs rigor.
@@ -38,7 +38,9 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Have a change or subsystem explained plainly | [`/teach-me`](../teach-me/SKILL.md) |
 | Catch up on recent work, or on this chat | [`/recall`](../recall/SKILL.md), [`/ketchup`](../ketchup/SKILL.md) |
 | Stress-test a plan in an interview | [`/grill-with-docs`](../grill-with-docs/SKILL.md) |
-| Capture, check, or close a plan | [`/plan-add`](../plan-add/SKILL.md), [`/plan-sync`](../plan-sync/SKILL.md) |
+| Write, check, or close a plan | [`/ayvbrg-plan`](../ayvbrg-plan/SKILL.md) |
+| Recall, save, or correct a memory | [`/brain`](../brain/SKILL.md) |
+| Prune memories, or mine old chats for missed ones | [`/meditate`](../meditate/SKILL.md), [`/ruminate`](../ruminate/SKILL.md) |
 | Settle types and module shape first | [`/architect`](../architect/SKILL.md) |
 | Run several attempts and merge the best | [`/arena`](../arena/SKILL.md) |
 | Fan out parallel checks or a race | [`/swarm`](../swarm/SKILL.md) |
@@ -68,6 +70,8 @@ Close calls:
 
 ## Playbooks and principles
 
+"Turn this design into a plan" runs [`/ayvbrg-plan`](../ayvbrg-plan/SKILL.md), which writes the spec and tickets and stops before any code. "Dispatch plan <slug>" builds it.
+
 Playbooks are step lists inside `/ayvbrg-mode`, with no slash command. Describing the task picks one, and these phrases name one directly:
 
 - "babysit this pr" or "check on pr 123" runs Babysit, which stops at merge-ready.
@@ -75,7 +79,6 @@ Playbooks are step lists inside `/ayvbrg-mode`, with no slash command. Describin
 - "take over this branch" runs Session pickup.
 - "pause safely" runs Pause safely.
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
-- "turn this design into a plan" runs Multi-phase plan, which writes the spec, tickets, and PR checklists and stops before any code.
 - "full send on this plan" runs Full-send. "full stop, don't merge" runs Full-stop.
 
 Principles are one-rule skills the mode reads and cites. Steer with their names, as in "apply prove it works. show me the real output."
@@ -95,7 +98,7 @@ Principles are one-rule skills the mode reads and cites. Steer with their names,
 ## Make it my own
 
 - [`/automate-me`](../automate-me/SKILL.md) turns a repeated workflow into a workspace playbook.
-- [`/reflect`](../reflect/SKILL.md) turns a session's lessons into skill edits you approve. [`/plan-retro`](../plan-retro/SKILL.md) does the same across finished plans.
+- [`/reflect`](../reflect/SKILL.md) turns a session's lessons into memories and skill edits you approve.
 - `/ayvbrg-mode write a skill for <workflow>` runs the authoring playbook, and the Eval playbook tests a skill change blind.
 
 ## Reply

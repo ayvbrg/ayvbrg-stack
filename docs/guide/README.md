@@ -12,7 +12,7 @@ Read the pages in order the first time. After that, each page stands alone.
 4. [Plan and grill](04-plan-and-grill.md). Turn an idea into a draft plan, settle its decisions in a grilling session, and give each PR a checklist.
 5. [Build with delegates](05-build.md). The parent agent writes briefs, other models write the code, and the parent accepts only what it reruns.
 6. [Verify and ship](06-verify-and-ship.md). Prove behavior on the real app, open small PRs, and babysit them to ready.
-7. [Run a whole plan](07-dispatch.md). `dispatch plan <plan-id>` takes a plan to verified PRs.
+7. [Run a whole plan](07-dispatch.md). `dispatch plan <slug>` takes a plan to verified PRs.
 8. [Remember and correct](08-memory-and-corrections.md). Turn each repeated mistake into memory, a rule, or a check.
 9. [How ayvbrg-stack differs from pstack](09-vs-pstack.md). What I kept from pstack, and what I changed and why.
 10. [Recipes and pitfalls](10-recipes-and-pitfalls.md). Prompts to copy and mistakes to skip.
@@ -30,21 +30,18 @@ When you can't tell which skill fits, ask [`/ayvbrg-help`](../../skills/ayvbrg-h
 
 ```mermaid
 flowchart LR
-    A[Idea or ticket] --> B[plan-add]
-    B --> C{Decisions open?}
+    A[Idea or ticket] --> C{Decisions open?}
     C -->|yes| D[grill-with-docs]
-    D --> E{Several phases or PRs?}
-    C -->|no| E
-    E -->|yes| P[multi-phase plan]
+    D --> P[ayvbrg-plan: spec, plus tickets for several phases or PRs]
+    C -->|no| P
     P --> F[dispatch plan]
-    E -->|no| F
     F --> G[Delegates build each ticket or PR]
     G --> H[Swarm verifies each one]
     H --> I[Verified PRs]
     I --> J[Babysit to ready]
     J --> K[You merge]
-    K --> L[plan-sync, plan-retro, correct]
-    L -.lessons.-> B
+    K --> L[close the plan, save lessons, correct]
+    L -.lessons.-> A
 ```
 
 Small tasks skip the plan. You type `/ayvbrg-mode` with a goal, and the same playbooks run inside one session.
@@ -64,7 +61,7 @@ Give the agent a goal and a check that can pass or fail:
 ```
 
 ```text
-/plan-add <your idea>, then /grill-with-docs, then /ayvbrg-mode dispatch plan <plan-id>
+/grill-with-docs <your idea>, then /ayvbrg-plan, then /ayvbrg-mode dispatch plan <slug>
 ```
 
 ```text

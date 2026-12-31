@@ -1,0 +1,40 @@
+views:
+  - type: table
+    name: Live plans
+    filters:
+      and:
+        - 'type == "Plan"'
+        - 'state == "ready" || state == "open"'
+    groupBy:
+      property: state
+      direction: ASC
+    order:
+      - file.folder
+      - description
+      - repos
+      - prs
+      - created
+  - type: table
+    name: Blocked tickets
+    filters:
+      and:
+        - 'type == "Ticket"'
+        - 'state == "blocked"'
+    order:
+      - file.name
+      - spec
+      - blocked-by
+      - pr
+  - type: table
+    name: All tickets
+    filters:
+      and:
+        - 'type == "Ticket"'
+    groupBy:
+      property: spec
+      direction: ASC
+    order:
+      - file.name
+      - state
+      - blocked-by
+      - pr

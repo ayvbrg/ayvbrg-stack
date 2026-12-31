@@ -1,6 +1,6 @@
 ---
 name: setup-ayvbrg-skills
-description: Initialize or repair the local .plans tracker, domain-document locations, and worktree preferences from the workspace and the user's choices.
+description: Initialize or repair a workspace's brain, domain-document locations, worktree preferences, and delegate models from the workspace and the user's choices.
 ---
 
 # Set up the agent workspace
@@ -9,11 +9,11 @@ Reuse existing configuration and fill missing values from the workspace. Setup i
 
 ## Resolve the workspace
 
-Read [Plan spec](../plan-spec/SKILL.md) and the workspace's worktree preferences in `docs/agents/worktrees.md`. Inspect existing `.plans/`, `docs/agents/`, root instructions, domain documents, and Git worktrees. An explicit parent workspace or tracker wins. Otherwise use the repository root. Keep existing plans, domain docs, and worktrees in place.
+Read the workspace's worktree preferences in `docs/agents/worktrees.md`. Inspect existing `brain/`, `docs/agents/`, root instructions, domain documents, and Git worktrees. An explicit parent workspace wins. Otherwise use the repository root. Keep existing notes, plans, domain docs, and worktrees in place.
 
 Use these defaults where no choice is recorded:
 
-- Local planning uses `.plans/` at the resolved root. An existing external tracker remains authoritative; local records can hold execution notes without replacing it.
+- Memories and plans use `brain/` at the resolved root.
 - Domain documents use existing glossary and ADR paths, otherwise root `GLOSSARY.md` and `docs/adr/`. Offer a `GLOSSARY-MAP.md` only when the repo has several [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html). Create domain documents lazily when a real term or decision needs them.
 - Worktrees use the host's managed facility. Outside a managed host, use root `.worktrees` with format `{task}-{id}`.
 
@@ -21,11 +21,11 @@ Record inferred defaults as agent choices and report them after setup. Ask only 
 
 ## Write the requested configuration
 
-For planning setup, run [Initialize local planning](local-planning.md). It preserves records and creates the tracker document. Plan-spec calls that procedure directly when a workspace has no tracker, without domain or worktree setup.
+For memories and plans, run [Set up a brain](../brain/references/setup.md).
 
 For domain configuration, adapt [the domain template](domain.md) to the selected paths. For worktrees, write [the worktree template](worktrees.md) with resolved values. Preserve unrelated document contents.
 
-Add one `## Agent skills` block to the workspace's `AGENTS.md` for documents that now exist. Link the tracker before plan-record work, domain guidance before specifications or vocabulary changes, and worktree preferences before worktree operations. Point child repositories at the existing canonical configuration instead of copying it.
+Add one `## Agent skills` block to the workspace's `AGENTS.md` for documents that now exist. Link the brain, domain guidance before specifications or vocabulary changes, and worktree preferences before worktree operations. Point child repositories at the existing canonical configuration instead of copying it.
 
 When the repository lacks a verification skill and setup covers development workflow, offer [Create verification skill](../create-verification-skill/SKILL.md) as a follow-up. This suggestion does not block setup or start a formal-verification program.
 
@@ -35,4 +35,4 @@ For model setup, edit [the delegation table](../ayvbrg-mode/references/delegates
 
 ## Verify
 
-Read generated files and follow their pointers. Check that rerunning setup preserves explicit choices and existing records. Run the local planning checks when that procedure ran. Expand a sample worktree path without creating a worktree. Report configured paths, defaults selected, and any unresolved conflict.
+Read generated files and follow their pointers. Check that rerunning setup preserves explicit choices and existing records. Expand a sample worktree path without creating a worktree. Report configured paths, defaults selected, and any unresolved conflict.

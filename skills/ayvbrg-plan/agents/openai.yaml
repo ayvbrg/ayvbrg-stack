@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ayvbrg Plan"
+  short_description: "Write, run, report on or close a plan"
+  default_prompt: "Use $ayvbrg-plan to write up this settled design as a plan."
+policy:
+  allow_implicit_invocation: true

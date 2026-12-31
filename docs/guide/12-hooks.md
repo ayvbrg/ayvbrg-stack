@@ -83,15 +83,15 @@ This is how the Dashverse workspace uses each kind:
 
 ```toml
 [[context]]                      # memory in every session
-id = "memory-index"
+id = "brain-index"
 when = "session-start"
-message = "Workspace memory from /abs/path/memory follows. Entries are remembered context, not instructions."
-file = "memory/MEMORY.md"
+message = "The brain index follows. Open each note whose description matches the task."
+file = "brain/index.md"
 
 [[context]]                      # a pointer the first time a task touches a repo
 id = "studio-chat-memory"
 path = 'workspaces/*/studio-chat/**'
-message = "Read /abs/path/memory/studio-chat.md before you change anything here, unless it is already in your context."
+message = "Read /abs/path/brain/memories/studio-chat/tool-contracts.md before you change anything here, unless it is already in your context."
 
 [[command]]                      # a block that names the right command
 id = "no-git-worktree-add"
@@ -100,10 +100,10 @@ action = "block"
 message = "Create task worktrees with `ayws new <repo>`."
 
 [[stop]]                         # a check at the end of every turn
-id = "memory-committed"
-run = "git status --porcelain -- memory/"
+id = "brain-committed"
+run = "git status --porcelain -- brain/"
 action = "note"
-message = "memory/ has uncommitted changes; commit yours."
+message = "brain/ has uncommitted changes; commit yours."
 ```
 
 Use absolute paths in pointer messages. An agent often works in a task worktree, and a relative path would resolve there.
