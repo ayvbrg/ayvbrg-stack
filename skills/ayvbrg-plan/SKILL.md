@@ -21,7 +21,7 @@ The plan is the deliverable. Stop before any code.
 6. **Write the tickets** with [to-tickets](references/to-tickets.md) when there are several phases or PRs. A PR with one phase has one ticket, and a PR's last ticket carries its live check.
 7. **Rebuild the index** until the script prints nothing, and commit the plan, both as Brain's Save section says.
 
-Skip the steps in both references that check with the user. Your reply hands over the whole plan at once.
+Both references stop to check with the user: the test seams before you write the spec, and the ticket breakdown before you write the tickets. Wait for each answer. In a run the user left unattended, choose, and list both choices in the reply.
 
 **Reply:** the plan's path, the PRs with what each waits for, and what stays unproven. Building starts when the user says `dispatch plan <slug>`.
 
