@@ -1,6 +1,6 @@
 ---
 name: ayvbrg-plan
-description: "Plan: write, run, report on or close planned work in brain/plans/. Use when a settled design should become a spec and tickets, when a request names a plan to dispatch, resume or close, and when the user asks what is planned, open or blocked."
+description: "Plan: write, report on or close planned work in brain/plans/. Use when a settled design should become a spec and tickets, when a plan's work is finished or abandoned, and when the user asks what is planned, open or blocked."
 ---
 
 # Ayvbrg plan
@@ -24,24 +24,6 @@ The plan is the deliverable. Stop before any code.
 Both references stop to check with the user: the test seams before you write the spec, and the ticket breakdown before you write the tickets. Wait for each answer. In a run the user left unattended, choose, and list both choices in the reply.
 
 **Reply:** the plan's path, the PRs with what each waits for, and what stays unproven. Building starts when the user says `dispatch plan <slug>`.
-
-## Run
-
-`dispatch plan <slug>` and `implement <slug>` start here.
-
-1. **Claim it.** Read the spec and its tickets. When `owner` names another session that is still live, report that and stop. Otherwise set `owner` to this session and `state` to `open`.
-2. **Pick the playbook** from [ayvbrg-mode](../ayvbrg-mode/SKILL.md#playbooks):
-
-   | The plan has | Stop at verified PRs | The request grants merges |
-   | --- | --- | --- |
-   | One PR | Full-stop | Full-send |
-   | Several PRs | Autopilot-stack | Autopilot-full |
-
-   A one-PR plan uses its tickets as the task graph, or the spec as its only ticket. With several PRs, each PR's owner gets the spec and that PR's tickets as the brief. A PR starts once the PRs it waits for have met their checks.
-3. **Keep one writer per file.** The owner session edits `spec.md` and accepts results into the tickets. Workers return results. Briefs, worker notes, evidence and decision trails go in `artifacts/<slug>/`, outside git.
-4. **Record each accepted result** before you start work that depends on it: the ticket's `state`, `pr` and checkboxes. A decision that changes the plan edits the spec and adds a dated line to `## Log`.
-
-Before you stop for any reason, make the spec and tickets accurate enough for a fresh session to resume from them alone.
 
 ## Report
 

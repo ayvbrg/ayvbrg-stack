@@ -106,6 +106,6 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist first. Prefer a matching workspace playbook from `docs/agents/playbooks/TOC.md` when one exists. When the workspace has `docs/agents/playbooks/<title>.md` with the same name as the global playbook, it is an overlay: read it after the global playbook, and its rules win on conflict. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
-`dispatch plan <slug>` or `implement <slug>` starts at [Run in ayvbrg-plan](../ayvbrg-plan/SKILL.md#run), which claims the plan and picks **Full-stop**, **Full-send**, **Autopilot-stack**, or **Autopilot-full**.
+`dispatch plan <slug>` or `implement <slug>` builds `brain/plans/<slug>/spec.md`. It runs **Full-stop** for a plan with one PR and **Autopilot-stack** for a plan with several. When the request grants merges, it runs **Full-send** or **Autopilot-full** instead. Keep the plan current per [Progress tracking](references/progress-tracking.md).
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Full-send, Full-stop, Session pickup, Pause safely, Worktree cleanup, Opening a PR.
