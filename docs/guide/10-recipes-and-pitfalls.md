@@ -29,7 +29,7 @@ lost the thread:     /ketchup
 too dense:           /bro
 show it:             /show-me the retry path as a state diagram
 get a prompt:        /ayvbrg-help give me the prompt to <goal>
-after a merge:       /ayvbrg-plan close <slug>, then /correct
+after a merge:       /ayvbrg-mode close plan <slug>, then /correct
 after a correction:  save that to the brain
 once in a while:     /meditate, then /ruminate
 ```

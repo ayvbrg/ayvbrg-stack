@@ -31,6 +31,6 @@ Start every subagent with a fresh context window, through [Delegate](../../deleg
 
    On the operator's go, drive long runs with a periodic audit loop (using the harness's supported schedule or loop mechanism) until no delegated work is left. Each tick re-reads this playbook from trunk, fixes drift (an unreported head or unrecorded agent), probes every active agent down to leaf lanes by its side effects, and replaces stuck agents at once without waiting for a stop to land. An agent waiting on you or the operator is not stuck, so answer it. A tick that changed something for the operator ends by catching them up per the **ketchup** skill, and one that changed nothing stays quiet.
 11. **Stand down at once on the operator's stop.** A hold reaches every worker as a zero-writes order. Each reports where it stands and keeps its brief until the operator releases it.
-12. **Close out.** Follow [Close in ayvbrg-plan](../../ayvbrg-plan/SKILL.md#close), and clean up every implementer worktree.
+12. **Close out.** Close the plan per [Progress tracking](../references/progress-tracking.md), and clean up every implementer worktree.
 
 **Reply:** catch the operator up per the **ketchup** skill, covering the integration PR, each ticket's head and swarm verdict, the final integration verdict and its fixes, countersigns and why, open operator gates, whether it merged, and parked follow-ups, with links to the PR and trail.

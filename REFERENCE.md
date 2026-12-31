@@ -57,7 +57,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 | [automate-me](skills/automate-me/SKILL.md) | Use for automate me or requests to capture, create, update, or refresh a repeatable workflow as an agent playbook. Produces a discoverable playbook from the current task and user conventions. |
 | [ayvbrg-help](skills/ayvbrg-help/SKILL.md) | Guides users through pstack setup, /ayvbrg-mode, and picking the skill, playbook, or principle for a task. Type /ayvbrg-help with a question. |
 | [ayvbrg-mode](skills/ayvbrg-mode/SKILL.md) | ayvbrg's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for ayvbrg, /ayvbrg-mode, or requests to work in this style. |
-| [ayvbrg-plan](skills/ayvbrg-plan/SKILL.md) | Plan: write, report on or close planned work in brain/plans/. Use when a settled design should become a spec and tickets, when a plan's work is finished or abandoned, and when the user asks what is planned, open or blocked. |
+| [ayvbrg-plan](skills/ayvbrg-plan/SKILL.md) | Plan: write a settled design as a spec and tickets in brain/plans/. Use when the user is happy with a design and wants it planned, or asks for a plan, spec or tickets. |
 | [benchmark-checklist](skills/benchmark-checklist/SKILL.md) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured. |
 | [better-accessibility](skills/better-accessibility/SKILL.md) | Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2. |
 | [better-colors](skills/better-colors/SKILL.md) | Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast. |
@@ -176,7 +176,7 @@ The core is based on [upstream pstack](https://github.com/cursor/plugins/tree/ca
 
 ## Memories and plans
 
-[brain](skills/brain/SKILL.md) defines the `brain/` folder and generates its index. [reflect](skills/reflect/SKILL.md), [meditate](skills/meditate/SKILL.md), and [ruminate](skills/ruminate/SKILL.md) add to its memories and prune them. [ayvbrg-plan](skills/ayvbrg-plan/SKILL.md) writes and closes its plans, with [to-spec](skills/ayvbrg-plan/references/to-spec.md) and [to-tickets](skills/ayvbrg-plan/references/to-tickets.md) as its references. The [Full-send, Full-stop, and Autopilot playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) build a plan. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace.
+[brain](skills/brain/SKILL.md) defines the `brain/` folder and generates its index. [reflect](skills/reflect/SKILL.md), [meditate](skills/meditate/SKILL.md), and [ruminate](skills/ruminate/SKILL.md) add to its memories and prune them. [ayvbrg-plan](skills/ayvbrg-plan/SKILL.md) writes its plans, with [to-spec](skills/ayvbrg-plan/references/to-spec.md) and [to-tickets](skills/ayvbrg-plan/references/to-tickets.md) as its references. The [Full-send, Full-stop, and Autopilot playbooks](skills/ayvbrg-mode/SKILL.md#playbooks) build a plan. [setup-ayvbrg-skills](skills/setup-ayvbrg-skills/SKILL.md) prepares a workspace.
 
 ## Playbooks
 

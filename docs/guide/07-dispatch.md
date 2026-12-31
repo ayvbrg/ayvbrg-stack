@@ -57,10 +57,10 @@ When the same premise fails review twice, the agent stops and brings it to you. 
 ## Close the plan
 
 ```text
-/ayvbrg-plan close resume-uploads
+/ayvbrg-mode close plan resume-uploads
 ```
 
-[`ayvbrg-plan`](../../skills/ayvbrg-plan/SKILL.md#close) checks each "Done when" line of the spec against the PRs, their reviews, and the rollout. It sets the plan to `done`, or leaves it `open` and logs what is missing and who owns it. It also saves the lessons that later tasks need to the brain.
+The [progress tracking rules](../../skills/ayvbrg-mode/references/progress-tracking.md) say how a plan ends. The agent checks each "Done when" line of the spec against the PRs, their reviews, and the rollout. It sets the plan to `done`, or leaves it `open` and logs what is missing and who owns it. It also saves the lessons that later tasks need to the brain.
 
 ## Prompts to copy
 
@@ -81,7 +81,7 @@ status? what is merged into the integration branch, and what is still running?
 ```
 
 ```text
-/ayvbrg-plan report on shared-credit-pool. is the rollout read back in production?
+where does plan shared-credit-pool stand? is the rollout read back in production?
 ```
 
 Next: [Remember and correct](08-memory-and-corrections.md).

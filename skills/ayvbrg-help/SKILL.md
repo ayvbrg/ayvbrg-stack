@@ -38,7 +38,7 @@ The default is `/ayvbrg-mode`, which runs most others when its steps need them. 
 | Have a change or subsystem explained plainly | [`/teach-me`](../teach-me/SKILL.md) |
 | Catch up on recent work, or on this chat | [`/recall`](../recall/SKILL.md), [`/ketchup`](../ketchup/SKILL.md) |
 | Stress-test a plan in an interview | [`/grill-with-docs`](../grill-with-docs/SKILL.md) |
-| Write, check, or close a plan | [`/ayvbrg-plan`](../ayvbrg-plan/SKILL.md) |
+| Write a plan | [`/ayvbrg-plan`](../ayvbrg-plan/SKILL.md) |
 | Recall, save, or correct a memory | [`/brain`](../brain/SKILL.md) |
 | Prune memories, or mine old chats for missed ones | [`/meditate`](../meditate/SKILL.md), [`/ruminate`](../ruminate/SKILL.md) |
 | Settle types and module shape first | [`/architect`](../architect/SKILL.md) |
